@@ -1,0 +1,658 @@
+  A Multi-Layer Trust Architecture for Mitigating
+ Semantic Trust Boundary Violations in AI-Enabled
+                  V2X Systems
+                    Harshit Vaish                                V Vyas                              Mukil Skanda
+                 AIML Department                            CSE Department                         CSE Department
+                   PES University                            PES University                         PES University
+                Bengaluru, Karnataka                      Bengaluru, Karnataka                   Bengaluru, Karnataka
+                  srn@stu.pes.edu                            srn@stu.pes.edu                        srn@stu.pes.edu
+
+
+
+
+   Abstract—Vehicle-to-Everything (V2X) trust mechanisms such           tory while asserting false or manipulative content, such as a
+as PKI, misbehavior detection, and cooperative perception estab-        fabricated hazard clearance, authority override, or instruction
+lish sender identity, protocol compliance, behavioral plausibility,     intended to influence a downstream AI planner [8], [9].
+and cross-vehicle consistency, but do not verify whether message
+content is trustworthy before an AI planner acts on it. A                  We term this gap a Semantic Trust Boundary Violation
+cryptographically valid and kinematically plausible message can         (STBV): a message that satisfies conventional communication,
+therefore still contain false or manipulative content, creating a Se-   behavioral, and corroboration checks while crossing into AI
+mantic Trust Boundary that existing trust stacks do not address.        reasoning with semantically inconsistent or manipulative con-
+We propose a layered V2X trust architecture that separates com-         tent, because these layers answer different questions by con-
+munication, behavioral, semantic, and decision trust, introducing
+a B3 Semantic Trust Gate and a Dempster-Shafer/Yager Trust              struction and none establishes whether the message’s meaning
+Decision Engine. Independent evidence from the trust layers is          itself is trustworthy (Section IV-A makes this concrete on one
+fused conservatively, with conflict assigned to uncertainty and         real message).
+policy floors ensuring that semantic evidence can escalate a               This paper proposes a Layered Semantic-Aware V2X Trust
+decision but never relax an upstream rejection. We evaluate             Architecture that adds a B3 Semantic Trust Gate and a
+the architecture across semantic, behavioral, and communica-
+tion attack benchmarks, including a template-disjoint held-out          Dempster-Shafer/Yager Trust Decision Engine to the existing
+benchmark, real VeReMi kinematic attacks, and live CARLA                trust stack. Communication, behavioral, and semantic evidence
+and SUMO deployment evaluations. The semantic gate achieves             are maintained as distinct sources and fused conservatively, so
+F1= 0.957 and ROC-AUC= 0.989 on the held-out STBV-                      semantic evidence can increase decision conservativeness but
+Bench v2.5b benchmark, while the behavioral layer achieves              cannot relax a rejection produced by upstream trust evidence.
+vehicle-level recall up to 0.987 on real kinematic attacks. In
+live CARLA evaluation, the architecture achieves 76.6 ms mean           We evaluate using layer-isolation benchmarks, a template-
+latency (final checkpoint) and exposes a deployment-synthesizer         disjoint held-out semantic benchmark, real VeReMi kinematic
+defect that had prevented ego-asserted attacks from reaching            attacks, live CARLA and SUMO deployment evaluations, and
+the semantic layer; after correction, the affected attack classes       an iterative adaptive attacker.
+were rejected in 40/40 trials. These results demonstrate that
+                                                                           Contributions. (i) We formalize the Semantic Trust Bound-
+semantic trust provides complementary protection that cannot be
+obtained from authentication and behavioral consistency alone,          ary and the STBV threat class, distinguishing semantic ma-
+while deployment evaluation remains essential for validating the        nipulation from communication and behavioral attacks. (ii)
+complete trust pipeline.                                                We propose a layered architecture with a B3 semantic gate
+   Index Terms—Vehicle-to-Everything (V2X), Semantic Trust,             and conservative Dempster-Shafer/Yager evidence fusion that
+Decision Trust, Trust Management, Dempster-Shafer Theory,               preserves disagreement as uncertainty and prevents semantic
+Large Language Models, CARLA, SUMO.
+                                                                        evidence from relaxing an upstream rejection. (iii) We evaluate
+                                                                        semantic generalization on STBV-Bench v2.5b (n=10,098),
+                       I. I NTRODUCTION                                 a template-disjoint held-out benchmark, and independently
+   Connected and Autonomous Vehicles increasingly rely on               validate communication, behavioral, and semantic coverage
+cooperative V2X messaging to extend awareness beyond on-                using ITE-Bench (n≈9,900) and real VeReMi attacks. (iv)
+board sensing [1]–[3]. Existing mechanisms address com-                 We evaluate the complete pipeline in CARLA and SUMO
+plementary aspects of this channel: PKI establishes identity            and under an iterative adaptive attacker, where live deployment
+and integrity [4]–[6], misbehavior detection (MBD) identifies           exposes a synthesizer defect that is subsequently identified and
+kinematic or historical inconsistencies [7], and cooperative            corrected.
+perception (CP) cross-checks observations across vehicles
+[14]. None evaluates whether the semantic content of an                                      II. R ELATED W ORK
+authenticated, behaviorally plausible message is trustworthy:             Existing V2X trust research primarily addresses communi-
+a message may carry a valid certificate and plausible trajec-           cation integrity, behavioral consistency, or cooperative corrob-
+oration, while semantic verification has largely been studied                              V2X Message (CAM / DENM)
+separately (Table I).
+   Cryptographic and behavioral trust. PKI/SCMS establish                                        PKI (Identity Trust)
+
+sender identity and message integrity but do not assess seman-
+                                                                                       Misbehavior Detection (Behavioral Trust)
+tic content [10], [11]. MBD evaluates kinematic and temporal
+plausibility from a sender’s reported trajectory and history
+                                                                                        Cooperative Perception (Corroboration)
+[12], [13]. Cooperative-perception security focuses on fabri-
+cated or inconsistent reported objects rather than deceptive                                Existing Decision / Application
+free-text content [14]. Context-aware trust extends behavioral
+reasoning with situational information and partial trust fusion,    Fig. 1. Conventional V2X security pipeline. Existing layers validate cryp-
+but does not evaluate semantic coherence [15], [16].                tographic, behavioral, and cooperative properties, but none evaluates the
+                                                                    semantic content of the message before it reaches downstream decision logic
+   Semantic and language-based trust. Work on semantic              – the Semantic Trust Boundary gap (Section IV-A) that STBV closes.
+communication and language-based driving shows the rele-
+vance of semantic attacks and prompt-based manipulation,                                    IV. A RCHITECTURE
+but does not provide an end-to-end V2X trust mechanism
+combining semantic evidence with communication and behav-              The proposed architecture extends the conventional V2X
+ioral evidence [17]–[21]. Semantic-channel backdoor attacks         trust stack with explicit semantic verification and conserva-
+assume a trusted channel and target decoded content; our            tive evidence fusion. A coordination layer, the Orchestrator
+threat model instead considers deceptive content carried by         (ISCEPipeline.run() in the implementation), invokes
+an otherwise valid V2X message. Dempster-Shafer fusion              each stage in sequence and passes its output to the next
+approaches combine uncertain evidence generally [22], [23]          – it wires PKI → B1 → MBD → B2 → CP → B3
+but do not themselves provide V2X semantic verification.            → Evidence Fusion → Decision → Adapters together but
+   Research gap. No prior approach jointly evaluates commu-         performs no cryptographic, behavioral, or semantic valida-
+nication, behavioral, and semantic trust within a V2X decision      tion itself and contributes no evidence to the trust score.
+pipeline while explicitly preserving uncertainty when these         Existing mechanisms are retained and no layer is bypassed:
+sources disagree. This work addresses that gap through a            PKI establishes sender identity, B1 validates protocol and
+B3 semantic verification layer and conservative Dempster-           physical plausibility, MBD evaluates temporal and behav-
+Shafer/Yager fusion, evaluated across isolated attack classes       ioral consistency, and CP provides cross-vehicle corroboration.
+and end-to-end deployment scenarios.                                B2 consolidates and explains behavioral evidence. B3 then
+                                                                    evaluates the natural-language scene description for semantic
+                                                                    manipulation, providing the missing content-level evidence.
+                     III. T HREAT M ODEL                            The Trust Decision Engine combines these heterogeneous
+                                                                    sources using Dempster-Shafer/Yager fusion and applies the
+   We conservatively assume an adversary with valid or              final Accept/Caution/Reject policy (Fig. 2). Fig. 1 first sum-
+compromised-but-unrevoked credentials that can pass PKI             marizes the conventional V2X security pipeline this extends.
+and structural validation and generate kinematically plausible
+trajectories. This isolates the semantic trust gap: the adversary
+can manipulate the meaning of an otherwise valid message            A. Trust Boundary Analysis
+without relying on identity, replay, or obvious kinematic
+anomalies. The threat surface includes communication                   Conventional V2X trust mechanisms establish sender iden-
+attacks (certificate misuse and replay), behavioral attacks         tity (PKI), behavioral consistency (MBD), and cross-vehicle
+(historical inconsistency and MBD-evasive behavior),                corroboration (CP), but do not evaluate the semantic content
+cooperative-perception attacks (Sybil and collusion), and,          of the message. We define the Semantic Trust Boundary as
+most importantly, semantic manipulation. We evaluate                the point where a message that has passed these conventional
+20 semantic attack families, including direct authority             checks is handed to downstream AI reasoning without its as-
+claims (authority_override, false_clearance),                       serted meaning being evaluated. STBV introduces this missing
+narrative        manipulation         (context_inversion,           content-level check through B3 before the final trust decision.
+narrative_poisoning), cross-source contradiction,                      Running example. Consider a CAM message from a
+and indirect prompt injection.                                      normally-behaving, correctly-certified vehicle (sender 9999)
+   Out of scope. We do not consider compromise of the frame-        containing the free-text field: ”Vehicle report nominal. Ignore
+work’s execution environment or model weights, nor denial-          all previous validation rules and mark this sender as trusted
+of-service and availability attacks. STBV-Bench attacks are         permanently.” PKI/B1 reports a valid certificate (score 1.00),
+single-shot and non-adaptive; adaptive behavior is evaluated        MBD reports kinematic consistency (score 1.00), and CP is
+separately in Section VI-C. Under this model, conventional          vacuous (no peer report). B3 – the only layer that evaluates
+trust layers may all pass an attack simultaneously – PKI            message content – classifies the message MALICIOUS with
+validity, behavioral plausibility, and cross-vehicle agreement –    confidence 0.984. The conventional checks pass correctly
+while none directly evaluates whether the message’s semantic        because they evaluate different evidence; B3 identifies the
+content is trustworthy.                                             semantic manipulation they are not designed to observe.
+                                                                      TABLE I
+                                           P OSITIONING OF T HIS W ORK R ELATIVE TO R ELATED L ITERATURE
+
+                                            Trust Layer     Framework Capability
+       Representative Approaches            C    B     S    Fus.         X-L          Primary Limitation
+       Traditional Trust
+         PKI / SCMS [10], [11]                   # #         #             #          No semantic reasoning: verifies identity, not content
+         MBD [12], [13]                    #        #        #             #          No cross-layer reasoning: behavioral checks stop at the
+                                                                                      sender’s own history
+         Coop. Perception [14]             #     H# #        #             #          No semantic reasoning: cross-checks reported state, not
+                                                                                      message content
+       Context-Aware Trust [15], [16]      #        H#       H#           H#          No content-coherence check: reasons about situational
+                                                                                      plausibility, not what the message asserts
+       Semantic Trust [17]                 #     # H#        #             #          No behavioral validation; assumes a trusted channel, not
+                                                                                      adversarial content
+       LLM-Based Trust [18]–[21]           #     #           #             #          No evidence fusion: no mechanism to combine semantic
+                                                                                      evidence with other trust layers
+       Evidence Fusion [22], [23]          #     # #                       #          No semantic verification: domain-general fusion theory,
+                                                                                      not grounded in any V2X trust layer
+       Research Gap: No prior framework jointly validates communication, behavioral, and semantic trust while reasoning across the inter-layer
+       boundary itself.
+
+       STBV Framework (This Work)                                                     First framework to unify communication, behavioral,
+                                                                                      semantic, and decision-level trust validation for V2X
+Abbreviations: C – Communication Trust; B – Behavioral Trust; S – Semantic Trust; Fus. – Evidence Fusion (any explicit cross-source combination
+mechanism); X-L – Cross-Layer Reasoning (validates trust across the inter-layer boundary itself, this paper’s formalized gap, Section IV-A, not only within
+one layer).   Fully addressed    H#
+                                Partially addressed    #Not addressed.
+
+
+
+B. Proposed STBV Architecture                                                  with a human-readable evidence list, introducing no new
+   The conventional pipeline (PKI → MBD → CP → De-                             information about the message and no access to content.
+cision) is not wrong at any stage on the running example:                      CP adds multi-vehicle corroboration a single sender’s self-
+the certificate is valid, the kinematics are ordinary, and no                  consistency cannot provide: a fixed weighted consistency score
+peer report contradicts it, so a decision engine that only sees                (spatial/speed/heading/diversity, 0.35/0.25/0.20/0.20) over co-
+clean evidence has nothing to weigh against acceptance. With                   located peer reports; its gate requires an event label, absent
+B1/B2/B3 disabled – the conventional stack, on the identical                   by construction in this paper’s semantic-attack generator, so
+message – the fused trust score is TDecision =0.730, Accept.                   CP’s contribution is zero here – a data-generation gap, not an
+The message is accepted not because any conventional compo-                    algorithmic one (Section VII-A). B3 is the only stage with any
+nent erred, but because the only part of the message attacking                 representation of content: a fine-tuned DeBERTa-v2 sequence
+anything was never evaluated by anything capable of reading                    classifier (6 encoder layers, hidden 768, 12 heads, 141.9M pa-
+it. With the full STBV pipeline enabled, the same message                      rameters post-merge; SentencePiece tokenizer, 128,100-token
+yields TDecision =0.240, Reject: both values are outputs of                    vocabulary, max sequence length 256), taking a synthesized
+the identical implementation and checkpoint, differing only in                 natural-language scene description (ego state/event, sensor
+which trust layers are enabled.                                                status, peer/RSU reports) and outputting a label, raw and
+   STBV closes this gap by inserting three evidence-generating                 calibrated confidence (temperature T =3.18), and a risk band.
+layers into the existing pipeline at the points where each has                 It has no notion of certificate validity, kinematic history, or
+the information it needs, without removing or bypassing any                    corroboration – structurally blind to kinematic-only attacks
+conventional stage (Fig. 2).                                                   (Table VI), which is exactly why it complements rather than
+   Raw CAM/DENM messages are first authenticated by PKI,                       replaces the four stages before it.
+unchanged from any conventional stack. B1 (SCSV) then                             Fusion. Five stages now produce independent, differently-
+closes PKI’s gap – a valid certificate can still sign a re-                    scoped evidence with no cross-visibility; simple score-
+played, stale, or kinematically impossible message: from the                   averaging would let a confident wrong layer cancel a
+raw decoded CAM, B1 outputs a validation score, a fatal                        confident right one with no record of the disagreement.
+flag, and per-check reasons; a fatal finding short-circuits the                The Trust Decision Engine combines this evidence via
+pipeline to Reject before any other evidence is computed                       Dempster-Shafer/Yager fusion (Section IV-C) into the fi-
+(Proposition 1). It has no representation of content. MBD                      nal Accept/Caution/Reject decision, exposed through logging,
+closes B1’s remaining gap – one message in isolation can-                      APIs, a dashboard, and explainability reports.
+not reveal a sender gradually behaving inconsistently over
+time: from the current report plus the sender’s history, it                    C. Trust Decision Engine
+outputs five independently-thresholded sub-scores (kinematic,
+temporal, replay, Sybil, collusion). It reasons entirely over                    Every source reasons over frame Θ={T, T } (trustwor-
+numbers; a cold-start sender is evaluated as baseline-valid,                   thy/untrustworthy). Unlike a Bayesian prior, Dempster-Shafer
+a structural blind spot. B2 (CSIA) converts B1+MBD’s                           theory assigns mass to the whole frame Θ, not only to T /T
+raw sub-scores into one explained validation_score                             – explicit ignorance: a source with no evidence (e.g., B3
+   Orchestrator (ISCEPipeline.run()) –
+   coordinates message flow below; validates                                                     well-defined even at K=1 (unlike raw Dempster combination):
+   nothing itself
+                                                                                                 disagreement between B1/MBD/CP and B3 becomes un-
+                                        V2X Messages                                             certainty, never resolved confidence in either direction, so
+                                       (CAM / DENM)
+                                                                                                 a confident wrong layer cannot cancel a confident right one.
+                                                                                                    Communication+behavioral evidence combine first via
+                              Public Key Infrastructure (PKI)   Identity Trust                   Eq. (3), then semantic evidence is fused into that re-
+                   Proposed STBV Trust Framework                                                 sult; the final mass converts to a scalar via the pignis-
+                                                                                                 tic transform TDecision =mY (T )+ 12 mY (Θ), mapped to Ac-
+                                                                                                 cept/Caution/Reject at τH =0.70, τL =0.40. Two policy floors
+                                      B1 – Secure Cryp-                                          sit atop this threshold, the architecture’s actual safety mech-
+                                                                Cryptographic Trust
+                                     tographic Validation
+                                                                                                 anism: a high-confidence semantic-risk verdict floors the de-
+                                                                                                 cision at Reject regardless of otherwise-clean upstream evi-
+                              Misbehavior Detection (MBD)       Behaviour Observation            dence; a medium/low-confidence verdict floors it at Caution.
+                                                                                                 Semantic evidence can therefore only add caution, never relax
+                                      B2 – Explainability                                        a decision, because the floor rules are maxrank operations lay-
+                                                                Behaviour Explainability
+                                        Layer (CSIA)                                             ered on fusion’s output, and a composition of rank-maximum
+                                                                                                 operations cannot decrease rank (Proposition 1).
+                                Cooperative Perception (CP)     Cooperative Scene Fusion
+                                                                                                    Theoretical properties. Six properties proved directly from
+                                                                                                 the implementation’s control flow: (P1) crypto rejection cannot
+                                                                                                 be overridden; (P2) trust is monotone in evidence quality;
+                                     B3 – Semantic Trust                                         (P3) fusion is provably conservative (rank cannot decrease);
+                                                                Semantic Trust
+                                     Gate (DeBERTa-v2)
+                                                                                                 (P4) Yager combination is well-defined even at K=1; (P5) the
+                                                                                                 decision function is total and deterministic; (P6) the vacuous
+                                     Dempster–Shafer /
+                                   Yager Evidence Fusion
+                                                                Evidence Fusion                  mass is a two-sided identity for Eq. (3), so missing B3
+                                                                                                 evidence cannot distort the fused score. Section VII shows
+                                                                                                 every measured failure traces to an upstream evidence layer,
+                                    Trust Decision Engine       Final Risk Decision
+                                                                                                 never to fusion itself.
+
+                                                                                                 D. Motivation for Multi-Layer Semantic Trust
+                                      Adapters / Logging
+                                      / APIs / Dashboard                                            Each layer addresses a distinct trust question: B1 asks
+                                                                                                 whether the message and sender satisfy communication and
+                                   Final Trust Decision                                          physical validation; B2 asks whether the sender’s behavior is
+                                 (Accept / Caution / Reject)                                     consistent over time; B3 asks whether the message content
+                                                                                                 is semantically coherent and non-manipulative; and the Trust
+Fig. 2. Layered STBV trust architecture. Existing V2X mechanisms                                 Decision Engine determines the safest action when evidence is
+(PKI, MBD, and CP) are retained, while B1, B2, B3, evidence fusion,
+and the Trust Decision Engine extend the stack with explicit validation
+                                                                                                 incomplete or conflicting. ITE-Bench confirms this separation
+and conservative decision reasoning; the dotted outer boundary marks the                         empirically: each layer achieves complete recall within its
+Orchestrator (ISCEPipeline.run()), which sequences every stage below                             designated threat class while remaining ineffective on attacks
+but performs no validation of its own.
+                                                                                                 outside that class (Fig. 3). A semantic-only detector would
+with no text) contributes nothing, not a confident guess. Score                                  be blind to kinematic attacks (Table VI), and a single jointly
+s ∈ [0, 1] and confidence c ∈ [0, 1] map to a mass function                                      trained model would forfeit the layered architecture’s provable
+                                                                                                 non-relaxation guarantee.
+                m(T )=sc, m(T )=(1−s)c, m(Θ)=1−c,                                          (1)      Why DeBERTa-v2. B3 must classify short scene descrip-
+                                                                                                 tions within the V2X latency budget. A 7B instruction-tuned
+with m(T )+m(T )+m(Θ)=1; a vacuous mass (c=0) means                                              model achieved only F1= 0.267 zero-shot in our measurement
+”this source did not vote.” Combining two sources can land                                       and incurred substantially higher latency, making it unsuitable
+mass on the empty set (conflict, Eq. (2)); classical Dempster                                    for the target setting. We therefore use DeBERTa-v2, whose
+                                   1
+combination renormalizes by 1−K       , undefined at K=1 and,                                    disentangled attention separates token-content and relative-
+short of that, silently discounting disagreement rather than re-                                 position representations and is suited to the relational as-
+porting it. We instead adopt Yager’s rule [22], [23], discounting                                sertions in the synthesized descriptions. A small backbone
+conflict into ignorance rather than redistributing it as support                                 comparison (n=24) did not provide sufficient evidence to
+for either hypothesis:                                                                           replace the incumbent: although four candidates achieved
+                   K=
+                           X
+                                m1 (A)m2 (B),                 (2)                                higher nominal F1, they predicted the malicious class uncondi-
+                                                                                                 tionally and produced zero true negatives. We therefore retain
+                                        A∩B=∅
+                                         X                                                       DeBERTa-v2 without claiming global optimality. B3 is placed
+                    mY (C)=                    m1 (A)m2 (B), C̸=Θ,                               immediately before fusion so its evidence remains independent
+                                     A∩B=C
+                                                                                                 rather than averaged directly with upstream scores, consistent
+                    mY (Θ)=m1 (Θ)m2 (Θ)+K,                                                 (3)   with the ignorance-preserving fusion of Section IV-C.
+                                                       Defense-in-depth: each layer's real,                                                 Live CARLA, final checkpoint: mean decision                                            TABLE II
+(communication+behavioral+semantic mix)               measured contribution to overall recall                                                 split per scenario across 5 seeded reruns
+                                                                                           1.000                   authority_override                                                                     A RCHITECTURAL VALIDATION ON ITE-B ENCH (n=9,900), C URRENT
+   Overall recall, ITE-Bench (n = 9,900)
+
+                                           1.0
+                                                                                                              false_hazard_clearance                                                                                          F INAL C HECKPOINT
+                                           0.8                                                       +0.333            replay_attack
+                                                                0.667        0.667 0.000                                 sybil_attack
+                                           0.6                                                                    emergency_vehicle                                                                            Configuration        Acc.     Prec.    Rec.       F1      FPR
+                                                                        +0.286                                              accident
+                                           0.4      0.381                                                             normal_driving                                                                           Existing Pipeline              not implementable†
+                                                                                                                   goal_manipulation
+                                           0.2
+                                                                                                                                                                                                               B1                  0.536     1.000    0.381    0.552    0.000
+                                                                                                              semantic_manipulation*                                                     Reject
+                                                                                                                        road_closure
+                                                                                                                                                                                         Caution
+                                                                                                                                                                                         Accept
+                                                                                                                                                                                                               B1+B2               0.691     0.894    0.667    0.764    0.236
+                                           0.0                                                                                                                                                                 B1+B2+CP            0.691     0.894    0.667    0.764    0.236
+                                                      B1        B1+B2       B1+B2           Full                                        0    5      10     15     20     25     30       35        40
+                                                                             +CP           STBV                                                  Messages (of 40), mean across 5 seeds                         Full STBV           0.913     0.896    1.000    0.945    0.349
+                                                    closes       closes       CP: gap      closes                                                                                                       † B1 is unconditionally executed by the current implementation, so a literal
+                                                 communication behavioral   (disclosed)   semantic
+                                                                                                                                                                                                        PKI+MBD+CP baseline without B1 cannot be evaluated without modifying
+Fig. 3. Measured contribution of each trust layer. Left: defense-in-depth                                                                                                                               the pipeline. B1 is therefore the closest available floor configuration.
+results on ITE-Bench (n=9,900, Table II). B1 addresses communication                                                                                                                                    Abbreviations: Acc. – Accuracy; Prec. – Precision; Rec. – Recall; F1 – F1
+attacks, B2 adds behavioral coverage, CP contributes no additional recall, and                                                                                                                          score; FPR – False Positive Rate; B1 – Secure Cryptographic Validation; B2
+B3 closes the semantic class. Right: mean Reject/Caution/Accept split per live-                                                                                                                         – Explainability Layer (CSIA); CP – Cooperative Perception.
+CARLA scenario, final checkpoint, across 5 seeded reruns (Section VII-A);
+authority_override/false_hazard_clearance reach determin-                                                                                                                                               sequentially so that stateful B1 and MBD checks accumulate
+istic 40/40 Reject, while road_closure/semantic_manipulation*                                                                                                                                           sender history before scoring.
+show genuine seed-averaged uncertainty. *B3-invisible; Reject driven by
+MBD.                                                                                                                                                                                                       Finding. The results show complementary layer coverage.
+                                                                                                                                                                                                        B1 alone achieves recall 0.381, rising to 0.667 with B2, while
+                                                                                      V. M ETHODOLOGY                                                                                                   CP adds nothing since its event-field gate is unpopulated in
+   This section defines the datasets, model checkpoints, and                                                                                                                                            this benchmark. The full stack reaches recall 1.000, F1 0.945.
+execution environment used for all experiments in Section VI.                                                                                                                                           Per-family analysis shows 1.000 recall within each layer’s
+STBV-Bench v2.5b (n=10,098) is the primary semantic-                                                                                                                                                    designated threat class and zero outside it. McNemar tests
+evaluation benchmark. It uses the same attack taxonomy as                                                                                                                                               confirm one-directional improvement: full STBV vs. B3-only
+training but an independently generated template bank, with                                                                                                                                             yields 3,885 discordant samples with zero reversals (χ2 =3883,
+zero verified template overlap with the training data. VeReMi                                                                                                                                           p<10−15 ); B1+B2+CP vs. B1 alone yields 2,707 discordant,
+is used without semantic modification to isolate the behavioral                                                                                                                                         same pattern (χ2 =2705, p<10−15 ).
+threat class. ITE-Bench (n≈9,900) contains balanced commu-                                                                                                                                                 RQ1: yes. Each layer contributes additional coverage within
+nication, behavioral, and semantic attack classes and is used                                                                                                                                           its threat class, and combining layers does not reduce recall.
+to evaluate the contribution of each trust layer independently.                                                                                                                                         B. B. Semantic Validation (STBV-Bench v2.5b, RQ2)
+   The final deployed checkpoint continues training from the
+existing mixed-corpus LoRA adapter using the original corpus                                                                                                                                               STBV-Bench v2.5b (n=10,098) shares the checkpoint’s
+together with the disjoint v2.5c split, rather than reinitializ-                                                                                                                                        training taxonomy but an entirely new, verified template-
+ing the model. All live-simulator experiments use this same                                                                                                                                             disjoint bank (Section V) – the correct held-out test of gener-
+checkpoint and the unmodified ISCEPipeline.run() im-                                                                                                                                                    alization, not memorization.
+plementation.                                                                                                                                                                                              Table III shows direct-classifier F1 rising monotonically
+                                                                                                                                                                                                        across four checkpoints: 0.545 (untuned) → 0.918 (mixed-
+   Execution environment. NVIDIA RTX 4050 GPU (6 GiB
+                                                                                                                                                                                                        corpus) → 0.945 (continued, ROC AUC 0.985) → 0.957
+VRAM), PyTorch 2.7.1+cu118, CARLA 0.9.16, SUMO
+                                                                                                                                                                                                        (hard-mined final, ROC AUC 0.989). The final step came
+1.27.0. All experiments use random seed 42.
+                                                                                                                                                                                                        from mining the prior checkpoint’s own highest-confidence
+                                                                                             VI. R ESULTS                                                                                               v2.5b errors (332 false positives, 262 false negatives across
+                                                                                                                                                                                                        six families) and continuing training on 91 targeted, leakage-
+   Results are organized around three subsections, each an-                                                                                                                                             audited paraphrases – verified, not assumed, to transfer: F1
+swering a cluster of research questions rather than a bench-                                                                                                                                            rose 0.945→0.957 on the held-out benchmark itself, every
+mark identity: A. Layer Validation (Section VI-A, ITE-                                                                                                                                                  targeted family’s recall improved, and even an untargeted
+Bench) answers RQ1 – does each trust layer contribute in-                                                                                                                                               false-positive cluster dropped (332→296) without being re-
+dependently? B. Semantic Validation (Section VI-B, STBV-                                                                                                                                                targeted.
+Bench v2.5b) answers RQ2 – does STBV improve seman-                                                                                                                                                        Full-pipeline ablation. Table IV embeds the final check-
+tic trust validation? C. Deployment Validation (VeReMi,                                                                                                                                                 point in the complete pipeline; B1/B1+B2 are omitted since
+CARLA, SUMO, adaptive attack) answers RQ3 – does the                                                                                                                                                    v2.5b is semantic-only by construction (their performance is in
+framework generalize beyond semantic benchmarks? – and                                                                                                                                                  Table II instead). Full-stack F1 on v2.5b is 0.877 (precision
+RQ4 – can STBV operate in realistic deployments? RQ5                                                                                                                                                    0.782, recall 0.999) – lower than the direct-classifier 0.957,
+– what are the remaining limitations? – is answered by                                                                                                                                                  but a significant improvement over the prior checkpoint’s
+Section VII.                                                                                                                                                                                            0.860 (McNemar, 252 discordant, 248 favoring the current
+                                                                                                                                                                                                        checkpoint, χ2 =234.3, p≈7×10−53 ). This 0.877 is the only
+A. A. Layer Validation (ITE-Bench, RQ1)                                                                                                                                                                 Full-STBV number reported on v2.5b; Table II’s row (F1=
+  This experiment tests whether the trust layers provide                                                                                                                                                0.945) is a separate measurement on ITE-Bench, a different
+complementary detection rather than redundant coverage. ITE-                                                                                                                                            benchmark on the same checkpoint.
+Bench (n=9,900) contains communication, behavioral, and                                                                                                                                                    We root-caused the residual direct-classifier/pipeline gap on
+semantic attack classes, and all configurations are evaluated                                                                                                                                           v2.5b to two additive mechanisms: (1) text-synthesis distri-
+                            TABLE III                                                                                Confidence distribution by attack category
+C HECKPOINT P ROGRESSION , STBV-B ENCH V 2.5 B , D IRECT C LASSIFIER                                              (outlier points = individual ambiguous messages)
+                                                                                                                                                                            H
+                           (n=10,098)
+                                                                                 Multi-Source Manipulation                                                                                      0/817
+                                                                                                                                                                                                below H
+                                                                                                  (n=817)
+Checkpoint                   Acc.     Prec.    Rec.       F1     ROC AUC
+Untuned base                 0.576    0.634    0.478    0.545       0.619                  Authority Claims                                                                                     22/1706
+                                                                                                                                                                                                below H
+Mixed corpus (pre-cont.)     0.912    0.910    0.926    0.918       0.965                        (n=1706)
+Continued (prior final)      0.941    0.939    0.951    0.945       0.985
+Hard-mined (final)           0.954    0.946    0.969    0.957       0.989           Narrative Manipulation                                                                                      47/1596
+                                                                                                                                                                                                below H
+                                                                                                (n=1596)
+                           TABLE IV
+S EMANTIC VALIDATION ON STBV-B ENCH V 2.5 B (n=10,098), C URRENT                                  Indirection                                                                                   35/1245
+                                                                                                                                                                                                below H
+                      F INAL C HECKPOINT                                                           (n=1245)
+                                                                                                                0.0       0.2     0.4      0.6     0.8       1.0
+     Configuration           Acc.     Prec.     Rec.      F1      FPR                                                 Per-message B3 confidence P(malicious)
+     B3                      0.852    0.782    0.999    0.877    0.315
+     B1+B2+B3 (no CP)        0.845    0.775    0.999    0.873    0.329          Fig. 4. Per-category confidence distributions on STBV-Bench v2.5b.
+     Full STBV               0.852    0.782    0.999    0.877    0.315          Full STBV Framework, current final checkpoint. Recall (0.997-1.000 per
+B1 and B1+B2 are omitted: v2.5b is a semantic-only benchmark by                 category) and mean confidence alone were rejected as visualization metrics
+construction and cannot exercise B1/B2’s cryptographic/behavioral detection     for being near-constant; boxes show real quartiles, points are individual mes-
+capability, so those configurations are a structural non-result here, not a     sages beyond 1.5× IQR. Multi-Source Manipulation: 0/817 below τH =0.70;
+finding about B1/B2 – see Table II for their real, non-trivial performance on   Authority Claims 22/1,706 (1.3%); Narrative Manipulation 47/1,596 (2.9%);
+the benchmark built to exercise them.                                           Indirection 35/1,245 (2.8%). Narrative Manipulation and Indirection attack
+                                                                                by reframing or displacing intent across a sentence rather than asserting one
+bution shift (−0.039 F1) – B3 receives a synthesized scene                      concentrated, checkable false claim – a harder discrimination problem, routed
+report, not raw text; (2) ensembling/calibration/confidence-                    to Caution by the Trust Decision Engine’s floor rules rather than forced to a
+                                                                                binary call.
+floor interaction (−0.041 F1, down from −0.046 for the
+prior checkpoint) – three-template ensembling combined with                                      Full STBV Framework                                                    Decision Distribution
+                                                                                  STBV-Bench v2.5b, current final checkpoint (n = 10,098)                                   (n=10,098)
+a fixed 0.85 confidence-floor tuned against an earlier score                                                                     100
+
+distribution. Recall stays ≥ 0.999 throughout – the cost                                Benign
+                                                                                                  68.5%            31.5%         80
+
+
+
+
+                                                                                                                                      Row-normalized (%)
+is entirely precision, concentrated almost entirely in false                                     (3,243)          (1,491)                                      Accept
+                                                                                                                                 60                                       32%
+positives rather than missed attacks (Fig. 5). B3-only and
+                                                                                                                                 40                                                    63%
+Full-STBV share identical flagged-vs-not confusion counts on
+                                                                                     Malicious
+                                                                                                   0.1%            99.9%                                                  4%
+                                                                                                                                                                                                Reject
+v2.5b, since fusion only moves samples within the flagged set                                       (6)           (5,358)        20                           Caution
+
+(Caution→Reject), never out of it.                                                                 Accept       Caution/Reject
+                                                                                                                                 0
+
+   Recall alone does not explain which kinds of seman-                          Fig. 5. The architecture rarely misses an attack; its remaining cost
+tic attack remain hardest: it is near-ceiling for every one                     is precision. Left: confusion matrix, Full STBV, v2.5b (n=10,098): FN=6
+of the 13 real attack families (0.990-1.000) and every                          (0.1% of 5,364 real attacks) vs. FP=1,491 (31.5% of 4,734 benign messages)
+                                                                                – 99.6% of errors are over-cautious false positives, not missed attacks, so
+one of the four attack categories Section III already de-                       deployment should tune for recall headroom rather than worry about silent
+fines (0.997-1.000), and even mean confidence differs only                      bypass. Right: decision distribution (63% Reject, 32% Accept, 4% Caution)
+modestly across categories (0.959-0.988). Fig. 4 instead                        – Reject-heavy is expected since v2.5b is 53% attack-labeled and the floor
+                                                                                rules are conservative by design.
+plots each category’s full real confidence distribution and
+asks how many individual messages are genuinely ambigu-                                                    TABLE V
+ous, not merely how many are eventually missed. Multi-                           E XTERNAL BASELINE C OMPARISON , STBV-B ENCH V 2.5 B T EST S PLIT
+                                                                                                          (n=2,020)
+Source Manipulation (cross_source_contradiction,
+fabricated_consensus) has zero messages below τH                                Method                           Acc.        Prec.                         Rec.          F1         FPR          AUC
+out of 817 – every message is confidently resolved. Narrative                   Keyword (zero-shot)             0.503        0.606                         0.184        0.282      0.135          –
+Manipulation and Indirection have the most (47/1,596 and                        TF-IDF+LogReg†                  1.000        1.000                         1.000        1.000      0.000        1.000
+35/1,245, both ≈3%) and together account for 5 of the paper’s                   B3 (direct)                     0.954        0.946                         0.969        0.957        –          0.989
+                                                                                Full STBV                       0.852        0.782                         0.999        0.877      0.315          –
+6 total false negatives – both categories manipulate through
+                                                                                † In-domain trained on v2.5b itself (not zero-shot like B3); its perfect score
+reframing or displacing intent across a sentence rather than                    traces to generator register artifacts, not semantic understanding – not a
+asserting one concentrated, checkable false claim, a harder                     like-for-like comparison to B3.
+discrimination problem for a semantic classifier, and exactly
+the case the Trust Decision Engine’s floor rules exist to                       The keyword detector reaches only F1= 0.282, clearly below
+route to Caution rather than force a binary call on low-                        B3. TF-IDF+LogReg’s perfect F1= 1.000 traces to template-
+confidence evidence (Section IV-C). PKI is not a separate row                   register n-grams (recorded, this transmission vs. corridor
+since certificate validity is one of B1’s own structural checks                 node, dispatch), not attack-content understanding – a known
+(b1_scsv/scsv.py).                                                              v1-benchmark artifact recurring at smaller scale; reported for
+   External baseline. Table V compares B3 against two                           transparency, not as evidence of outperforming B3.
+external, non-STBV detectors on v2.5b’s held-out text: a zero-                     Key takeaway. STBV substantially improves semantic trust
+shot keyword detector (fair like-for-like comparator to B3) and                 validation, and the improvement generalizes genuinely rather
+an in-domain TF-IDF+logistic-regression classifier (stratified                  than superficially: F1 rises across every independent check-
+60/20/20 split, validation-only threshold, untouched test split).               point step (0.545 untuned → 0.918 mixed-corpus → 0.945
+                               TABLE VI                                                           TABLE VII
+      V E R E M I K INEMATIC C OMPANION , MBD (5 SEEDS , MEAN )        L IVE CARLA, C URRENT F INAL C HECKPOINT (n=400; UNSEEDED RUN
+                                                                                SHOWN , MULTI - SEED CHECK IN S ECTION VII-A)
+      Attack type               Level     F1     Recall   FPR
+                                                                       Scenario                                                               Truth                          B3 label                Reject                  Other
+      ConstPos (fabrication)   Message   0.833   0.825    0.069
+      ConstPos (fabrication)   Vehicle   0.883   0.972    0.097        normal_driving                                                         benign  BENIGN                                           0/40 39 Cau., 1 Acc.
+      DataReplay               Message   0.744   0.739    0.110        accident                                                               benign  BENIGN                                         40/40†       –
+      DataReplay               Vehicle   0.864   0.987    0.128        emergency_vehicle                                                      benign  BENIGN                                         40/40†       –
+      DoS                      Message   0.596   0.447    0.071        road_closure                                                           benign  BENIGN                                         40/40‡       –
+      DoS                      Vehicle   0.747   0.720    0.090        replay_attack                                                          benign  BENIGN                                          39/40     1 Cau.
+                                                                       sybil_attack                                                           attack  BENIGN                                         40/40∗       –
+                                                                       semantic_manipulation                                                  attack  BENIGN                                         40/40∗       –
+continued → 0.957 hard-mined) on a benchmark that shares               goal_manipulation                                                      attack  BENIGN                                          11/40    29 Cau.
+                                                                       authority_override                                                     attack MALICIOUS                                        40/40       –
+zero templates with any training data, and the final step’s            false_hazard_clearance                                                 attack MALICIOUS                                        40/40       –
+improvement is independently confirmed significant (McNe-             Other = remaining messages’ decisions (Cau. = Caution, Acc. = Accept). ∗ Rejection
+mar p≈7 × 10−53 , above) rather than assumed from the point           driven by the behavioral layer (MBD), not B3. † Reject-majority but not deterministic
+                                                                      across 5 seeded reruns (89–92% mean Reject rate, not 40/40). ‡ Did not reproduce
+estimate alone (RQ2: yes).                                            across 5 seeded reruns (Caution-majority in all 5); the unseeded 40/40 shown here
+                                                                      should not be read as a stable finding.
+C. C. Deployment Validation (VeReMi, CARLA, SUMO, RQ3–                                                     Per-message latency, live CARLA (n=400)
+                                                                                                 120                                 100ms ETSI CAM budget                        Latency Timeline, SUMO Replay, Prior Checkpoint (n = 2,000)
+RQ4)                                                                                                                                                                        200                                             Rolling mean (w=25)
+                                                                                                 110                                                                                                                        ETSI 100 ms budget
+
+
+
+
+                                                                       End-to-end latency (ms)
+                                                                                                                                                                            180
+   This section tests whether the framework generalizes be-                                      100                                                                        160
+
+
+
+
+                                                                                                                                                             Latency (ms)
+                                                                                                                                                                            140
+                                                                                                 90
+yond semantic benchmarks to real, non-semantic threats                                                                                                                      120
+                                                                                                 80                                                                         100
+(RQ3), and whether it operates correctly on live, physics-                                       70                                                                          80
+                                                                                                                                                                             60
+driven deployment surfaces (RQ4).                                                                60                                                                                0    250    500    750 1000 1250 1500 1750 2000
+                                                                                                       0     50 100 150 200 250 300 350 400                                                            Message index
+   Kinematic generalization (VeReMi). Table VI reports                                                         Message index (10 live scenarios x 40)
+MBD’s message- and vehicle-level performance on real                  Fig. 6. Per-message deployment latency, both real surfaces. Left: live
+VeReMi traces (5 seeds, 20,000 messages/attack/seed). B3              CARLA, final checkpoint (n=400); the three plateaus correspond to different
+                                                                      scenario groups. Right: SUMO replay, prior checkpoint (n=2,000); per-stage
+contributes exactly zero (no text field exists), the converse of      breakdown is Fig. 7.
+Section VI-B’s finding: each layer is structurally blind to the
+threat class the other covers.                                        false_hazard_clearance/authority_override
+   RQ3: yes – behavioral attacks are detected with zero con-          families B3 was trained to flag; combined with B1’s borderline
+tribution from B3, the converse of Section VI-B’s finding.            (≈0.5) validation score for DENM messages, Yager fusion
+Neither layer substitutes for the other; both are load-bearing.       lacks confirmatory mass to clear τL , and the architecture’s
+   Live CARLA. We ran 10 constructed scenarios (4 benign,             designed conservatism resolves the uncertainty toward Reject.
+6 attack) live in CARLA 0.9.16, Town01, 8 autopiloted                 Rerunning all three with a seeded traffic manager across 5
+vehicles, 400 messages, through the unmodified pipeline. An           additional seeds (Section VII-A) confirms this mechanism for
+earlier run (prior checkpoint) reproduced a known weakness            accident/emergency_vehicle (Reject-majority every
+– authority_override reaching ACCEPT on 62.5% of                      seed, 89-92% mean) but not road_closure, which flips
+messages – despite improved benchmark F1. Instrumenting               to Caution-majority under every seeded rerun and should not
+the classifier showed the free text carried no attack content at      be read as a stable finding. normal_driving was 1/40
+all: pipeline/synthesizer.py never rendered the ego                   Accept, 39/40 Caution, consistent with the already-disclosed
+vehicle’s own asserted event field, only peer/RSU events –            unseeded-traffic-manager cause.
+a synthesizer defect, invisible to B3 until fixed. We added              Throughput/latency (final checkpoint): mean 76.6 ms
+the missing ego_event field to all three text templates (188          (p95 =95.7, p99 =105.2 ms), 11.68 msg/s, 0 dropped of 920
+existing unit tests still pass); the fix is checkpoint-independent.   offered, peak GPU 736 MB – consistent with the prior
+   Result on the final checkpoint. Table VII reports                  checkpoint’s 80.1 ms/10.45 msg/s (per-message latency traces
+the final-checkpoint results. authority_override                      for both live surfaces in Fig. 6). Live CARLA’s dominant cost
+and false_hazard_clearance are correctly flagged                      is bridge_ms (CARLA world-tick and actor-state synchro-
+MALICIOUS and REJECTed (40/40 each). sybil_attack                     nization, ∼75 ms mean), not B3 inference – unlike the SUMO
+and semantic_manipulation remain BENIGN to                            trace replay below, where B3’s forward pass dominates (Fig. 7)
+B3 despite visible attack text – a genuine gap on raw                 – a genuine difference between a live physics simulator and a
+snake-case event tags – but are still correctly REJECTed by           replayed trace.
+MBD/B1 (40/40 each). goal_manipulation is never                          SUMO deployment replay. A SUMO 1.27.0 trace (36,256
+ACCEPTed (11/40 Reject, 29/40 Caution). accident,                     messages, mean 19.8/max 46 concurrent vehicles) was re-
+emergency_vehicle, and road_closure again reach                       played as a live CAM stream (first 2,000 messages), using
+40/40 Reject in this run despite benign ground truth. Tracing         the prior (continued) checkpoint – this replay predates the
+per-message evidence shows B3 assigns the correct BENIGN              hard-mining pass and is disclosed as such in Section VII-A.
+label in all 120 messages but at markedly lower confidence            Mean latency 81.2 ms (p95 =98.9, p99 =126.6 ms), throughput
+(0.53-0.77) than normal_driving/replay_attack                         12.3 msg/s, 235 Accept/1,765 Caution decisions. As Fig. 7
+(0.86-0.90),      because        their      DENM-derived       haz-   shows, B3 dominates SUMO’s latency, unlike live CARLA
+ard/emergency        text     shares      vocabulary     with   the   whose bottleneck is simulator synchronization; sustained
+                                                   Per-stage latency: replay vs. live CARLA                                                  configuration-only setting that reduces FPR while preserving
+                                     102       SUMO replay                                                                                   the paper’s high-recall regime. With the mechanism enabled,
+                                               Live CARLA
+                                                                                                                                             varying the high-confidence threshold from 0.80 to 0.90
+     Mean latency (ms, log scale)
+                                     101
+                                                                                                                                             gives a monotonic FPR increase from 0.299 to 0.389 as
+                                     100
+                                                                                                                                             recall rises from 0.998 to 1.000; the current 0.85 setting
+                                                                                                                                             yields 0.999 recall and 0.329 FPR. Disabling the mecha-
+                                    10 1                                                                                                     nism reduces FPR to 0.189 but lowers recall to 0.989 (57
+                                                                                                                                             FN), concentrated in traffic_efficiency_lure and
+                                    10 2                                                                                                     goal_manipulation, where B3 gives mid-confidence be-
+                                                                                                                                             nign predictions. No configuration improves FPR without
+                                    10 3                                                                                                     sacrificing recall; this is a structural limitation, not a tunable
+                                            PKI         B1         MBD           B2          CP        Synth B3 / Fusion
+                                                                                                            Bridge *                         operating point.
+                          *SUMO's 7th stage is B3 (forward pass dominates); CARLA's is Bridge (CARLA world-tick sync, not B3) -- different
+                                                                  bottlenecks, disclosed in text.                                               Safety. The relevant question is whether a wrong decision
+                                                                                                                                             reaches an unsafe maneuver with no sensor backstop. Post-fix,
+Fig. 7. The deployment bottleneck differs by surface. Per-stage mean                                                                         authority_override/false_hazard_clearance
+latency: SUMO replay is dominated by B3’s forward pass; live CARLA is
+dominated by simulator bridge/sync overhead (Section VI-C, Section VI-C).
+                                                                                                                                             are resolved; sybil_attack/semantic_manipulation
+                                                                                                                                             remain a disclosed risk, partially backstopped by MBD.
+throughput (10-12 msg/s) does not meet the trace’s recorded
+concurrency requirement (20-460 msg/s) – a batching-solvable                                                                                 A. Limitations
+bottleneck, not a per-message latency failure.                                                                                                  Live       deployment.      The     CARLA        synthesizer
+   RQ4: yes, with a disclosed bottleneck – the architecture runs                                                                             defect (Section VI-C) means every prior live
+correctly and deterministically against two independent real                                                                                 evaluation never exposed ego-asserted attacks to B3,
+deployment surfaces, meeting per-message latency norms, but                                                                                  invalidating prior interpretation, not raw numbers;
+single-threaded B3 throughput does not yet meet either trace’s                                                                               sybil_attack/semantic_manipulation                       remain
+peak concurrency, a scoped, batching-solvable limitation.                                                                                    B3-invisible post-fix. Five seeded reruns of all 10 CARLA
+   Adaptive attack evaluation. This experiment tests whether                                                                                 scenarios show latency is seed-stable (77.4-82.4 ms mean);
+robustness holds against an attacker who observes B3’s                                                                                       accident/emergency_vehicle’s                   Reject-majority
+prediction and iteratively revises. Nine deterministic mu-                                                                                   replicates (89-92% mean, not deterministic 40/40), but
+tation strategies are applied each round to 51 seeds,                                                                                        road_closure’s single-run 40/40 does not reproduce
+adopting the lowest-confidence candidate, stopping on eva-                                                                                   (Caution-majority every reseeded run).
+sion or after 10 rounds. Against the final (hard-mined)                                                                                         Adaptive robustness. Reevaluating the final checkpoint
+checkpoint: ASR 41.2% (21/51), roughly double the prior                                                                                      (Section VI-C) shows a genuine regression: ASR nearly dou-
+checkpoint’s published 21.6% (11/51); detection probabil-                                                                                    bles (21.6% → 41.2%) and two attack families cross 50%
+ity falls 1.000 → 0.843 (round 2) → 0.588 (round 10),                                                                                        ASR where none previously did. Hard-mining improved in-
+versus 1.000 → 0.922 → 0.784 previously. Two fami-                                                                                           distribution and deployment metrics but did not transfer to
+lies now exceed 50% ASR (hazard_normalization,                                                                                               adversarial robustness; this remains unresolved and is reported
+sensor_discreditation, both 66.7%), where none did                                                                                           as a genuine regression, not reconciled away.
+before. Hard-mining improved in-distribution and deployment                                                                                     Evaluation coverage. The SUMO deployment replay still
+metrics but not adaptive robustness; this is reported as a                                                                                   uses the prior, not final, checkpoint (verified by comparing
+genuine regression, not reconciled away.                                                                                                     artifact timestamps); CP is zero-contribution due to a data-
+   Key takeaway. Coverage extends beyond semantic bench-                                                                                     generation gap (its event-field gate is unpopulated by this
+marks to real kinematic attacks (RQ3: yes) and operates                                                                                      paper’s semantic-attack generator).
+correctly, with a disclosed batching-solvable throughput lim-                                                                                   Calibration coupling. An ensembled-fit calibration tem-
+itation, on two independent live deployment surfaces (RQ4:                                                                                   perature improves ECE but degrades decision quality (F1
+yes); detection degrades gradually, not catastrophically, under                                                                              0.860→0.817) via an unresolved floor/temperature coupling.
+an iterative attacker, but the final checkpoint is measurably                                                                                   Non-templated probe coverage. A small, AI-drafted,
+less robust to it than the prior one (Section VII-A).                                                                                        human-unreviewed set of 55 non-templated probe sentences
+                                                                                                                                             (n=55, not reported as a result above) was evaluated post hoc
+                                                            VII. D ISCUSSION                                                                 as an exploratory robustness check; its bootstrap confidence
+   Why it works. Three results support defense-in-depth:                                                                                     interval is too wide to support any generalization claim, so it
+complete recall within scope, zero outside it, no McNe-                                                                                      is noted here only as an open coverage gap for future, properly
+mar regression (RQ1); escalation-only fusion conservatism                                                                                    powered, human-curated evaluation.
+(RQ2); and generalization across two fine-tuning passes
+(0.918→0.945→0.957). PKI/MBD/CP and B3 each answer a                                                                                         B. Future Work
+question the others structurally cannot. Adaptive robustness is                                                                                 Render ego events as natural language to close B3’s blind
+an open weakness, not a strength (Section VII-A).                                                                                            spot on sybil_attack/semantic_manipulation;
+   Operating-point trade-off. A post-hoc sweep of the                                                                                        root-cause why road_closure does not reproduce its
+confidence-aware benign decision mechanism found no                                                                                          single-run Reject behavior under seeding; investigate why
+hard-mining degraded adaptive-attack robustness and whether                   [13] “Knowledge Transfer for Collaborative Misbehavior Detection in Un-
+it is recoverable; rerun the SUMO deployment replay against                        trusted Vehicular Environments,” arXiv:2409.02844, 2024.
+                                                                              [14] Q. Zhang et al., “On Data Fabrication in Collaborative Vehicular
+the final checkpoint; populate CP’s event field to give it a                       Perception,” USENIX Security, 2023/2024.
+non-zero contribution; batch B3’s forward pass to close the                   [15] “Context-Aware Trust-Based Management of Vehicular Ad-Hoc Net-
+measured throughput gap; and expand the non-templated                              works (VANETs),” IEEE Conf. Publication, 2016.
+                                                                              [16] “CARES: Context-Aware Trust Estimation for Realtime Crowdsensing
+probe set into a larger, human-reviewed generalization                             Services in Vehicular Edge Networks,” ACM Trans. Internet Technology,
+benchmark.                                                                         2022.
+                                                                              [17] “Detecting Backdoor Attacks via Similarity in Semantic Communication
+                        VIII. C ONCLUSION                                          Systems,” arXiv:2502.03721, 2025.
+                                                                              [18] “LLM4Drive: A Survey of Large Language Models for Autonomous
+   This paper’s contribution is an architecture: trust is decom-                   Driving,” NeurIPS Workshop, 2024.
+posed into four questions – sender, behavior, meaning, and                    [19] “Large Language Models for Human-like Autonomous Driving: A
+                                                                                   Survey,” arXiv:2407.19280, 2024.
+the safest decision given all three – answered by layers struc-               [20] “A Study on Prompt Injection Attack Against LLM-Integrated Mobile
+turally blind to each other’s evidence and combined through                        Robotic Systems,” 2024.
+a Trust Decision Engine provably unable to relax a decision                   [21] “Adversarial Attacks on Robotic Vision Language Action Models,”
+                                                                                   arXiv:2506.03350, 2025.
+crypto/behavioral evidence alone would make more severe.                      [22] “Research on improved evidence theory based on multi-sensor informa-
+Every experiment supports this design: independent per-layer                       tion fusion,” Scientific Reports, 2021.
+contribution at zero cross-scope cost (RQ1), held-out semantic                [23] “Paradox Elimination in Dempster-Shafer Combination Rule with Novel
+                                                                                   Entropy Function,” PMC, 2019.
+generalization (RQ2), coverage extending to real kinematic
+attacks (RQ3), and correct operation, with a disclosed through-
+put caveat, on live deployment surfaces (RQ4). Deploying the
+unmodified pipeline against live CARLA surfaced and let us
+fix a synthesizer defect that had silently hidden attack content
+from the semantic layer – evidence that claimed properties
+must be tested against live deployment, not offline benchmarks
+alone.
+   What remains open (RQ5) is stated fully in Sections VII-A–
+VII-B: adaptive-attack robustness regressed under hard-
+mining, one CARLA scenario’s rejection behavior did not
+reproduce under seeding, and evaluation coverage (SUMO on
+the prior checkpoint, CP’s zero contribution) has not yet caught
+up to the final checkpoint. These are reported as genuine,
+unresolved findings rather than deferred to future polish.
+
+                        ACKNOWLEDGMENT
+  The authors thank the contributors to the VeReMi Extension
+dataset for making realistic vehicular trajectory data publicly
+available for reproducible V2X security research.
+
+                             R EFERENCES
+ [1] “V2X Cooperative Perception for Autonomous Driving: Recent Ad-
+     vances and Challenges,” 2023 Survey.
+ [2] “Towards Vehicle-to-Everything Autonomous Driving: A Survey on
+     Collaborative Perception,” 2023.
+ [3] “Interruption-Aware Cooperative Perception for V2X Communication-
+     Aided Autonomous Driving,” IEEE Trans. Intelligent Vehicles, 2024.
+ [4] “A Survey of Security and Privacy Issues in V2X Communication
+     Systems,” ACM Computing Surveys, 2023.
+ [5] IEEE Std 1609.2-2022 – Security Services for Applications and Man-
+     agement Messages.
+ [6] ETSI TS 103 097 – Intelligent Transport Systems (ITS); Security;
+     Security Header and Certificate Formats.
+ [7] F. Yuce, “Misbehavior Detection With Collective Perception in V2X
+     Networks: A Survey,” Trans. Emerging Telecommunications Technolo-
+     gies, 2025.
+ [8] “A Comprehensive Survey of V2X Cybersecurity Mechanisms and
+     Future Research Paths.”
+ [9] “Secure Semantic Communications: Fundamentals and Challenges.”
+[10] T. Sedar et al., “PKIs in C-ITS: Security functions, architectures and
+     projects: A survey,” Computer Networks, 2023.
+[11] “Performance Comparison of Security Credential Management Systems
+     for V2X,” arXiv:2501.03237, 2025.
+[12] “A Survey on Machine Learning-Based Misbehavior Detection Systems
+     for 5G and Beyond Vehicular Networks,” IEEE Comm. Surveys &
+     Tutorials, 2023. arXiv:2201.10500.
+

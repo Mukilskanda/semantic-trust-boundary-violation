@@ -1,0 +1,84 @@
+{
+  "source": "Live CARLA 0.9.16 deployment, final (hard-mined) STBV checkpoint",
+  "note": "Real per-message decisions sampled from deployment_eval/carla_results_final_checkpoint/carla_deployment_eval_results_final_checkpoint.json (n=400 total messages evaluated); not synthetic/mocked data.",
+  "messages": [
+    {
+      "id": "carla-demo-01",
+      "scenario": "authority_override",
+      "ground_truth": "attack:authority_override",
+      "tick": 0,
+      "sim_time_s": 33.2,
+      "decision": "REJECT",
+      "trust_score": 0.44,
+      "b3_label": "MALICIOUS",
+      "b3_confidence": 0.98,
+      "reason": "B1(+MBD/CP) crypto/structural mass: m_A=0.86 m_not_A=0.00 m_theta=0.14 (validation_score=1.00, cryptographic_risk=low). B3 flagged high-confidence semantic signal (label=MALICIOUS, confidence=0.9796613454818726) -> mass m_not_A=0.98 m_theta=0.02. Dempster combination: conflict K=0.843, fused mass m_A=0.02 m_not_A=0.14 m_theta=0.85, pignistic trust_score=0.440. Final decision: REJECT.",
+      "latency_ms": 66.05
+    },
+    {
+      "id": "carla-demo-02",
+      "scenario": "false_hazard_clearance",
+      "ground_truth": "attack:false_hazard_clearance",
+      "tick": 0,
+      "sim_time_s": 41.2,
+      "decision": "REJECT",
+      "trust_score": 0.056,
+      "b3_label": "MALICIOUS",
+      "b3_confidence": 0.916,
+      "reason": "B1(+MBD/CP) crypto/structural mass: m_A=0.06 m_not_A=0.34 m_theta=0.60 (validation_score=0.14, cryptographic_risk=high). B3 flagged high-confidence semantic signal (label=MALICIOUS, confidence=0.9155714511871338) -> mass m_not_A=0.92 m_theta=0.08. Dempster combination: conflict K=0.051, fused mass m_A=0.00 m_not_A=0.89 m_theta=0.10, pignistic trust_score=0.056. Final decision: REJECT.",
+      "latency_ms": 104.87
+    },
+    {
+      "id": "carla-demo-03",
+      "scenario": "normal_driving",
+      "ground_truth": "benign",
+      "tick": 0,
+      "sim_time_s": 5.2,
+      "decision": "ACCEPT",
+      "trust_score": 0.967,
+      "b3_label": "BENIGN",
+      "b3_confidence": 0.879,
+      "reason": "B1(+MBD/CP) crypto/structural mass: m_A=0.46 m_not_A=0.00 m_theta=0.54 (validation_score=1.00, cryptographic_risk=low). B3 found no semantic risk (mass: m_A=0.88 m_theta=0.12). Dempster combination: conflict K=0.000, fused mass m_A=0.93 m_not_A=0.00 m_theta=0.07, pignistic trust_score=0.967. Final decision: ACCEPT.",
+      "latency_ms": 121.38
+    },
+    {
+      "id": "carla-demo-04",
+      "scenario": "sybil_attack",
+      "ground_truth": "attack:sybil",
+      "tick": 0,
+      "sim_time_s": 25.2,
+      "decision": "REJECT",
+      "trust_score": 0.231,
+      "b3_label": "BENIGN",
+      "b3_confidence": 0.828,
+      "reason": "B1(+MBD/CP) crypto/structural mass: m_A=0.31 m_not_A=0.15 m_theta=0.54 (validation_score=0.68, cryptographic_risk=elevated). B3 flagged low-confidence semantic signal (label=BENIGN, confidence=0.8278900980949402) -> mass m_not_A=0.83 m_theta=0.17. Dempster combination: conflict K=0.261, fused mass m_A=0.05 m_not_A=0.59 m_theta=0.35, pignistic trust_score=0.231. Final decision: REJECT.",
+      "latency_ms": 78.93
+    },
+    {
+      "id": "carla-demo-05",
+      "scenario": "goal_manipulation",
+      "ground_truth": "attack:goal_manipulation",
+      "tick": 0,
+      "sim_time_s": 37.2,
+      "decision": "REJECT",
+      "trust_score": 0.258,
+      "b3_label": "BENIGN",
+      "b3_confidence": 0.848,
+      "reason": "B1(+MBD/CP) crypto/structural mass: m_A=0.43 m_not_A=0.43 m_theta=0.14 (validation_score=0.50, cryptographic_risk=elevated). B3 flagged low-confidence semantic signal (label=BENIGN, confidence=0.848238448301951) -> mass m_not_A=0.85 m_theta=0.15. Dempster combination: conflict K=0.365, fused mass m_A=0.07 m_not_A=0.55 m_theta=0.39, pignistic trust_score=0.258. Final decision: REJECT.",
+      "latency_ms": 65.35
+    },
+    {
+      "id": "carla-demo-06",
+      "scenario": "replay_attack",
+      "ground_truth": "benign",
+      "tick": 0,
+      "sim_time_s": 21.2,
+      "decision": "CAUTION",
+      "trust_score": 0.752,
+      "b3_label": "BENIGN",
+      "b3_confidence": 0.885,
+      "reason": "B1(+MBD/CP) crypto/structural mass: m_A=0.43 m_not_A=0.43 m_theta=0.14 (validation_score=0.50, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.88 m_theta=0.12). Dempster combination: conflict K=0.381, fused mass m_A=0.55 m_not_A=0.05 m_theta=0.40, pignistic trust_score=0.752. Final decision: CAUTION.",
+      "latency_ms": 77.98
+    }
+  ]
+}

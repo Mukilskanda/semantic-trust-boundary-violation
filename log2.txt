@@ -1,0 +1,429 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex.fmt)
+ restricted \write18 enabled.
+entering extended mode
+(stbv_paper.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/ieeetran\IEEEtran.cls
+Document Class: IEEEtran 2015/08/26 V1.8b by Michael Shell
+-- See the "IEEEtran_HOWTO" manual for usage information.
+-- http://www.michaelshell.org/tex/ieeetran/
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ot1ptm.fd)
+-- Using 8.5in x 11in (letter) paper.
+-- Using PDF output.
+-- This is a 10 point document.
+)
+** ATTENTION: Overriding command lockouts (line 2).
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/cite\cite.sty)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
+For additional information on amsmath, use the `?' option.
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty))
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty))
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty))
+
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/algorithms\algorithmic.
+sty (C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/base\ifthen.sty)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty))
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/algorithms\algorithm.st
+y (C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty))
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.c
+fg)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def
+)))
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendlayer\tikz.
+sty
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgf.sty
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfrcs.st
+y
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil
+-common.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil
+-latex.def)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfrcs.
+code.tex
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf\pgf.revision.tex)
+))
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgfcore.
+sty
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/pgf/systemlayer\pgfsys.
+sty
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+s.code.tex
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
+.code.tex
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
+libraryfiltered.code.tex))
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgf.c
+fg)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+s-pdftex.def
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+s-common-pdf.def)))
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+ssoftpath.code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+sprotocol.code.tex))
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\xcolor.sty
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.cfg)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.ltx)
+)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+e.code.tex
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code
+.tex
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathutil.
+code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathparse
+r.code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.basic.code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.trigonometric.code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.random.code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.comparison.code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.base.code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.round.code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.misc.code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.integerarithmetics.code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathcalc.
+code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfloat
+.code.tex))
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfint.code.
+tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epoints.code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epathconstruct.code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epathusage.code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+escopes.code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+egraphicstate.code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+etransformations.code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+equick.code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eobjects.code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epathprocessing.code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+earrows.code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eshade.code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eimage.code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eexternal.code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+elayers.code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+etransparency.code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epatterns.code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+erdf.code.tex)))
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+shapes.code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+plot.code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfco
+mp-version-0-65.sty)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfco
+mp-version-1-18.sty))
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgffor.st
+y
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfkeys.s
+ty
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
+.code.tex))
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/pgf/math\pgfmath.sty
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code
+.tex))
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgffor.
+code.tex))
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z\tikz.code.tex
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
+aryplothandlers.code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+matrix.code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarytopaths.code.tex)))
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
+aryarrows.meta.code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarypositioning.code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryfit.code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarybackgrounds.code.tex)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/base\textcomp.sty)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/threeparttable\threepar
+ttable.sty) (C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
+) (C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/wasysym\wasysym.sty)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdf
+tex.def) (stbv_paper.aux)
+-- Lines per column: 58 (approximate, difference = 2.0pt).
+
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mk
+ii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-b
+ase.sty
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.c
+fg)) (C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd)
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/wasysym\uwasy.fd)
+Underfull \vbox (badness 10000) has occurred while \output is active [1{C:/User
+s/mukil/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/mukil/AppDat
+a/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}]
+
+LaTeX Font Warning: Font shape `U/wasy/b/n' in size <8> not available
+(Font)              Font shape `U/wasy/m/n' tried instead on input line 105.
+
+(C:\Users\mukil\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ot1pcr.fd)
+Underfull \hbox (badness 5667) in paragraph at lines 117--118
+\OT1/ptm/m/n/10 anoma-lies. The threat sur-face in-cludes com-mu-ni-ca-tion
+
+Underfull \hbox (badness 10000) in paragraph at lines 117--118
+\OT1/ptm/m/n/10 (his-tor-i-cal in-con-sis-tency and MBD-evasive be-hav-ior),
+
+Underfull \hbox (badness 2903) in paragraph at lines 117--118
+\OT1/ptm/m/n/10 claims (\OT1/pcr/m/n/10 authority_override\OT1/ptm/m/n/10 , \OT
+1/pcr/m/n/10 false_clearance\OT1/ptm/m/n/10 ),
+
+Underfull \hbox (badness 10000) in paragraph at lines 117--118
+\OT1/ptm/m/n/10 nar-ra-tive ma-nip-u-la-tion (\OT1/pcr/m/n/10 context_inversion
+\OT1/ptm/m/n/10 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 117--118
+\OT1/pcr/m/n/10 narrative_poisoning\OT1/ptm/m/n/10 ), cross-source con-tra-dic-
+tion,
+[2]
+Underfull \hbox (badness 2644) in paragraph at lines 230--231
+\OT1/ptm/m/n/10 scoped ev-i-dence with no cross-visibility; sim-ple score-
+
+Underfull \hbox (badness 2042) in paragraph at lines 230--231
+\OT1/ptm/m/n/10 averaging would let a con-fi-dent wrong layer can-cel a
+
+Underfull \hbox (badness 1701) in paragraph at lines 230--231
+\OT1/ptm/m/n/10 The Trust De-ci-sion En-gine com-bines this ev-i-dence via
+
+Underfull \vbox (badness 10000) has occurred while \output is active [3]
+Underfull \hbox (badness 2875) in paragraph at lines 247--248
+[]\OT1/ptm/m/n/10 Communication+behavioral ev-i-dence com-bine first via
+
+Underfull \hbox (badness 1694) in paragraph at lines 247--248
+\OT1/ptm/m/n/10 Eq. [], then se-man-tic ev-i-dence is fused into that re-
+[4]
+Underfull \hbox (badness 2582) in paragraph at lines 274--275
+\OT1/ptm/m/n/10 VRAM), Py-Torch 2.7.1+cu118, CARLA 0.9.16, SUMO
+[5 <./figures_generated/fig_layer_responsibility.pdf>]
+Underfull \hbox (badness 1755) in paragraph at lines 355--356
+\OT1/ptm/m/n/10 of the 13 real at-tack fam-i-lies (0.990-1.000) and ev-ery
+
+Underfull \hbox (badness 1515) in paragraph at lines 355--356
+\OT1/ptm/m/n/10 mod-estly across cat-e-gories (0.959-0.988). Fig. 4[] in-stead
+[6 <./figures_generated/fig_attack_family_v25b.pdf> <./figures_generated/fig_v2
+5b_confusion_single.pdf> <./figures_generated/fig_v25b_decision_pie.pdf>]
+Underfull \hbox (badness 1728) in paragraph at lines 405--406
+\OT1/ptm/m/n/10 MBD's message- and vehicle-level per-for-mance on real
+
+Underfull \hbox (badness 2512) in paragraph at lines 430--431
+[]\OT1/ptm/b/n/10 Result on the fi-nal check-point. \OT1/ptm/m/n/10 Ta-ble VII[
+] re-ports
+
+Underfull \hbox (badness 10000) in paragraph at lines 430--431
+\OT1/ptm/m/n/10 the final-checkpoint re-sults. \OT1/pcr/m/n/10 authority_overri
+de
+
+Underfull \hbox (badness 1371) in paragraph at lines 430--431
+\OT1/ptm/m/n/10 and \OT1/pcr/m/n/10 false_hazard_clearance \OT1/ptm/m/n/10 are 
+cor-rectly flagged
+
+Underfull \hbox (badness 6592) in paragraph at lines 430--431
+\OT1/ptm/m/n/10 and \OT1/pcr/m/n/10 semantic_manipulation \OT1/ptm/m/n/10 re-ma
+in BE-NIGN to
+
+Underfull \hbox (badness 2837) in paragraph at lines 430--431
+\OT1/ptm/m/n/10 AC-CEPTed (11/40 Re-ject, 29/40 Cau-tion). \OT1/pcr/m/n/10 acci
+dent\OT1/ptm/m/n/10 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 430--431
+\OT1/ptm/m/n/10 (0.53-0.77) than \OT1/pcr/m/n/10 normal_driving\OT1/ptm/m/n/10 
+/\OT1/pcr/m/n/10 replay_attack
+
+Underfull \hbox (badness 10000) in paragraph at lines 430--431
+\OT1/ptm/m/n/10 (0.86-0.90), be-cause their DENM-derived haz-
+
+Underfull \hbox (badness 10000) in paragraph at lines 430--431
+\OT1/ptm/m/n/10 ard/emergency text shares vo-cab-u-lary with the
+
+Underfull \hbox (badness 10000) in paragraph at lines 430--431
+\OT1/pcr/m/n/10 false_hazard_clearance\OT1/ptm/m/n/10 /\OT1/pcr/m/n/10 authorit
+y_override
+
+Underfull \hbox (badness 1609) in paragraph at lines 481--482
+\OT1/ptm/m/n/10 whose bot-tle-neck is sim-u-la-tor syn-chro-niza-tion; sus-tain
+ed
+[7]
+Underfull \hbox (badness 3260) in paragraph at lines 485--486
+\OT1/ptm/m/n/10 ta-tion strate-gies are ap-plied each round to 51 seeds,
+
+Underfull \hbox (badness 1960) in paragraph at lines 485--486
+\OT1/pcr/m/n/10 sensor_discreditation\OT1/ptm/m/n/10 , both 66.7%), where none
+
+Underfull \hbox (badness 1509) in paragraph at lines 493--494
+\OT1/ptm/m/n/10 (RQ2); and gen-er-al-iza-tion across two fine-tuning passes
+
+Underfull \hbox (badness 10000) in paragraph at lines 495--496
+[]\OT1/ptm/b/n/10 Limitations. []\OT1/ptm/m/it/10 Live de-ploy-ment\OT1/ptm/m/n
+/10 : the CARLA
+
+Underfull \hbox (badness 7256) in paragraph at lines 495--496
+\OT1/ptm/m/n/10 syn-the-sizer de-fect (Sec-tion [][]) means ev-ery prior
+
+Underfull \hbox (badness 6094) in paragraph at lines 495--496
+\OT1/ptm/m/n/10 live eval-u-a-tion never ex-posed ego-asserted at-tacks to
+
+Underfull \hbox (badness 3354) in paragraph at lines 495--496
+\OT1/ptm/m/n/10 B3, in-val-i-dat-ing prior in-ter-pre-ta-tion, not raw num-bers
+;
+
+Underfull \hbox (badness 10000) in paragraph at lines 495--496
+\OT1/pcr/m/n/10 sybil_attack\OT1/ptm/m/n/10 /\OT1/pcr/m/n/10 semantic_manipulat
+ion \OT1/ptm/m/n/10 re-main
+
+Underfull \hbox (badness 10000) in paragraph at lines 495--496
+\OT1/pcr/m/n/10 accident\OT1/ptm/m/n/10 /\OT1/pcr/m/n/10 emergency_vehicle\OT1/
+ptm/m/n/10 's Reject-majority
+
+Underfull \hbox (badness 2799) in paragraph at lines 495--496
+\OT1/ptm/m/n/10 repli-cates (89-92% mean, not de-ter-min-is-tic 40/40), but
+
+Underfull \hbox (badness 2318) in paragraph at lines 495--496
+\OT1/pcr/m/n/10 road_closure\OT1/ptm/m/n/10 's single-run 40/40 does not re-pro
+-duce
+
+Underfull \hbox (badness 1484) in paragraph at lines 495--496
+\OT1/ptm/m/n/10 not fi-nal, check-point; CP is zero-contribution due to a
+
+Underfull \hbox (badness 3118) in paragraph at lines 495--496
+\OT1/ptm/m/n/10 fit cal-i-bra-tion tem-per-a-ture im-proves ECE but de-grades
+
+Underfull \hbox (badness 4608) in paragraph at lines 495--496
+\OT1/ptm/m/n/10 de-ci-sion qual-ity (F1 0.860$\OMS/cmsy/m/n/10 !$\OT1/ptm/m/n/1
+0 0.817) via an un-re-solved
+
+Underfull \hbox (badness 3568) in paragraph at lines 495--496
+\OT1/ptm/m/n/10 floor/temperature cou-pling. \OT1/ptm/m/it/10 Non-templated gen
+-er-al-iza-tion\OT1/ptm/m/n/10 :
+
+Underfull \hbox (badness 1742) in paragraph at lines 497--498
+[]\OT1/ptm/b/n/10 Operating-point trade-off. \OT1/ptm/m/n/10 A post-hoc sweep o
+f the
+
+Underfull \hbox (badness 3612) in paragraph at lines 497--498
+\OT1/ptm/m/n/10 confidence-aware be-nign de-ci-sion mech-a-nism found no
+[8 <./figures_generated/fig_carla_latency_simple.pdf> <./figures_generated/fig_
+deployment_summary.pdf> <./figures_generated/fig_stage_latency_compare.pdf>]
+Underfull \hbox (badness 10000) in paragraph at lines 499--500
+\OT1/pcr/m/n/10 authority_override\OT1/ptm/m/n/10 /\OT1/pcr/m/n/10 false_hazard
+_clearance
+
+Overfull \hbox (2.09926pt too wide) in paragraph at lines 499--500
+\OT1/ptm/m/n/10 are re-solved; \OT1/pcr/m/n/10 sybil_attack\OT1/ptm/m/n/10 /\OT
+1/pcr/m/n/10 semantic_manipulation
+
+Underfull \hbox (badness 10000) in paragraph at lines 521--522
+[]\OT1/ptm/b/n/10 Fusion con-stants. $\OML/cmm/m/it/10 ^^\[][]\OT1/cmr/m/n/10 0
+\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 70$\OT1/ptm/m/n/10 , $\OML/cmm/m/it/10 ^^\[][
+]\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 40$\OT1/ptm/m/n/10 , B3 ris
+k
+
+Underfull \hbox (badness 6542) in paragraph at lines 521--522
+\OT1/ptm/m/n/10 bands 0.85/0.60, con-fi-dence clamp 0.98, CP weights
+
+Underfull \hbox (badness 10000) in paragraph at lines 529--530
+[]\OT1/ptm/b/n/10 P1 (crypto re-jec-tion can-not be over-rid-den)
+
+Underfull \hbox (badness 10000) in paragraph at lines 529--530
+\OT1/ptm/b/n/10 and P3 (fu-sion is con-ser-va-tive). \OT1/ptm/m/n/10 Let $\OML/
+cmm/m/it/10 `[]$ \OT1/ptm/m/n/10 be the
+
+Underfull \hbox (badness 5388) in paragraph at lines 529--530
+\OT1/ptm/m/n/10 level B1(+MBD+CP) alone would pro-duce, $\OML/cmm/m/it/10 `[]$ 
+\OT1/ptm/m/n/10 the
+
+Underfull \hbox (badness 7888) in paragraph at lines 529--530
+\OT1/ptm/m/n/10 raw Yager-fused level, and $\OML/cmm/m/it/10 `$ \OT1/ptm/m/n/10
+ the fi-nal level, with
+
+Overfull \hbox (4.91196pt too wide) in paragraph at lines 529--530
+[]\OT1/cmr/m/n/10 ([])[]0[][]([])[]1[][]([])[]2$\OT1/ptm/m/n/10 .
+
+Underfull \hbox (badness 7099) in paragraph at lines 529--530
+\OT1/ptm/m/n/10 If B1 is fa-tal, RE-JECT is re-turned be-fore B3 is
+[9]
+
+** Conference Paper **
+Before submitting the final camera ready copy, remember to:
+
+ 1. Manually equalize the lengths of two columns on the last page
+ of your paper;
+
+ 2. Ensure that any PostScript and/or PDF output post-processing
+ uses only Type 1 fonts and that every step in the generation
+ process uses the appropriate paper size.
+
+[10] (stbv_paper.aux) )
+(see the transcript file for additional information) <C:\Users\mukil\AppData\Lo
+cal\MiKTeX\fonts/pk/ljfour/public/wasy/dpi600\wasy8.pk><C:/Users/mukil/AppData/
+Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx10.pfb><C:/Users/mukil
+/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Us
+ers/mukil/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.p
+fb><C:/Users/mukil/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm
+/cmmi6.pfb><C:/Users/mukil/AppData/Local/Programs/MiKTeX/fonts/type1/public/ams
+fonts/cm/cmmi7.pfb><C:/Users/mukil/AppData/Local/Programs/MiKTeX/fonts/type1/pu
+blic/amsfonts/cm/cmmi8.pfb><C:/Users/mukil/AppData/Local/Programs/MiKTeX/fonts/
+type1/public/amsfonts/cm/cmmi9.pfb><C:/Users/mukil/AppData/Local/Programs/MiKTe
+X/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/mukil/AppData/Local/Progra
+ms/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/mukil/AppData/Local
+/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/mukil/AppDat
+a/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr9.pfb><C:/Users/mukil
+/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Us
+ers/mukil/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy5.pf
+b><C:/Users/mukil/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/
+cmsy6.pfb><C:/Users/mukil/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsf
+onts/cm/cmsy7.pfb><C:/Users/mukil/AppData/Local/Programs/MiKTeX/fonts/type1/pub
+lic/amsfonts/cm/cmsy8.pfb><C:/Users/mukil/AppData/Local/Programs/MiKTeX/fonts/t
+ype1/public/amsfonts/symbols/msam10.pfb><C:/Users/mukil/AppData/Local/Programs/
+MiKTeX/fonts/type1/urw/courier/ucrb8a.pfb><C:/Users/mukil/AppData/Local/Program
+s/MiKTeX/fonts/type1/urw/courier/ucrr8a.pfb><C:/Users/mukil/AppData/Local/Progr
+ams/MiKTeX/fonts/type1/urw/courier/ucrro8a.pfb><C:/Users/mukil/AppData/Local/Pr
+ograms/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/mukil/AppData/Local/Pr
+ograms/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/Users/mukil/AppData/Local/P
+rograms/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/mukil/AppData/Local/P
+rograms/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
+Output written on stbv_paper.pdf (10 pages, 522677 bytes).
+Transcript written on stbv_paper.log.
+pdflatex: major issue: So far, you have not checked for MiKTeX updates.

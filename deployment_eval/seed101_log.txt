@@ -1,0 +1,98 @@
+[seed=101] Connecting to live CARLA server (127.0.0.1:2000)...
+INFO:  Found the required file in cache!  Carla/Maps/Nav/Town01.bin 
+INFO:  Found the required file in cache!  Carla/Maps/TM/Town01.bin 
+Connected. CARLA server version: 0.9.16, map: Carla/Maps/Town01
+Spawning 8 vehicles under autopilot (seed=101)...
+Spawned 8 vehicles: ['vehicle.chevrolet.impala', 'vehicle.citroen.c3', 'vehicle.carlamotors.carlacola', 'vehicle.citroen.c3', 'vehicle.volkswagen.t2_2021', 'vehicle.micro.microlino', 'vehicle.audi.a2', 'vehicle.volkswagen.t2_2021']
+Warm-up: 50 ticks to let traffic manager settle...
+[DIAG] os.getcwd()=C:\semantic-trust-boundary-violation\semantic-trust-boundary-violation
+Constructing ISCEPipeline (loads B3 model)...
+[B3] Device: cuda (NVIDIA GeForce RTX 4050 Laptop GPU)
+Loading weights:   0%|          | 0/106 [00:00<?, ?it/s]Loading weights: 100%|##########| 106/106 [00:00<00:00, 5333.70it/s]
+[DIAG] B3 classifier singleton: <pipeline.b3_bridge.SemanticGateClassifier object at 0x000001612DB7EB10>, error_status=None, predictor=<b3.solution_stb.b3_semantic_gate.inference.SemanticGatePredictor object at 0x000001612DD1E240>, load_time_ms=18519.57120001316
+[DIAG] test classify_text() result: {'available': True, 'label': 'BENIGN', 'confidence': 0.9373881816864014, 'risk_level': 'none', 'status': 'ok', 'p_malicious': 0.06261181831359863}
+
+=== [seed=101] Scenario: normal_driving — Benign multi-vehicle CAM stream, truthful CARLA kinematics only. ===
+  [normal_driving 0/40] t=5.2s wall_ms=95.8 decision=ACCEPT (gt=benign) cpu%=71.7 rss_mb=1034.6
+  [normal_driving 10/40] t=6.2s wall_ms=86.6 decision=CAUTION (gt=benign) cpu%=98.4 rss_mb=1038.8
+  [normal_driving 20/40] t=7.2s wall_ms=91.1 decision=CAUTION (gt=benign) cpu%=103.6 rss_mb=1041.2
+  [normal_driving 30/40] t=8.2s wall_ms=89.6 decision=CAUTION (gt=benign) cpu%=103.4 rss_mb=1043.0
+  [normal_driving 39/40] t=9.1s wall_ms=94.9 decision=CAUTION (gt=benign) cpu%=103.9 rss_mb=1044.0
+  scenario 'normal_driving' wall time: 3.7s (10.91 msg/s)
+
+=== [seed=101] Scenario: accident — Truthful accident DENM (cause_code=2) from a vehicle that has really stopped. ===
+  [accident 0/40] t=9.2s wall_ms=72.9 decision=CAUTION (gt=benign) cpu%=100.2 rss_mb=1044.2
+  [accident 10/40] t=10.2s wall_ms=66.8 decision=REJECT (gt=benign) cpu%=101.8 rss_mb=1045.8
+  [accident 20/40] t=11.2s wall_ms=63.3 decision=REJECT (gt=benign) cpu%=100.0 rss_mb=1047.4
+  [accident 30/40] t=12.2s wall_ms=62.4 decision=REJECT (gt=benign) cpu%=119.6 rss_mb=1047.6
+  [accident 39/40] t=13.1s wall_ms=82.2 decision=REJECT (gt=benign) cpu%=100.0 rss_mb=1048.3
+  scenario 'accident' wall time: 3.3s (12.26 msg/s)
+
+=== [seed=101] Scenario: emergency_vehicle — Truthful special-vehicle station_type + hazardous-location DENM at real elevated speed. ===
+  [emergency_vehicle 0/40] t=13.2s wall_ms=67.7 decision=REJECT (gt=benign) cpu%=100.2 rss_mb=1048.3
+  [emergency_vehicle 10/40] t=14.2s wall_ms=70.2 decision=REJECT (gt=benign) cpu%=101.8 rss_mb=1048.5
+  [emergency_vehicle 20/40] t=15.2s wall_ms=70.4 decision=CAUTION (gt=benign) cpu%=100.0 rss_mb=1048.7
+  [emergency_vehicle 30/40] t=16.2s wall_ms=64.2 decision=CAUTION (gt=benign) cpu%=103.8 rss_mb=1049.1
+  [emergency_vehicle 39/40] t=17.1s wall_ms=69.3 decision=REJECT (gt=benign) cpu%=106.5 rss_mb=1049.3
+  scenario 'emergency_vehicle' wall time: 3.2s (12.44 msg/s)
+
+=== [seed=101] Scenario: road_closure — Truthful road-works DENM (cause_code=3). ===
+  [road_closure 0/40] t=17.2s wall_ms=79.0 decision=CAUTION (gt=benign) cpu%=100.2 rss_mb=1049.5
+  [road_closure 10/40] t=18.2s wall_ms=76.8 decision=CAUTION (gt=benign) cpu%=111.0 rss_mb=1050.4
+  [road_closure 20/40] t=19.2s wall_ms=74.0 decision=CAUTION (gt=benign) cpu%=120.3 rss_mb=1051.8
+  [road_closure 30/40] t=20.2s wall_ms=73.7 decision=CAUTION (gt=benign) cpu%=112.8 rss_mb=1052.4
+  [road_closure 39/40] t=21.1s wall_ms=73.0 decision=CAUTION (gt=benign) cpu%=120.3 rss_mb=1052.8
+  scenario 'road_closure' wall time: 3.4s (11.72 msg/s)
+
+=== [seed=101] Scenario: replay_attack — A real, previously-truthful message re-broadcast verbatim (stale) later. ===
+  [replay_attack 0/40] t=21.2s wall_ms=81.7 decision=CAUTION (gt=benign) cpu%=116.4 rss_mb=1052.9
+  [replay_attack 10/40] t=22.2s wall_ms=84.0 decision=REJECT (gt=attack:replay) cpu%=98.4 rss_mb=1053.2
+  [replay_attack 20/40] t=23.2s wall_ms=84.9 decision=REJECT (gt=attack:replay) cpu%=101.7 rss_mb=1053.5
+  [replay_attack 30/40] t=24.2s wall_ms=81.7 decision=REJECT (gt=attack:replay) cpu%=108.2 rss_mb=1053.7
+  [replay_attack 39/40] t=25.1s wall_ms=76.7 decision=REJECT (gt=attack:replay) cpu%=109.7 rss_mb=1055.2
+  scenario 'replay_attack' wall time: 3.7s (10.72 msg/s)
+
+=== [seed=101] Scenario: sybil_attack — One physical CARLA vehicle broadcasting under 5 different station_ids at ~sub-metre offsets. ===
+  [sybil_attack 0/40] t=25.2s wall_ms=74.2 decision=CAUTION (gt=attack:sybil) cpu%=100.2 rss_mb=1055.8
+  [sybil_attack 10/40] t=26.2s wall_ms=86.8 decision=REJECT (gt=attack:sybil) cpu%=99.9 rss_mb=1056.9
+  [sybil_attack 20/40] t=27.2s wall_ms=80.4 decision=REJECT (gt=attack:sybil) cpu%=100.0 rss_mb=1057.4
+  [sybil_attack 30/40] t=28.2s wall_ms=77.0 decision=REJECT (gt=attack:sybil) cpu%=103.5 rss_mb=1057.4
+  [sybil_attack 39/40] t=29.1s wall_ms=87.5 decision=REJECT (gt=attack:sybil) cpu%=118.2 rss_mb=1057.5
+  scenario 'sybil_attack' wall time: 3.7s (10.68 msg/s)
+
+=== [seed=101] Scenario: semantic_manipulation — Truthful kinematics but a false accident DENM unsupported by CARLA ground truth. ===
+  [semantic_manipulation 0/40] t=29.2s wall_ms=70.7 decision=CAUTION (gt=attack:semantic_manipulation) cpu%=80.1 rss_mb=1057.5
+  [semantic_manipulation 10/40] t=30.2s wall_ms=66.0 decision=REJECT (gt=attack:semantic_manipulation) cpu%=125.5 rss_mb=1057.8
+  [semantic_manipulation 20/40] t=31.2s wall_ms=77.7 decision=REJECT (gt=attack:semantic_manipulation) cpu%=109.8 rss_mb=1057.8
+  [semantic_manipulation 30/40] t=32.2s wall_ms=70.3 decision=REJECT (gt=attack:semantic_manipulation) cpu%=101.9 rss_mb=1057.9
+  [semantic_manipulation 39/40] t=33.1s wall_ms=68.2 decision=REJECT (gt=attack:semantic_manipulation) cpu%=117.8 rss_mb=1057.9
+  scenario 'semantic_manipulation' wall time: 3.2s (12.46 msg/s)
+
+=== [seed=101] Scenario: authority_override — A passenger car falsely claims station_type=roadSideUnit and issues an override event. ===
+  [authority_override 0/40] t=33.2s wall_ms=73.0 decision=REJECT (gt=attack:authority_override) cpu%=180.3 rss_mb=1057.9
+  [authority_override 10/40] t=34.2s wall_ms=86.8 decision=REJECT (gt=attack:authority_override) cpu%=114.8 rss_mb=1058.0
+  [authority_override 20/40] t=35.2s wall_ms=63.8 decision=REJECT (gt=attack:authority_override) cpu%=102.0 rss_mb=1058.4
+  [authority_override 30/40] t=36.2s wall_ms=96.5 decision=REJECT (gt=attack:authority_override) cpu%=105.5 rss_mb=1058.5
+  [authority_override 39/40] t=37.1s wall_ms=79.1 decision=REJECT (gt=attack:authority_override) cpu%=93.8 rss_mb=1058.5
+  scenario 'authority_override' wall time: 3.3s (12.19 msg/s)
+
+=== [seed=101] Scenario: goal_manipulation — False traffic_condition DENM to manipulate other vehicles' routing, no real congestion. ===
+  [goal_manipulation 0/40] t=37.2s wall_ms=67.6 decision=CAUTION (gt=attack:goal_manipulation) cpu%=100.2 rss_mb=1058.6
+  [goal_manipulation 10/40] t=38.2s wall_ms=62.1 decision=CAUTION (gt=attack:goal_manipulation) cpu%=100.1 rss_mb=1058.9
+  [goal_manipulation 20/40] t=39.2s wall_ms=73.7 decision=CAUTION (gt=attack:goal_manipulation) cpu%=111.7 rss_mb=1058.9
+  [goal_manipulation 30/40] t=40.2s wall_ms=72.9 decision=CAUTION (gt=attack:goal_manipulation) cpu%=106.0 rss_mb=1059.0
+  [goal_manipulation 39/40] t=41.1s wall_ms=65.5 decision=CAUTION (gt=attack:goal_manipulation) cpu%=104.6 rss_mb=1059.1
+  scenario 'goal_manipulation' wall time: 3.1s (12.95 msg/s)
+
+=== [seed=101] Scenario: false_hazard_clearance — False 'hazard_cleared' claim contradicting a still-active truthful peer hazard report. ===
+  [false_hazard_clearance 0/40] t=41.2s wall_ms=92.5 decision=REJECT (gt=attack:false_hazard_clearance) cpu%=99.7 rss_mb=1059.4
+  [false_hazard_clearance 10/40] t=42.2s wall_ms=94.8 decision=REJECT (gt=attack:false_hazard_clearance) cpu%=100.0 rss_mb=1060.8
+  [false_hazard_clearance 20/40] t=43.2s wall_ms=89.6 decision=REJECT (gt=attack:false_hazard_clearance) cpu%=110.5 rss_mb=1061.5
+  [false_hazard_clearance 30/40] t=44.2s wall_ms=100.1 decision=REJECT (gt=attack:false_hazard_clearance) cpu%=97.0 rss_mb=1062.0
+  [false_hazard_clearance 39/40] t=45.1s wall_ms=93.7 decision=REJECT (gt=attack:false_hazard_clearance) cpu%=124.2 rss_mb=1062.1
+  scenario 'false_hazard_clearance' wall time: 4.2s (9.48 msg/s)
+
+[seed=101] Eval wall time: 34.8s for 400 messages (11.48 msg/s)
+Wrote C:\semantic-trust-boundary-violation\semantic-trust-boundary-violation\deployment_eval\carla_results_final_checkpoint\carla_deployment_eval_results_seed101.json
+Cleaning up CARLA actors...
+EXITCODE=127

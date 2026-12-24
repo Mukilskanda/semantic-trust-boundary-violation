@@ -201,6 +201,7 @@ class CarlaSession:
     port: int = 2000
     town: str = "Town01"
     fixed_delta_seconds: float = 0.1
+    tm_seed: Optional[int] = None
     client: Any = field(default=None, init=False)
     world: Any = field(default=None, init=False)
     tm: Any = field(default=None, init=False)
@@ -222,6 +223,13 @@ class CarlaSession:
         self.tm = self.client.get_trafficmanager(8000)
         self.tm.set_synchronous_mode(True)
         self.tm.set_global_distance_to_leading_vehicle(2.0)
+        if self.tm_seed is not None:
+            # Seeds the TrafficManager's own internal RNG (lane-change /
+            # overtake / speed-variation decisions), independent of the
+            # Python-side rng used for spawn-point/blueprint selection in
+            # spawn_traffic() below. Both must be seeded for a fully
+            # reproducible run.
+            self.tm.set_random_device_seed(self.tm_seed)
 
     def spawn_traffic(self, n_vehicles: int, autopilot: bool = True, seed: int = 0) -> List[Any]:
         import random

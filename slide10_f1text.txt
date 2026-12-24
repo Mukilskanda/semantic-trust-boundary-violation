@@ -1,0 +1,2 @@
+PARA align=LEFT (1) space_before=None space_after=None
+  RUN text='FULL STBV PIPELINE, v2.5b (n=10,098)' bold=True size=158750 color=FF7AC6 font=Segoe UI

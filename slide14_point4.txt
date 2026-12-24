@@ -1,0 +1,2 @@
+shape idx=11
+RUN 'Adaptive robustness, precision/FPR, throughput, and scenario generalization remain open problems — disclosed, not hidden.' bold=False size=177800 color=F3EFFA

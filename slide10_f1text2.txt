@@ -1,0 +1,7 @@
+shape L=548640 T=1783080 W=5394960 H=1371600
+PARA align=LEFT (1) space_before=None space_after=None level=0
+  RUN text='F1 rises monotonically across every independent fine-tuning' bold=False size=152400 color=C9BEDD font=Segoe UI
+PARA align=LEFT (1) space_before=None space_after=None level=0
+  RUN text='pass, on a benchmark with zero verified template overlap' bold=False size=152400 color=C9BEDD font=Segoe UI
+PARA align=LEFT (1) space_before=None space_after=None level=0
+  RUN text='with training data (McNemar p ≈ 7×10⁻⁵³ for final step).' bold=False size=152400 color=C9BEDD font=Segoe UI

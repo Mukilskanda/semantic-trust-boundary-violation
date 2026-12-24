@@ -81,7 +81,24 @@ fig, ax = plt.subplots(figsize=(2.6, 2.6))
 labels = list(counts.keys())
 sizes = list(counts.values())
 colors = ["#2ca02c", "#ff7f0e", "#d62728"]  # green/orange/red, matches Accept/Caution/Reject convention
-ax.pie(sizes, labels=labels, autopct="%1.0f%%", colors=colors, startangle=90,
+
+# Largest-remainder rounding so displayed percentages sum to exactly 100
+# (independent per-slice rounding, e.g. matplotlib's default autopct, can
+# under/overshoot 100 by 1 point -- fixed here rather than left as a
+# reviewer-visible rounding artifact).
+raw_pct = [s / n * 100 for s in sizes]
+floors = [int(p) for p in raw_pct]
+remainder = 100 - sum(floors)
+order = sorted(range(len(sizes)), key=lambda i: (raw_pct[i] - floors[i]), reverse=True)
+final_pct = floors[:]
+for i in order[:remainder]:
+    final_pct[i] += 1
+pct_iter = iter(final_pct)
+
+def _autopct(_):
+    return f"{next(pct_iter)}%"
+
+ax.pie(sizes, labels=labels, autopct=_autopct, colors=colors, startangle=90,
        textprops={"fontsize": 8})
 ax.set_title(f"Decision Distribution\n(n={n:,})", fontsize=9)
 fig.tight_layout()

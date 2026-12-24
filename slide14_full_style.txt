@@ -1,0 +1,116 @@
+--- shape 0 type=AUTO_SHAPE (1) name=Rectangle 1
+  pos L=0 T=0 W=12191695 H=6858000
+  fill.type=SOLID (1)
+  fill.fore_color.rgb=1C122E
+  line.color.rgb=None width=0
+  PARA align=CENTER (2)
+--- shape 1 type=TEXT_BOX (17) name=TextBox 2
+  pos L=502920 T=292608 W=10058400 H=320040
+  fill.type=BACKGROUND (5)
+  fill color err: fill type _NoFill has no foreground color, call .solid() or .patterned() first
+  line.color.rgb=None width=0
+  PARA align=LEFT (1)
+    RUN 'CONCLUSION' bold=True size=165100 color=FF7AC6 font=Segoe UI
+--- shape 2 type=TEXT_BOX (17) name=TextBox 3
+  pos L=502920 T=566928 W=11155680 H=685800
+  fill.type=BACKGROUND (5)
+  fill color err: fill type _NoFill has no foreground color, call .solid() or .patterned() first
+  line.color.rgb=None width=0
+  PARA align=LEFT (1)
+    RUN 'Trust, decomposed into four qu' bold=True size=317500 color=F3EFFA font=Segoe UI
+--- shape 3 type=AUTO_SHAPE (1) name=Rectangle 4
+  pos L=521207 T=1170432 W=1188720 H=38100
+  fill.type=SOLID (1)
+  fill.fore_color.rgb=E63296
+  line.color.rgb=None width=0
+  PARA align=CENTER (2)
+--- shape 4 type=AUTO_SHAPE (1) name=Oval 5
+  pos L=548640 T=1463040 W=457200 H=457200
+  fill.type=SOLID (1)
+  fill.fore_color.rgb=E63296
+  line.color.rgb=None width=0
+  PARA align=CENTER (2)
+    RUN '1' bold=True size=228600 color=F3EFFA font=None
+--- shape 5 type=TEXT_BOX (17) name=TextBox 6
+  pos L=1234440 T=1481328 W=10332720 H=777240
+  fill.type=BACKGROUND (5)
+  fill color err: fill type _NoFill has no foreground color, call .solid() or .patterned() first
+  line.color.rgb=None width=0
+  PARA align=LEFT (1)
+    RUN 'The semantic trust boundary is' bold=False size=177800 color=F3EFFA font=Segoe UI
+--- shape 6 type=AUTO_SHAPE (1) name=Oval 7
+  pos L=548640 T=2331720 W=457200 H=457200
+  fill.type=SOLID (1)
+  fill.fore_color.rgb=E63296
+  line.color.rgb=None width=0
+  PARA align=CENTER (2)
+    RUN '2' bold=True size=228600 color=F3EFFA font=None
+--- shape 7 type=TEXT_BOX (17) name=TextBox 8
+  pos L=1234440 T=2350008 W=10332720 H=777240
+  fill.type=BACKGROUND (5)
+  fill color err: fill type _NoFill has no foreground color, call .solid() or .patterned() first
+  line.color.rgb=None width=0
+  PARA align=LEFT (1)
+    RUN 'B3 is complementary, not a rep' bold=False size=177800 color=F3EFFA font=Segoe UI
+--- shape 8 type=AUTO_SHAPE (1) name=Oval 9
+  pos L=548640 T=3200400 W=457200 H=457200
+  fill.type=SOLID (1)
+  fill.fore_color.rgb=E63296
+  line.color.rgb=None width=0
+  PARA align=CENTER (2)
+    RUN '3' bold=True size=228600 color=F3EFFA font=None
+--- shape 9 type=TEXT_BOX (17) name=TextBox 10
+  pos L=1234440 T=3218688 W=10332720 H=777240
+  fill.type=BACKGROUND (5)
+  fill color err: fill type _NoFill has no foreground color, call .solid() or .patterned() first
+  line.color.rgb=None width=0
+  PARA align=LEFT (1)
+    RUN 'The architecture works across ' bold=False size=177800 color=F3EFFA font=Segoe UI
+--- shape 10 type=AUTO_SHAPE (1) name=Oval 11
+  pos L=548640 T=4069079 W=457200 H=457200
+  fill.type=SOLID (1)
+  fill.fore_color.rgb=E63296
+  line.color.rgb=None width=0
+  PARA align=CENTER (2)
+    RUN '4' bold=True size=228600 color=F3EFFA font=None
+--- shape 11 type=TEXT_BOX (17) name=TextBox 12
+  pos L=1234440 T=4087367 W=10332720 H=777240
+  fill.type=BACKGROUND (5)
+  fill color err: fill type _NoFill has no foreground color, call .solid() or .patterned() first
+  line.color.rgb=None width=0
+  PARA align=LEFT (1)
+    RUN 'Adaptive robustness, precision' bold=False size=177800 color=F3EFFA font=Segoe UI
+--- shape 12 type=AUTO_SHAPE (1) name=Rounded Rectangle 13
+  pos L=548640 T=5074920 W=11064240 H=1051560
+  fill.type=SOLID (1)
+  fill.fore_color.rgb=27183D
+  line.color.rgb=4A356B width=9525
+  PARA align=CENTER (2)
+--- shape 13 type=TEXT_BOX (17) name=TextBox 14
+  pos L=822960 T=5257800 W=10515600 H=685800
+  fill.type=BACKGROUND (5)
+  fill color err: fill type _NoFill has no foreground color, call .solid() or .patterned() first
+  line.color.rgb=None width=0
+  PARA align=LEFT (1)
+    RUN 'Semantic trust is not a nice-t' bold=True size=190500 color=FF7AC6 font=Segoe UI
+--- shape 14 type=TEXT_BOX (17) name=TextBox 15
+  pos L=548640 T=6309360 W=10972800 H=457200
+  fill.type=BACKGROUND (5)
+  fill color err: fill type _NoFill has no foreground color, call .solid() or .patterned() first
+  line.color.rgb=None width=0
+  PARA align=CENTER (2)
+    RUN 'Questions?' bold=True size=254000 color=F3EFFA font=Segoe UI
+--- shape 15 type=TEXT_BOX (17) name=TextBox 16
+  pos L=457200 T=6528816 W=5486400 H=274320
+  fill.type=BACKGROUND (5)
+  fill color err: fill type _NoFill has no foreground color, call .solid() or .patterned() first
+  line.color.rgb=None width=0
+  PARA align=LEFT (1)
+    RUN 'STBV  |  Conclusion' bold=False size=114300 color=C9BEDD font=Segoe UI
+--- shape 16 type=TEXT_BOX (17) name=TextBox 17
+  pos L=11430000 T=6528816 W=548640 H=274320
+  fill.type=BACKGROUND (5)
+  fill color err: fill type _NoFill has no foreground color, call .solid() or .patterned() first
+  line.color.rgb=None width=0
+  PARA align=RIGHT (3)
+    RUN '14/14' bold=False size=114300 color=C9BEDD font=Segoe UI

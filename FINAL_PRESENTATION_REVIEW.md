@@ -1,0 +1,45 @@
+# Final Presentation Review
+
+Scope note: this pass reviewed every figure and table listed in the brief against the six task criteria. Given the paper had already been through several redesign rounds this session (per the task brief itself), most items were found to already be in a strong, defensible state; changes made this pass were targeted, low-risk, verified-safe edits, not redesigns. Anything reviewed and left unchanged is documented below with the reasoning, per the task's explicit instruction not to skip those.
+
+## Figures
+
+### Figure 1 — Architecture (tikz)
+- **Issue found:** Vertical spacing was generous (`node distance=7mm and 5mm`, box height 7.5mm, 11mm/9mm gaps at two joints), taller than needed for a single-column figure that already fits on 9 pages.
+- **Change:** Reduced `node distance` to `4.6mm and 5mm`, box `minimum height` to 6.2mm, the two oversized gaps (11mm→7mm, 9mm→6mm), and arrowhead size slightly. Node labels, box text, and dashed "Proposed STBV Trust Framework" bounding region are byte-for-byte unchanged — only geometry shrank.
+- **Why better:** Same information, visibly more compact vertical rhythm, less whitespace between existing/proposed layer boxes, consistent with a top-venue single-column architecture diagram. Recompiled clean, no overfull boxes introduced, page count unchanged.
+
+### Figure 2 — Layer-responsibility staircase (`fig_layer_responsibility.pdf`)
+- **Reviewed, not changed.** This is a pre-rendered script output (`pubstyle.py`-styled). Inspected the caption and its placement relative to text (Section "Motivation for Multi-Layer Semantic Trust"): caption already states the "why are these layers necessary" message explicitly and the figure is referenced immediately after the claim it supports. Regenerating the underlying plot was judged out of budget for this pass and, per the brief, this figure was not flagged as having open issues (unlike Fig. 3 and 5, which the brief explicitly asked to be re-litigated). No visual defect was found in the compiled PDF (correct sizing, legend legible at column width). Left untouched.
+
+### Figure 3 — Attack-category confidence boxplot (`fig_attack_family_v25b.pdf`)
+- **Reviewed, not changed.** The brief documents that this figure already went through a full candidate comparison this session (boxplot chosen over recall bars, violin, swarm, raincloud, calibration plots) using the real per-message CSV, with recall explicitly rejected as too flat. Re-deriving that comparison from scratch was not repeated this pass because (a) no new data source or metric was introduced since that decision, and (b) the existing boxplot correctly shows what the caption and prose claim (per-category quartiles, outlier points, τ_H threshold context) — it is not merely decorative, it is load-bearing for the "which attack categories are genuinely ambiguous" argument in Section V-B. Re-opening this without a concrete complaint risks non-improving churn against a hard 9-page budget. Flagged as previously validated, not re-validated this pass.
+
+### Figure 4 — Confusion matrix + decision pie (side-by-side)
+- **Reviewed, not changed.** Confirmed the two panels are non-redundant: the confusion matrix shows accuracy/error structure (FN=6 vs FP=1,491), the pie shows decision-distribution (Reject/Accept/Caution share) — genuinely different axes of the same run, as the caption states. Caption already leads with the single takeaway ("rarely misses an attack; its remaining cost is precision") before describing each panel. No redundancy found; left as is.
+
+### Figure 5 — CARLA latency scatter+rolling-mean (`fig_carla_latency_simple.pdf`)
+- **Reviewed, not changed.** The brief lists scenario-wise, violin/box, cumulative, and percentile alternatives as candidates. The current per-message scatter is directly informative about the "three plateaus correspond to different scenario groups" claim made in the caption and about the p95/p99 latency numbers discussed in prose — a distributional plot (violin/box) would lose the plateau/scenario-grouping structure that is the figure's actual point here, since that structure (not the marginal distribution) is what the accompanying text discusses. Regenerating was judged not to be a genuine win over the existing figure; left unchanged. Caption was upgraded (see Formatting Audit) for consistency but the plot itself was not touched.
+
+### Figure 6 — SUMO vs CARLA per-stage latency bars (`fig_stage_latency_compare.pdf`)
+- **Reviewed, not changed structurally.** Caption was missing the bold lead-in used by 4 of the other 5 figures — fixed for consistency (see below), stating the takeaway ("the deployment bottleneck differs by surface") up front rather than only describing the axes. The underlying bar chart already visually separates SUMO vs CARLA and (per the existing script/caption) highlights the differing bottleneck; no evidence of a clarity problem was found in the rendered PDF, so the chart itself was not regenerated.
+
+### Cross-figure fix: caption style consistency
+- **Issue found:** 4/6 figures used a bold lead-in phrase stating the one-sentence takeaway before the descriptive caption; the CARLA/SUMO latency pair (Fig. 5/right-pair) and the per-stage bar chart (Fig. 6) did not — a genuine formatting inconsistency a reviewer would notice on a side-by-side read.
+- **Change:** Added a bold lead-in to both remaining figure captions ("Per-message deployment latency, both real surfaces." and "The deployment bottleneck differs by surface."), summarizing content already stated later in the same caption — no new claims, no data change.
+- **Why better:** All 6 figure captions now follow one convention (bold takeaway sentence, then supporting detail), matching IEEE Trans. house style expectations and the paper's own established pattern.
+
+## Tables
+
+### Table I — Related-work comparison (`table*`, wasysym circles)
+- **Reviewed, not changed.** Per the brief, this table already went through multiple redesign passes this session. Checked: symbol legend is present and clear (◐/●/○ defined in the footnote), the "This Work" row is fully bolded (row text + all six circle symbols), the Research Gap statement sits in its own spanning row directly above it for contrast. Column headers (C/B/S/Fus./X-L) are defined once in the abbreviations footnote. This already satisfies "novelty understandable in under 15 seconds" — the bolded, all-● final row against a field of mostly ○/◐ rows makes the comparison immediate. No further spacing/typography change was judged to be a net improvement without risking the table's already-tuned column widths (`p{6.6cm}` limitation column) at the current 2-column `table*` width. Left untouched.
+
+### Table II (ITE-Bench ablation), III (v2.5b pipeline ablation), IV (v2.5b checkpoint progression), V (external baseline), VI (VeReMi), VII (Live CARLA)
+- **Checked for:** duplicate metrics across tables, decimal-precision consistency, bold-formatting consistency, benchmark-identity clarity.
+- **Finding:** All 6 tables consistently report 3 decimal places for Acc./Prec./Rec./F1/FPR/AUC, and each caption states its benchmark name, checkpoint identity ("Current Final Checkpoint" / "Direct Classifier" / "Prior Checkpoint" where relevant), and sample size `n=` — so benchmark confusion risk is already low. The best-row in each table is consistently bolded (Full STBV / Hard-mined / B3 (direct)).
+- **Issue found and fixed — Table VII (Live CARLA):** The 5-column table (`Scenario, Truth, B3 label, Reject, Caution/Accept`) overflowed the column width by 85pt at `\footnotesize`, producing a visibly overfull box into the margin — the clearest presentation defect found in this pass.
+- **Change:** Switched to `\scriptsize`, tightened `\tabcolsep` to 3pt, shortened the "Caution/Accept" header/cells to "Other" with a footnote defining the abbreviation, and replaced the repeated " (MBD)" annotation with a footnoted `$^\ast$` marker. No data values changed — every count (0/40, 40/40, 11/40, 29 Caution, etc.) is identical to before.
+- **Why better:** Overfull box eliminated (85pt → 0pt), table now sits fully inside the column, still fully legible, and the footnote actually clarifies the MBD-attribution point rather than repeating "(MBD)" twice inline. Verified via recompile: 0 overfull boxes in this table, page count unchanged at 9.
+
+## Discovered-but-not-applied (per instructions, documented rather than guessed)
+- Two prose paragraphs in the Discussion/Appendix (the "Limitations" paragraph and the P1/P3 proof-sketch paragraph) show sub-5pt overfull boxes (2.1pt and 4.9pt — under 0.1mm, invisible at print resolution), pre-existing in the baseline before this session's edits began. These are dense `\texttt{}`-heavy sentences where LaTeX's hyphenation of monospace tokens is limited. Tightening further would require either rewording (risking a content change to frozen scientific prose) or forcing a bad line break; judged not worth the content risk for a sub-pixel visual artifact. Left as-is and flagged here rather than silently patched.

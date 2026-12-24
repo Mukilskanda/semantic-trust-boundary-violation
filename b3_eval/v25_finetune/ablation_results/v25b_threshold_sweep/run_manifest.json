@@ -1,0 +1,16 @@
+{
+  "checkpoint": "final_continued",
+  "model_path": "b3/solution_stb/b3_semantic_gate/model/semantic_gate_v3_mixed_lora_hardmine_merged",
+  "bench": "C:\\semantic-trust-boundary-violation\\semantic-trust-boundary-violation\\data\\stbv_bench\\v25b\\stbv_bench_v25b.jsonl",
+  "n_samples": 10098,
+  "tau_L_values": [
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.69
+  ],
+  "total_seconds": 33864.893625900004
+}

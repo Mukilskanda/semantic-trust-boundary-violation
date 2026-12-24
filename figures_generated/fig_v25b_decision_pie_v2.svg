@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="184.907602pt" height="177.174712pt" viewBox="0 0 184.907602 177.174712" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-08-31T16:39:31.878124</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 177.174712 
+L 184.907602 177.174712 
+L 184.907602 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 93.442423 45.794096 
+C 84.095345 45.794096 74.899681 48.168594 66.72116 52.694042 
+C 58.542639 57.219491 51.646233 63.749272 46.681203 71.668639 
+C 41.716174 79.588005 38.843382 88.640382 38.333285 97.973532 
+C 37.823189 107.306682 39.692315 116.618225 43.764695 125.031525 
+L 93.442423 100.985481 
+z
+" style="fill: #009e73"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 43.764695 125.031523 
+C 44.872318 127.31981 46.136726 129.528836 47.548883 131.642813 
+C 48.96104 133.75679 50.51757 135.770662 52.207358 137.670058 
+L 93.442423 100.985481 
+z
+" style="fill: #e69f00"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 52.207358 137.670058 
+C 58.330338 144.552556 66.080113 149.793808 74.747472 152.914162 
+C 83.41483 156.034515 92.727061 156.935791 101.831944 155.535503 
+C 110.936828 154.135219 119.547897 150.477429 126.8771 144.896885 
+C 134.206301 139.31634 140.023043 131.988619 143.79499 123.58433 
+C 147.566938 115.180041 149.175418 105.963629 148.473236 96.778498 
+C 147.771055 87.593367 144.780284 78.72851 139.774647 70.99525 
+C 134.769011 63.261989 127.906014 56.90363 119.813697 52.502031 
+C 111.721379 48.100433 102.654363 45.794096 93.442431 45.794096 
+L 93.442423 100.985481 
+z
+" style="fill: #d55e00"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2"/>
+   <g id="text_1">
+    <text style="font-size: 9px; font-family: 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: end" x="42.005079" y="71.220395" transform="rotate(-0 42.005079 71.220395)">Accept</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9px; font-family: 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: middle" x="65.38569" y="85.878815" transform="rotate(-0 65.38569 85.878815)">32%</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9px; font-family: 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: end" x="42.959531" y="137.191985" transform="rotate(-0 42.959531 137.191985)">Caution</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9px; font-family: 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: middle" x="65.9063" y="121.863318" transform="rotate(-0 65.9063 121.863318)">4%</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9px; font-family: 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: start" x="148.830259" y="128.199658" transform="rotate(-0 148.830259 128.199658)">Reject</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9px; font-family: 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif; text-anchor: middle" x="123.65397" y="117.028214" transform="rotate(-0 123.65397 117.028214)">64%</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 10px; font-family: 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif" transform="translate(39.65883 14.798437)">Decision Distribution</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times New Roman', 'Times', 'Palatino', 'Charter', serif" transform="translate(64.635392 25.99625)">(n=10,098)</text>
+   </g>
+  </g>
+ </g>
+</svg>

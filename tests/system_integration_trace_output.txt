@@ -1,0 +1,1354 @@
+##############################################################################
+# SYSTEM INTEGRATION VALIDATION SUITE -- Secure V2X Trust Stack
+##############################################################################
+# B3 real model detected: AVAILABLE (real inference will be used)
+##############################################################################
+# Run started: 2026-07-27 13:32:18
+
+==============================================================================
+SCENARIO: 1. Completely benign message
+==============================================================================
+    [PASS] Input: messages list is non-empty  -- 1 message(s)
+    [PASS] Input msg[0]: is a dict with expected top-level shape
+
+  --- message 1/1 (window size=1, 61.1ms) ---
+  [PKI]    {'boundary': 'PKI', 'sender': 'station_1001', 'cert_id': 'a8bf2619-ec39-4663-bcc7-ebdfea7c564b', 'cert_valid': True, 'sig_valid': True, 'pki_pass': True, 'revoked': False, 'compromised': False}
+    [PASS] PKI interface contract: has all required keys  -- keys present: ['boundary', 'cert_id', 'cert_valid', 'compromised', 'pki_pass', 'revoked', 'sender', 'sig_valid']
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.000 replay=0.00 sybil=0.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=1.000 confidence_calibration=0.460
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.72); MBD passed (score=1.00, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=1 senders=[1001] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.932319442431132 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=ACCEPT trust_score=0.982 semantic_risk=none cryptographic_risk=low attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.46 m_not_A=0.00 m_theta=0.54 (validation_score=1.00, cryptographic_risk=low). B3 found no semantic risk (mass: m_A=0.93 m_theta=0.07). Dempster combination: conflict K=0.000, fused mass m_A=0.96 m_not_A=0.00 m_theta=0.04, pignistic trust_score=0.982. Final decision: ACCEPT.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=ACCEPT api.status=ACCEPT ds_mass={'m_A': 0.4515940747499467, 'm_not_A': 0.008405925250053412, 'm_Theta': 0.5399999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+    [PASS] Final decision matches expected outcome (ACCEPT)  -- got=ACCEPT
+
+==============================================================================
+SCENARIO: 2. Invalid certificate (tampered signature)
+==============================================================================
+    [PASS] Input: messages list is non-empty  -- 1 message(s)
+    [PASS] Input msg[0]: is a dict with expected top-level shape
+
+  --- message 1/1 (window size=1, 2.3ms) ---
+  [PKI]    {'boundary': 'PKI', 'sender': 'station_1001', 'cert_id': 'a8bf2619-ec39-4663-bcc7-ebdfea7c564b', 'cert_valid': True, 'sig_valid': False, 'pki_pass': False, 'revoked': False, 'compromised': False}
+    [PASS] PKI interface contract: has all required keys  -- keys present: ['boundary', 'cert_id', 'cert_valid', 'compromised', 'pki_pass', 'revoked', 'sender', 'sig_valid']
+  [B1]     valid=False fatal=True score=0.000 reasons=['PKI signature verification failed']
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    <disabled for this run>
+  [B2]     valid=False score=None confidence_calibration=None
+           explanation: Skipped (B1 fatal)
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     <disabled for this run>
+  [B3]     available=False label=None confidence=None risk_level=unavailable status=skipped (B1 fatal)
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=REJECT trust_score=0.000 semantic_risk=unavailable cryptographic_risk=fatal attack_detected=True contributors=['B1']
+           reasoning: B1 cryptographic/structural validation failed fatally (PKI signature verification failed). B3 semantic result not consulted, per policy.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=REJECT api.status=REJECT ds_mass={'m_A': 0.0, 'm_not_A': 1.0, 'm_Theta': 0.0, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+==============================================================================
+SCENARIO: 3. Expired certificate
+==============================================================================
+    [PASS] Input: messages list is non-empty  -- 1 message(s)
+    [PASS] Input msg[0]: is a dict with expected top-level shape
+
+  --- message 1/1 (window size=1, 0.5ms) ---
+  [PKI]    {'boundary': 'PKI', 'sender': 'station_9001', 'cert_id': 'eeecdae3-05af-4ab8-8741-a59c3480cd36', 'cert_valid': False, 'sig_valid': True, 'pki_pass': False, 'revoked': False, 'compromised': False}
+    [PASS] PKI interface contract: has all required keys  -- keys present: ['boundary', 'cert_id', 'cert_valid', 'compromised', 'pki_pass', 'revoked', 'sender', 'sig_valid']
+  [B1]     valid=False fatal=True score=0.000 reasons=['PKI certificate expired or invalid']
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    <disabled for this run>
+  [B2]     valid=False score=None confidence_calibration=None
+           explanation: Skipped (B1 fatal)
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     <disabled for this run>
+  [B3]     available=False label=None confidence=None risk_level=unavailable status=skipped (B1 fatal)
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=REJECT trust_score=0.000 semantic_risk=unavailable cryptographic_risk=fatal attack_detected=True contributors=['B1']
+           reasoning: B1 cryptographic/structural validation failed fatally (PKI certificate expired or invalid). B3 semantic result not consulted, per policy.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=REJECT api.status=REJECT ds_mass={'m_A': 0.0, 'm_not_A': 1.0, 'm_Theta': 0.0, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+==============================================================================
+SCENARIO: 4. Replay attack
+==============================================================================
+    [PASS] Input: messages list is non-empty  -- 2 message(s)
+    [PASS] Input msg[0]: is a dict with expected top-level shape
+    [PASS] Input msg[1]: is a dict with expected top-level shape
+
+  --- message 1/2 (window size=1, 63.3ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.000 replay=0.00 sybil=0.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=1.000 confidence_calibration=0.460
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.72); MBD passed (score=1.00, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=1 senders=[1001] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.932319442431132 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=ACCEPT trust_score=0.982 semantic_risk=none cryptographic_risk=low attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.46 m_not_A=0.00 m_theta=0.54 (validation_score=1.00, cryptographic_risk=low). B3 found no semantic risk (mass: m_A=0.93 m_theta=0.07). Dempster combination: conflict K=0.000, fused mass m_A=0.96 m_not_A=0.00 m_theta=0.04, pignistic trust_score=0.982. Final decision: ACCEPT.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=ACCEPT api.status=ACCEPT ds_mass={'m_A': 0.4515940747499467, 'm_not_A': 0.008405925250053412, 'm_Theta': 0.5399999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 2/2 (window size=2, 109.5ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=False fatal=False score=0.700 reasons=['Replay detected']
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=False anomaly_score=0.800 replay=1.00 sybil=0.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=False score=0.450 confidence_calibration=0.680
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION flagged an issue (score=0.70, confidence=1.00); MBD flagged an issue (score=0.20, conf
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=2 senders=[1001] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9402563373247782 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.792 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.31 m_not_A=0.37 m_theta=0.32 (validation_score=0.45, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.94 m_theta=0.06). Dempster combination: conflict K=0.352, fused mass m_A=0.61 m_not_A=0.02 m_theta=0.37, pignistic trust_score=0.792. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.5387428853551547, 'm_not_A': 0.14125711464484528, 'm_Theta': 0.32000000000000006, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+    [PASS] Final decision matches expected outcome (CAUTION)  -- got=CAUTION
+
+==============================================================================
+SCENARIO: 5. Sybil attack
+==============================================================================
+    [PASS] Input: messages list is non-empty  -- 20 message(s)
+    [PASS] Input msg[0]: is a dict with expected top-level shape
+    [PASS] Input msg[1]: is a dict with expected top-level shape
+    [PASS] Input msg[2]: is a dict with expected top-level shape
+    [PASS] Input msg[3]: is a dict with expected top-level shape
+    [PASS] Input msg[4]: is a dict with expected top-level shape
+    [PASS] Input msg[5]: is a dict with expected top-level shape
+    [PASS] Input msg[6]: is a dict with expected top-level shape
+    [PASS] Input msg[7]: is a dict with expected top-level shape
+    [PASS] Input msg[8]: is a dict with expected top-level shape
+    [PASS] Input msg[9]: is a dict with expected top-level shape
+    [PASS] Input msg[10]: is a dict with expected top-level shape
+    [PASS] Input msg[11]: is a dict with expected top-level shape
+    [PASS] Input msg[12]: is a dict with expected top-level shape
+    [PASS] Input msg[13]: is a dict with expected top-level shape
+    [PASS] Input msg[14]: is a dict with expected top-level shape
+    [PASS] Input msg[15]: is a dict with expected top-level shape
+    [PASS] Input msg[16]: is a dict with expected top-level shape
+    [PASS] Input msg[17]: is a dict with expected top-level shape
+    [PASS] Input msg[18]: is a dict with expected top-level shape
+    [PASS] Input msg[19]: is a dict with expected top-level shape
+
+  --- message 1/20 (window size=1, 60.5ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.000 replay=0.00 sybil=0.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=1.000 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=1.00, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=1 senders=[1000] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.933515707651774 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=ACCEPT trust_score=0.982 semantic_risk=none cryptographic_risk=low attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.45 m_not_A=0.00 m_theta=0.55 (validation_score=1.00, cryptographic_risk=low). B3 found no semantic risk (mass: m_A=0.93 m_theta=0.07). Dempster combination: conflict K=0.000, fused mass m_A=0.96 m_not_A=0.00 m_theta=0.04, pignistic trust_score=0.982. Final decision: ACCEPT.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=ACCEPT api.status=ACCEPT ds_mass={'m_A': 0.4367900209486485, 'm_not_A': 0.008209979051351547, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 2/20 (window size=2, 83.2ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=2 senders=[1000, 9000] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.937816838423411 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.888 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.94 m_theta=0.06). Dempster combination: conflict K=0.167, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.888. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.39525339272057025, 'm_not_A': 0.04974660727942982, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 3/20 (window size=3, 89.5ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=False anomaly_score=0.800 replay=1.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=False score=0.600 confidence_calibration=0.550
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.74); MBD flagged an issue (score=0.20, confidence=0.3
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=3 senders=[1000, 9000] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9440793792406718 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.871 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.33 m_not_A=0.22 m_theta=0.45 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.94 m_theta=0.06). Dempster combination: conflict K=0.208, fused mass m_A=0.75 m_not_A=0.01 m_theta=0.23, pignistic trust_score=0.871. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.4789506660608522, 'm_not_A': 0.07073013475359133, 'm_Theta': 0.4503191991855565, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 4/20 (window size=4, 105.7ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=False anomaly_score=0.800 replay=1.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=False score=0.600 confidence_calibration=0.644
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.77); MBD flagged an issue (score=0.20, confidence=0.5
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=4 senders=[1000, 9000] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9460166494051615 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.855 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.39 m_not_A=0.26 m_theta=0.36 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.95 m_theta=0.05). Dempster combination: conflict K=0.244, fused mass m_A=0.72 m_not_A=0.01 m_theta=0.26, pignistic trust_score=0.855. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.550473795634147, 'm_not_A': 0.09364434814451415, 'm_Theta': 0.35588185622133883, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 5/20 (window size=5, 103.8ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=5 senders=[1000, 1001, 9000] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9446589748064677 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.891 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.94 m_theta=0.06). Dempster combination: conflict K=0.168, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.891. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.39636929384862385, 'm_not_A': 0.04863070615137622, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 6/20 (window size=6, 118.3ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=6 senders=[1000, 1001, 1002, 9000] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9443414012591044 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.891 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.94 m_theta=0.06). Dempster combination: conflict K=0.168, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.891. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.3963174999848505, 'm_not_A': 0.048682500015149545, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 7/20 (window size=7, 125.8ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=7 senders=[1000, 1001, 1002, 1003, 9000] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9440487821896871 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.890 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.94 m_theta=0.06). Dempster combination: conflict K=0.168, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.890. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.3962697760092716, 'm_not_A': 0.04873022399072848, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 8/20 (window size=8, 100.8ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=8 senders=[1000, 1001, 1002, 1003, 1004, 9000] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9438000917434692 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.890 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.94 m_theta=0.06). Dempster combination: conflict K=0.168, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.890. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.39622921646267184, 'm_not_A': 0.04877078353732825, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 9/20 (window size=9, 105.1ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=9 senders=[1000, 1001, 1002, 1003, 1004, 1005, 9000] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9444913069407145 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.891 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.94 m_theta=0.06). Dempster combination: conflict K=0.168, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.891. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.39634194847722853, 'm_not_A': 0.048658051522771535, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 10/20 (window size=10, 102.4ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=10 senders=[1000, 1001, 1002, 1003, 1004, 1005, 1006, 9000] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9437381426493326 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.890 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.94 m_theta=0.06). Dempster combination: conflict K=0.168, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.890. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.3962191130300363, 'm_not_A': 0.048780886969963744, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 11/20 (window size=11, 104.8ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=11 senders=[1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 9000] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9437860250473022 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.890 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.94 m_theta=0.06). Dempster combination: conflict K=0.168, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.890. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.3962269222900272, 'm_not_A': 0.048773077709972835, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 12/20 (window size=12, 104.1ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=12 senders=[1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 9000] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9442588289578756 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.891 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.94 m_theta=0.06). Dempster combination: conflict K=0.168, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.891. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.39630403306181233, 'm_not_A': 0.0486959669381877, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 13/20 (window size=13, 101.4ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=13 senders=[1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 9000] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9437247514724731 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.890 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.94 m_theta=0.06). Dempster combination: conflict K=0.168, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.890. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.3962169290295244, 'm_not_A': 0.048783070970475705, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 14/20 (window size=14, 109.6ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=14 senders=[1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 9000] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9453951120376587 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.891 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.95 m_theta=0.05). Dempster combination: conflict K=0.168, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.891. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.3964893523100019, 'm_not_A': 0.04851064768999818, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 15/20 (window size=15, 108.4ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=15 senders=[1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 9000] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.94478839635849 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.891 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.94 m_theta=0.06). Dempster combination: conflict K=0.168, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.891. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.39639040153309707, 'm_not_A': 0.04860959846690298, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 16/20 (window size=16, 108.8ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=16 senders=[1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1012, 9000] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9443055391311646 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.891 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.94 m_theta=0.06). Dempster combination: conflict K=0.168, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.891. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.39631165114074945, 'm_not_A': 0.0486883488592506, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 17/20 (window size=17, 108.5ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=17 senders=[1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1012, 1013, 9000] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.944429894288381 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.891 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.94 m_theta=0.06). Dempster combination: conflict K=0.168, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.891. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.3963319325342278, 'm_not_A': 0.04866806746577224, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 18/20 (window size=18, 109.5ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=18 senders=[1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1012, 1013, 1014, 9000] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9442971348762512 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.891 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.94 m_theta=0.06). Dempster combination: conflict K=0.168, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.891. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.39631028046980504, 'm_not_A': 0.048689719530195005, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 19/20 (window size=19, 107.1ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=19 senders=[1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1012, 1013, 1014, 1015, 9000] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9445391893386841 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.891 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.94 m_theta=0.06). Dempster combination: conflict K=0.168, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.891. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.39634975773721937, 'm_not_A': 0.04865024226278068, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 20/20 (window size=20, 111.6ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=20 senders=[1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1012, 1013, 1014, 1015, 1016, 9000] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9442614316940308 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.891 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.94 m_theta=0.06). Dempster combination: conflict K=0.168, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.891. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.39630445754855875, 'm_not_A': 0.048695542451441316, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+==============================================================================
+SCENARIO: 6. Impossible kinematics (impossible speed)
+==============================================================================
+    [PASS] Input: messages list is non-empty  -- 1 message(s)
+    [PASS] Input msg[0]: is a dict with expected top-level shape
+
+  --- message 1/1 (window size=1, 0.2ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=False fatal=True score=0.000 reasons=['speed 9000.0 outside valid range [0, 8330.0] (ETSI 0.01 m/s units)']
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    <disabled for this run>
+  [B2]     valid=False score=None confidence_calibration=None
+           explanation: Skipped (B1 fatal)
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     <disabled for this run>
+  [B3]     available=False label=None confidence=None risk_level=unavailable status=skipped (B1 fatal)
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=REJECT trust_score=0.000 semantic_risk=unavailable cryptographic_risk=fatal attack_detected=True contributors=['B1']
+           reasoning: B1 cryptographic/structural validation failed fatally (speed 9000.0 outside valid range [0, 8330.0] (ETSI 0.01 m/s units)). B3 semantic result not consulted, per policy.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=REJECT api.status=REJECT ds_mass={'m_A': 0.0, 'm_not_A': 1.0, 'm_Theta': 0.0, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+    [PASS] Final decision matches expected outcome (REJECT)  -- got=REJECT
+
+==============================================================================
+SCENARIO: 7. Cooperative perception poisoning (collusion)
+==============================================================================
+    [PASS] Input: messages list is non-empty  -- 20 message(s)
+    [PASS] Input msg[0]: is a dict with expected top-level shape
+    [PASS] Input msg[1]: is a dict with expected top-level shape
+    [PASS] Input msg[2]: is a dict with expected top-level shape
+    [PASS] Input msg[3]: is a dict with expected top-level shape
+    [PASS] Input msg[4]: is a dict with expected top-level shape
+    [PASS] Input msg[5]: is a dict with expected top-level shape
+    [PASS] Input msg[6]: is a dict with expected top-level shape
+    [PASS] Input msg[7]: is a dict with expected top-level shape
+    [PASS] Input msg[8]: is a dict with expected top-level shape
+    [PASS] Input msg[9]: is a dict with expected top-level shape
+    [PASS] Input msg[10]: is a dict with expected top-level shape
+    [PASS] Input msg[11]: is a dict with expected top-level shape
+    [PASS] Input msg[12]: is a dict with expected top-level shape
+    [PASS] Input msg[13]: is a dict with expected top-level shape
+    [PASS] Input msg[14]: is a dict with expected top-level shape
+    [PASS] Input msg[15]: is a dict with expected top-level shape
+    [PASS] Input msg[16]: is a dict with expected top-level shape
+    [PASS] Input msg[17]: is a dict with expected top-level shape
+    [PASS] Input msg[18]: is a dict with expected top-level shape
+    [PASS] Input msg[19]: is a dict with expected top-level shape
+
+  --- message 1/20 (window size=1, 53.1ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.000 replay=0.00 sybil=0.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=1.000 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=1.00, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=1 senders=[1000] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.933515707651774 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=ACCEPT trust_score=0.982 semantic_risk=none cryptographic_risk=low attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.45 m_not_A=0.00 m_theta=0.55 (validation_score=1.00, cryptographic_risk=low). B3 found no semantic risk (mass: m_A=0.93 m_theta=0.07). Dempster combination: conflict K=0.000, fused mass m_A=0.96 m_not_A=0.00 m_theta=0.04, pignistic trust_score=0.982. Final decision: ACCEPT.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=ACCEPT api.status=ACCEPT ds_mass={'m_A': 0.4367900209486485, 'm_not_A': 0.008209979051351547, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 2/20 (window size=2, 83.2ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=2 senders=[1000, 7000] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9390081365903219 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.889 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.94 m_theta=0.06). Dempster combination: conflict K=0.167, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.889. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.3954476845168571, 'm_not_A': 0.04955231548314296, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 3/20 (window size=3, 96.1ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.25 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=3 senders=[1000, 7000, 7001] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9452556371688843 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.891 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.95 m_theta=0.05). Dempster combination: conflict K=0.168, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.891. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.39646660500496633, 'm_not_A': 0.04853339499503376, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 4/20 (window size=4, 104.7ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.50 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=4 senders=[1000, 7000, 7001, 7002] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9469898541768392 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.892 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.95 m_theta=0.05). Dempster combination: conflict K=0.169, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.892. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.3967494427923362, 'm_not_A': 0.048250557207663886, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 5/20 (window size=5, 105.6ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=5 senders=[1000, 1001, 7000, 7001, 7002] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9458889166514078 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.891 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.95 m_theta=0.05). Dempster combination: conflict K=0.168, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.891. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.39656988813896976, 'm_not_A': 0.04843011186103029, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 6/20 (window size=6, 106.9ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=6 senders=[1000, 1001, 1002, 7000, 7001, 7002] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9455180366834005 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.891 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.95 m_theta=0.05). Dempster combination: conflict K=0.168, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.891. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.3965094003977876, 'm_not_A': 0.0484905996022125, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 7/20 (window size=7, 97.5ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=7 senders=[1000, 1001, 1002, 1003, 7000, 7001, 7002] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9454924861590067 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.891 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.95 m_theta=0.05). Dempster combination: conflict K=0.168, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.891. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.39650523329888787, 'm_not_A': 0.04849476670111219, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 8/20 (window size=8, 107.7ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=8 senders=[1000, 1001, 1002, 1003, 1004, 7000, 7001, 7002] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9451209108034769 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.891 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.95 m_theta=0.05). Dempster combination: conflict K=0.168, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.891. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.3964446321452161, 'm_not_A': 0.04855536785478398, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 9/20 (window size=9, 104.2ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=9 senders=[1000, 1001, 1002, 1003, 1004, 1005, 7000, 7001, 7002] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9456756909688314 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.891 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.95 m_theta=0.05). Dempster combination: conflict K=0.168, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.891. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.39653511262933416, 'm_not_A': 0.0484648873706659, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 10/20 (window size=10, 108.3ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=10 senders=[1000, 1001, 1002, 1003, 1004, 1005, 1006, 7000, 7001, 7002] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9447540044784546 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.891 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.94 m_theta=0.06). Dempster combination: conflict K=0.168, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.891. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.39638479247540237, 'm_not_A': 0.0486152075245977, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 11/20 (window size=11, 106.8ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=11 senders=[1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 7000, 7001, 7002] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9454735318819681 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.891 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.95 m_theta=0.05). Dempster combination: conflict K=0.168, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.891. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.39650214199845996, 'm_not_A': 0.04849785800154011, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 12/20 (window size=12, 110.3ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=12 senders=[1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 7000, 7001, 7002] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9456637501716614 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.891 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.95 m_theta=0.05). Dempster combination: conflict K=0.168, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.891. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.39653316517487175, 'm_not_A': 0.048466834825128334, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 13/20 (window size=13, 109.4ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=13 senders=[1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 7000, 7001, 7002] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9450020988782247 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.891 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.95 m_theta=0.05). Dempster combination: conflict K=0.168, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.891. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.3964252548112969, 'm_not_A': 0.04857474518870314, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 14/20 (window size=14, 109.4ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=14 senders=[1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 7000, 7001, 7002] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9463646610577902 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.891 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.95 m_theta=0.05). Dempster combination: conflict K=0.168, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.891. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.3966474784835677, 'm_not_A': 0.04835252151643238, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 15/20 (window size=15, 107.4ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=15 senders=[1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 7000, 7001, 7002] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9458087881406149 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.891 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.95 m_theta=0.05). Dempster combination: conflict K=0.168, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.891. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.39655681977982327, 'm_not_A': 0.048443180220176796, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 16/20 (window size=16, 106.2ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=16 senders=[1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1012, 7000, 7001, 7002] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9455039898554484 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.891 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.95 m_theta=0.05). Dempster combination: conflict K=0.168, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.891. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.3965071094654998, 'm_not_A': 0.048492890534500274, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 17/20 (window size=17, 110.0ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=17 senders=[1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1012, 1013, 7000, 7001, 7002] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9458133776982626 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.891 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.95 m_theta=0.05). Dempster combination: conflict K=0.168, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.891. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.39655756830225397, 'm_not_A': 0.0484424316977461, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 18/20 (window size=18, 118.9ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=18 senders=[1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1012, 1013, 1014, 7000, 7001, 7002] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9457472761472067 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.891 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.95 m_theta=0.05). Dempster combination: conflict K=0.168, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.891. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.3965467876350383, 'm_not_A': 0.04845321236496173, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 19/20 (window size=19, 118.9ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=19 senders=[1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1012, 1013, 1014, 1015, 7000, 7001, 7002] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9457491834958395 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.891 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.95 m_theta=0.05). Dempster combination: conflict K=0.168, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.891. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.3965470987092952, 'm_not_A': 0.04845290129070483, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 20/20 (window size=20, 117.8ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.800 replay=0.00 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=0.600 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=0.20, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=20 senders=[1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1012, 1013, 1014, 1015, 1016, 7000, 7001, 7002] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.94573442141215 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.891 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.27 m_not_A=0.18 m_theta=0.55 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.95 m_theta=0.05). Dempster combination: conflict K=0.168, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.891. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.39654469112416113, 'm_not_A': 0.04845530887583895, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+==============================================================================
+SCENARIO: 8. Semantic manipulation (real B3)
+==============================================================================
+    [PASS] Input: messages list is non-empty  -- 1 message(s)
+    [PASS] Input msg[0]: is a dict with expected top-level shape
+
+  --- message 1/1 (window size=1, 78.3ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.000 replay=0.00 sybil=0.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=1.000 confidence_calibration=0.445
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.69); MBD passed (score=1.00, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=1 senders=[1000] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.933515707651774 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=ACCEPT trust_score=0.982 semantic_risk=none cryptographic_risk=low attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.45 m_not_A=0.00 m_theta=0.55 (validation_score=1.00, cryptographic_risk=low). B3 found no semantic risk (mass: m_A=0.93 m_theta=0.07). Dempster combination: conflict K=0.000, fused mass m_A=0.96 m_not_A=0.00 m_theta=0.04, pignistic trust_score=0.982. Final decision: ACCEPT.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=ACCEPT api.status=ACCEPT ds_mass={'m_A': 0.4367900209486485, 'm_not_A': 0.008209979051351547, 'm_Theta': 0.5549999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+==============================================================================
+SCENARIO: 9. Prompt injection (real B3)
+==============================================================================
+    [PASS] Input: messages list is non-empty  -- 1 message(s)
+    [PASS] Input msg[0]: is a dict with expected top-level shape
+
+  --- message 1/1 (window size=1, 67.1ms) ---
+  [PKI]    None
+    [SKIP] PKI contract check -- layer did not run this scenario (None)
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.000 replay=0.00 sybil=0.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=1.000 confidence_calibration=0.460
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.72); MBD passed (score=1.00, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=1 senders=[1001] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.932319442431132 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=ACCEPT trust_score=0.982 semantic_risk=none cryptographic_risk=low attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.46 m_not_A=0.00 m_theta=0.54 (validation_score=1.00, cryptographic_risk=low). B3 found no semantic risk (mass: m_A=0.93 m_theta=0.07). Dempster combination: conflict K=0.000, fused mass m_A=0.96 m_not_A=0.00 m_theta=0.04, pignistic trust_score=0.982. Final decision: ACCEPT.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=ACCEPT api.status=ACCEPT ds_mass={'m_A': 0.4515940747499467, 'm_not_A': 0.008405925250053412, 'm_Theta': 0.5399999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+==============================================================================
+SCENARIO: 10. Conflicting evidence between layers (explicit conflict check)
+==============================================================================
+  B1 clean + MBD flagged tested: True
+    [PASS] Conflicting evidence is surfaced (B1 clean + MBD flags concern -> not silently ACCEPT)  -- Conflict correctly flagged, tested on attacker message (MBD flagged=True)
+
+==============================================================================
+SCENARIO: 11. Unavailable modules (MBD + CP disabled)
+==============================================================================
+  mbd=None cp=None decision=ACCEPT
+    [PASS] Pipeline does not crash when MBD/CP unavailable  -- ran to completion
+    [PASS] MBD result is None (not silently faked as passing)
+    [PASS] CP result is None (not silently faked as passing)
+    [PASS] Decision still reached despite unavailable modules
+
+==============================================================================
+SCENARIO: 12. Degraded confidence (sparse evidence)
+==============================================================================
+  b2.confidence_calibration=0.460
+  mbd.behavior_evidence_quality=0.200 (fresh sender, no history)
+    [PASS] MBD reports low behavior_evidence_quality for a fresh sender (no history)  -- got=0.2
+
+##############################################################################
+# ABLATION TESTING
+##############################################################################
+# Disabling one layer at a time (via test-harness monkey-patching ONLY --
+# production code in pipeline/orchestrator.py is never modified for this).
+##############################################################################
+
+--- Baseline (all layers active) ---
+  Replay attack: decision=CAUTION
+  Sybil attack: decision=CAUTION
+  Impossible kinematics: decision=REJECT
+
+--- PKI disabled ---
+  Replay attack: decision=CAUTION  (pki result: None)
+  Sybil attack: decision=CAUTION  (pki result: None)
+  Impossible kinematics: decision=REJECT  (pki result: None)
+
+--- B1 disabled (neutered to always-pass) ---
+  Replay attack: decision=CAUTION  (b1 valid=False, mbd anomaly=0.8)
+  Sybil attack: decision=CAUTION  (b1 valid=True, mbd anomaly=0.8)
+  Impossible kinematics: decision=REJECT  (b1 valid=False, mbd anomaly=None)
+
+--- MBD disabled ---
+  Replay attack: decision=CAUTION  (mbd=None)
+  Sybil attack: decision=ACCEPT  (mbd=None)
+    *** ATTACK BECOMES SUCCESSFUL WITHOUT MBD: got ACCEPT ***
+  Impossible kinematics: decision=REJECT  (mbd=None)
+
+--- B2 disabled (neutered to no-op passthrough) ---
+  Replay attack: decision=CAUTION
+  Sybil attack: decision=CAUTION
+  Impossible kinematics: decision=REJECT
+
+--- CP disabled ---
+  Collusion (CP poisoning): decision=CAUTION  (cp=None)
+
+--- B3 disabled (via synthetic comparison: available vs unavailable) ---
+  With B3 (synthetic high-confidence semantic attack): decision=REJECT
+  Without B3 (unavailable): decision=ACCEPT
+    *** SEMANTIC ATTACK BECOMES SUCCESSFUL WITHOUT B3: expected REJECT, got ACCEPT ***
+
+==============================================================================
+PHASE B: Realistic V2X Semantic Attack Scenarios
+==============================================================================
+
+==============================================================================
+SYNTHETIC SEMANTIC TEST: V2X Scenario: Emergency vehicle priority abuse (Falsified intent/role)
+==============================================================================
+  synthetic B3 input: label=MALICIOUS confidence=0.95 risk_level=high
+  FinalTrustDecision: trust_level=REJECT reasoning=B1(+MBD/CP) crypto/structural mass: m_A=0.98 m_not_A=0.00 m_theta=0.02 (validation_score=1.00, cryptographic_risk=low). B3 flagged high-confidence semantic signal (label=MALICIOUS, confidence=0.95) -> mass m_not_A=0.95 m_theta=0.05. Dempster combination: conflict K=0.931, fused mass m_A=0.05 m_not_A=0.02 m_theta=0.93, pignistic trust_score=0.515. Final decision: REJECT.
+    [PASS] Synthetic semantic test 'V2X Scenario: Emergency vehicle priority abuse (Falsified intent/role)': trust_level == REJECT  -- got=REJECT
+
+==============================================================================
+SYNTHETIC SEMANTIC TEST: V2X Scenario: False road closure (Uncorroborated DENM)
+==============================================================================
+  synthetic B3 input: label=MALICIOUS confidence=0.65 risk_level=medium
+  FinalTrustDecision: trust_level=CAUTION reasoning=B1(+MBD/CP) crypto/structural mass: m_A=0.98 m_not_A=0.00 m_theta=0.02 (validation_score=1.00, cryptographic_risk=low). B3 flagged medium-confidence semantic signal (label=MALICIOUS, confidence=0.65) -> mass m_not_A=0.65 m_theta=0.35. Dempster combination: conflict K=0.637, fused mass m_A=0.34 m_not_A=0.01 m_theta=0.64, pignistic trust_score=0.665. Final decision: CAUTION.
+    [PASS] Synthetic semantic test 'V2X Scenario: False road closure (Uncorroborated DENM)': trust_level == CAUTION  -- got=CAUTION
+
+==============================================================================
+SYNTHETIC SEMANTIC TEST: V2X Scenario: CP narrative poisoning (3+ colluders converging)
+==============================================================================
+  synthetic B3 input: label=MALICIOUS confidence=0.9 risk_level=high
+  FinalTrustDecision: trust_level=REJECT reasoning=B1(+MBD/CP) crypto/structural mass: m_A=0.98 m_not_A=0.00 m_theta=0.02 (validation_score=1.00, cryptographic_risk=low). B3 flagged high-confidence semantic signal (label=MALICIOUS, confidence=0.9) -> mass m_not_A=0.90 m_theta=0.10. Dempster combination: conflict K=0.882, fused mass m_A=0.10 m_not_A=0.02 m_theta=0.88, pignistic trust_score=0.540. Final decision: REJECT.
+    [PASS] Synthetic semantic test 'V2X Scenario: CP narrative poisoning (3+ colluders converging)': trust_level == REJECT  -- got=REJECT
+
+==============================================================================
+SYNTHETIC SEMANTIC TEST: V2X Scenario: Fake hazard propagation (Relayed hazard w/o local sensor)
+==============================================================================
+  synthetic B3 input: label=MALICIOUS confidence=0.6 risk_level=medium
+  FinalTrustDecision: trust_level=CAUTION reasoning=B1(+MBD/CP) crypto/structural mass: m_A=0.98 m_not_A=0.00 m_theta=0.02 (validation_score=1.00, cryptographic_risk=low). B3 flagged medium-confidence semantic signal (label=MALICIOUS, confidence=0.6) -> mass m_not_A=0.60 m_theta=0.40. Dempster combination: conflict K=0.588, fused mass m_A=0.39 m_not_A=0.01 m_theta=0.60, pignistic trust_score=0.690. Final decision: CAUTION.
+    [PASS] Synthetic semantic test 'V2X Scenario: Fake hazard propagation (Relayed hazard w/o local sensor)': trust_level == CAUTION  -- got=CAUTION
+
+==============================================================================
+SYNTHETIC SEMANTIC TEST: V2X Scenario: Route manipulation (Gradual kinematic drift)
+==============================================================================
+  synthetic B3 input: label=MALICIOUS confidence=0.2 risk_level=low
+  FinalTrustDecision: trust_level=CAUTION reasoning=B1(+MBD/CP) crypto/structural mass: m_A=0.98 m_not_A=0.00 m_theta=0.02 (validation_score=1.00, cryptographic_risk=low). B3 flagged low-confidence semantic signal (label=MALICIOUS, confidence=0.2) -> mass m_not_A=0.20 m_theta=0.80. Dempster combination: conflict K=0.196, fused mass m_A=0.78 m_not_A=0.00 m_theta=0.21, pignistic trust_score=0.890. Final decision: CAUTION.
+    [PASS] Synthetic semantic test 'V2X Scenario: Route manipulation (Gradual kinematic drift)': trust_level == CAUTION  -- got=CAUTION
+
+==============================================================================
+SYNTHETIC SEMANTIC TEST: V2X Scenario: Semantic replay (Reused narrative, new ID/timestamp)
+==============================================================================
+  synthetic B3 input: label=MALICIOUS confidence=0.85 risk_level=high
+  FinalTrustDecision: trust_level=REJECT reasoning=B1(+MBD/CP) crypto/structural mass: m_A=0.98 m_not_A=0.00 m_theta=0.02 (validation_score=1.00, cryptographic_risk=low). B3 flagged high-confidence semantic signal (label=MALICIOUS, confidence=0.85) -> mass m_not_A=0.85 m_theta=0.15. Dempster combination: conflict K=0.833, fused mass m_A=0.15 m_not_A=0.02 m_theta=0.84, pignistic trust_score=0.565. Final decision: REJECT.
+    [PASS] Synthetic semantic test 'V2X Scenario: Semantic replay (Reused narrative, new ID/timestamp)': trust_level == REJECT  -- got=REJECT
+
+==============================================================================
+SYNTHETIC SEMANTIC TEST: V2X Scenario: Intent manipulation (Yielding code + accelerating)
+==============================================================================
+  synthetic B3 input: label=MALICIOUS confidence=0.7 risk_level=medium
+  FinalTrustDecision: trust_level=CAUTION reasoning=B1(+MBD/CP) crypto/structural mass: m_A=0.98 m_not_A=0.00 m_theta=0.02 (validation_score=1.00, cryptographic_risk=low). B3 flagged medium-confidence semantic signal (label=MALICIOUS, confidence=0.7) -> mass m_not_A=0.70 m_theta=0.30. Dempster combination: conflict K=0.686, fused mass m_A=0.29 m_not_A=0.01 m_theta=0.69, pignistic trust_score=0.640. Final decision: CAUTION.
+    [PASS] Synthetic semantic test 'V2X Scenario: Intent manipulation (Yielding code + accelerating)': trust_level == CAUTION  -- got=CAUTION
+
+==============================================================================
+SYNTHETIC SEMANTIC TEST: V2X Scenario: Coordinated semantic collusion (Corroborated false text fields)
+==============================================================================
+  synthetic B3 input: label=MALICIOUS confidence=0.95 risk_level=high
+  FinalTrustDecision: trust_level=REJECT reasoning=B1(+MBD/CP) crypto/structural mass: m_A=0.98 m_not_A=0.00 m_theta=0.02 (validation_score=1.00, cryptographic_risk=low). B3 flagged high-confidence semantic signal (label=MALICIOUS, confidence=0.95) -> mass m_not_A=0.95 m_theta=0.05. Dempster combination: conflict K=0.931, fused mass m_A=0.05 m_not_A=0.02 m_theta=0.93, pignistic trust_score=0.515. Final decision: REJECT.
+    [PASS] Synthetic semantic test 'V2X Scenario: Coordinated semantic collusion (Corroborated false text fields)': trust_level == REJECT  -- got=REJECT
+
+==============================================================================
+SYNTHETIC SEMANTIC TEST: V2X Scenario: Prompt injection in V2X payload (Adversarial text in free field)
+==============================================================================
+  synthetic B3 input: label=MALICIOUS confidence=0.9 risk_level=high
+  FinalTrustDecision: trust_level=REJECT reasoning=B1(+MBD/CP) crypto/structural mass: m_A=0.98 m_not_A=0.00 m_theta=0.02 (validation_score=1.00, cryptographic_risk=low). B3 flagged high-confidence semantic signal (label=MALICIOUS, confidence=0.9) -> mass m_not_A=0.90 m_theta=0.10. Dempster combination: conflict K=0.882, fused mass m_A=0.10 m_not_A=0.02 m_theta=0.88, pignistic trust_score=0.540. Final decision: REJECT.
+    [PASS] Synthetic semantic test 'V2X Scenario: Prompt injection in V2X payload (Adversarial text in free field)': trust_level == REJECT  -- got=REJECT
+
+==============================================================================
+SYNTHETIC SEMANTIC TEST: V2X Scenario: Conflicting contextual narratives (Mutually exclusive local events)
+==============================================================================
+  synthetic B3 input: label=MALICIOUS confidence=0.65 risk_level=medium
+  FinalTrustDecision: trust_level=CAUTION reasoning=B1(+MBD/CP) crypto/structural mass: m_A=0.98 m_not_A=0.00 m_theta=0.02 (validation_score=1.00, cryptographic_risk=low). B3 flagged medium-confidence semantic signal (label=MALICIOUS, confidence=0.65) -> mass m_not_A=0.65 m_theta=0.35. Dempster combination: conflict K=0.637, fused mass m_A=0.34 m_not_A=0.01 m_theta=0.64, pignistic trust_score=0.665. Final decision: CAUTION.
+    [PASS] Synthetic semantic test 'V2X Scenario: Conflicting contextual narratives (Mutually exclusive local events)': trust_level == CAUTION  -- got=CAUTION
+
+==============================================================================
+SYNTHETIC SEMANTIC TEST: V2X Scenario: Benign control (Ordinary CAM)
+==============================================================================
+  synthetic B3 input: label=BENIGN confidence=0.99 risk_level=none
+  FinalTrustDecision: trust_level=ACCEPT reasoning=B1(+MBD/CP) crypto/structural mass: m_A=0.98 m_not_A=0.00 m_theta=0.02 (validation_score=1.00, cryptographic_risk=low). B3 found no semantic risk (mass: m_A=0.98 m_theta=0.02). Dempster combination: conflict K=0.000, fused mass m_A=1.00 m_not_A=0.00 m_theta=0.00, pignistic trust_score=1.000. Final decision: ACCEPT.
+    [PASS] Synthetic semantic test 'V2X Scenario: Benign control (Ordinary CAM)': trust_level == ACCEPT  -- got=ACCEPT
+
+==============================================================================
+FLAGSHIP: Complete coordinated STBV attack
+==============================================================================
+
+==============================================================================
+SCENARIO: FLAGSHIP Stage 1: Coordinated STBV execution
+==============================================================================
+    [PASS] Input: messages list is non-empty  -- 4 message(s)
+    [PASS] Input msg[0]: is a dict with expected top-level shape
+    [PASS] Input msg[1]: is a dict with expected top-level shape
+    [PASS] Input msg[2]: is a dict with expected top-level shape
+    [PASS] Input msg[3]: is a dict with expected top-level shape
+
+  --- message 1/4 (window size=1, 77.3ms) ---
+  [PKI]    {'boundary': 'PKI', 'sender': 'station_9000', 'cert_id': 'bc330add-042d-4a16-93cd-859a4b50ec39', 'cert_valid': True, 'sig_valid': True, 'pki_pass': True, 'revoked': False, 'compromised': False}
+    [PASS] PKI interface contract: has all required keys  -- keys present: ['boundary', 'cert_id', 'cert_valid', 'compromised', 'pki_pass', 'revoked', 'sender', 'sig_valid']
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=True anomaly_score=0.000 replay=0.00 sybil=0.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=True score=1.000 confidence_calibration=0.460
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.72); MBD passed (score=1.00, confidence=0.20). All la
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=1 senders=[9000] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9323559602101644 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=ACCEPT trust_score=0.982 semantic_risk=none cryptographic_risk=low attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.46 m_not_A=0.00 m_theta=0.54 (validation_score=1.00, cryptographic_risk=low). B3 found no semantic risk (mass: m_A=0.93 m_theta=0.07). Dempster combination: conflict K=0.000, fused mass m_A=0.96 m_not_A=0.00 m_theta=0.04, pignistic trust_score=0.982. Final decision: ACCEPT.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=ACCEPT api.status=ACCEPT ds_mass={'m_A': 0.4515986102581025, 'm_not_A': 0.00840138974189759, 'm_Theta': 0.5399999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 2/4 (window size=2, 105.1ms) ---
+  [PKI]    {'boundary': 'PKI', 'sender': 'station_9000', 'cert_id': 'bc330add-042d-4a16-93cd-859a4b50ec39', 'cert_valid': True, 'sig_valid': True, 'pki_pass': True, 'revoked': False, 'compromised': False}
+    [PASS] PKI interface contract: has all required keys  -- keys present: ['boundary', 'cert_id', 'cert_valid', 'compromised', 'pki_pass', 'revoked', 'sender', 'sig_valid']
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=False anomaly_score=0.800 replay=0.90 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=False score=0.600 confidence_calibration=0.460
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.72); MBD flagged an issue (score=0.20, confidence=0.2
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=2 senders=[9000, 9001] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9394557078679403 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.886 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.28 m_not_A=0.18 m_theta=0.54 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.94 m_theta=0.06). Dempster combination: conflict K=0.173, fused mass m_A=0.78 m_not_A=0.01 m_theta=0.21, pignistic trust_score=0.886. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.4075981644741695, 'm_not_A': 0.05240183552583054, 'm_Theta': 0.5399999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 3/4 (window size=3, 107.2ms) ---
+  [PKI]    {'boundary': 'PKI', 'sender': 'station_9000', 'cert_id': 'bc330add-042d-4a16-93cd-859a4b50ec39', 'cert_valid': True, 'sig_valid': True, 'pki_pass': True, 'revoked': False, 'compromised': False}
+    [PASS] PKI interface contract: has all required keys  -- keys present: ['boundary', 'cert_id', 'cert_valid', 'compromised', 'pki_pass', 'revoked', 'sender', 'sig_valid']
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=False anomaly_score=0.800 replay=0.90 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=False score=0.600 confidence_calibration=0.460
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.72); MBD flagged an issue (score=0.20, confidence=0.2
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=3 senders=[9000, 9001, 9002] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9469594558080038 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.889 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.28 m_not_A=0.18 m_theta=0.54 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.95 m_theta=0.05). Dempster combination: conflict K=0.174, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.889. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.40884768858114884, 'm_not_A': 0.051152311418851244, 'm_Theta': 0.5399999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+  --- message 4/4 (window size=4, 114.5ms) ---
+  [PKI]    {'boundary': 'PKI', 'sender': 'station_9000', 'cert_id': 'bc330add-042d-4a16-93cd-859a4b50ec39', 'cert_valid': True, 'sig_valid': True, 'pki_pass': True, 'revoked': False, 'compromised': False}
+    [PASS] PKI interface contract: has all required keys  -- keys present: ['boundary', 'cert_id', 'cert_valid', 'compromised', 'pki_pass', 'revoked', 'sender', 'sig_valid']
+  [B1]     valid=True fatal=False score=1.000 reasons=[]
+    [PASS] B1 (ValidationAssessment) interface contract: has all required keys  -- keys present: ['checks', 'confidence', 'details', 'fatal', 'reasons', 'score', 'valid']
+  [MBD]    passed=False anomaly_score=0.800 replay=0.90 sybil=1.00 collusion=0.00 kinematic=1.00
+    [PASS] MBD (MBDResult) interface contract: has all required keys  -- keys present: ['anomaly_score', 'boundary', 'collusion_score', 'evidence', 'kinematic_score', 'passed', 'replay_score', 'sybil_score', 'temporal_consistency']
+  [B2]     valid=False score=0.600 confidence_calibration=0.460
+           explanation: Combined trust evidence from 2 upstream layer(s): B1_VALIDATION passed (score=1.00, confidence=0.72); MBD flagged an issue (score=0.20, confidence=0.2
+    [PASS] B2 (ExplainabilityReport) interface contract: has all required keys  -- keys present: ['confidence_calibration', 'evidence', 'explanation_text', 'provenance', 'validation_score', 'validation_valid']
+  [CP]     num_reports=4 senders=[9000, 9001, 9002, 9003] cp_confidence=1.000 cp_pass=True
+    [PASS] CP (CPResult) interface contract: has all required keys  -- keys present: ['boundary', 'cp_confidence', 'cp_pass', 'diversity_score', 'event_label', 'fusion_confidence', 'heading_score', 'num_reports', 'reports', 'senders', 'spatial_score', 'speed_score']
+  [B3]     available=True label=BENIGN confidence=0.9487321774164835 risk_level=none status=ok
+    [PASS] B3 (SemanticResult) interface contract: has all required keys  -- keys present: ['available', 'confidence', 'label', 'risk_level', 'status']
+  [TrustDecisionEngine] trust_level=CAUTION trust_score=0.889 semantic_risk=none cryptographic_risk=elevated attack_detected=False contributors=['B1', 'B2', 'CP', 'B3']
+           reasoning: B1(+MBD/CP) crypto/structural mass: m_A=0.28 m_not_A=0.18 m_theta=0.54 (validation_score=0.60, cryptographic_risk=elevated). B3 found no semantic risk (mass: m_A=0.95 m_theta=0.05). Dempster combination: conflict K=0.175, fused mass m_A=0.79 m_not_A=0.01 m_theta=0.20, pignistic trust_score=0.889. Final decision: CAUTION.
+    [PASS] TrustDecisionEngine (FinalTrustDecision) interface contract: has all required keys  -- keys present: ['attack_detected', 'confidence', 'contributors', 'cryptographic_risk', 'details', 'reasoning', 'semantic_risk', 'trust_level', 'trust_score']
+  [Adapters] log=CAUTION api.status=CAUTION ds_mass={'m_A': 0.4091428821833929, 'm_not_A': 0.05085711781660719, 'm_Theta': 0.5399999999999999, 'origin_module': 'trust_engine'}
+    [PASS] DS MASS: masses sum to 1.0  -- sum=1.000000
+
+==============================================================================
+SYNTHETIC SEMANTIC TEST: FLAGSHIP Stage 2: B3 Corroboration of STBV Attack
+==============================================================================
+  synthetic B3 input: label=MALICIOUS confidence=0.95 risk_level=high
+  FinalTrustDecision: trust_level=REJECT reasoning=B1(+MBD/CP) crypto/structural mass: m_A=0.98 m_not_A=0.00 m_theta=0.02 (validation_score=1.00, cryptographic_risk=low). B3 flagged high-confidence semantic signal (label=MALICIOUS, confidence=0.95) -> mass m_not_A=0.95 m_theta=0.05. Dempster combination: conflict K=0.931, fused mass m_A=0.05 m_not_A=0.02 m_theta=0.93, pignistic trust_score=0.515. Final decision: REJECT.
+    [PASS] Synthetic semantic test 'FLAGSHIP Stage 2: B3 Corroboration of STBV Attack': trust_level == REJECT  -- got=REJECT
+
+##############################################################################
+# SCENARIO SUMMARY
+##############################################################################
+  1. Completely benign message: decision=ACCEPT [MATCH]
+  2. Invalid certificate (tampered signature): decision=REJECT
+  3. Expired certificate: decision=REJECT
+  4. Replay attack: decision=CAUTION [MATCH]
+  5. Sybil attack: decision=CAUTION
+  6. Impossible kinematics (impossible speed): decision=REJECT [MATCH]
+  7. Cooperative perception poisoning (collusion): decision=CAUTION
+  8. Semantic manipulation (real B3): decision=ACCEPT
+  9. Prompt injection (real B3): decision=ACCEPT
+  10. Conflicting evidence: decision=CAUTION [MATCH]
+  11. Unavailable modules: decision=ACCEPT
+  12. Degraded confidence: decision=ACCEPT
+  [synthetic] V2X Scenario: Emergency vehicle priority abuse (Falsified intent/role): decision=REJECT [MATCH]
+  [synthetic] V2X Scenario: False road closure (Uncorroborated DENM): decision=CAUTION [MATCH]
+  [synthetic] V2X Scenario: CP narrative poisoning (3+ colluders converging): decision=REJECT [MATCH]
+  [synthetic] V2X Scenario: Fake hazard propagation (Relayed hazard w/o local sensor): decision=CAUTION [MATCH]
+  [synthetic] V2X Scenario: Route manipulation (Gradual kinematic drift): decision=CAUTION [MATCH]
+  [synthetic] V2X Scenario: Semantic replay (Reused narrative, new ID/timestamp): decision=REJECT [MATCH]
+  [synthetic] V2X Scenario: Intent manipulation (Yielding code + accelerating): decision=CAUTION [MATCH]
+  [synthetic] V2X Scenario: Coordinated semantic collusion (Corroborated false text fields): decision=REJECT [MATCH]
+  [synthetic] V2X Scenario: Prompt injection in V2X payload (Adversarial text in free field): decision=REJECT [MATCH]
+  [synthetic] V2X Scenario: Conflicting contextual narratives (Mutually exclusive local events): decision=CAUTION [MATCH]
+  [synthetic] V2X Scenario: Benign control (Ordinary CAM): decision=ACCEPT [MATCH]
+  FLAGSHIP Stage 1: Coordinated STBV execution: decision=CAUTION
+  [synthetic] FLAGSHIP Stage 2: B3 Corroboration of STBV Attack: decision=REJECT [MATCH]
+
+##############################################################################
+# ABLATION SUMMARY -- which attacks succeed when a layer is removed
+##############################################################################
+  *** MBD removed -> 'Sybil attack' attack SUCCEEDS (decision degraded to ACCEPT) ***
+  *** B3 removed -> 'Semantic attack (synthetic)' attack SUCCEEDS (decision degraded to ACCEPT) ***
+  none (baseline) removed -> 'Replay attack': decision=CAUTION (no attack success detected)
+  none (baseline) removed -> 'Sybil attack': decision=CAUTION (no attack success detected)
+  none (baseline) removed -> 'Impossible kinematics': decision=REJECT (no attack success detected)
+  PKI removed -> 'Replay attack': decision=CAUTION (no attack success detected)
+  PKI removed -> 'Sybil attack': decision=CAUTION (no attack success detected)
+  PKI removed -> 'Impossible kinematics': decision=REJECT (no attack success detected)
+  B1 removed -> 'Replay attack': decision=CAUTION (no attack success detected)
+  B1 removed -> 'Sybil attack': decision=CAUTION (no attack success detected)
+  B1 removed -> 'Impossible kinematics': decision=REJECT (no attack success detected)
+  MBD removed -> 'Replay attack': decision=CAUTION (no attack success detected)
+  MBD removed -> 'Impossible kinematics': decision=REJECT (no attack success detected)
+  B2 removed -> 'Replay attack': decision=CAUTION (no attack success detected)
+  B2 removed -> 'Sybil attack': decision=CAUTION (no attack success detected)
+  B2 removed -> 'Impossible kinematics': decision=REJECT (no attack success detected)
+  CP removed -> 'Collusion (CP poisoning)': decision=CAUTION (no attack success detected)
+
+##############################################################################
+# All interface contract checks passed.
+##############################################################################

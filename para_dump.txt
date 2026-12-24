@@ -1,0 +1,8 @@
+=== shape 24 paragraphs ===
+0: '⬩  A 7B instruction-tuned model reached only F1 = 0.267 zero-shot and was substantially slower — unsuitable for the latency budget.'
+1: "⬩  DeBERTa-v2's disentangled attention separates content and relative-position, suited to the relational assertions in scene text."
+2: '⬩  A small backbone comparison (n=24) found 4 candidates with higher nominal F1, but they predicted ‘malicious’ unconditionally — zero true negatives.'
+=== shape 27 paragraphs ===
+0: '⬩  Two successive LoRA weight-resume continuations — never reinitialized (r=16, α=32).'
+1: "⬩  Pass 2: continued on the mixed corpus + 91 hand-authored, leakage-audited hard examples mined from the model's own errors."
+2: '⬩  Calibration temperature refit per checkpoint: T = 3.18 (final).'

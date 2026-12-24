@@ -1,0 +1,83 @@
+=== Slide 8 ===
+[0] type=AUTO_SHAPE (1) L=0 T=0 W=12191695 H=6858000
+[1] type=TEXT_BOX (17) L=502920 T=292608 W=10058400 H=320040
+    TEXT: 'THE SEMANTIC GATE'
+[2] type=TEXT_BOX (17) L=502920 T=566928 W=11155680 H=685800
+    TEXT: 'B3: DeBERTa-v2, tuned for the V2X latency budget'
+[3] type=AUTO_SHAPE (1) L=521207 T=1170432 W=1188720 H=38100
+[4] type=AUTO_SHAPE (1) L=548640 T=1417320 W=1755648 H=1051560
+[5] type=TEXT_BOX (17) L=548640 T=1545336 W=1755648 H=411480
+    TEXT: '6'
+[6] type=TEXT_BOX (17) L=621792 T=2084832 W=1609344 H=347472
+    TEXT: 'encoder layers'
+[7] type=AUTO_SHAPE (1) L=2487168 T=1417320 W=1755648 H=1051560
+[8] type=TEXT_BOX (17) L=2487168 T=1545336 W=1755648 H=411480
+    TEXT: '768'
+[9] type=TEXT_BOX (17) L=2560320 T=2084832 W=1609344 H=347472
+    TEXT: 'hidden size'
+[10] type=AUTO_SHAPE (1) L=4425696 T=1417320 W=1755648 H=1051560
+[11] type=TEXT_BOX (17) L=4425696 T=1545336 W=1755648 H=411480
+    TEXT: '12'
+[12] type=TEXT_BOX (17) L=4498848 T=2084832 W=1609344 H=347472
+    TEXT: 'attention heads'
+[13] type=AUTO_SHAPE (1) L=548640 T=2633472 W=1755648 H=1051560
+[14] type=TEXT_BOX (17) L=548640 T=2761488 W=1755648 H=411480
+    TEXT: '256'
+[15] type=TEXT_BOX (17) L=621792 T=3300984 W=1609344 H=347472
+    TEXT: 'max sequence tokens'
+[16] type=AUTO_SHAPE (1) L=2487168 T=2633472 W=1755648 H=1051560
+[17] type=TEXT_BOX (17) L=2487168 T=2761488 W=1755648 H=411480
+    TEXT: '141.9M'
+[18] type=TEXT_BOX (17) L=2560320 T=3300984 W=1609344 H=347472
+    TEXT: 'parameters (post-merge)'
+[19] type=AUTO_SHAPE (1) L=4425696 T=2633472 W=1755648 H=1051560
+[20] type=TEXT_BOX (17) L=4425696 T=2761488 W=1755648 H=411480
+    TEXT: '128,100'
+[21] type=TEXT_BOX (17) L=4498848 T=3300984 W=1609344 H=347472
+    TEXT: 'SentencePiece vocab'
+[22] type=AUTO_SHAPE (1) L=548640 T=3977639 W=5532120 H=2286000
+[23] type=TEXT_BOX (17) L=777240 T=4114800 W=5120640 H=320040
+    TEXT: 'WHY NOT A BIG LLM?'
+[24] type=TEXT_BOX (17) L=777240 T=4480560 W=5120640 H=1691640
+    TEXT: "⬩  A 7B instruction-tuned model reached only F1 = 0.267 zero-shot and was substantially slower — unsuitable for the latency budget.\n⬩  DeBERTa-v2's disentangled attention separates content and relativ"
+[25] type=AUTO_SHAPE (1) L=6263640 T=3977639 W=5349240 H=2286000
+[26] type=TEXT_BOX (17) L=6492240 T=4114800 W=4937760 H=320040
+    TEXT: 'TRAINING (FINAL CHECKPOINT)'
+[27] type=TEXT_BOX (17) L=6492240 T=4480560 W=4937760 H=1691640
+    TEXT: "⬩  Two successive LoRA weight-resume continuations — never reinitialized (r=16, α=32).\n⬩  Pass 2: continued on the mixed corpus + 91 hand-authored, leakage-audited hard examples mined from the model's"
+[28] type=TEXT_BOX (17) L=457200 T=6528816 W=5486400 H=274320
+    TEXT: 'STBV  |  B3 Semantic Gate'
+[29] type=TEXT_BOX (17) L=11430000 T=6528816 W=548640 H=274320
+    TEXT: '8/14'
+=== Slide 14 ===
+[0] type=AUTO_SHAPE (1) L=0 T=0 W=12191695 H=6858000
+[1] type=TEXT_BOX (17) L=502920 T=292608 W=10058400 H=320040
+    TEXT: 'CONCLUSION'
+[2] type=TEXT_BOX (17) L=502920 T=566928 W=11155680 H=685800
+    TEXT: 'Trust, decomposed into four questions no layer answers alone'
+[3] type=AUTO_SHAPE (1) L=521207 T=1170432 W=1188720 H=38100
+[4] type=AUTO_SHAPE (1) L=548640 T=1463040 W=457200 H=457200
+    TEXT: '1'
+[5] type=TEXT_BOX (17) L=1234440 T=1481328 W=10332720 H=777240
+    TEXT: 'The semantic trust boundary is real: PKI, MBD, and CP can all pass an attack simultaneously while its meaning is never checked.'
+[6] type=AUTO_SHAPE (1) L=548640 T=2331720 W=457200 H=457200
+    TEXT: '2'
+[7] type=TEXT_BOX (17) L=1234440 T=2350008 W=10332720 H=777240
+    TEXT: 'B3 is complementary, not a replacement — structurally blind to kinematic-only attacks, exactly why it adds coverage rather than duplicating it.'
+[8] type=AUTO_SHAPE (1) L=548640 T=3200400 W=457200 H=457200
+    TEXT: '3'
+[9] type=TEXT_BOX (17) L=1234440 T=3218688 W=10332720 H=777240
+    TEXT: 'The architecture works across both benchmark and live deployment: held-out semantic generalization (F1=0.957), real kinematic attacks (VeReMi), and two independent live simulators (CARLA, SUMO).'
+[10] type=AUTO_SHAPE (1) L=548640 T=4069079 W=457200 H=457200
+    TEXT: '4'
+[11] type=TEXT_BOX (17) L=1234440 T=4087367 W=10332720 H=777240
+    TEXT: 'Adaptive robustness, precision/FPR, throughput, and scenario generalization remain open problems — disclosed, not hidden.'
+[12] type=AUTO_SHAPE (1) L=548640 T=5074920 W=11064240 H=1051560
+[13] type=TEXT_BOX (17) L=822960 T=5257800 W=10515600 H=685800
+    TEXT: 'Semantic trust is not a nice-to-have on top of identity and behavior — it is a fourth, independent question, and this is the boundary where V2X trust silently used to stop.'
+[14] type=TEXT_BOX (17) L=548640 T=6309360 W=10972800 H=457200
+    TEXT: 'Questions?'
+[15] type=TEXT_BOX (17) L=457200 T=6528816 W=5486400 H=274320
+    TEXT: 'STBV  |  Conclusion'
+[16] type=TEXT_BOX (17) L=11430000 T=6528816 W=548640 H=274320
+    TEXT: '14/14'

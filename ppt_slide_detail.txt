@@ -1,0 +1,89 @@
+=== Slide 8 FULL ===
+---
+THE SEMANTIC GATE
+---
+B3: DeBERTa-v2, tuned for the V2X latency budget
+---
+6
+---
+encoder layers
+---
+768
+---
+hidden size
+---
+12
+---
+attention heads
+---
+256
+---
+max sequence tokens
+---
+141.9M
+---
+parameters (post-merge)
+---
+128,100
+---
+SentencePiece vocab
+---
+WHY NOT A BIG LLM?
+---
+⬩  A 7B instruction-tuned model reached only F1 = 0.267 zero-shot and was substantially slower — unsuitable for the latency budget.
+⬩  DeBERTa-v2's disentangled attention separates content and relative-position, suited to the relational assertions in scene text.
+⬩  A small backbone comparison (n=24) found 4 candidates with higher nominal F1, but they predicted ‘malicious’ unconditionally — zero true negatives.
+---
+TRAINING (FINAL CHECKPOINT)
+---
+⬩  Two successive LoRA weight-resume continuations — never reinitialized (r=16, α=32).
+⬩  Pass 2: continued on the mixed corpus + 91 hand-authored, leakage-audited hard examples mined from the model's own errors.
+⬩  Calibration temperature refit per checkpoint: T = 3.18 (final).
+---
+STBV  |  B3 Semantic Gate
+---
+8/14
+=== Slide 10 FULL ===
+---
+RESULTS
+---
+Main results: generalization, and a real precision trade-off
+---
+B3 F1 PROGRESSION (STBV-Bench v2.5b, held-out)
+---
+0.545
+---
+Untuned
+---
+0.918
+---
+Mixed-corpus
+---
+0.945
+---
+Continued
+---
+0.957
+---
+Hard-mined
+(final)
+---
+F1 rises monotonically across every independent fine-tuning
+pass, on a benchmark with zero verified template overlap
+with training data (McNemar p ≈ 7×10⁻⁵³ for final step).
+---
+FULL STBV PIPELINE, v2.5b (n=10,098)
+---
+READ THE TRADE-OFF HONESTLY
+---
+⬩  Recall 0.999: almost no real attack is missed.
+⬩  FPR 0.315: roughly 1 in 3 benign messages is over-flagged — the architecture is deliberately conservative, not free.
+⬩  99.6% of all errors are false positives, not missed attacks (FN=6 of 5,364 attacks).
+---
+Direct classifier F1=0.957 vs. full-pipeline F1=0.877: the gap is text-synthesis
+distribution shift + ensembling/calibration interaction, not a regression —
+recall stays ≥ 0.999 throughout; the cost is entirely precision.
+---
+STBV  |  Results
+---
+10/14
