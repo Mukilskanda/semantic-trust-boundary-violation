@@ -297,3 +297,18 @@ Audited the 29 recorded scenes. The infrastructure endpoints agreed with 66 of 7
 **Integration.** A plain numeric CAM without any semantic claim triggered low-confidence B3 Caution in the disabled-MBD/CP integration test. Preserved the raw B3 output for audit and used vacuous semantic evidence only for the strict numeric CAM schema. Mixed or extra content cannot use that exception. The PKI/MBD/CP integration checks, dependency checks and 464 focused tests passed. Updated the field section and compiled the seven-page draft without unresolved references or overfull boxes.
 
 **Pending field evaluation.** Added a [new real-world dataset task](../../VTC_REVISION_PLAN.md#additional-real-world-dataset) for independent sensor corroboration and separate scoring references. The current 50/70 honest releases and 0/70 false forwards are regression results on previously inspected cases. The independent evaluation must measure whether those gains transfer to new scenes.
+
+## Upstream decision review (Change 1)
+
+`max(U, F, S)` held, but U itself could be weakened before the engine compared it. Reproduced and fixed four cases. Tests are in [test_upstream_preservation.py](../../tests/test_upstream_preservation.py).
+
+| Case | Before | After |
+|---|---|---|
+| MBD or CP failure plus a stale timestamp | Accept | Caution. The stale exception applies only when it is the sole upstream failure. Negative timestamps are not exempt. |
+| B1 rule-table block averaged with a clean MBD | Caution | Reject |
+| Low CP corroboration on an upstream Reject | Caution | Reject. CP no longer reduces confidence when the upstream score is below 0.5. |
+| `_validation_assessment` supplied inside a message | B1 skipped | Ignored unless it is B1's own `ValidationAssessment` object |
+
+**ITE-Bench without B3.** Regenerated the 9,900 messages from seed 20260808. Commits `147d2812` and `74ed4695` both reproduced every archived decision for configurations 1 to 3. The fixes changed 275 `spoofed_authority_identifier` attacks from Caution to Reject in configurations 2 and 3. No benign decision changed, so metrics that count Caution as an alert are unchanged. Configuration 5 (full stack), CARLA and SUMO have not been rerun with these fixes.
+
+MBD alone still reaches at most Caution, because B2 averages it with B1. The paper should state this limit and define U as the maximum of the B1-only Reject and the aggregate decision.

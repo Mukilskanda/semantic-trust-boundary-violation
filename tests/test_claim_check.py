@@ -3,6 +3,7 @@ from pathlib import Path
 
 import pytest
 
+from b1_scsv.models import ValidationAssessment
 from cp.claim_check import Location, PeerState, RoadsideObservation, check_claim, extract_claim
 from deployment_eval.carla_bridge import VehicleSnapshot, build_cam_message
 from pipeline.orchestrator import ISCEPipeline
@@ -204,8 +205,8 @@ def test_resolution_cannot_override_upstream_rejection(monkeypatch):
     pipe.enable_b3_ensembling = False
     message = build_cam_message(VehicleSnapshot(1, 2001, 5, 0, 0, 0, 0, 0, 5), 1,
                                 event_override="road is clear")
-    message["_validation_assessment"] = {"valid": False, "fatal": False, "score": 0.1,
-                                         "reasons": ["invalid position"], "confidence": 1.0}
+    message["_validation_assessment"] = ValidationAssessment(
+        fatal=False, validation_score=0.1, confidence=1.0, reasons=["invalid position"], checks={})
     result = pipe.run([message], claim_peers=traffic(), claim_location=SITE,
                       claim_roadside=tracks(), resolve_road_status=True)
     assert result["decision"] == "REJECT"
@@ -285,8 +286,8 @@ def test_unverified_road_status_requires_corroboration(monkeypatch, observed, si
 def test_deferred_status_preserves_upstream_veto():
     message = build_cam_message(VehicleSnapshot(1, 2001, 5, 0, 0, 0, 0, 0, 5), 1,
                                 event_override="road is clear")
-    message["_validation_assessment"] = {"valid": False, "fatal": False, "score": 0.1,
-                                         "reasons": ["invalid position"], "confidence": 1.0}
+    message["_validation_assessment"] = ValidationAssessment(
+        fatal=False, validation_score=0.1, confidence=1.0, reasons=["invalid position"], checks={})
     result = ISCEPipeline(enable_b3=False, enable_mbd=False).run(
         [message], claim_peers=traffic(), claim_location=SITE, claim_roadside=tracks()[:2])
     assert result["decision"] == "REJECT"

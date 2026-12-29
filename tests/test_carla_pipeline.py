@@ -4,6 +4,7 @@ import json
 
 import pytest
 
+from b1_scsv.models import ValidationAssessment
 from deployment_eval.carla_bridge import VehicleSnapshot, build_cam_message
 from deployment_eval.carla_trace import evaluate_window, evaluation_config
 from pipeline.orchestrator import ISCEPipeline
@@ -111,7 +112,7 @@ def test_denm_review_excludes_other_claims_and_conflicts():
 
 def test_denm_review_preserves_fatal_rejection():
     message = report(0)
-    message["_validation_assessment"] = {"valid": False, "fatal": True, "score": 0.0,
-                                         "reasons": ["invalid message"]}
+    message["_validation_assessment"] = ValidationAssessment(
+        fatal=True, validation_score=0.0, confidence=1.0, reasons=["invalid message"], checks={})
     result = ISCEPipeline(enable_b3=False).run([message], defer_unverified_denm=True)
     assert result["decision"] == "REJECT"

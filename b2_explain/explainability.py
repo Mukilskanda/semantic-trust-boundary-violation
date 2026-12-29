@@ -111,6 +111,7 @@ class ExplainabilityEngine:
                 "source": "TrustEvidence[B1,MBD,CP]",
                 "source_layers": [e.source_layer for e in evidence],
                 "layer_count": len(evidence),
+                "failed_layers": [e.source_layer for e in evidence if not e.passed],
             },
             validation_valid=overall_passed,
             validation_score=overall_score,

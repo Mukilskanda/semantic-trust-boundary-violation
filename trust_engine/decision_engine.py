@@ -13,7 +13,7 @@ validation_score -- see pipeline/orchestrator.py) and B3's semantic
 evidence via real Dempster-Shafer combination
 (trust_engine/dempster_shafer.py), not a rank/threshold placeholder.
 Each source is mapped to a mass function over {trustworthy, suspicious},
-combined via Dempster's rule, and the combined mass is converted back to
+combined via Yager's rule, and the combined mass is converted back to
 a scalar trust score via the pignistic transform, banded against the
 same thresholds already used for the crypto score alone (TrustPolicy),
 so the decision rule is consistent whether or not B3 is available.
@@ -105,6 +105,14 @@ class TrustDecisionEngine:
     def __init__(self, policy: Optional[TrustPolicy] = None) -> None:
         self.policy = policy or TrustPolicy()
 
+    def _level(self, mass: MassFunction) -> TrustLevel:
+        score = mass.pignistic_trust_score()
+        if score < self.policy.cryptographic_reject_below:
+            return TrustLevel.REJECT
+        if score < self.policy.cryptographic_caution_below:
+            return TrustLevel.CAUTION
+        return TrustLevel.ACCEPT
+
     def decide(
         self,
         validation_assessment: Dict[str, Any],
@@ -187,28 +195,25 @@ class TrustDecisionEngine:
         fused_mass = combine(crypto_mass, semantic_mass)
         trust_score = fused_mass.pignistic_trust_score()
 
-        crypto_trust_score = crypto_mass.pignistic_trust_score()
-        if crypto_trust_score < self.policy.cryptographic_reject_below:
-            crypto_level_alone = TrustLevel.REJECT
-        elif crypto_trust_score < self.policy.cryptographic_caution_below:
-            crypto_level_alone = TrustLevel.CAUTION
-        else:
-            crypto_level_alone = TrustLevel.ACCEPT
+        crypto_level_alone = self._level(crypto_mass)
 
-        # Floor rule: if any upstream validation failed (excluding pure stale timestamps), the decision must be at least CAUTION
+        # Floor rule: if any upstream validation failed, the decision must be at least CAUTION.
+        # A stale timestamp is exempt only when it is the sole failure in every upstream layer.
         if not explainability_report.get("validation_valid", True) or not b1_valid:
-            reasons = validation_assessment.get("reasons") or []
-            is_only_stale_ts = len(reasons) == 1 and any("stale" in r.lower() or "timestamp" in r.lower() for r in reasons)
+            other_failures = set(explainability_report.get("provenance", {}).get("failed_layers", [])) - {"B1_VALIDATION"}
+            is_only_stale_ts = len(b1_reasons) == 1 and "stale" in b1_reasons[0].lower() and not other_failures
             if not is_only_stale_ts:
                 if crypto_level_alone == TrustLevel.ACCEPT:
                     crypto_level_alone = TrustLevel.CAUTION
 
-        if trust_score < self.policy.cryptographic_reject_below:
-            fused_level = TrustLevel.REJECT
-        elif trust_score < self.policy.cryptographic_caution_below:
-            fused_level = TrustLevel.CAUTION
-        else:
-            fused_level = TrustLevel.ACCEPT
+        # B2 averages B1 with MBD, which can lift a B1 rejection (e.g. a rule-table block) to CAUTION.
+        b1_mass = MassFunction.from_score_confidence(
+            score=validation_assessment.get("score", 1.0),
+            confidence=min(float(validation_assessment.get("confidence", 1.0)), MAX_SOURCE_CONFIDENCE))
+        if self._level(b1_mass) == TrustLevel.REJECT:
+            crypto_level_alone = TrustLevel.REJECT
+
+        fused_level = self._level(fused_mass)
 
         # Preserve the decision for the same upstream inputs with B3 absent.
         # This applies to the label, even when the fused score increases.

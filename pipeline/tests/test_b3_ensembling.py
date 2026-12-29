@@ -1,6 +1,7 @@
 from __future__ import annotations
 import pytest
 from unittest.mock import MagicMock, patch
+from b1_scsv.models import ValidationAssessment
 from pipeline.b3_bridge import B3RiskPolicy
 from pipeline.orchestrator import ISCEPipeline
 
@@ -71,15 +72,8 @@ def test_pipeline_ensembling_logic(mock_synthesize, mock_classify, batch_templat
             "speed": 0.0,
             "heading": 0.0,
             "timestamp": 0.0,
-            "_validation_assessment": {
-                "valid": True,
-                "fatal": False,
-                "score": 1.0,
-                "confidence": 1.0,
-                "reasons": [],
-                "checks": {},
-                "details": {}
-            }
+            "_validation_assessment": ValidationAssessment(
+                fatal=False, validation_score=1.0, confidence=1.0, reasons=[], checks={})
         }
         trace = []
         with patch("pipeline.b3_bridge.classify_texts_batch") as batch:

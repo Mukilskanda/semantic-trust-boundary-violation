@@ -35,8 +35,8 @@ class TrustPolicy:
         fusion rules:
           - B1 fatal              -> REJECT, regardless of B3.
           - B1 pass + B3 high     -> REJECT (semantic override).
-          - B1 pass + B3 medium   -> CAUTION (trust degraded).
-          - B1 pass + B3 low/none -> ACCEPT.
+          - B1 pass + B3 medium/low -> at least CAUTION (trust degraded).
+          - B1 pass + B3 none     -> ACCEPT.
     """
 
     semantic_high_confidence: float = 0.85

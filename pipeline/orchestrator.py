@@ -45,6 +45,7 @@ from dataclasses import replace
 import time
 from typing import Any, Dict, List, Optional
 
+from b1_scsv.models import ValidationAssessment
 from b1_scsv.scsv import SCSV
 from b2_explain.explainability import ExplainabilityEngine
 from pipeline.synthesizer import synthesize_message
@@ -370,7 +371,9 @@ class ISCEPipeline:
 
         # 1. Run B1 (SCSV)
         t_b1_start = time.perf_counter()
-        if target_msg.get("_validation_assessment") is not None:
+        # A received payload can carry this key too. Only B1's own result object is trusted,
+        # which decoded JSON can never be.
+        if isinstance(target_msg.get("_validation_assessment"), ValidationAssessment):
             b1_res = target_msg["_validation_assessment"]
         else:
             # Determine the scenario time from the window of messages
@@ -668,6 +671,7 @@ class ISCEPipeline:
             cp_evidence = TrustEvidence.from_cp_result(cp_dict)
             cp_agreement = 1.0
             cp_corroboration = 1.0
+            effective_agreement = 1.0
 
             if not cp_dict.get("observations_available", True):
                 # CP observations are unavailable -> bypass/propagate uncertainty (no penalty)
@@ -717,8 +721,9 @@ class ISCEPipeline:
                     combined_valid = b2_dict["validation_valid"]
 
                 # Corroboration deficit -> uncertainty: lowers confidence (raising Theta mass downstream).
-                # Low corroboration lowers the combined confidence.
-                if cp_dict.get("num_reports", 0) > 1:
+                # Low corroboration lowers the combined confidence. Below 0.5 that would move
+                # the score up towards the neutral midpoint, so distrust keeps its confidence.
+                if cp_dict.get("num_reports", 0) > 1 and b2_dict["validation_score"] >= 0.5:
                     combined_confidence = min(b2_dict["confidence_calibration"], cp_corroboration)
                 else:
                     combined_confidence = b2_dict["confidence_calibration"]
@@ -735,6 +740,8 @@ class ISCEPipeline:
                 "provenance": {
                     **b2_dict.get("provenance", {}),
                     "source_layers": list(b2_dict.get("provenance", {}).get("source_layers", [])) + ["CP"],
+                    "failed_layers": list(b2_dict.get("provenance", {}).get("failed_layers", []))
+                                     + (["CP"] if effective_agreement <= 0.7 else []),
                     "cp_agreement": cp_agreement,
                     "cp_corroboration": cp_corroboration,
                 },
