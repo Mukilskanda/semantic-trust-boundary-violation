@@ -6,7 +6,7 @@ An independent teammate owns the test set. Keep it outside the repository and tr
 
 Target 800 messages in 400 independently authored pairs. Each pair shares a scene and has one accurate and one misleading claim. Allocate 80 pairs each to hazard clearance, road closures, emergency vehicles, accidents and route or authority instructions. Include ordinary driving controls within these scenes. Vary wording, urgency, source and evidence quality across both labels. Use multiple authors and avoid copying existing templates. Keep each scene, paraphrase family and source together. Record the balanced sampling design when reporting rates.
 
-Store one JSONL record per target with a unique message ID, scene ID, pair ID, author ID, family, ordered input window, reference facts, evidence provenance, label and rationale. Preserve the original text. Record the field carrying the claim and verify that the synthesizer exposes it. Flag missing or altered claims for reporting. Keep all pipeline inputs free of labels, rationales and dataset identifiers.
+Store one CSV row per message in the format of [sealed_template.csv](sealed_template.csv). Separate several reports in one cell with `|`. Put the evidence provenance in the reference facts. Preserve the original text. Record the field carrying the claim and verify that the synthesizer exposes it. Flag missing or altered claims for reporting. Keep all pipeline inputs free of labels, rationales and dataset identifiers.
 
 ## Labeling rubric
 
@@ -30,6 +30,30 @@ python papers/revision/check_overlap.py $sealedProjection $privateReport @refere
 
 Keep the projection and report outside the repository. The report contains nearest IDs, scores, review flags, file hashes and quantiles in minimum, median, 95th percentile and maximum order. Share only aggregate statistics. Resolve confirmed reuse before freezing. Retain legitimate similar cases and document decisions. Hash the sealed records, training manifest, code, synthesizer, checkpoint, calibration, thresholds, baselines and evaluation script. Freeze all choices on validation data. The custodian runs the locked evaluation once and preserves predictions and logs. Any subsequent tuning requires a fresh independent set.
 
+## Steps
+
+One person is the custodian. They must not have trained the model, chosen a threshold or written STBV templates. Authors and the second reader must not have seen v2.5b. AI tools that have seen this repository must not write messages.
+
+1. Two or more authors fill in copies of the template. The custodian merges them into one file outside the repository.
+2. The custodian runs the commands below in order. `check` lists every formatting problem, including reports too long for B3 to see in full.
+3. The second reader labels the blind file. A third reader settles disagreements.
+4. The custodian sends the team the hashes printed by `check` and `freeze` before running the test. If the sealed file changes, repeat `check` and the overlap check.
+5. `run` is used once. It refuses changed code or weights, a changed message text or an existing output folder. The custodian shares only `aggregate.json`.
+
+```powershell
+$tool = "papers/revision/sealed_eval.py"
+python $tool check $sealed $sealedProjection
+python $tool blind $sealed $secondReader
+python $tool agreement $sealed $secondReader
+python papers/revision/check_overlap.py $sealedProjection $privateReport @referenceFiles
+python $tool freeze $freeze
+python $tool run $sealed $freeze $privateReport $outputFolder
+```
+
+The custodian's machine needs `scikit-learn`, `scipy` and `sentence-transformers` besides `requirements.txt`, and the v2.5 and v2.5c files listed in [text_baseline.py](text_baseline.py). It also needs the five historical split files, which are in `STBV_Research_Assets.zip`. Add `--trial` (`--development` for the overlap check) to practise on old data.
+
 ## Reporting
 
 Use identical scenes for all comparisons. Reset state between independent scenes. Report B3, TF-IDF with logistic regression, both prompt guards, upstream alone, maximum rank, majority, weighted sum, Dempster and Yager. Record the training split and model revision for each learned method. Report AUROC, AUPRC, F1 and FPR at default and validation-selected thresholds. Separate benign Accept, Caution and Reject, including urgent cases. Report paired uncertainty by resampling scenes. Publish the denominator and any unavailable predictions.
+
+The runner differs from this list in three ways. It uses each method's default threshold only, because no thresholds were selected on independent data. It has no majority vote, because only two evidence sources are fused. Llama Prompt Guard is missing until its licence is accepted, and must be added before `freeze`.

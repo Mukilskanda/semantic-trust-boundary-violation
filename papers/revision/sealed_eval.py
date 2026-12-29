@@ -264,7 +264,7 @@ def main():
     if args.command == "check":
         with args.output.open("xb") as handle:
             handle.write(projection(rows))
-        return print(f"{len(rows)} messages are ready for the overlap check")
+        return print(f"{len(rows)} messages are ready for the overlap check\nsealed file sha256 {digest(args.sealed)}")
     with args.output.open("x", encoding="utf-8-sig", newline="") as handle:
         shown = ["message_id", "claim", "peer_reports", "rsu_messages", "reference_facts", "label"]
         writer = csv.DictWriter(handle, shown, extrasaction="ignore")

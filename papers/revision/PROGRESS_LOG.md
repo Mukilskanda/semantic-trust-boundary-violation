@@ -570,3 +570,14 @@ New tests cover 4,999, 5,000 and 5,001 ms for replies and for expiry.
 ## Collusion rule kept
 
 The MBD collusion rule is unchanged for this submission. A change would affect the CP, CARLA and SUMO results. The paper states the limitation and names context-aware collusion detection as future work. Its measured cost is in the cooperative perception study above.
+
+## Sealed test runner ready, test set not written
+
+[sealed_eval.py](sealed_eval.py) checks the sealed file, draws the blind sample, computes agreement, freezes the system and scores all methods once. The steps are in [SEALED_TEST.md](SEALED_TEST.md).
+
+- It was rehearsed at full size (800 messages) with old v2.5b messages. Those scores are not results.
+- With the claim in the same channel as before, 399 of 400 full-stack decisions matched the recorded v2.5b run. The other is close to a decision boundary, and the timestamps differ between the runs.
+- It refused a changed freeze file, a changed sealed file, a practice overlap report and a second run into the same folder.
+- TF-IDF, the ProtectAI guard and the intervals still give the recorded v2.5b values after their code was shared with the runner.
+
+No sealed messages exist yet. They need an independent custodian, at least two authors and a second reader. Nobody who trained or tuned the system can write them, and neither can an AI assistant that has read this repository. The paper makes no independent-test claim until the run is done.
