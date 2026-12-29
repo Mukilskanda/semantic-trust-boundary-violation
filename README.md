@@ -1,4 +1,6 @@
 # Semantic Trust Boundary Violation (STBV)
+
+**Revision branch** — Start with the [research handover and setup guide](papers/revision/CONTINUE.md). The [progress log](papers/revision/PROGRESS_LOG.md) distinguishes the current model, historical results and pending independent evaluation.
 ## A Multi-Layer Trust Architecture for Secure V2X Communication
 
 ![Python](https://img.shields.io/badge/Python-3.12-blue)

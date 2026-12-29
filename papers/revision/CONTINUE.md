@@ -14,11 +14,17 @@ git lfs pull --include="b3/solution_stb/b3_semantic_gate/model/semantic_gate_v3_
 Get-FileHash b3/solution_stb/b3_semantic_gate/model/semantic_gate_v3_mixed_lora_merged/model.safetensors
 ```
 
-The expected SHA-256 is `638ed0fada07808317ddadb3e7d8ab76ff2895a9b344946e263b5c5f925d15b3`. A 132-byte pointer cannot run inference. The asset archive also includes the verified weights.
+The expected SHA-256 is `638ed0fada07808317ddadb3e7d8ab76ff2895a9b344946e263b5c5f925d15b3`. A small LFS pointer cannot run inference. The asset archive also includes the verified weights.
 
 ## External inputs
 
 Ask the project owner for `STBV_Research_Assets.zip` and the private handover packet. The research archive contains historical training and continuation splits, the benchmark sources, ITE-Bench inputs, 511NY snapshots, V2X-Seq TFD example, field inputs, adapter weights and configuration. Verify the embedded SHA-256 manifest. Extract in a separate temporary directory and copy the missing paths into a disposable checkout. Replace the mixed model pointer with the verified weight if necessary. Keep the branch copies of existing files. The archive preserves the original local provenance paths in training manifests. For exact historical verification perform the audit on the extracted original assets and compare with `training_audit.json`.
+
+The supplied archive has SHA-256 `a2ad0d44665d40f293b72e900ba1793fa6e0354c2d075e8fc04d6cef294d7779`. To restore it directly from the repository root, use the following command. The script checks the archive hash and every entry, preserves the public audit's relative checkpoint path and replaces only a matching Git LFS pointer. This option works without a separate LFS download.
+
+```powershell
+python papers/revision/restore_assets.py ../STBV_Research_Assets.zip
+```
 
 Install SUMO and netconvert on PATH, and install a matching CARLA 0.9.16 server and client for live experiments. Use Python 3.12 for CARLA. The field training environment used Python 3.13, CUDA PyTorch 2.7.1+cu118, transformers 5.12.1, PEFT 0.20.0, SciPy 1.16.3, scikit-learn 1.7.2, requests 2.32.3, sentence-transformers 5.6.1 and TraCI 1.27.0. The root requirements describe a different environment. Check the GPU and model availability on each host. Cache the pinned MiniLM revision from the protocol before screening. Use the authoritative source archives under their access terms.
 
