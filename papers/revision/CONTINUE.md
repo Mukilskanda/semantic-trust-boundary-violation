@@ -8,7 +8,7 @@ Use Git LFS for the hard-mined B3 checkpoint. Avoid downloading unrelated weight
 
 ```powershell
 $env:GIT_LFS_SKIP_SMUDGE = "1"
-git clone -c core.autocrlf=false --single-branch --branch paper/stbv-evidence-revision https://github.com/Mukilskanda/semantic-trust-boundary-violation.git
+git clone -c core.autocrlf=false --single-branch --branch paper/change-1-trust-engine https://github.com/Mukilskanda/semantic-trust-boundary-violation.git
 cd semantic-trust-boundary-violation
 git lfs pull --include="b3/solution_stb/b3_semantic_gate/model/semantic_gate_v3_mixed_lora_hardmine_merged/model.safetensors" --exclude=""
 Get-FileHash b3/solution_stb/b3_semantic_gate/model/semantic_gate_v3_mixed_lora_hardmine_merged/model.safetensors
@@ -43,4 +43,4 @@ python -m deployment_eval.audit_carla_paired deployment_eval/results/carla_paire
 
 The field table requires the exact frozen input files. On Windows use the original path separators in the freeze manifest. Some runners use exclusive output creation. Work in a separate copy with a fresh output directory for reruns. Never replay a reserved test to tune a candidate. Keep STBV-Holdout outside this checkout.
 
-The revised motion path has an optional single-track check. The default requires two sources. The 50/70 honest releases and zero false forwards describe a regression on inspected data. The field adapter is experimental. The active checkpoint is the hard-mined model since 29 December 2026. The paired CARLA, SUMO claim and field studies used the mixed model. The historical CARLA and SUMO studies predate later policy changes. Re-freeze the full system before the next independent study.
+The revised motion path has an optional single-track check. The default requires two sources. The 50/70 honest releases and zero false forwards describe a regression on inspected data. The field adapter is experimental. The active checkpoint is the hard-mined model since 29 December 2026. The CARLA windows were re-decided with it, but the live CARLA runs, load replay, SUMO claim and field studies used the mixed model. The historical CARLA and SUMO studies predate later policy changes. Re-freeze the full system before the next independent study.

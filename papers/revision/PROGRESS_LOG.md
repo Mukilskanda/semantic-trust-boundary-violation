@@ -477,3 +477,14 @@ The pipeline has a lower F1 and more false alerts than TF-IDF here. Its recall i
 | Peak | Batched | 476.2 | 11.9 | 84/85/87 | 41/81 | 998 | 975 |
 
 The delays depend on the length of the segment, because the queue never empties. No message is dropped in this model. Seven of the 2,000 honest messages were cautioned and none rejected.
+
+## Adaptive attack rerun
+
+The [rerun](results/adaptive_hardmined.json) on the hard-mined checkpoint reproduced the published 23 of 80. The paper's comparison row was labelled "continued", but its archived result has the hash of the mixed checkpoint (`638ed0fa`). The label is corrected.
+
+| Checkpoint | Detected at first | Then evaded | Total accepted of 89 |
+|---|---:|---:|---:|
+| Hard-mined | 80 | 23 (28.7%) | 32 (36.0%) |
+| Mixed | 81 | 20 (24.7%) | 28 (31.5%) |
+
+Nine attacks evade only the hard-mined checkpoint and five only the mixed one (exact McNemar p = 0.42). The upstream inputs are clean by design, so no other layer catches an evasion.

@@ -96,7 +96,7 @@ PES University, Bengaluru, Karnataka
 \maketitle
 
 \begin{abstract}
-A vehicle-to-everything (V2X) message can hold a valid certificate, a plausible trajectory, and unanimous peer agreement, and still lie about what it means. Public-key infrastructure checks who sent it; misbehavior detection and cooperative perception check whether its kinematics are believable; none evaluates what the message says. We call this gap a semantic trust boundary violation and propose a layered trust architecture that addresses it: a semantic trust gate sits alongside the existing communication and behavioral layers, and a Dempster-Shafer and Yager trust decision engine fuses all three under a conservative policy where semantic evidence can only make a decision more cautious, never less. We evaluate the architecture on a development benchmark of 10,098 semantic messages, a layer-ablation study isolating each trust source's contribution, simulated kinematic attacks from the VeReMi dataset, and live deployment on CARLA and SUMO. The semantic gate reaches an F1 score of 0.957 and an area under the receiver operating characteristic curve of 0.989 on v2.5b development data; a lexical TF-IDF model trained without this benchmark reaches 0.948 and 0.996, so the benchmark does not establish an advantage over word patterns. Fused end to end, the pipeline reaches a recall of 0.989 at a precision of 0.856 and raises an alert on 18.9\% of benign messages. On the reserved field sites, a direct claim--evidence comparison achieved F1 0.994, while the retrained classifier alone achieved 0.646. A single roadside track allowed two false motion reports through. Requiring independent corroboration prevented these forwards but delayed all reports with only one track. The historical CARLA 99th percentile exceeded 100 milliseconds and the SUMO replay rate fell below peak offered load.
+A vehicle-to-everything (V2X) message can hold a valid certificate, a plausible trajectory, and unanimous peer agreement, and still lie about what it means. Public-key infrastructure checks who sent it; misbehavior detection and cooperative perception check whether its kinematics are believable; none evaluates what the message says. We call this gap a semantic trust boundary violation and propose a layered trust architecture that addresses it: a semantic trust gate sits alongside the existing communication and behavioral layers, and a Dempster-Shafer and Yager trust decision engine fuses all three under a conservative policy where semantic evidence can only make a decision more cautious, never less. We evaluate the architecture on a development benchmark of 10,098 semantic messages, a layer-ablation study isolating each trust source's contribution, simulated kinematic attacks from the VeReMi dataset, and traffic from CARLA and SUMO simulations. The semantic gate reaches an F1 score of 0.957 and an area under the receiver operating characteristic curve of 0.989 on v2.5b development data; a lexical TF-IDF model trained without this benchmark reaches 0.948 and 0.996, so the benchmark does not establish an advantage over word patterns. Fused end to end, the pipeline reaches a recall of 0.989 at a precision of 0.856 and raises an alert on 18.9\% of benign messages. On the reserved field sites, a direct claim--evidence comparison achieved F1 0.994, while the retrained classifier alone achieved 0.646. A single roadside track allowed two false motion reports through. Requiring independent corroboration prevented these forwards but delayed all reports with only one track. On recorded CARLA traffic, the pipeline alerted on 2.2\% of honest windows but accepted 771 of 2,390 attack windows. One worker handled at most 12 messages per second, far below the 476 per second at the peak of a SUMO trace.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -120,7 +120,7 @@ We summarize the main contributions of this paper as follows:
 \item We formalize the Semantic Trust Boundary and the STBV threat class, distinguishing semantic manipulation from communication and behavioral attacks that existing V2X trust layers already cover.
 \item We propose a layered architecture composing communication, behavioral, and semantic evidence via a Trust Decision Engine, under a conservative Dempster-Shafer/Yager fusion policy that preserves cross-source disagreement as uncertainty and never relaxes an upstream rejection.
 \item We evaluate semantic detection on STBV-Bench v2.5b ($n{=}10{,}098$, development set), and measure layer contributions via ITE-Bench ($n{\approx}9{,}900$) and simulated VeReMi attacks.
-\item We evaluate the complete pipeline under live CARLA/SUMO deployment and iterative adaptive attacks, exposing deployment-level variability and a remaining adaptive-robustness gap.
+\item We evaluate the complete pipeline on recorded CARLA runs, SUMO load and iterative adaptive attacks, exposing gaps in throughput, event-tag attacks and adaptive robustness.
 \end{enumerate}
 
 The remainder of this paper is organized as follows. Section~\ref{sec:related} surveys related work and situates the semantic trust gap against it. Section~\ref{sec:problem} defines the threat model. Section~\ref{sec:architecture} presents the layered architecture and Trust Decision Engine. Section~\ref{sec:methodology} describes the evaluation methodology, Section~\ref{sec:results} reports results against four research questions (RQ1--RQ4), Section~\ref{sec:discussion} discusses limitations and future work, and Section~\ref{sec:conclusion} concludes.
@@ -456,24 +456,24 @@ goal manipulation & attack & 397 & 3 & 0 & 0--3 \\
 
 \textbf{SUMO receiver test.} In a separate test, the roadside survey released 80 of 151 held honest reports. The other 71 timed out. No attack was forwarded.
 
-\textbf{Adaptive attack.}\label{sec:adaptive} Nine deterministic mutation strategies applied iteratively ($n{=}80$ hard-mined, $n{=}81$ prior corpus entries, 10-round budget) yield Attack Success Rate (ASR): hard-mined $28.7\%$ [20.0, 39.5]; prior $24.7\%$ [16.6, 35.1] (Fisher's exact $p{=}0.60$); an earlier $n{=}51$ subsample suggested a larger gap (41.2\% vs.\ 21.6\%), not replicated at full pool. Table~\ref{tab:fusion_asr} isolates whether the escalation-only floor independently protects when B3 is evaded: it does not -- fused-decision ASR equals B3-only ASR exactly, since an evaded B3 leaves nothing for the floor to act on. A boundary-sharpness probe rules out lexical sharpening: the hard-mined checkpoint's predictions move \emph{less} under identical perturbations ($|\Delta p|{=}0.081$ vs.\ $0.154$, Wilcoxon $p{=}1.5{\times}10^{-12}$), so the mechanism remains unresolved. \textbf{RQ4: yes, with disclosed limits.}
+\textbf{Adaptive attack.}\label{sec:adaptive} We apply nine mutation strategies iteratively, for up to 10 rounds, to the attacks each checkpoint first detects. The conditional Attack Success Rate (ASR) is $28.7\%$ for the hard-mined checkpoint and $24.7\%$ for the mixed one. Counting attacks missed from the start, 32 and 28 of the same 89 attacks end up accepted (exact McNemar $p{=}0.42$, Table~\ref{tab:fusion_asr}). Fusion does not help here: every attack that evades B3 also evades the full decision, because the upstream evidence is clean. Under identical perturbations, the hard-mined predictions move less ($|\Delta p|{=}0.081$ vs.\ $0.154$), so a sharper boundary does not explain its evasions. \textbf{RQ4: honest CARLA traffic is rarely alerted, but the pipeline is too slow for the SUMO load, misses event-tag attacks and is evaded by about a third of adaptive attacks.}
 
 \begin{table}[!t]
 \centering
-\caption{B3-Only vs.\ Fused-Decision Attack Success Rate}
+\caption{Adaptive Attack Success (\%, 95\% Wilson Intervals)}
 \label{tab:fusion_asr}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{0.62}
 \begin{tabular}{@{}lccc@{}}
 \toprule
-Checkpoint & $n$ & B3-only ASR & Fusion ASR \\
+Checkpoint & Detected first & Conditional ASR & Total evasion ($n{=}89$) \\
 \midrule
-Hard-mined (final) & 80 & 28.7\% [20.0, 39.5] & 28.7\% [20.0, 39.5] \\
-Prior (continued) & 81 & 24.7\% [16.6, 35.1] & 24.7\% [16.6, 35.1] \\
+Hard-mined (final) & 80 & 28.7 [20.0, 39.5] & 36.0 [26.8, 46.3] \\
+Mixed (previous) & 81 & 24.7 [16.6, 35.1] & 31.5 [22.8, 41.7] \\
 \bottomrule
 \end{tabular}
-\par\vspace{1pt}\raggedright\scriptsize Best-case upstream fixture: valid credentials, plausible kinematics, full peer corroboration held constant; only B3's text input varies across rounds.
+\par\vspace{1pt}\raggedright\scriptsize Best-case upstream fixture: valid credentials, plausible kinematics, full peer corroboration held constant; only B3's text input varies across rounds. B3-only and fused results are identical.
 \end{table}
 
 %======================================================================
@@ -485,7 +485,7 @@ The v2.5b scores reflect development on a known template distribution. The reser
 
 \subsection{Limitations}
 \label{sec:limitations}
-The adaptive study detected no significant difference between the hard-mined model and its predecessor (28.7\% and 24.7\%, $p{=}0.60$). The ITE-Bench event field is empty, so CP was tested separately on 142 constructed multi-vehicle messages. Enabling CP raised attack alerts from 17 to 21 of 21, but honest alerts also rose from 73 to 97 of 121. MBD's collusion score contributes, because it treats agreement between nearby vehicles as suspicious. The separate field replay tests motion evidence with controlled claims and synthetic transport. Its two recurring motion phrases limit linguistic generalization. The agency record supplies the reference for 511NY. Sensor authentication and association remain infrastructure assumptions. The historical calibration and latency results apply to their respective checkpoints and workloads.
+The adaptive study detected no significant difference between the hard-mined and mixed checkpoints, and hard mining did not improve robustness. The ITE-Bench event field is empty, so CP was tested separately on 142 constructed multi-vehicle messages. Enabling CP raised attack alerts from 17 to 21 of 21, but honest alerts also rose from 73 to 97 of 121. MBD's collusion score contributes, because it treats agreement between nearby vehicles as suspicious. The separate field replay tests motion evidence with controlled claims and synthetic transport. Its two recurring motion phrases limit linguistic generalization. The agency record supplies the reference for 511NY. Sensor authentication and association remain infrastructure assumptions. The historical calibration and latency results apply to their respective checkpoints and workloads.
 
 \subsection{Future Work}
 Independent labeling is needed for broader semantic coverage. Further testing should quantify sensor association errors, corroboration delays and adaptive attacks against the revised policy.
