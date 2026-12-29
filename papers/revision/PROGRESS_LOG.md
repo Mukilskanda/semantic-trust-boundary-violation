@@ -544,3 +544,15 @@ The archived run was faster (13.2 and 17.2 messages/s at the highest rate). It u
 - The mixed-threat and kinematic companion benchmarks could not be rerun. Their VeReMi source folder (`data/veremi_processed`) is not in the repository. The kinematic study is superseded by the per-receiver VeReMi rerun above.
 
 The paper does not use these windows.
+
+## CP disbelief check resolved
+
+`tests/test_cp_uncertainty_semantics.py` expected an exported disbelief above 0.40 for fully contradictory reports and measured 0.336. The implementation is correct and the expectation was wrong.
+
+- 0.40 is not a system setting. It appeared only in this test and is unrelated to the 0.40 decision threshold.
+- The measured value was the same (0.3358) at every commit tested, starting with the one that added the check (`753a619d`).
+- The check ran with MBD on. MBD gives a sender without history an evidence quality of 0.2. Averaged with B1's 0.72, the confidence is c = 0.46.
+- The exported mass splits c by the trust score, which full contradiction can lower only to (1 - c) / 2. Its maximum disbelief is therefore c(1 + c) / 2 = 0.336. The check could not pass.
+- The evidence used by the engine is unaffected. Contradiction commits all 0.46 to disbelief and none to belief, and the decision is Reject.
+
+The 0.40 bar is unchanged and now applies with MBD off, where it was meant to (0.619). Two new checks cover MBD on: all committed evidence is disbelief, and the exported value reaches its maximum. Two deliberately broken versions of the CP fold failed the old and new checks. No production code changed, so no result has to be rerun. The test now runs in CI.

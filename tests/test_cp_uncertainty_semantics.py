@@ -182,20 +182,21 @@ def main():
     m_conflict = r_conflict["adapted"]["ds_mass"]
     check("Contradictory reports (scores=0, reports=4) -> REJECT",
           r_conflict["decision"] == "REJECT", f"got={r_conflict['decision']}")
-    # NOTE (found, not patched blind -- Phase 2 detector audit,
-    # PUBLICATION_PROGRESS.md): this threshold (0.40) appears calibrated for
-    # MBD-disabled isolation, matching the top-level module-level test's own
-    # comment that "MBD's intended fresh-sender confidence damping otherwise
-    # caps total committed mass" and its use of a separate enable_mbd=False
-    # variant for exactly this absolute-dominance check. This call uses
-    # make_pipe()'s default enable_mbd=True, so a single fresh BENIGN sender's
-    # MBD confidence damping legitimately caps m_not_A below 0.40 here
-    # (observed: ~0.12) even though the decision correctly reaches REJECT.
-    # Determining the "right" threshold under MBD-enabled conditions is a
-    # test-calibration decision, not something to patch blindly -- left as an
-    # observed, evidenced, open item rather than silently loosening the bar.
-    check("Contradictory reports commit significant disbelief (not_A) mass",
-          m_conflict.m_not_A > 0.40, f"m_not_A={m_conflict.m_not_A:.4f}")
+    # With MBD on, a fresh sender's confidence is c = 0.46. The exported mass splits c by the
+    # trust score, which full contradiction can only lower to (1 - c) / 2. The exported disbelief
+    # therefore cannot exceed c * (1 + c) / 2 = 0.336 here. The 0.40 bar applies with MBD off.
+    evidence = r_conflict["fusion"]["details"]["ds_crypto_mass"]
+    check("Full contradiction commits all upstream evidence to disbelief (MBD on)",
+          evidence["m_A"] < 1e-9 and abs(evidence["m_not_A"] - (1 - evidence["m_theta"])) < 1e-9,
+          f"m_not_A={evidence['m_not_A']:.4f} m_theta={evidence['m_theta']:.4f}")
+    c = r_conflict["b2"]["confidence_calibration"]
+    check("Exported disbelief reaches its maximum for this confidence (MBD on)",
+          abs(m_conflict.m_not_A - c * (1 + c) / 2) < 1e-9, f"m_not_A={m_conflict.m_not_A:.4f} c={c:.2f}")
+    m_isolated = make_pipe(cp_result(spatial=0.0, speed=0.0, heading=0.0, diversity=1.0, num_reports=4,
+                                     event_label="obstacle"), enable_mbd=False) \
+        .run([BENIGN], context="urban")["adapted"]["ds_mass"]
+    check("Contradictory reports commit significant disbelief mass (CP isolated, MBD off)",
+          m_isolated.m_not_A > 0.40, f"m_not_A={m_isolated.m_not_A:.4f}")
 
     # ---------------------------------------------------------------------------
     # 3. SINGLE-REPORT WINDOW: CP is silent, not maximally ignorant.

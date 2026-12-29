@@ -51,6 +51,9 @@ jobs:
       - name: Run Adapter tests
         run: python3 tests/test_adapters.py
 
+      - name: Verify that CP contradiction adds disbelief and missing peers add uncertainty
+        run: python3 tests/test_cp_uncertainty_semantics.py
+
       ####################################################################
       # Regression Tests
       ####################################################################
