@@ -1,0 +1,313 @@
+{
+  "archive": "VeReMi_MixAll_0024.zip",
+  "messages": 157531,
+  "skipped": 1442,
+  "honest_vehicles": 426,
+  "honest_messages": 92479,
+  "attacks": {
+    "ConstPos": {
+      "vehicles": 10,
+      "messages": 2344,
+      "message": {
+        "precision": 0.7144366197183099,
+        "recall": 0.8656143344709898,
+        "f1": 0.7827932098765432,
+        "fpr": 0.008769558494360882
+      },
+      "vehicle": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      }
+    },
+    "ConstPosOffset": {
+      "vehicles": 10,
+      "messages": 1284,
+      "message": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.008769558494360882
+      },
+      "vehicle": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0
+      }
+    },
+    "RandomPos": {
+      "vehicles": 10,
+      "messages": 2016,
+      "message": {
+        "precision": 0.701509017298491,
+        "recall": 0.9454365079365079,
+        "f1": 0.8054088316078597,
+        "fpr": 0.008769558494360882
+      },
+      "vehicle": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      }
+    },
+    "RandomPosOffset": {
+      "vehicles": 10,
+      "messages": 1819,
+      "message": {
+        "precision": 0.6132570338578922,
+        "recall": 0.7069818581638263,
+        "f1": 0.6567926455566905,
+        "fpr": 0.008769558494360882
+      },
+      "vehicle": {
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.9473684210526315,
+        "fpr": 0.0
+      }
+    },
+    "ConstSpeed": {
+      "vehicles": 10,
+      "messages": 1294,
+      "message": {
+        "precision": 0.5331030512377662,
+        "recall": 0.7156105100463679,
+        "f1": 0.6110194655229297,
+        "fpr": 0.008769558494360882
+      },
+      "vehicle": {
+        "precision": 1.0,
+        "recall": 0.7,
+        "f1": 0.8235294117647058,
+        "fpr": 0.0
+      }
+    },
+    "ConstSpeedOffset": {
+      "vehicles": 9,
+      "messages": 2190,
+      "message": {
+        "precision": 0.36788776305533905,
+        "recall": 0.21552511415525114,
+        "f1": 0.27181111431039445,
+        "fpr": 0.008769558494360882
+      },
+      "vehicle": {
+        "precision": 1.0,
+        "recall": 0.1111111111111111,
+        "f1": 0.2,
+        "fpr": 0.0
+      }
+    },
+    "RandomSpeed": {
+      "vehicles": 10,
+      "messages": 1967,
+      "message": {
+        "precision": 0.6897475133894415,
+        "recall": 0.9166243009659379,
+        "f1": 0.7871643745907008,
+        "fpr": 0.008769558494360882
+      },
+      "vehicle": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      }
+    },
+    "RandomSpeedOffset": {
+      "vehicles": 9,
+      "messages": 2470,
+      "message": {
+        "precision": 0.6222636236609222,
+        "recall": 0.5408906882591094,
+        "f1": 0.578730777561187,
+        "fpr": 0.008769558494360882
+      },
+      "vehicle": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      }
+    },
+    "EventualStop": {
+      "vehicles": 9,
+      "messages": 1676,
+      "message": {
+        "precision": 0.28984238178633975,
+        "recall": 0.19749403341288782,
+        "f1": 0.23491838183108588,
+        "fpr": 0.008769558494360882
+      },
+      "vehicle": {
+        "precision": 1.0,
+        "recall": 0.2222222222222222,
+        "f1": 0.36363636363636365,
+        "fpr": 0.0
+      }
+    },
+    "Disruptive": {
+      "vehicles": 10,
+      "messages": 1847,
+      "message": {
+        "precision": 0.6731156791616284,
+        "recall": 0.9041689225771521,
+        "f1": 0.7717190388170055,
+        "fpr": 0.008769558494360882
+      },
+      "vehicle": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      }
+    },
+    "DataReplay": {
+      "vehicles": 9,
+      "messages": 2016,
+      "message": {
+        "precision": 0.6746891295627758,
+        "recall": 0.8343253968253969,
+        "f1": 0.7460634286981592,
+        "fpr": 0.008769558494360882
+      },
+      "vehicle": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      }
+    },
+    "DelayedMessages": {
+      "vehicles": 10,
+      "messages": 2092,
+      "message": {
+        "precision": 0.06351039260969978,
+        "recall": 0.026290630975143402,
+        "f1": 0.03718728870858688,
+        "fpr": 0.008769558494360882
+      },
+      "vehicle": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0
+      }
+    },
+    "DoS": {
+      "vehicles": 10,
+      "messages": 7240,
+      "message": {
+        "precision": 0.8348605172062716,
+        "recall": 0.5662983425414365,
+        "f1": 0.6748415768249527,
+        "fpr": 0.008769558494360882
+      },
+      "vehicle": {
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.9473684210526315,
+        "fpr": 0.0
+      }
+    },
+    "DoSRandom": {
+      "vehicles": 10,
+      "messages": 6327,
+      "message": {
+        "precision": 0.8846044393853159,
+        "recall": 0.9826141931405089,
+        "f1": 0.9310370647697491,
+        "fpr": 0.008769558494360882
+      },
+      "vehicle": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      }
+    },
+    "DoSDisruptive": {
+      "vehicles": 9,
+      "messages": 6793,
+      "message": {
+        "precision": 0.8902125355354,
+        "recall": 0.9680553510967173,
+        "f1": 0.9275035260930888,
+        "fpr": 0.008769558494360882
+      },
+      "vehicle": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      }
+    },
+    "GridSybil": {
+      "vehicles": 10,
+      "messages": 7874,
+      "message": {
+        "precision": 0.8067206863679695,
+        "recall": 0.42989585979171957,
+        "f1": 0.5608947804473903,
+        "fpr": 0.008769558494360882
+      },
+      "vehicle": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "fpr": 0.0
+      }
+    },
+    "DataReplaySybil": {
+      "vehicles": 10,
+      "messages": 3305,
+      "message": {
+        "precision": 0.7102536620221508,
+        "recall": 0.6015128593040847,
+        "f1": 0.6513761467889908,
+        "fpr": 0.008769558494360882
+      },
+      "vehicle": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      }
+    },
+    "DoSRandomSybil": {
+      "vehicles": 10,
+      "messages": 5819,
+      "message": {
+        "precision": 0.501230012300123,
+        "recall": 0.14005842928338202,
+        "f1": 0.21893888515782403,
+        "fpr": 0.008769558494360882
+      },
+      "vehicle": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0
+      }
+    },
+    "DoSDisruptiveSybil": {
+      "vehicles": 9,
+      "messages": 4679,
+      "message": {
+        "precision": 0.7516840171463564,
+        "recall": 0.5246847617012182,
+        "f1": 0.6179987413467589,
+        "fpr": 0.008769558494360882
+      },
+      "vehicle": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      }
+    }
+  }
+}

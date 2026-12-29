@@ -31,6 +31,9 @@ from pipeline.orchestrator import ISCEPipeline
 from trust_engine.models import SemanticRisk
 from trust_engine.policy import TrustPolicy
 
+# Every sample gets a fresh pipeline, which re-reads the configuration. The C parser is much faster.
+yaml.SafeLoader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
 INPUTS = {"ite": ROOT / "ite_bench/data/ite_bench.jsonl",
           "v25b": ROOT / "data/stbv_bench/v25b/stbv_bench_v25b.jsonl"}
 EXPECTED = {"ite": 9900, "v25b": 10098}
