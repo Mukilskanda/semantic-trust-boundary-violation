@@ -48,6 +48,7 @@ from typing import Any, Dict, List, Tuple
 ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
+from bridges.message_adapter import ProjectionOrigin, to_flat_report
 from mbd import mbd_layer, VehicleHistoryStore
 
 # map folder -> (STBV family, VeReMi A-code) for the results table
@@ -74,7 +75,7 @@ def run_mbd_stream(reports: List[Dict[str, Any]], threshold: float):
     # order by timestamp so replay/temporal checks see a coherent stream
     for r in sorted(reports, key=lambda x: x.get("timestamp", 0.0)):
         try:
-            res = mbd_layer(dict(r), store)
+            res = mbd_layer(to_flat_report(r, ProjectionOrigin(0, 0)), store)
             score = float(res.get("anomaly_score", 0.0))
             pred = (score >= threshold) or (not res.get("passed", True))
         except Exception:

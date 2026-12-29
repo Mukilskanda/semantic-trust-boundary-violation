@@ -312,3 +312,27 @@ Audited the 29 recorded scenes. The infrastructure endpoints agreed with 66 of 7
 **ITE-Bench without B3.** Regenerated the 9,900 messages from seed 20260808. Commits `147d2812` and `74ed4695` both reproduced every archived decision for configurations 1 to 3. The fixes changed 275 `spoofed_authority_identifier` attacks from Caution to Reject in configurations 2 and 3. No benign decision changed, so metrics that count Caution as an alert are unchanged. Configuration 5 (full stack), CARLA and SUMO have not been rerun with these fixes.
 
 MBD alone still reaches at most Caution, because B2 averages it with B1. The paper should state this limit and define U as the maximum of the B1-only Reject and the aggregate decision.
+
+## MBD time units
+
+MBD treated millisecond timestamps as seconds unless `source` was `carla_live`. Intervals were 1,000 times too long, so a steady honest car at 60 km/h failed the speed check over SUMO, CARLA replay and untagged messages. `run_veremi_evaluation.py` also passed VeReMi speeds in m/s to checks that expect km/h.
+
+**Fix.** Flat reports always use milliseconds and km/h. The [adapter](../../bridges/message_adapter.py) converts VeReMi seconds and m/s, and the VeReMi runner now uses the adapter. Tests are in [test_mbd_units.py](../../tests/test_mbd_units.py).
+
+**ITE-Bench without B3.** All 585 benign alerts in configurations 2 and 3 were caused by this error (585/2,475 = 0.236, the published B1+B2 FPR). After the fix there are none, and no attack decision changed.
+
+| B1+B2 | Accuracy | Precision | Recall | F1 | FPR |
+|---|---:|---:|---:|---:|---:|
+| Published | 0.691 | 0.894 | 0.667 | 0.764 | 0.236 |
+| Corrected | 0.750 | 1.000 | 0.667 | 0.800 | 0.000 |
+
+The benign windows are synthetic constant-speed traces, so the zero FPR does not transfer to real driving.
+
+**Results that must be rerun before publication.**
+
+- The VeReMi table. The archived companion run reports 250.00 s between messages 0.25 s apart, and the table's runner had both unit errors. The raw VeReMi reports are not in this repository.
+- The full STBV row on ITE-Bench, which needs B3.
+- SUMO replay and any CARLA replay whose source is not `carla_live`.
+- STBV-Bench windows built from VeReMi traces.
+
+`run_veremi_evaluation.py` samples individual messages, which leaves gaps in each vehicle's history. Sampling whole vehicles would test MBD more fairly. This has not been changed.

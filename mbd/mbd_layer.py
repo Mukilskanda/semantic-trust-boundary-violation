@@ -128,11 +128,9 @@ def kinematic_consistency_check(msg: Dict[str, Any], history: deque):
         return True, {"reason": "no_history_yet"}
 
     prev = history[-1]
-    dt = msg["timestamp"] - prev["timestamp"]
+    dt = (msg["timestamp"] - prev["timestamp"]) / 1000.0  # flat reports use ms
     if dt <= 0:
         return False, {"reason": "non_increasing_timestamp"}
-    if msg.get("source") == "carla_live":
-        dt /= 1000.0
 
     dx = msg["x"] - prev["x"]
     dy = msg["y"] - prev["y"]
@@ -280,9 +278,7 @@ def mbd_layer(
         # We check cumulative displacement from the first message in our history window.
         if replay_score < 1.0:
             first_msg = history[0]
-            cumulative_dt = ts_now - first_msg.get("timestamp", 0)
-            if msg.get("source") == "carla_live":
-                cumulative_dt /= 1000.0
+            cumulative_dt = (ts_now - first_msg.get("timestamp", 0)) / 1000.0
             if cumulative_dt >= 1.0:
                 total_dx = msg["x"] - first_msg["x"]
                 total_dy = msg["y"] - first_msg["y"]

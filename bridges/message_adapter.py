@@ -180,15 +180,17 @@ def to_flat_report(
     """
     if "x" in cam_message and "y" in cam_message:
         speed_val = float(cam_message["speed"])
-        if cam_message.get("source") == "veremi":
+        timestamp_ms = float(cam_message["timestamp"])
+        if cam_message.get("source") == "veremi":  # VeReMi records m/s and seconds
             speed_val *= 3.6
+            timestamp_ms *= 1000.0
         return {
             "sender": cam_message.get("sender"),
             "x": float(cam_message["x"]),
             "y": float(cam_message["y"]),
             "speed": speed_val,
             "heading": float(cam_message["heading"]) % 360.0,
-            "timestamp": float(cam_message["timestamp"]),
+            "timestamp": timestamp_ms,
             "event": event or cam_message.get("event"),
             "source": cam_message.get("source"),
         }
