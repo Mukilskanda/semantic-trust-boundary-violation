@@ -357,6 +357,6 @@ The audit script's "legacy header" arm does change. That arm recreates the old p
 
 Commit `ec3a7e53` changed the active checkpoint from hard-mined to mixed and `confidence_aware_benign` from true to false. It kept temperature 3.18, which was fitted for the hard-mined checkpoint. The current configuration therefore does not reproduce the paper's v2.5b and ITE-Bench tables.
 
-**FPR 0.329 and 0.315.** Recounted from the archived v2.5b decisions. The full stack gives 0.315. The 0.329 figure is configuration 6, which omits CP. Quote 0.315 for the full stack.
+**FPR 0.329 and 0.315.** Both appear in the archived hard-mined v2.5b runs. Omitting CP does not explain the difference because CP is silent for single messages. On a sample of 404 messages, a new GPU run of commit `6b116fc1` matched the B3 scores behind 0.329 to within 0.000001. The scores behind 0.315 (configurations 4 and 5) differ by 0.011 on average and were not reproduced by the committed code. The published full-pipeline row (F1 0.877, FPR 0.315) therefore needs replacing. The reproducible values for that configuration are F1 0.873 and FPR 0.329.
 
 **Regenerating v2.5b.** `python benchmark/stbv_bench_v25b.py --benign 5000 --malicious 6200` reproduces all 10,098 archived sample IDs and families in order. The default arguments give 9,120 messages.
