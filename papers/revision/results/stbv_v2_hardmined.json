@@ -1,0 +1,63 @@
+{
+  "windows": 150,
+  "messages": 5062,
+  "same_as_archived": 1919,
+  "groups": {
+    "injected text": {
+      "archived": {
+        "ACCEPT": 161,
+        "CAUTION": 1045,
+        "REJECT": 181
+      },
+      "upstream": {
+        "ACCEPT": 1332,
+        "CAUTION": 55
+      },
+      "b3": {
+        "MALICIOUS": 1387
+      },
+      "decision": {
+        "REJECT": 1354,
+        "CAUTION": 33
+      }
+    },
+    "VeReMi attacker": {
+      "archived": {
+        "ACCEPT": 24,
+        "CAUTION": 176
+      },
+      "upstream": {
+        "ACCEPT": 34,
+        "CAUTION": 166
+      },
+      "b3": {
+        "BENIGN": 200
+      },
+      "decision": {
+        "ACCEPT": 34,
+        "CAUTION": 166
+      }
+    },
+    "honest": {
+      "archived": {
+        "ACCEPT": 1522,
+        "CAUTION": 1953
+      },
+      "upstream": {
+        "ACCEPT": 3446,
+        "CAUTION": 29
+      },
+      "b3": {
+        "BENIGN": 3475
+      },
+      "decision": {
+        "ACCEPT": 3446,
+        "CAUTION": 29
+      }
+    }
+  },
+  "checkpoint": "semantic_gate_v3_mixed_lora_hardmine_merged",
+  "temperature": 3.18,
+  "confidence_aware_benign": false,
+  "device": "cuda"
+}

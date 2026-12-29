@@ -1,0 +1,52 @@
+{
+  "study": "receiver",
+  "checkpoint": "semantic_gate_v3_mixed_lora_hardmine_merged",
+  "temperature": 3.18,
+  "confidence_aware_benign": false,
+  "device": "cuda",
+  "receiver_survey": {
+    "comparison": {
+      "rows": 450,
+      "same_as_archived": 431,
+      "changed": {
+        "delay_0 outcome: FORWARD_TO_LLM -> TIMEOUT": 19
+      }
+    },
+    "summary": {
+      "cases": 450,
+      "requests": 191,
+      "outcomes": {
+        "True": {
+          "TIMEOUT": 90,
+          "FORWARD_TO_LLM": 240
+        },
+        "False": {
+          "REJECT": 80,
+          "TIMEOUT": 40
+        }
+      },
+      "held_outcomes": {
+        "True": {
+          "TIMEOUT": 90,
+          "FORWARD_TO_LLM": 61
+        },
+        "False": {
+          "TIMEOUT": 40
+        }
+      },
+      "released_after_corroboration": {
+        "delay_2": 20,
+        "congestion": 30,
+        "red_light": 10,
+        "delay_5": 1
+      },
+      "attacks_forwarded": 0,
+      "wait_ms": {
+        "5000.0": 130,
+        "3000.0": 30,
+        "4000.0": 20,
+        "1000.0": 11
+      }
+    }
+  }
+}

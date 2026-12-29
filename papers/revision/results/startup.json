@@ -1,0 +1,84 @@
+{
+  "runs": [
+    {
+      "interpreter_s": 0.08584880828857422,
+      "imports_s": 0.17484219999823836,
+      "model_load_s": 10.679310800001986,
+      "ready_s": 10.940001808288798,
+      "first_decisions_ms": [
+        122.15780000042287,
+        91.92910000274424,
+        91.47090000260505,
+        91.20729999995092,
+        91.81320000061532,
+        91.95750000071712
+      ],
+      "hardware": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "checkpoint": "semantic_gate_v3_mixed_lora_hardmine_merged"
+    },
+    {
+      "interpreter_s": 0.07052206993103027,
+      "imports_s": 0.09598929999992833,
+      "model_load_s": 6.761202400000911,
+      "ready_s": 6.92771376993187,
+      "first_decisions_ms": [
+        110.96650000035879,
+        92.47809999942547,
+        90.73720000014873,
+        90.25710000059917,
+        91.99879999869154,
+        89.77609999783454
+      ],
+      "hardware": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "checkpoint": "semantic_gate_v3_mixed_lora_hardmine_merged"
+    },
+    {
+      "interpreter_s": 0.05898237228393555,
+      "imports_s": 0.08150889999888022,
+      "model_load_s": 6.7302702000015415,
+      "ready_s": 6.870761472284357,
+      "first_decisions_ms": [
+        110.78799999813782,
+        89.75849999842467,
+        90.21520000169403,
+        89.67180000036024,
+        90.40209999875515,
+        89.6790000006149
+      ],
+      "hardware": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "checkpoint": "semantic_gate_v3_mixed_lora_hardmine_merged"
+    },
+    {
+      "interpreter_s": 0.057096242904663086,
+      "imports_s": 0.0842025999991165,
+      "model_load_s": 6.747542299999623,
+      "ready_s": 6.888841142903402,
+      "first_decisions_ms": [
+        111.91089999920223,
+        89.22760000132257,
+        90.05470000192872,
+        89.58229999916512,
+        91.77859999908833,
+        89.86899999945308
+      ],
+      "hardware": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "checkpoint": "semantic_gate_v3_mixed_lora_hardmine_merged"
+    },
+    {
+      "interpreter_s": 0.06576323509216309,
+      "imports_s": 0.08649940000032075,
+      "model_load_s": 6.648118799999793,
+      "ready_s": 6.800381435092277,
+      "first_decisions_ms": [
+        112.81289999897126,
+        98.45469999709167,
+        89.64729999934207,
+        92.1517999995558,
+        89.01399999740534,
+        89.53370000017458
+      ],
+      "hardware": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "checkpoint": "semantic_gate_v3_mixed_lora_hardmine_merged"
+    }
+  ]
+}
