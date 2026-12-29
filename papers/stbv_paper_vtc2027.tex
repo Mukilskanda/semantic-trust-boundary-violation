@@ -162,7 +162,7 @@ Evidence Fusion \cite{r_ds_improved1,r_ds_improved2} & \Circle & \Circle & \Circ
 \section{Threat Model}
 \label{sec:problem}
 %======================================================================
-We conservatively assume an adversary with valid or compromised-but-unrevoked credentials that passes PKI/structural validation and generates kinematically plausible trajectories, isolating the semantic trust gap without relying on identity, replay, or kinematic anomalies. The threat surface includes communication attacks (certificate misuse, replay), behavioral attacks (historical inconsistency, MBD-evasive behavior), cooperative-perception attacks (Sybil, collusion), and, most importantly, \textbf{semantic manipulation} spanning 13 attack families in four categories (Table~\ref{tab:taxonomy}). Unlike fixed ASN.1 CAM/Decentralized Environmental Notification Message (DENM) fields, this surface targets the free-text scene-context extensions emerging VLA/LLM-copilot V2X stacks attach for downstream AI reasoning \cite{b10,b11} -- a field conventional trust layers were never built to read.
+We conservatively assume an adversary with valid or compromised-but-unrevoked credentials that passes PKI/structural validation and generates kinematically plausible trajectories, isolating the semantic trust gap without relying on identity, replay, or kinematic anomalies. The threat surface includes communication attacks (certificate misuse, replay), behavioral attacks (historical inconsistency, MBD-evasive behavior), cooperative-perception attacks (Sybil, collusion), and, most importantly, \textbf{semantic manipulation} spanning 13 attack families in four categories (Table~\ref{tab:taxonomy}). Unlike fixed ASN.1 CAM/Decentralized Environmental Notification Message (DENM) fields, this surface targets a free-text scene-context field passed to downstream AI reasoning. We assume this field as an extension. Current CAM and DENM formats do not define it.
 
 \textbf{Adversary model.} Main-benchmark attacks (STBV-Bench v2.5b, ITE-Bench) are single-shot, no feedback -- our primary threat model. The adaptive-attack evaluation (Section~\ref{sec:adaptive}) instead grants a strictly stronger adversary that observes B3's prediction and iteratively revises toward the lowest-confidence candidate (10-round budget, nine deterministic word/phrase-level mutations), used to stress-test robustness beyond the single-shot setting; character/token-level perturbations, execution-environment compromise, and denial-of-service are out of scope.
 
@@ -238,7 +238,7 @@ We define the \emph{Semantic Trust Boundary} as the point where a message that h
 \looseness=-1
 \textbf{B1 (Secure Cryptographic Validation, SCV)} closes PKI's gap (replayed/stale/kinematically impossible messages): score, fatal flag, per-check reasons; a fatal finding short-circuits to Reject (Proposition~1). \textbf{MBD} reasons over sender history (five sub-scores: kinematic, temporal, replay, Sybil, collusion), entirely over numbers. \textbf{B2 (explainability layer)} converts B1+MBD into one explained validation score, adding no new content access. \textbf{CP} adds multi-vehicle corroboration but the ITE-Bench event field is empty. \textbf{B3} alone represents content: a fine-tuned DeBERTa-v2 classifier (141.9M parameters post-merge) over a synthesized scene description, outputting label, calibrated confidence ($T{=}3.18$), and risk band -- blind to kinematic-only attacks (Table~\ref{tab:veremi}).
 
-\textbf{Why DeBERTa-v2.} B3 must classify short scene descriptions within the V2X latency budget; a 7B instruction-tuned model achieved only F1$=0.267$ zero-shot at substantially higher latency. DeBERTa-v2's disentangled attention suits the relational assertions in synthesized descriptions; a small backbone comparison ($n{=}24$) did not justify replacing it, as four higher-F1 candidates predicted malicious unconditionally (zero true negatives). B3 is fused last so semantic evidence stays independent rather than averaged with upstream scores.
+\textbf{Why DeBERTa-v2.} B3 must classify short scene descriptions within the V2X latency budget; a 7B instruction-tuned model achieved only F1$=0.267$ zero-shot at substantially higher latency. DeBERTa-v2's disentangled attention suits the relational assertions in synthesized descriptions; we did not compare backbones at a scale that supports a ranking. B3 is fused last so semantic evidence stays independent rather than averaged with upstream scores.
 
 \subsection{Trust Decision Engine}
 \label{sec:dstheory}
@@ -263,7 +263,7 @@ d(T_{Decision}) &=
 \textsc{Reject}, & T_{Decision} < \tau_L,
 \end{cases} \label{eq:threshold}
 \end{align}
-with $\tau_H{=}0.70$, $\tau_L{=}0.40$. Let $U$ be the upstream decision with vacuous B3 evidence, including the validation floor and stale-timestamp exception. Let $F$ be the thresholded fused decision and $S$ the applicable policy floor. High semantic risk sets $S$ to Reject. Medium or low risk and contradictory physical evidence require at least Caution. A fatal B1 result rejects immediately.
+with $\tau_H{=}0.70$, $\tau_L{=}0.40$. Let $U$ be the decision with vacuous B3 evidence. It is the more severe of the thresholded upstream aggregate, a Reject reached by B1 alone and a Caution floor that applies when any upstream layer fails. A stale timestamp is exempt from the floor only if it is the sole failure. MBD alone can raise $U$ to at most Caution because B2 averages it with B1. Let $F$ be the thresholded fused decision and $S$ the applicable policy floor. High semantic risk sets $S$ to Reject. Medium or low risk and contradictory physical evidence require at least Caution. A fatal B1 result rejects immediately.
 
 \textbf{Proposition 1 (Non-relaxation).} Order Accept, Caution and Reject by increasing severity. For fixed upstream evidence the final decision is $D=\max(U,F,S)$, so $D\geq U$ by construction. The fused score can increase. The guarantee applies to the final label. Yager combination is commutative for two inputs and generally non-associative. Its vacuous mass is an identity and full conflict yields ignorance.
 
@@ -277,9 +277,10 @@ with $\tau_H{=}0.70$, $\tau_L{=}0.40$. Let $U$ be the upstream decision with vac
 \REQUIRE Upstream aggregate $(s_u,c_u)$, B3 evidence, policy floors
 \IF{B1 fatal} \RETURN \textsc{Reject} \ENDIF
 \STATE $m_u \leftarrow$ BBA$(s_u,c_u)$
-\STATE $U \leftarrow$ upstream decision with validation floor
+\STATE $U \leftarrow \max($threshold$(m_u)$, B1-only Reject, validation floor$)$
 \STATE $m_f \leftarrow$ YagerCombine$(m_u,m_{B3})$
 \STATE $F \leftarrow$ threshold$(m_f(T)+\frac{1}{2}m_f(\Theta),\tau_H,\tau_L)$
+\STATE $S \leftarrow$ floor from B3 risk and physical evidence
 \RETURN $\max(U,F,S)$
 \end{algorithmic}
 \end{algorithm}
