@@ -291,6 +291,8 @@ class TrustDecisionEngine:
                 "fused_level": fused_level.value,
                 **({"claim_check": claim_check} if claim_check is not None else {}),
                 "ds_conflict_K": conflict_mass,
+                "trust_ceiling": {TrustLevel.REJECT: self.policy.cryptographic_reject_below,
+                                  TrustLevel.CAUTION: self.policy.cryptographic_caution_below}.get(trust_level, 1.0),
                 "ds_fused_mass": {"m_A": fused_mass.m_A, "m_not_A": fused_mass.m_not_A, "m_theta": fused_mass.m_theta},
                 "ds_crypto_mass": {"m_A": crypto_mass.m_A, "m_not_A": crypto_mass.m_not_A, "m_theta": crypto_mass.m_theta},
                 "ds_semantic_mass": {"m_A": semantic_mass.m_A, "m_not_A": semantic_mass.m_not_A, "m_theta": semantic_mass.m_theta},

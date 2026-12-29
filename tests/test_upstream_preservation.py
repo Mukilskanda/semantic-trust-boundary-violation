@@ -5,6 +5,7 @@ import pathlib
 
 import pytest
 
+from adapters.ds_mass_adapter import DSMassAdapter
 from b1_scsv.models import ValidationAssessment
 from b2_explain.explainability import ExplainabilityEngine
 from contracts.trust_evidence import TrustEvidence
@@ -99,3 +100,16 @@ def test_sender_cannot_supply_its_own_b1_result():
     result = ISCEPipeline(enable_b3=False).run([json.loads(json.dumps(forged))])
     assert result["b1"]["reasons"] == ["Blocked by rule table policy"]
     assert result["decision"] == "REJECT"
+
+
+@pytest.mark.parametrize("score,label,limit", [(0.2, TrustLevel.REJECT, 0.40), (0.5, TrustLevel.CAUTION, 0.70)])
+def test_exported_mass_agrees_with_the_decision(score, label, limit):
+    # A benign B3 result lifts the fused score, while the label stays at the upstream level.
+    b1 = {"valid": False, "fatal": False, "score": score, "confidence": 0.95, "reasons": ["Replay detected"]}
+    report = {"validation_valid": False, "validation_score": score, "confidence_calibration": 0.95}
+    decision = TrustDecisionEngine().decide(b1, report, BENIGN_B3)
+    assert decision.trust_level == label
+    assert decision.trust_score > limit
+    mass = DSMassAdapter().adapt(decision)
+    assert mass.m_A / (mass.m_A + mass.m_not_A) <= limit
+    assert mass.m_A + mass.m_not_A + mass.m_Theta == pytest.approx(1.0)

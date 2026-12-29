@@ -16,6 +16,9 @@ Mapping (by construction, always sums to exactly 1.0):
     m_not_A  = (1 - trust_score) * confidence (belief in "suspicious")
     m_Theta  = 1 - confidence                 (ignorance / unresolved mass)
 
+trust_score is first capped at the engine's ceiling for the final label, so the
+exported belief cannot contradict a Reject or Caution.
+
 Rationale: confidence scales how much mass is committed to a verdict at
 all vs. left as ignorance; trust_score splits the committed mass between
 "benign" and "suspicious". This mirrors b2_csia's own
@@ -59,7 +62,8 @@ class DSMassAdapter(Adapter):
         self.origin_module = origin_module
 
     def adapt(self, decision: FinalTrustDecision) -> DSMassOutput:
-        trust = max(0.0, min(1.0, decision.trust_score))
+        # The severity rule can keep a Reject or Caution whose fused score is higher.
+        trust = max(0.0, min(1.0, decision.trust_score, decision.details.get("trust_ceiling", 1.0)))
         confidence = max(0.0, min(1.0, decision.confidence))
 
         m_a = trust * confidence
