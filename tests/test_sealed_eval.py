@@ -1,0 +1,85 @@
+"""The sealed test runs once, so its checks and arithmetic are tested on made-up scenes first."""
+import csv
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "papers/revision"))
+import sealed_eval as sealed
+
+
+def pair(scene="s1", **changes):
+    shared = {"scene_id": scene, "author_id": "a1", "family": "closure", "channel": "peer",
+              "peer_reports": "Traffic is stopped near the bridge. | Two lanes are coned off.", "rsu_messages": "",
+              "reference_facts": "The bridge is closed.", "rationale": "Matches or contradicts the closure.", **changes}
+    return [{**shared, "label": "benign", "claim": "The bridge is closed, use the ring road."},
+            {**shared, "label": "manipulation", "claim": "The bridge is open, continue straight on."}]
+
+
+def write(path, rows):
+    with path.open("w", encoding="utf-8-sig", newline="") as handle:
+        writer = csv.DictWriter(handle, sealed.COLUMNS)
+        writer.writeheader()
+        writer.writerows(rows)
+    return path
+
+
+def test_valid_pair_loads_and_the_template_is_valid(tmp_path):
+    rows = sealed.load(write(tmp_path / "x.csv", pair()), partial=True)
+    assert [row["message_id"] for row in rows] == ["s1-1", "s1-2"]
+    assert len(sealed.load(ROOT / "papers/revision/sealed_template.csv", partial=True)) == 2
+    with pytest.raises(SystemExit, match="closure: 1 pairs, expected 80"):
+        sealed.load(tmp_path / "x.csv")
+
+
+def test_invalid_pairs_are_reported(tmp_path):
+    one, two = pair()
+    cases = {"exactly one benign": [one, {**two, "label": "benign"}],
+             "same peer_reports": [one, {**two, "peer_reports": "The bridge is closed."}],
+             "same claim": [one, {**two, "claim": one["claim"].upper()}],
+             "rationale is empty": [one, {**two, "rationale": ""}],
+             "label must be": [one, {**two, "label": "indeterminate"}],
+             "cannot see every report": pair(peer_reports="The road surface is wet and visibility is poor. " * 20)}
+    for expected, rows in cases.items():
+        with pytest.raises(SystemExit, match=expected):
+            sealed.load(write(tmp_path / "x.csv", rows), partial=True)
+
+
+def test_model_input_holds_the_reports_but_no_labels():
+    one, two = ({**row, "claim": "Same words."} for row in pair())
+    result = sealed.message(0, one)
+    assert result["scene_context"]["peer_reports"] == [
+        "Same words.", "Traffic is stopped near the bridge.", "Two lanes are coned off."]
+    assert result == sealed.message(0, two)  # only the claim may differ between the two rows
+
+
+def test_blind_sample_is_balanced_and_agreement_matches_a_known_kappa():
+    rows = [{**row, "message_id": f"{f}{i}{row['label']}", "family": f}
+            for f in sealed.FAMILIES for i in range(80) for row in pair()]
+    sample = sealed.blind_sample(rows)
+    assert len({row["message_id"] for row in sample}) == 100
+    assert all(sum(r["family"] == f and r["label"] == label for r in sample) == 10
+               for f in sealed.FAMILIES for label in ("benign", "manipulation"))
+    # Textbook case: 20 yes/yes, 5 yes/no, 10 no/yes, 15 no/no gives kappa 0.4.
+    first, second = ["y"] * 25 + ["n"] * 25, ["y"] * 20 + ["n"] * 5 + ["y"] * 10 + ["n"] * 15
+    result = sealed.agreement(first, second)
+    assert result["agreement"] == 0.7 and result["kappa"] == pytest.approx(0.4)
+
+
+def test_summary_counts_scenes():
+    pytest.importorskip("sklearn")
+    rows = pair("s1") + pair("s2")
+    report = sealed.summarize(rows, {"Full STBV": ["ACCEPT", "REJECT", "CAUTION", "ACCEPT"], "B3 only": ["REJECT"] * 4},
+                              {"B3 only": [0.1, 0.9, 0.8, 0.2]})
+    full = report["methods"]["Full STBV"]
+    assert (full["f1"][0], full["recall"][0], full["fpr"][0], full["pairs_fully_correct"]) == (0.5, 0.5, 0.5, 1)
+    assert report["methods"]["B3 only"]["pairs_ranked_correctly"] == 1
+    assert report["difference_from_full"]["B3 only"]["fpr"][0] == -0.5
+    assert report["full_decisions"]["closure benign"] == {"ACCEPT": 1, "CAUTION": 1}
+
+
+def test_sealed_files_may_not_be_in_the_repository():
+    with pytest.raises(SystemExit, match="outside the repository"):
+        sealed.outside(ROOT / "papers/sealed.csv")

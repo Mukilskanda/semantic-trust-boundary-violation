@@ -6,7 +6,6 @@ from pathlib import Path
 import unicodedata
 
 import numpy as np
-from scipy.sparse import csr_matrix
 
 MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 REVISION = "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
@@ -35,6 +34,7 @@ def read_records(path, sealed=False):
 
 
 def gram_matrix(texts, vocabulary):
+    from scipy.sparse import csr_matrix
     indices, offsets = [], [0]
     for text in texts:
         grams = {text[i:i + 5] for i in range(max(1, len(text) - 4))}

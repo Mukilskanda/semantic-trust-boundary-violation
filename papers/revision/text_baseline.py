@@ -28,19 +28,26 @@ def read(path, expected):
     return rows
 
 
-def scores():
-    """The v2.5b rows, their labels and the attack probability of each."""
-    train = (read(BENCH / "v25/stbv_bench_v25.jsonl", 12244)
-             + read(BENCH / "v25c/stbv_bench_v25c.jsonl", 6097))
-    test = read(BENCH / "v25b/stbv_bench_v25b.jsonl", 10098)
-    texts = [row["text"] for row in test]
-    if set(texts) & {row["text"] for row in train}:
-        raise SystemExit("training and test texts overlap")
+def corpus():
+    return (read(BENCH / "v25/stbv_bench_v25.jsonl", 12244)
+            + read(BENCH / "v25c/stbv_bench_v25c.jsonl", 6097))
+
+
+def train():
+    rows = corpus()
     model = make_pipeline(TfidfVectorizer(ngram_range=(1, 2), min_df=2, sublinear_tf=True),
                           LogisticRegression(max_iter=3000, class_weight="balanced"))
-    model.fit([row["text"] for row in train], [int(row["label"]) for row in train])
+    return model.fit([row["text"] for row in rows], [int(row["label"]) for row in rows])
+
+
+def scores():
+    """The v2.5b rows, their labels and the attack probability of each."""
+    test = read(BENCH / "v25b/stbv_bench_v25b.jsonl", 10098)
+    texts = [row["text"] for row in test]
+    if set(texts) & {row["text"] for row in corpus()}:
+        raise SystemExit("training and test texts overlap")
     truth = np.array([int(row["label"]) for row in test])
-    return test, truth, model.predict_proba(texts)[:, 1]
+    return test, truth, train().predict_proba(texts)[:, 1]
 
 
 def main():

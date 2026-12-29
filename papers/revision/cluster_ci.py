@@ -25,7 +25,8 @@ def intervals(templates, truth, methods, samples=5000, seed=42):
     # Benign and attack templates are drawn separately, so every resample has both classes.
     is_attack = np.bincount(index, truth) > 0
     rng, weights = np.random.default_rng(seed), np.zeros((samples, len(is_attack)))
-    for group in (np.flatnonzero(is_attack), np.flatnonzero(~is_attack)):
+    # Scenes that hold both classes all count as attack clusters, which leaves the other group empty.
+    for group in filter(len, (np.flatnonzero(is_attack), np.flatnonzero(~is_attack))):
         weights[:, group] = rng.multinomial(len(group), np.full(len(group), 1 / len(group)), samples)
     values, draws = {}, {}
     for name, flagged in methods.items():
