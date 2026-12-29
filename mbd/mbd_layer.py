@@ -131,6 +131,8 @@ def kinematic_consistency_check(msg: Dict[str, Any], history: deque):
     dt = msg["timestamp"] - prev["timestamp"]
     if dt <= 0:
         return False, {"reason": "non_increasing_timestamp"}
+    if msg.get("source") == "carla_live":
+        dt /= 1000.0
 
     dx = msg["x"] - prev["x"]
     dy = msg["y"] - prev["y"]
@@ -279,6 +281,8 @@ def mbd_layer(
         if replay_score < 1.0:
             first_msg = history[0]
             cumulative_dt = ts_now - first_msg.get("timestamp", 0)
+            if msg.get("source") == "carla_live":
+                cumulative_dt /= 1000.0
             if cumulative_dt >= 1.0:
                 total_dx = msg["x"] - first_msg["x"]
                 total_dy = msg["y"] - first_msg["y"]
@@ -303,6 +307,10 @@ def mbd_layer(
     # 5. Fallback to existing payload-based duplication check if not already flagged
     if replay_score < 1.0:
         for other_sender, other_history in history_store._history.items():
+            # A stopped vehicle can repeat its telemetry at a new timestamp.
+            # Same-sender timestamp replays are checked above.
+            if other_sender == sender_id:
+                continue
             for prev_msg in other_history:
                 if (
                     prev_msg["x"] == msg["x"]
@@ -310,16 +318,9 @@ def mbd_layer(
                     and prev_msg["speed"] == msg["speed"]
                     and prev_msg["heading"] == msg["heading"]
                 ):
-                    if prev_msg["timestamp"] == ts_now and other_sender == sender_id:
-                        replay_score = 1.0
-                        evidence.append("Replay check: Identical message duplicated/re-transmitted.")
-                        break
-                    else:
-                        replay_score = max(replay_score, 0.9)
-                        evidence.append(f"Replay check: Identical payload matches past report from sender '{other_sender}'.")
-                        break
-            if replay_score == 1.0:
-                break
+                    replay_score = max(replay_score, 0.9)
+                    evidence.append(f"Replay check: Identical payload matches past report from sender '{other_sender}'.")
+                    break
 
     sybil_score = 0.0
     for other_sender, other_history in history_store._history.items():

@@ -84,6 +84,70 @@ def _extract_denm_event(msg: Dict[str, Any]) -> Optional[str]:
     return _CAUSE_MAP.get(int(cause), f"denm_cause_{cause}")
 
 
+def reported_event(msg: Dict[str, Any]) -> Optional[str]:
+    """Return the sender's claim, preserving explicit text over a coarse cause code."""
+    return msg.get("event") or msg.get("cause") or _extract_denm_event(msg)
+
+
+def kinematics_only_cam(msg):
+    """Recognize only the numeric CAM schema, including replay metadata.
+
+    Unknown fields, free text, event claims and sensor context stay eligible
+    for semantic evaluation. B1 and MBD still validate the numeric inputs.
+    """
+    if set(msg) - {"header", "cam", "certificate_id", "cert_id", "source", "timestamp",
+                   "is_attacker", "_validation_assessment", "message_type"}:
+        return False
+    if msg.get("message_type", "CAM") != "CAM":
+        return False
+    try:
+        header, cam = msg["header"], msg["cam"]
+        parameters = cam["cam_parameters"]
+        basic = parameters["basic_container"]
+        location = basic["reference_position"]
+        high = parameters["high_frequency_container"]
+        vehicle = high["basic_vehicle_container_high_frequency"]
+        if (header["message_id"] != 1 or set(header) - {"station_id", "message_id", "sequence_number"}
+                or set(cam) != {"generation_delta_time", "cam_parameters"}
+                or set(parameters) != {"basic_container", "high_frequency_container"}
+                or set(basic) != {"station_type", "reference_position"}
+                or set(location) != {"latitude", "longitude"}
+                or set(high) != {"basic_vehicle_container_high_frequency"}
+                or set(vehicle) - {"speed", "heading", "yaw_rate", "steering_wheel_angle",
+                                   "lateral_acceleration", "longitudinal_acceleration"}
+                or not {"speed", "heading"} <= set(vehicle)):
+            return False
+        values = [*header.values(), cam["generation_delta_time"], basic["station_type"],
+                  *location.values(), *vehicle.values()]
+        return all(type(v) in (int, float) and math.isfinite(v) for v in values)
+    except (KeyError, TypeError, AttributeError, OverflowError):
+        return False
+
+
+def unverified_denm_notice(msg):
+    """Recognize a single structured hazard report with no additional instructions."""
+    if msg.get("message_type") != "DENM" or msg.get("header", {}).get("message_id") != 2:
+        return False
+    if any(key in msg for key in ("cause", "scene_context", "local_perception", "context")):
+        return False
+    denm = msg.get("denm")
+    if not isinstance(denm, dict) or set(denm) != {"management", "situation"}:
+        return False
+    event = msg.get("event")
+    if not isinstance(event, str):
+        return False
+    code = {"accident": 2, "road_closure": 3, "road_works": 3,
+            "hazardous_location": 9, "emergency_vehicle_approaching": 9,
+            "traffic_condition": 1}.get(event)
+    if code is None:
+        return False
+    if event == "emergency_vehicle_approaching":
+        basic = msg.get("cam", {}).get("cam_parameters", {}).get("basic_container", {})
+        if basic.get("station_type") != 10:
+            return False
+    return all(value == {"event_type": {"cause_code": code}} for value in denm.values())
+
+
 def _extract_field(msg: Dict[str, Any], *candidates: str, default: Any = None) -> Any:
     """Tries several possible key paths (this repo's CAM messages have
     varied slightly across test fixtures -- some nest under 'cam', some
@@ -175,20 +239,20 @@ def to_flat_report(
     lon_deg = _etsi_fixed_point_to_degrees(lon_raw) if abs(lon_raw) > 1000 else float(lon_raw)
     x, y = project_to_local_meters(lat_deg, lon_deg, origin)
 
-    # Speed: ETSI CAM speed is in 0.01 m/s units; convert to km/h to match
-    # MBD/CP's MAX_SPEED_KMH=180 convention. Values already in a plausible
-    # km/h range (<= 300) are passed through unchanged.
-    speed_kmh = (speed_raw * 0.01 * 3.6) if abs(speed_raw) > 300 else float(speed_raw)
+    # The nested ETSI container defines units even for small values. The
+    # transport's source label can change during replay and is not a unit tag.
+    vehicle = _extract_field(cam_message,
+        "cam.cam_parameters.high_frequency_container.basic_vehicle_container_high_frequency")
+    fixed_units = cam_message.get("source") == "carla_live"
+    fixed_speed = fixed_units or isinstance(vehicle, dict) and "speed" in vehicle
+    speed_kmh = (speed_raw * 0.01 * 3.6) if fixed_speed or abs(speed_raw) > 300 else float(speed_raw)
 
     # Heading: ETSI CAM heading is in 0.1 degree units (0-3600); normalize
     # to 0-360. Values already in range are passed through unchanged.
-    heading_deg = (heading_raw / 10.0) if abs(heading_raw) > 360 else float(heading_raw)
+    fixed_heading = fixed_units or isinstance(vehicle, dict) and "heading" in vehicle
+    heading_deg = (heading_raw / 10.0) if fixed_heading or abs(heading_raw) > 360 else float(heading_raw)
 
-    event_str = (
-        event
-        or cam_message.get("event")
-        or _extract_denm_event(cam_message)
-    )
+    event_str = event or reported_event(cam_message)
 
     return {
         "sender": sender,

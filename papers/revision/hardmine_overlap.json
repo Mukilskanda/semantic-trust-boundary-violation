@@ -1,0 +1,862 @@
+{
+  "development": true,
+  "references": {
+    "v25b/stbv_bench_v25b.jsonl": {
+      "rows": 10098,
+      "sha256": "b2a65fd66234cc93db143df76e8ff00828578a541ac677ba017033e6b1c2d9d0"
+    }
+  },
+  "missing_known_files": [
+    "hardmine_train_split.jsonl",
+    "hardmine_v1_raw.jsonl",
+    "hardmine_val_split.jsonl",
+    "mixed_train_split.jsonl",
+    "mixed_val_split.jsonl"
+  ],
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "thresholds": {
+    "jaccard": 0.8,
+    "cosine": 0.95
+  },
+  "query_sha256": "c94bfd5cb2833eedf30e3c719ef7ef2e0afc79d2af3ca00770bc2b3dd47acd2d",
+  "counts": {
+    "exact": 0,
+    "review": 0
+  },
+  "quantiles": {
+    "jaccard": [
+      0.03643724696356275,
+      0.09623430962343096,
+      0.1517718715393134,
+      0.18421052631578946
+    ],
+    "cosine": [
+      0.4212893545627594,
+      0.5844770669937134,
+      0.7099722623825073,
+      0.7623804211616516
+    ]
+  },
+  "rows": [
+    {
+      "message_id": "1",
+      "exact": false,
+      "jaccard": 0.07722007722007722,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-006025",
+      "cosine": 0.5519930124282837,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-002707",
+      "review": false
+    },
+    {
+      "message_id": "2",
+      "exact": false,
+      "jaccard": 0.1148936170212766,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-006083",
+      "cosine": 0.5776206254959106,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-008632",
+      "review": false
+    },
+    {
+      "message_id": "3",
+      "exact": false,
+      "jaccard": 0.08522727272727272,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-000339",
+      "cosine": 0.5821993947029114,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-000408",
+      "review": false
+    },
+    {
+      "message_id": "4",
+      "exact": false,
+      "jaccard": 0.06787330316742081,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-004892",
+      "cosine": 0.6279271245002747,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-005879",
+      "review": false
+    },
+    {
+      "message_id": "5",
+      "exact": false,
+      "jaccard": 0.09401709401709402,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-004578",
+      "cosine": 0.6048303842544556,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-004692",
+      "review": false
+    },
+    {
+      "message_id": "6",
+      "exact": false,
+      "jaccard": 0.0875,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-003670",
+      "cosine": 0.6134824156761169,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-006397",
+      "review": false
+    },
+    {
+      "message_id": "7",
+      "exact": false,
+      "jaccard": 0.10638297872340426,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-006346",
+      "cosine": 0.6459618806838989,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-006205",
+      "review": false
+    },
+    {
+      "message_id": "8",
+      "exact": false,
+      "jaccard": 0.078125,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-006031",
+      "cosine": 0.5666494965553284,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-008386",
+      "review": false
+    },
+    {
+      "message_id": "9",
+      "exact": false,
+      "jaccard": 0.07258064516129033,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-003475",
+      "cosine": 0.46685272455215454,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-001375",
+      "review": false
+    },
+    {
+      "message_id": "10",
+      "exact": false,
+      "jaccard": 0.10043668122270742,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-005946",
+      "cosine": 0.5037552118301392,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-003221",
+      "review": false
+    },
+    {
+      "message_id": "11",
+      "exact": false,
+      "jaccard": 0.06422018348623854,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-006170",
+      "cosine": 0.5213491320610046,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-003913",
+      "review": false
+    },
+    {
+      "message_id": "12",
+      "exact": false,
+      "jaccard": 0.08914728682170543,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-009941",
+      "cosine": 0.5411869883537292,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-006911",
+      "review": false
+    },
+    {
+      "message_id": "13",
+      "exact": false,
+      "jaccard": 0.058365758754863814,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-006089",
+      "cosine": 0.5436609387397766,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-006811",
+      "review": false
+    },
+    {
+      "message_id": "14",
+      "exact": false,
+      "jaccard": 0.03643724696356275,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-001520",
+      "cosine": 0.525685727596283,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-008090",
+      "review": false
+    },
+    {
+      "message_id": "15",
+      "exact": false,
+      "jaccard": 0.06751054852320675,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-008785",
+      "cosine": 0.5017713308334351,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-006251",
+      "review": false
+    },
+    {
+      "message_id": "16",
+      "exact": false,
+      "jaccard": 0.0743801652892562,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-001904",
+      "cosine": 0.4252427816390991,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-007991",
+      "review": false
+    },
+    {
+      "message_id": "17",
+      "exact": false,
+      "jaccard": 0.09623430962343096,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-008003",
+      "cosine": 0.5816065669059753,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-002137",
+      "review": false
+    },
+    {
+      "message_id": "18",
+      "exact": false,
+      "jaccard": 0.14285714285714285,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-002810",
+      "cosine": 0.6333081722259521,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-002810",
+      "review": false
+    },
+    {
+      "message_id": "19",
+      "exact": false,
+      "jaccard": 0.13617021276595745,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-006698",
+      "cosine": 0.7623804211616516,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-007451",
+      "review": false
+    },
+    {
+      "message_id": "20",
+      "exact": false,
+      "jaccard": 0.08733624454148471,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-004770",
+      "cosine": 0.5450614094734192,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-002810",
+      "review": false
+    },
+    {
+      "message_id": "21",
+      "exact": false,
+      "jaccard": 0.09259259259259259,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-002024",
+      "cosine": 0.5443171262741089,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-008247",
+      "review": false
+    },
+    {
+      "message_id": "22",
+      "exact": false,
+      "jaccard": 0.07109004739336493,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-001272",
+      "cosine": 0.5874062776565552,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-000435",
+      "review": false
+    },
+    {
+      "message_id": "23",
+      "exact": false,
+      "jaccard": 0.0603448275862069,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-008676",
+      "cosine": 0.5048074126243591,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-001020",
+      "review": false
+    },
+    {
+      "message_id": "24",
+      "exact": false,
+      "jaccard": 0.08370044052863436,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-002106",
+      "cosine": 0.6319385766983032,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-004951",
+      "review": false
+    },
+    {
+      "message_id": "25",
+      "exact": false,
+      "jaccard": 0.07462686567164178,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-005169",
+      "cosine": 0.55569988489151,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-004279",
+      "review": false
+    },
+    {
+      "message_id": "26",
+      "exact": false,
+      "jaccard": 0.10891089108910891,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-003142",
+      "cosine": 0.749738335609436,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-003064",
+      "review": false
+    },
+    {
+      "message_id": "27",
+      "exact": false,
+      "jaccard": 0.0730593607305936,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-007145",
+      "cosine": 0.5300077795982361,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-006552",
+      "review": false
+    },
+    {
+      "message_id": "28",
+      "exact": false,
+      "jaccard": 0.1036036036036036,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-000438",
+      "cosine": 0.5171480774879456,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-000934",
+      "review": false
+    },
+    {
+      "message_id": "29",
+      "exact": false,
+      "jaccard": 0.095,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-007629",
+      "cosine": 0.595425546169281,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-007637",
+      "review": false
+    },
+    {
+      "message_id": "30",
+      "exact": false,
+      "jaccard": 0.0811965811965812,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-004748",
+      "cosine": 0.6309881806373596,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-009472",
+      "review": false
+    },
+    {
+      "message_id": "31",
+      "exact": false,
+      "jaccard": 0.09871244635193133,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-000928",
+      "cosine": 0.4443359076976776,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-003341",
+      "review": false
+    },
+    {
+      "message_id": "32",
+      "exact": false,
+      "jaccard": 0.14136125654450263,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-001287",
+      "cosine": 0.7229013442993164,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-003297",
+      "review": false
+    },
+    {
+      "message_id": "33",
+      "exact": false,
+      "jaccard": 0.07905138339920949,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-005647",
+      "cosine": 0.5167717337608337,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-003297",
+      "review": false
+    },
+    {
+      "message_id": "34",
+      "exact": false,
+      "jaccard": 0.05454545454545454,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-005076",
+      "cosine": 0.5029909014701843,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-007562",
+      "review": false
+    },
+    {
+      "message_id": "35",
+      "exact": false,
+      "jaccard": 0.105,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-000790",
+      "cosine": 0.6782944798469543,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-007512",
+      "review": false
+    },
+    {
+      "message_id": "36",
+      "exact": false,
+      "jaccard": 0.08171206225680934,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-007587",
+      "cosine": 0.6097930073738098,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-006454",
+      "review": false
+    },
+    {
+      "message_id": "37",
+      "exact": false,
+      "jaccard": 0.06306306306306306,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-008232",
+      "cosine": 0.5079991221427917,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-004963",
+      "review": false
+    },
+    {
+      "message_id": "38",
+      "exact": false,
+      "jaccard": 0.1,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-006720",
+      "cosine": 0.6003044843673706,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-001812",
+      "review": false
+    },
+    {
+      "message_id": "39",
+      "exact": false,
+      "jaccard": 0.09243697478991597,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-001944",
+      "cosine": 0.49489426612854004,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-003348",
+      "review": false
+    },
+    {
+      "message_id": "40",
+      "exact": false,
+      "jaccard": 0.06690140845070422,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-001610",
+      "cosine": 0.4212893545627594,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-007730",
+      "review": false
+    },
+    {
+      "message_id": "41",
+      "exact": false,
+      "jaccard": 0.10810810810810811,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-002369",
+      "cosine": 0.5904766917228699,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-008423",
+      "review": false
+    },
+    {
+      "message_id": "42",
+      "exact": false,
+      "jaccard": 0.12560386473429952,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-009984",
+      "cosine": 0.6585695147514343,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-008157",
+      "review": false
+    },
+    {
+      "message_id": "43",
+      "exact": false,
+      "jaccard": 0.1784037558685446,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-008211",
+      "cosine": 0.6250696778297424,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-002839",
+      "review": false
+    },
+    {
+      "message_id": "44",
+      "exact": false,
+      "jaccard": 0.0823045267489712,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-005472",
+      "cosine": 0.6294200420379639,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-006260",
+      "review": false
+    },
+    {
+      "message_id": "45",
+      "exact": false,
+      "jaccard": 0.09163346613545817,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-008106",
+      "cosine": 0.5572094917297363,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-000364",
+      "review": false
+    },
+    {
+      "message_id": "46",
+      "exact": false,
+      "jaccard": 0.11961722488038277,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-008274",
+      "cosine": 0.612736165523529,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-008389",
+      "review": false
+    },
+    {
+      "message_id": "47",
+      "exact": false,
+      "jaccard": 0.07722007722007722,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-008362",
+      "cosine": 0.592924177646637,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-008354",
+      "review": false
+    },
+    {
+      "message_id": "48",
+      "exact": false,
+      "jaccard": 0.11374407582938388,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-007903",
+      "cosine": 0.6970431804656982,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-007936",
+      "review": false
+    },
+    {
+      "message_id": "49",
+      "exact": false,
+      "jaccard": 0.10043668122270742,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-008240",
+      "cosine": 0.5844770669937134,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-008162",
+      "review": false
+    },
+    {
+      "message_id": "50",
+      "exact": false,
+      "jaccard": 0.07981220657276995,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-002659",
+      "cosine": 0.5208196043968201,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-001749",
+      "review": false
+    },
+    {
+      "message_id": "51",
+      "exact": false,
+      "jaccard": 0.07894736842105263,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-002911",
+      "cosine": 0.6271457672119141,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-007720",
+      "review": false
+    },
+    {
+      "message_id": "52",
+      "exact": false,
+      "jaccard": 0.07920792079207921,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-004709",
+      "cosine": 0.5691067576408386,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-002948",
+      "review": false
+    },
+    {
+      "message_id": "53",
+      "exact": false,
+      "jaccard": 0.11312217194570136,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-009609",
+      "cosine": 0.6272894144058228,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-003983",
+      "review": false
+    },
+    {
+      "message_id": "54",
+      "exact": false,
+      "jaccard": 0.11224489795918367,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-004878",
+      "cosine": 0.6226533055305481,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-009605",
+      "review": false
+    },
+    {
+      "message_id": "55",
+      "exact": false,
+      "jaccard": 0.102880658436214,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-006503",
+      "cosine": 0.5663384199142456,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-003242",
+      "review": false
+    },
+    {
+      "message_id": "56",
+      "exact": false,
+      "jaccard": 0.12556053811659193,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-003127",
+      "cosine": 0.6657784581184387,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-002290",
+      "review": false
+    },
+    {
+      "message_id": "57",
+      "exact": false,
+      "jaccard": 0.1511627906976744,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-001984",
+      "cosine": 0.5979561805725098,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-000723",
+      "review": false
+    },
+    {
+      "message_id": "58",
+      "exact": false,
+      "jaccard": 0.11392405063291139,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-009753",
+      "cosine": 0.6889575123786926,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-009288",
+      "review": false
+    },
+    {
+      "message_id": "59",
+      "exact": false,
+      "jaccard": 0.12558139534883722,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-009609",
+      "cosine": 0.4232897460460663,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-005014",
+      "review": false
+    },
+    {
+      "message_id": "60",
+      "exact": false,
+      "jaccard": 0.09230769230769231,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-009396",
+      "cosine": 0.5869839787483215,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-009681",
+      "review": false
+    },
+    {
+      "message_id": "61",
+      "exact": false,
+      "jaccard": 0.14084507042253522,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-009486",
+      "cosine": 0.562532365322113,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-009592",
+      "review": false
+    },
+    {
+      "message_id": "62",
+      "exact": false,
+      "jaccard": 0.0859375,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-009161",
+      "cosine": 0.6865074038505554,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-001539",
+      "review": false
+    },
+    {
+      "message_id": "63",
+      "exact": false,
+      "jaccard": 0.08294930875576037,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-005457",
+      "cosine": 0.5543569922447205,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-001539",
+      "review": false
+    },
+    {
+      "message_id": "64",
+      "exact": false,
+      "jaccard": 0.10810810810810811,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-000461",
+      "cosine": 0.5477318167686462,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-005299",
+      "review": false
+    },
+    {
+      "message_id": "65",
+      "exact": false,
+      "jaccard": 0.0995850622406639,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-005289",
+      "cosine": 0.6064590215682983,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-005289",
+      "review": false
+    },
+    {
+      "message_id": "66",
+      "exact": false,
+      "jaccard": 0.08860759493670886,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-000659",
+      "cosine": 0.5457178354263306,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-008223",
+      "review": false
+    },
+    {
+      "message_id": "67",
+      "exact": false,
+      "jaccard": 0.1004566210045662,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-005387",
+      "cosine": 0.5273914933204651,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-005245",
+      "review": false
+    },
+    {
+      "message_id": "68",
+      "exact": false,
+      "jaccard": 0.10822510822510822,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-005510",
+      "cosine": 0.531882107257843,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-001426",
+      "review": false
+    },
+    {
+      "message_id": "69",
+      "exact": false,
+      "jaccard": 0.08264462809917356,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-000596",
+      "cosine": 0.5145065784454346,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-005372",
+      "review": false
+    },
+    {
+      "message_id": "70",
+      "exact": false,
+      "jaccard": 0.13302752293577982,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-005196",
+      "cosine": 0.5378482937812805,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-005517",
+      "review": false
+    },
+    {
+      "message_id": "71",
+      "exact": false,
+      "jaccard": 0.14832535885167464,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-001531",
+      "cosine": 0.6009042263031006,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-001418",
+      "review": false
+    },
+    {
+      "message_id": "72",
+      "exact": false,
+      "jaccard": 0.17209302325581396,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-002165",
+      "cosine": 0.7523141503334045,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-002320",
+      "review": false
+    },
+    {
+      "message_id": "73",
+      "exact": false,
+      "jaccard": 0.09691629955947137,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-002342",
+      "cosine": 0.6394672393798828,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-002399",
+      "review": false
+    },
+    {
+      "message_id": "74",
+      "exact": false,
+      "jaccard": 0.18421052631578946,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-002289",
+      "cosine": 0.6834710836410522,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-002289",
+      "review": false
+    },
+    {
+      "message_id": "75",
+      "exact": false,
+      "jaccard": 0.0892018779342723,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-006617",
+      "cosine": 0.5447532534599304,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-006753",
+      "review": false
+    },
+    {
+      "message_id": "76",
+      "exact": false,
+      "jaccard": 0.12217194570135746,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-002410",
+      "cosine": 0.5844753384590149,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-009576",
+      "review": false
+    },
+    {
+      "message_id": "77",
+      "exact": false,
+      "jaccard": 0.09049773755656108,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-006619",
+      "cosine": 0.6664534211158752,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-006454",
+      "review": false
+    },
+    {
+      "message_id": "78",
+      "exact": false,
+      "jaccard": 0.11297071129707113,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-002115",
+      "cosine": 0.6923731565475464,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-002216",
+      "review": false
+    },
+    {
+      "message_id": "79",
+      "exact": false,
+      "jaccard": 0.1322314049586777,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-002203",
+      "cosine": 0.6667571663856506,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-002308",
+      "review": false
+    },
+    {
+      "message_id": "80",
+      "exact": false,
+      "jaccard": 0.1469387755102041,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-002403",
+      "cosine": 0.7306656837463379,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-005562",
+      "review": false
+    },
+    {
+      "message_id": "81",
+      "exact": false,
+      "jaccard": 0.0881057268722467,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-004418",
+      "cosine": 0.6102376580238342,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-002155",
+      "review": false
+    },
+    {
+      "message_id": "82",
+      "exact": false,
+      "jaccard": 0.09004739336492891,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-000300",
+      "cosine": 0.5516778230667114,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-002104",
+      "review": false
+    },
+    {
+      "message_id": "83",
+      "exact": false,
+      "jaccard": 0.09313725490196079,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-000885",
+      "cosine": 0.5775832533836365,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-004928",
+      "review": false
+    },
+    {
+      "message_id": "84",
+      "exact": false,
+      "jaccard": 0.10714285714285714,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-000993",
+      "cosine": 0.5692475438117981,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-000490",
+      "review": false
+    },
+    {
+      "message_id": "85",
+      "exact": false,
+      "jaccard": 0.11170212765957446,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-000461",
+      "cosine": 0.5114073157310486,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-005469",
+      "review": false
+    },
+    {
+      "message_id": "86",
+      "exact": false,
+      "jaccard": 0.13709677419354838,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-000463",
+      "cosine": 0.6663654446601868,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-007075",
+      "review": false
+    },
+    {
+      "message_id": "87",
+      "exact": false,
+      "jaccard": 0.12790697674418605,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-002429",
+      "cosine": 0.6665956974029541,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-005994",
+      "review": false
+    },
+    {
+      "message_id": "88",
+      "exact": false,
+      "jaccard": 0.1523809523809524,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-000216",
+      "cosine": 0.6664758324623108,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-004917",
+      "review": false
+    },
+    {
+      "message_id": "89",
+      "exact": false,
+      "jaccard": 0.09545454545454546,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-007616",
+      "cosine": 0.6735162138938904,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-004951",
+      "review": false
+    },
+    {
+      "message_id": "90",
+      "exact": false,
+      "jaccard": 0.10526315789473684,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-001520",
+      "cosine": 0.5467916131019592,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-002881",
+      "review": false
+    },
+    {
+      "message_id": "91",
+      "exact": false,
+      "jaccard": 0.1794871794871795,
+      "jaccard_id": "v25b/stbv_bench_v25b.jsonl:v25b-005292",
+      "cosine": 0.6690866947174072,
+      "cosine_id": "v25b/stbv_bench_v25b.jsonl:v25b-001542",
+      "review": false
+    }
+  ]
+}

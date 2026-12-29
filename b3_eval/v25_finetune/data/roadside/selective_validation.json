@@ -1,0 +1,37 @@
+{
+  "training_windows": 384,
+  "calibration_windows": 96,
+  "validation_windows": 128,
+  "threshold": 0.96,
+  "weights": [
+    8.948654744057377e-17,
+    0.0,
+    3.322141455194179
+  ],
+  "intercept": 0.0,
+  "calibration_log_loss": 0.5287203886018581,
+  "complete": {
+    "rejected_honest": 0,
+    "rejected_attacks": 16,
+    "deferred": 0,
+    "accepted_attacks": 0
+  },
+  "sparse": {
+    "rejected_honest": 0,
+    "rejected_attacks": 0,
+    "deferred": 32,
+    "accepted_attacks": 0
+  },
+  "mixed": {
+    "rejected_honest": 0,
+    "rejected_attacks": 0,
+    "deferred": 32,
+    "accepted_attacks": 0
+  },
+  "signal": {
+    "rejected_honest": 0,
+    "rejected_attacks": 0,
+    "deferred": 32,
+    "accepted_attacks": 0
+  }
+}

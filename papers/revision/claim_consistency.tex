@@ -1,0 +1,26 @@
+\subsection{Road-status consistency}
+Given a mapped event and a directed road segment, the receiver matches
+verified peers that pass B1 and MBD to independent roadside tracks.
+For example, if a sender reports clearance and three matched vehicles
+remain stopped upstream, the checker flags a contradiction. For a reported
+blockage, it looks for observed passage at free-flow speed. A claim without
+a lane requires coverage across all lanes for this test. Sparse observations,
+mixed motion and red signals yield an unknown verdict. A contradiction
+raises Accept to Caution after fusion. The fused score and Reject decisions
+remain unchanged.
+
+The SUMO experiment uses physical trajectories sampled before simulated
+senders alter their reports. It assumes reliable track association.
+Misidentified vehicles, changing pseudonyms and compromised roadside
+observations can undermine that assumption. Early reports may precede
+traffic reactions, and a recent passage may predate a new blockage.
+Paraphrases can escape extraction. These results concern simulated traffic
+and road-status claims only.
+
+We froze the system after validation and repeated 15 conditions with
+30 new seeds each and six unseen phrasings. Table~\ref{tab:claim_check}
+reports paired decisions. The roadside check contradicted all 30 colluding
+clearances that appeared consistent from peer reports alone. The 30 sparse
+false blockages remained unknown. The checker converted 20 accepted attacks
+to Caution. The latency figures cover extraction and comparison of available
+records, excluding acquisition, peer validation and model inference.

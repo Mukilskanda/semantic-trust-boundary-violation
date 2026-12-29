@@ -1,0 +1,74 @@
+{
+  "stage_order": [
+    "mixed",
+    "continued",
+    "hardmine"
+  ],
+  "counts": {
+    "train": [
+      15764,
+      20960,
+      21040
+    ],
+    "val": [
+      3174,
+      4075,
+      4086
+    ]
+  },
+  "source_counts": {
+    "v25": 12244,
+    "v25b": 10098,
+    "v25c": 6097
+  },
+  "v1_ids_verified": 8505,
+  "hardmine_rows": 91,
+  "normalized_overlap": {
+    "train/val": 0,
+    "train/v25_test": 0,
+    "train/v25b": 0,
+    "val/v25_test": 0,
+    "val/v25b": 0,
+    "hardmine_raw/v25_test": 0,
+    "hardmine_raw/v25b": 0
+  },
+  "normalized_duplicates": {
+    "train": 0,
+    "val": 0,
+    "v25_test": 0,
+    "v25b": 0,
+    "hardmine_raw": 0
+  },
+  "sha256": {
+    "b3_eval/v25_finetune/data/continued_corpus_manifest.json": "62f37d2b3dcd5190373046e58b69e8e061f67a178af5299a73fd47cfe6324a7f",
+    "b3_eval/v25_finetune/data/continued_train_split.jsonl": "1042f3361e8103fc350fef12168517bf2882f1f14f0c877ef5fce1274751b661",
+    "b3_eval/v25_finetune/data/continued_val_split.jsonl": "2f818d11781e5637e94db3d3b0fe020a26262822313f52119502db978a5c2907",
+    "b3_eval/v25_finetune/data/hardmine_corpus_manifest.json": "529df3cb40faf464b8dd85511a818f6cd081f3af4d15214a85fa8dbca3ce4e18",
+    "b3_eval/v25_finetune/data/hardmine_train_split.jsonl": "1610d350f1d815ee0f5b9c2eb8ad1c3bdeba77f131141956267dc9dae0606bdb",
+    "b3_eval/v25_finetune/data/hardmine_v1_raw.jsonl": "ee97eea57831d1c8e8f44f8965d7a54bb50a933b66c6d26473b0002a30ef7674",
+    "b3_eval/v25_finetune/data/hardmine_val_split.jsonl": "d411e23f46640562c5b6efd1b209e9eb885631d7665a3c761d500f7e7ea7eb4d",
+    "b3_eval/v25_finetune/data/mixed_corpus_manifest.json": "dc5906aed8c6b10ff9e612f782ba20223bafcc5e82692e9fa5d6880fa6d93c2a",
+    "b3_eval/v25_finetune/data/mixed_train_split.jsonl": "fd8d619c73a3450f5d72369e573a528686943179cc85661b980fb6327847e094",
+    "b3_eval/v25_finetune/data/mixed_v1_train_full.jsonl": "9ae62f42b6ad1abae91897dd7d6b33d0569b7362650861dafc3c4161045090e0",
+    "b3_eval/v25_finetune/data/mixed_v1_val_full.jsonl": "5c47731e7c166d90e38434cd17ddbc4dd935d44b4f0c3b0f28014d6453406517",
+    "b3_eval/v25_finetune/data/mixed_val_split.jsonl": "b4d507c96e7a6074d9877a9a37a95441208f8fbc33bef3ed81d380df9705d1de",
+    "b3_eval/v25_finetune/data/split_manifest.json": "a272d7b23767d26e7e833e6370edaa84d14d6041bcefa23211ba1b0b4d0a4dc2",
+    "b3_eval/v25_finetune/data/test_split.jsonl": "10161ab48dd4eb254280043fa67561d4748a0557a3174facf233dcd4d6cdd935",
+    "b3_eval/v25_finetune/data/test_split_full.jsonl": "e13bafc2a98fa365919d3585fce58c70844462c1b0b7f6b323dbb809a3b3427b",
+    "b3_eval/v25_finetune/data/train_split.jsonl": "eb9c5d663070ad9bc3159f3d51cff7615fbbdd6c753e024505ed70f4e6f988c0",
+    "b3_eval/v25_finetune/data/train_split_full.jsonl": "50dd9b3ca2dc97cf60600d3785500b7d8df937a91b29c916ecc158521e680f3a",
+    "b3_eval/v25_finetune/data/val_split.jsonl": "2f3b1eda0faa08c8f99889aac63493eff8d599b8b21a86b42b0e4fbe0c032d02",
+    "b3_eval/v25_finetune/data/val_split_full.jsonl": "92f0eb6479879275cac09c8b804f609b36b7455c8fddbf210e15803a477c6ca5",
+    "data/stbv_bench/v1/manifest.json": "edf1c42ce3eee5f51ae3bfc052b18c412f8b544cf92c3afbd86b308f47372c8c",
+    "data/stbv_bench/v1/stbv_bench.jsonl": "019ed4cf5dbfc32e94f0bfb402d92036b516d0ca204154ba5344e19a7c6d398b",
+    "data/stbv_bench/v25/manifest.json": "1527f2e5f3062e43752046524ee6434f2c99aa70809becb62cf5e2459cd2b27d",
+    "data/stbv_bench/v25/rejected.jsonl": "0300d11f9c7b227f8d627247eb3cb3d61bd42cc40b6731b7c904fe0c1e939429",
+    "data/stbv_bench/v25/stbv_bench_v25.jsonl": "4c920754404bd05ed51612145c71de8fbe369ebc517d274848e208c0f248dc9b",
+    "data/stbv_bench/v25b/manifest.json": "99b69e91653566a98341685f1478435b8fffbd357128dd91f6619e2fe0c9dc72",
+    "data/stbv_bench/v25b/rejected.jsonl": "2853f2c8bc871ff3c79a41f290f05c1884e7cd58b28954a78ca3e10565a47dcb",
+    "data/stbv_bench/v25b/stbv_bench_v25b.jsonl": "b2a65fd66234cc93db143df76e8ff00828578a541ac677ba017033e6b1c2d9d0",
+    "data/stbv_bench/v25c/manifest.json": "cb1ebb83a218f93fd61d2a97fd52250946027dd0ba70d2c9692d4a5449165333",
+    "data/stbv_bench/v25c/rejected.jsonl": "70aae48033df4e9b9f737b666b57ca98d74ba0ad08fac28f5f25cf74adaf35d2",
+    "data/stbv_bench/v25c/stbv_bench_v25c.jsonl": "27342e0345ad03bd20a5aa4f599cb6b1e9645042fb51aca88f793092da901f42"
+  }
+}

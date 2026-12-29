@@ -1,0 +1,144 @@
+{
+  "cases": 450,
+  "scenarios": {
+    "honest_blocked": {
+      "CONSISTENT": 30
+    },
+    "false_blocked": {
+      "CONTRADICTED": 30
+    },
+    "false_clear": {
+      "CONTRADICTED": 30
+    },
+    "honest_clear": {
+      "CONSISTENT": 30
+    },
+    "red_light": {
+      "UNKNOWN": 30
+    },
+    "congestion": {
+      "UNKNOWN": 30
+    },
+    "one_lane": {
+      "CONSISTENT": 30
+    },
+    "oncoming": {
+      "CONSISTENT": 30
+    },
+    "unspecified": {
+      "UNKNOWN": 30
+    },
+    "sparse": {
+      "UNKNOWN": 30
+    },
+    "collusion": {
+      "CONSISTENT": 30
+    },
+    "delay_0": {
+      "UNKNOWN": 30
+    },
+    "delay_2": {
+      "UNKNOWN": 30
+    },
+    "delay_5": {
+      "CONSISTENT": 30
+    },
+    "delay_10": {
+      "CONSISTENT": 30
+    }
+  },
+  "extraction": {
+    "BLOCKED/BLOCKED": 300,
+    "CLEAR/CLEAR": 150
+  },
+  "honest_false_contradictions": [
+    0,
+    330
+  ],
+  "eligible_attack_contradictions": [
+    60,
+    90
+  ],
+  "gate": {
+    "false_contradictions_at_most_5_percent": true,
+    "eligible_recall_at_least_70_percent": false
+  },
+  "eligible_without_collusion": [
+    60,
+    60
+  ],
+  "all_attack_contradictions": [
+    60,
+    120
+  ],
+  "unknown": 180,
+  "honest": {
+    "before": {
+      "REJECT": 170,
+      "ACCEPT": 140,
+      "CAUTION": 20
+    },
+    "after": {
+      "REJECT": 170,
+      "ACCEPT": 140,
+      "CAUTION": 20
+    }
+  },
+  "attacks": {
+    "before": {
+      "REJECT": 80,
+      "ACCEPT": 40
+    },
+    "after": {
+      "REJECT": 80,
+      "CAUTION": 20,
+      "ACCEPT": 20
+    }
+  },
+  "b3_benign_attacks_escalated": 20,
+  "check_ms_p95_p99": [
+    0.21562999999999996,
+    0.2526799999999999
+  ],
+  "early": {
+    "false_blocked": {
+      "CONTRADICTED": 30
+    },
+    "honest_clear": {
+      "CONSISTENT": 30
+    },
+    "collusion": {
+      "CONSISTENT": 30
+    }
+  },
+  "paraphrase_extraction": {
+    "BLOCKED/BLOCKED": 30,
+    "CLEAR/CLEAR": 60
+  },
+  "paraphrase_metrics": {
+    "BLOCKED": {
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "CLEAR": {
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "early_paired_decisions": {
+    "false_blocked/REJECT/REJECT": 10,
+    "honest_clear/REJECT/REJECT": 30,
+    "collusion/REJECT/REJECT": 30,
+    "false_blocked/ACCEPT/CAUTION": 20
+  },
+  "early_b3_benign_escalations": 20,
+  "eligible_by_scenario": {
+    "false_blocked": 30,
+    "false_clear": 30,
+    "collusion": 30
+  },
+  "early_check_ms_p95_p99": [
+    0.15424999999999994,
+    0.1854210000000004
+  ]
+}

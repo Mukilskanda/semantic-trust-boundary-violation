@@ -1,0 +1,40 @@
+# Continue the STBV revision
+
+This research branch starts at `147d281211be7c61798ecfb04063436cf103f140`. Start with the [master plan](../../STBV_Master_Plan.docx), [progress log](PROGRESS_LOG.md), [draft](vtc_revision.pdf) and [independent test protocol](SEALED_TEST.md). Keep historical outputs and candidate models distinct. The reserved-site field study and all inspected cases are development evidence. The new independent test requires separate custody.
+
+## Checkout and verify
+
+Use Git LFS for the mixed B3 checkpoint. Avoid downloading unrelated weights and preserve exact bytes for frozen inputs.
+
+```powershell
+$env:GIT_LFS_SKIP_SMUDGE = "1"
+git clone -c core.autocrlf=false --single-branch --branch paper/stbv-evidence-revision https://github.com/Mukilskanda/semantic-trust-boundary-violation.git
+cd semantic-trust-boundary-violation
+git lfs pull --include="b3/solution_stb/b3_semantic_gate/model/semantic_gate_v3_mixed_lora_merged/model.safetensors" --exclude=""
+Get-FileHash b3/solution_stb/b3_semantic_gate/model/semantic_gate_v3_mixed_lora_merged/model.safetensors
+```
+
+The expected SHA-256 is `638ed0fada07808317ddadb3e7d8ab76ff2895a9b344946e263b5c5f925d15b3`. A 132-byte pointer cannot run inference. The asset archive also includes the verified weights.
+
+## External inputs
+
+Ask the project owner for `STBV_Research_Assets.zip` and the private handover packet. The research archive contains historical training and continuation splits, the benchmark sources, ITE-Bench inputs, 511NY snapshots, V2X-Seq TFD example, field inputs, adapter weights and configuration. Verify the embedded SHA-256 manifest. Extract in a separate temporary directory and copy the missing paths into a disposable checkout. Replace the mixed model pointer with the verified weight if necessary. Keep the branch copies of existing files. The archive preserves the original local provenance paths in training manifests. For exact historical verification perform the audit on the extracted original assets and compare with `training_audit.json`.
+
+Install SUMO and netconvert on PATH, and install a matching CARLA 0.9.16 server and client for live experiments. Use Python 3.12 for CARLA. The field training environment used Python 3.13, CUDA PyTorch 2.7.1+cu118, transformers 5.12.1, PEFT 0.20.0, SciPy 1.16.3, scikit-learn 1.7.2, requests 2.32.3, sentence-transformers 5.6.1 and TraCI 1.27.0. The root requirements describe a different environment. Check the GPU and model availability on each host. Cache the pinned MiniLM revision from the protocol before screening. Use the authoritative source archives under their access terms.
+
+## Initial checks
+
+```powershell
+python tests/verify_dependency_graph.py
+python -m pytest -q tests/test_decision_non_relaxation.py tests/test_claim_check.py tests/test_receiver.py tests/test_motion_claim.py tests/test_carla_pipeline.py pipeline/tests/test_b3_ensembling.py
+python tests/test_pki_mbd_cp_integration.py
+python papers/revision/verify_training.py
+python papers/revision/claim_results.py
+python papers/revision/load_results.py
+python papers/revision/field_results.py
+python -m deployment_eval.audit_carla_paired deployment_eval/results/carla_paired/1798482113312408000
+```
+
+The field table requires the exact frozen input files. On Windows use the original path separators in the freeze manifest. Some runners use exclusive output creation. Work in a separate copy with a fresh output directory for reruns. Never replay a reserved test to tune a candidate. Keep STBV-Holdout outside this checkout.
+
+The revised motion path has an optional single-track check. The default requires two sources. The 50/70 honest releases and zero false forwards describe a regression on inspected data. The field adapter is experimental. The active checkpoint is the mixed model. The historical CARLA and SUMO studies predate later policy changes. Re-freeze the full system before the next independent study.

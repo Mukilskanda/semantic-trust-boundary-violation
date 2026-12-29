@@ -1,0 +1,11 @@
+{
+  "existing_continued_train": 20960,
+  "existing_continued_val": 4075,
+  "hardmine_added_train": 80,
+  "hardmine_added_val": 11,
+  "combined_train": 21040,
+  "combined_val": 4086,
+  "hardmine_source": "b3_eval/v25_finetune/data/hardmine_v1_raw.jsonl (91 hand-authored rows, leakage-audited clean vs v2.5b/v2.5c/v2.5)",
+  "seed": 42,
+  "val_frac_hardmine": 0.15
+}

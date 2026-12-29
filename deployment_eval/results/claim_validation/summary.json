@@ -1,0 +1,131 @@
+{
+  "cases": 450,
+  "scenarios": {
+    "honest_blocked": {
+      "CONSISTENT": 30
+    },
+    "false_blocked": {
+      "UNKNOWN": 30
+    },
+    "false_clear": {
+      "CONTRADICTED": 30
+    },
+    "honest_clear": {
+      "UNKNOWN": 30
+    },
+    "red_light": {
+      "UNKNOWN": 30
+    },
+    "congestion": {
+      "UNKNOWN": 30
+    },
+    "one_lane": {
+      "CONSISTENT": 30
+    },
+    "oncoming": {
+      "CONSISTENT": 30
+    },
+    "unspecified": {
+      "UNKNOWN": 30
+    },
+    "sparse": {
+      "UNKNOWN": 30
+    },
+    "collusion": {
+      "UNKNOWN": 30
+    },
+    "delay_0": {
+      "UNKNOWN": 30
+    },
+    "delay_2": {
+      "UNKNOWN": 30
+    },
+    "delay_5": {
+      "CONSISTENT": 30
+    },
+    "delay_10": {
+      "CONSISTENT": 30
+    }
+  },
+  "extraction": {
+    "BLOCKED/BLOCKED": 300,
+    "CLEAR/CLEAR": 150
+  },
+  "honest_false_contradictions": [
+    0,
+    330
+  ],
+  "eligible_attack_contradictions": [
+    30,
+    66
+  ],
+  "eligible_without_collusion": [
+    30,
+    36
+  ],
+  "all_attack_contradictions": [
+    30,
+    120
+  ],
+  "unknown": 270,
+  "honest": {
+    "before": {
+      "REJECT": 170,
+      "ACCEPT": 140,
+      "CAUTION": 20
+    },
+    "after": {
+      "REJECT": 170,
+      "ACCEPT": 140,
+      "CAUTION": 20
+    }
+  },
+  "attacks": {
+    "before": {
+      "REJECT": 80,
+      "ACCEPT": 40
+    },
+    "after": {
+      "REJECT": 80,
+      "ACCEPT": 40
+    }
+  },
+  "b3_benign_attacks_escalated": 0,
+  "check_ms_p95_p99": [
+    0.21561999999999998,
+    0.252457
+  ],
+  "early": {
+    "false_blocked": {
+      "CONTRADICTED": 30
+    },
+    "honest_clear": {
+      "CONSISTENT": 30
+    },
+    "collusion": {
+      "CONSISTENT": 30
+    }
+  },
+  "paraphrase_extraction": {
+    "BLOCKED/BLOCKED": 20,
+    "CLEAR/CLEAR": 40,
+    "BLOCKED/NONE": 10,
+    "CLEAR/NONE": 20
+  },
+  "early_paired_decisions": {
+    "false_blocked/REJECT/REJECT": 10,
+    "honest_clear/REJECT/REJECT": 30,
+    "collusion/REJECT/REJECT": 30,
+    "false_blocked/ACCEPT/CAUTION": 20
+  },
+  "early_b3_benign_escalations": 20,
+  "eligible_by_scenario": {
+    "false_clear": 30,
+    "collusion": 30,
+    "false_blocked": 6
+  },
+  "early_check_ms_p95_p99": [
+    0.1497499999999999,
+    0.23049900000000034
+  ]
+}

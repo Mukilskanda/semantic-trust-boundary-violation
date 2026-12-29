@@ -1,0 +1,17 @@
+\begin{table}[!t]
+\centering\scriptsize
+\caption{CARLA replay. Throughput in messages/s and arrival-to-decision latency in ms.}
+\label{tab:load}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Serial} & \multicolumn{3}{c}{Batched} \\
+Load & Rate & p95 & p99 & Rate & p95 & p99 \\
+\midrule
+5 & 5.0 & 110 & 131 & 5.0 & 95 & 100 \\
+10 & 10.0 & 106 & 158 & 10.0 & 99 & 156 \\
+20 & 13.1 & 9505 & 10361 & 17.4 & 1983 & 2823 \\
+100 & 13.1 & 24495 & 26075 & 17.3 & 17323 & 18787 \\
+460 & 13.2 & 27390 & 29026 & 17.2 & 20436 & 22046 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,1530 @@
+{
+  "split": "test",
+  "rows": [
+    {
+      "pair": "seq:10036:100001",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 8.190160544362204,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10088:100004",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 5.661219305121136,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10087:100020",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 8.442579741016646,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:1006:100001",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 10.055490283761262,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:1008:100001",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 9.305624945835701,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10031:100032",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 7.130793944764937,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:1006:100006",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 7.404827217049341,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10094:100001",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": null,
+      "label": 1
+    },
+    {
+      "pair": "seq:10037:100014",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": null,
+      "label": 1
+    },
+    {
+      "pair": "seq:10031:100023",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 5.12049472614723,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:1009:100055",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 3.3343508698561357,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10094:100001",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": null,
+      "label": 0
+    },
+    {
+      "pair": "seq:10093:100007",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 10,
+      "evidence": null,
+      "label": 0
+    },
+    {
+      "pair": "seq:10088:100056",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 9.310276206009116,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10093:100009",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "TIMEOUT",
+      "frames": 10,
+      "evidence": null,
+      "label": 1
+    },
+    {
+      "pair": "seq:10047:100019",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 6.995311700900074,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10052:100011",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 3.280060649967474,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:1008:100010",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 10.922073281662028,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10026:100001",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 4.832781857496288,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10048:100002",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 6.544746780445797,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10053:100011",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 8.058663687213807,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10048:100035",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 6.652469901882438,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10093:100002",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 10,
+      "evidence": null,
+      "label": 0
+    },
+    {
+      "pair": "seq:10088:100004",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 5.661219305121136,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10098:100003",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 8.805994141401083,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10093:100003",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 10,
+      "evidence": null,
+      "label": 0
+    },
+    {
+      "pair": "seq:10047:100003",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 3.549435125035159,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10031:100001",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 3.6872571290118357,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10091:100001",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": null,
+      "label": 0
+    },
+    {
+      "pair": "seq:10091:100001",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": null,
+      "label": 1
+    },
+    {
+      "pair": "seq:10029:100012",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 5.054898956016595,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10041:100001",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 11.071844917391266,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10093:100002",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "TIMEOUT",
+      "frames": 10,
+      "evidence": null,
+      "label": 1
+    },
+    {
+      "pair": "seq:10089:100003",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 10,
+      "evidence": {
+        "frames": 10,
+        "displacement_m": 6.160531773474188,
+        "max_gap_ms": 200
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10052:100015",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 2.325919974205372,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10092:100026",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 5.087801518279383,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10094:100007",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 3.0165193731237423,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10089:100003",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 10,
+      "evidence": {
+        "frames": 10,
+        "displacement_m": 6.160531773474188,
+        "max_gap_ms": 200
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10048:100009",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 10.686559227523283,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10051:100004",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 10,
+      "evidence": {
+        "frames": 10,
+        "displacement_m": 7.0710405462845465,
+        "max_gap_ms": 200
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10049:100008",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 12.640723250612922,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10082:100010",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 10,
+      "evidence": {
+        "frames": 10,
+        "displacement_m": 2.724092973360446,
+        "max_gap_ms": 200
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10091:100018",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 7.605089843854289,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:1009:100047",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 2.3414791357077562,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10098:100008",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": null,
+      "label": 1
+    },
+    {
+      "pair": "seq:10032:100005",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 4.574558708659929,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10053:100007",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 10.990423357397194,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10032:100005",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 4.574558708659929,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:1009:100055",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 3.3343508698561357,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10093:100004",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 10,
+      "evidence": null,
+      "label": 0
+    },
+    {
+      "pair": "seq:10089:100017",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 10,
+      "evidence": null,
+      "label": 1
+    },
+    {
+      "pair": "seq:1009:100047",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 2.3414791357077562,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10029:100001",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": null,
+      "label": 0
+    },
+    {
+      "pair": "seq:10029:100012",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 5.054898956016595,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10080:100009",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "TIMEOUT",
+      "frames": 10,
+      "evidence": null,
+      "label": 1
+    },
+    {
+      "pair": "seq:10087:100020",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 8.442579741016646,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10050:100003",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 8.153325867719838,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10049:100008",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 12.640723250612922,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10033:100003",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 5.148063880629591,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10088:100006",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": null,
+      "label": 0
+    },
+    {
+      "pair": "seq:10032:100014",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 5.633961326680997,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:1008:100008",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 9.529366663024485,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10088:100033",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 8.477808179116074,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10036:100014",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 7.609173934158601,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10047:100019",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 6.995311700900074,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10027:100001",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 4.951850761776153,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10048:100014",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 10.775962034795846,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10089:100017",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "TIMEOUT",
+      "frames": 10,
+      "evidence": null,
+      "label": 0
+    },
+    {
+      "pair": "seq:10037:100015",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": null,
+      "label": 1
+    },
+    {
+      "pair": "seq:10052:100002",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 9.499385199901086,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10093:100007",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "TIMEOUT",
+      "frames": 10,
+      "evidence": null,
+      "label": 1
+    },
+    {
+      "pair": "seq:10091:100003",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 4.828664550510121,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10031:100023",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 5.12049472614723,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:1008:100001",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 9.305624945835701,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10052:100011",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 3.280060649967474,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10033:100003",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 5.148063880629591,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10094:100003",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": null,
+      "label": 1
+    },
+    {
+      "pair": "seq:1006:100006",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 7.404827217049341,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10052:100002",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 9.499385199901086,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10029:100001",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": null,
+      "label": 1
+    },
+    {
+      "pair": "seq:10029:100008",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": null,
+      "label": 1
+    },
+    {
+      "pair": "seq:10094:100007",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 3.0165193731237423,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10080:100009",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 10,
+      "evidence": null,
+      "label": 0
+    },
+    {
+      "pair": "seq:10036:100020",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 8.329591147547053,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10051:100004",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 10,
+      "evidence": {
+        "frames": 10,
+        "displacement_m": 7.0710405462845465,
+        "max_gap_ms": 200
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10026:100001",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 4.832781857496288,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10049:100012",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 3.6553742150556143,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10029:100008",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": null,
+      "label": 0
+    },
+    {
+      "pair": "seq:10048:100035",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 6.652469901882438,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10036:100014",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 7.609173934158601,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:1008:100010",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 10.922073281662028,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10050:100003",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 8.153325867719838,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10051:100002",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 9.30326905763928,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:1006:100001",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 10.055490283761262,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10092:100004",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": null,
+      "label": 1
+    },
+    {
+      "pair": "seq:10031:100007",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 3.1072439695903196,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10092:100004",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": null,
+      "label": 0
+    },
+    {
+      "pair": "seq:10036:100020",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 8.329591147547053,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10047:100003",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 3.549435125035159,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10051:100002",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 9.30326905763928,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10053:100002",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 6.080381221414981,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10036:100001",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 8.190160544362204,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10027:100001",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 4.951850761776153,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10093:100004",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "TIMEOUT",
+      "frames": 10,
+      "evidence": null,
+      "label": 1
+    },
+    {
+      "pair": "seq:10032:100014",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 5.633961326680997,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10098:100008",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": null,
+      "label": 0
+    },
+    {
+      "pair": "seq:10087:100001",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": null,
+      "label": 1
+    },
+    {
+      "pair": "seq:10052:100015",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 2.325919974205372,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10098:100011",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": null,
+      "label": 1
+    },
+    {
+      "pair": "seq:10088:100056",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 9.310276206009116,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10093:100003",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "TIMEOUT",
+      "frames": 10,
+      "evidence": null,
+      "label": 1
+    },
+    {
+      "pair": "seq:10098:100011",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": null,
+      "label": 0
+    },
+    {
+      "pair": "seq:10037:100004",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": null,
+      "label": 0
+    },
+    {
+      "pair": "seq:10082:100010",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 10,
+      "evidence": {
+        "frames": 10,
+        "displacement_m": 2.724092973360446,
+        "max_gap_ms": 200
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10093:100009",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 10,
+      "evidence": null,
+      "label": 0
+    },
+    {
+      "pair": "seq:10041:100001",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 11.071844917391266,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10037:100014",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": null,
+      "label": 0
+    },
+    {
+      "pair": "seq:10037:100015",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": null,
+      "label": 0
+    },
+    {
+      "pair": "seq:10094:100003",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": null,
+      "label": 0
+    },
+    {
+      "pair": "seq:10031:100001",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 3.6872571290118357,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10053:100011",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 8.058663687213807,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10091:100018",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 7.605089843854289,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:1008:100011",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 7.818996135057949,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10098:100003",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 8.805994141401083,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10088:100033",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 8.477808179116074,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10053:100002",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 6.080381221414981,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10037:100004",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": null,
+      "label": 1
+    },
+    {
+      "pair": "seq:10031:100007",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 3.1072439695903196,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:1008:100008",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 9.529366663024485,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10088:100006",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": null,
+      "label": 1
+    },
+    {
+      "pair": "seq:10048:100009",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 10.686559227523283,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10092:100026",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 5.087801518279383,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10091:100003",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 4.828664550510121,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10049:100012",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 3.6553742150556143,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:1008:100011",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 7.818996135057949,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10048:100002",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 6.544746780445797,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    },
+    {
+      "pair": "seq:10031:100032",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 7.130793944764937,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10048:100014",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 10.775962034795846,
+        "max_gap_ms": 100
+      },
+      "label": 1
+    },
+    {
+      "pair": "seq:10087:100001",
+      "claim": "The tracked vehicle remained stationary.",
+      "outcome": "TIMEOUT",
+      "frames": 11,
+      "evidence": null,
+      "label": 0
+    },
+    {
+      "pair": "seq:10053:100007",
+      "claim": "The tracked vehicle was moving.",
+      "outcome": "FORWARD_TO_LLM",
+      "frames": 11,
+      "evidence": {
+        "frames": 11,
+        "displacement_m": 10.990423357397194,
+        "max_gap_ms": 100
+      },
+      "label": 0
+    }
+  ],
+  "totals": {
+    "0 FORWARD_TO_LLM": 50,
+    "1 TIMEOUT": 70,
+    "0 TIMEOUT": 20
+  }
+}

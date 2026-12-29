@@ -38,6 +38,7 @@ DATA_DIR = pathlib.Path(__file__).resolve().parent / "data"
 LOG_PATH = pathlib.Path(__file__).resolve().parent / "training_log_mixed.jsonl"
 
 SEED = 42
+SELECTION_LOSS = False
 MAX_LENGTH = 256
 LR = 1e-5
 BATCH_SIZE = 16
@@ -116,7 +117,7 @@ def log(entry):
     print(json.dumps(entry))
 
 
-def main():
+def main(train_file="mixed_train_split.jsonl", val_file="mixed_val_split.jsonl"):
     assert BASE_CKPT.exists(), f"base checkpoint missing: {BASE_CKPT}"
     LOG_PATH.write_text("")  # fresh log for this run
     set_seed(SEED)
@@ -151,11 +152,11 @@ def main():
     log({"event": "peft_model_built", "trainable_params": trainable, "total_params": total,
          "trainable_pct": round(100 * trainable / total, 4)})
 
-    train_ds = JsonlDataset(DATA_DIR / "mixed_train_split.jsonl", tok, MAX_LENGTH)
-    val_ds = JsonlDataset(DATA_DIR / "mixed_val_split.jsonl", tok, MAX_LENGTH)
+    train_ds = JsonlDataset(DATA_DIR / train_file, tok, MAX_LENGTH)
+    val_ds = JsonlDataset(DATA_DIR / val_file, tok, MAX_LENGTH)
     g = torch.Generator().manual_seed(SEED)
     train_dl = DataLoader(train_ds, batch_size=BATCH_SIZE, shuffle=True, generator=g)
-    val_dl = DataLoader(val_ds, batch_size=32, shuffle=False)
+    val_dl = DataLoader(val_ds, batch_size=min(32, BATCH_SIZE * 2), shuffle=False)
 
     steps_per_epoch = len(train_dl)
     total_steps = steps_per_epoch * MAX_EPOCHS
@@ -169,6 +170,7 @@ def main():
                                              num_training_steps=total_steps)
 
     best_f1 = -1.0
+    best_loss = float("inf")
     best_epoch = -1
     epochs_without_improve = 0
     t_start = time.perf_counter()
@@ -196,8 +198,9 @@ def main():
              "train_seconds": train_time, "val": val_metrics,
              "lr_last": sched.get_last_lr()[0]})
 
-        improved = val_metrics["f1"] > best_f1
+        improved = val_metrics["loss"] < best_loss if SELECTION_LOSS else val_metrics["f1"] > best_f1
         if improved:
+            best_loss = val_metrics["loss"]
             best_f1 = val_metrics["f1"]
             best_epoch = epoch
             epochs_without_improve = 0

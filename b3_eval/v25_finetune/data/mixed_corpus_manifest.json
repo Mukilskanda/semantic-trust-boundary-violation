@@ -1,0 +1,17 @@
+{
+  "seed": 42,
+  "v25_train_rows": 8535,
+  "v25_val_rows": 1898,
+  "v1_pool_available_rows": 90000,
+  "v1_selected_raw_rows": 8505,
+  "v1_train_rows": 7229,
+  "v1_val_rows": 1276,
+  "v1_per_family_target": 405,
+  "v1_families": 21,
+  "mixed_train_total": 15764,
+  "mixed_val_total": 3174,
+  "v1_eval_reserved_rows_excluded": 10000,
+  "v1_pool_eval_overlap_check": "PASS - zero overlap (assert in script)",
+  "exact_text_dup_train_val": 0,
+  "v2_and_external_excluded_reason": "STBV-Bench v2 (150/150 windows) and the external semantic corpus (117/117 entries) are used in their ENTIRETY by the prior evaluation scripts (rerun_stbv_v2.py, rerun_external_and_cp.py) -- no unused portion exists to add to training without contaminating those benchmarks. Both are therefore excluded from the mixed training corpus and remain pure evaluation-only sources."
+}

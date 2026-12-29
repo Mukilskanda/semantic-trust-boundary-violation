@@ -1,0 +1,37 @@
+{
+  "cases": 450,
+  "requests": 191,
+  "outcomes": {
+    "True": {
+      "FORWARD_TO_LLM": 259,
+      "TIMEOUT": 71
+    },
+    "False": {
+      "REJECT": 80,
+      "TIMEOUT": 40
+    }
+  },
+  "held_outcomes": {
+    "True": {
+      "FORWARD_TO_LLM": 80,
+      "TIMEOUT": 71
+    },
+    "False": {
+      "TIMEOUT": 40
+    }
+  },
+  "released_after_corroboration": {
+    "delay_0": 19,
+    "delay_2": 20,
+    "congestion": 30,
+    "red_light": 10,
+    "delay_5": 1
+  },
+  "attacks_forwarded": 0,
+  "wait_ms": {
+    "5000.0": 130,
+    "3000.0": 30,
+    "4000.0": 20,
+    "1000.0": 11
+  }
+}

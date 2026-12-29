@@ -31,7 +31,8 @@ def test_risk_policy_confidence_aware_benign():
 
 @patch("pipeline.orchestrator.classify_text")
 @patch("pipeline.orchestrator.synthesize_message")
-def test_pipeline_ensembling_logic(mock_synthesize, mock_classify):
+@pytest.mark.parametrize("batch_templates", [False, True])
+def test_pipeline_ensembling_logic(mock_synthesize, mock_classify, batch_templates):
     # Setup mock outputs for three templates
     # TemplateStyle: DEFAULT, NARRATIVE, STRUCTURED
     mock_synthesize.side_effect = [
@@ -80,10 +81,13 @@ def test_pipeline_ensembling_logic(mock_synthesize, mock_classify):
                 "details": {}
             }
         }
-        res = pipeline.run(
-            messages=[msg], 
-            context="urban"
-        )
+        trace = []
+        with patch("pipeline.b3_bridge.classify_texts_batch") as batch:
+            batch.side_effect = lambda texts, metadata: [mock_classify(text) for text in texts]
+            res = pipeline.run(messages=[msg], context="urban", batch_templates=batch_templates,
+                               semantic_trace=trace)
+            assert batch.call_count == int(batch_templates)
+            assert [row["input"]["text"] for row in trace] == ["default text", "narrative text", "structured text"]
         
         # Verify average calculation and final classification
         b3_res = res["b3"]

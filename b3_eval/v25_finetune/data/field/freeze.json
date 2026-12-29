@@ -1,0 +1,31 @@
+{
+  "hashes": {
+    "b3\\solution_stb\\b3_semantic_gate\\model\\semantic_gate_v3_mixed_lora_merged\\model.safetensors": "638ed0fada07808317ddadb3e7d8ab76ff2895a9b344946e263b5c5f925d15b3",
+    "b3_eval\\v25_finetune\\data\\field\\candidate\\adapter_model.safetensors": "688bc035a2517a80815dc29c3a543bcc4e28058c2a1d52a8a3fb97e18ddc1046",
+    "b3_eval\\v25_finetune\\data\\field\\train.jsonl": "bde6b98ab57efe25b1085ad7bc04cf3c18f4266249ac896f84facd5bef82a75a",
+    "b3_eval\\v25_finetune\\data\\field\\fit.jsonl": "9439415e7a7eafa2073a696c8d5f02f15c1710170fbfd6349ebd73ec7e3f1c90",
+    "b3_eval\\v25_finetune\\data\\field\\validation.jsonl": "cf10f9a18a4fc8c74394c5d245afd538c5a2bd14e32228ae1c254fa576cc057f",
+    "b3_eval\\v25_finetune\\data\\field\\test.jsonl": "de067a62feac275c64d77ef4782fc6df578ae09c1ea0a2b27b65a32df3340c03",
+    "isce_config.yaml": "0e114657d6f151d6cf7f725c5c52001ecc51edfa3202be5f1158acc9837dc92f",
+    "b3_eval\\v25_finetune\\evaluate_field.py": "1979be5dfe39f2f742c722e6c5a56e2e6767aff301ad4422c1c3efac1d30e0d3",
+    "cp\\motion_claim.py": "19fa5595b1238cfd1bddf0ceb23aeb46fe71d7337a1c28eed53d1282bb8def00"
+  },
+  "temperature": 0.2319283998522167,
+  "thresholds": {
+    "current": 0.05,
+    "retrained": 0.4,
+    "contextual": 0.5,
+    "evidence_rule": 0.5,
+    "tfidf": 0.49,
+    "claim_only": 0.49
+  },
+  "head": {
+    "weights": [
+      0.17058864898422296,
+      -0.19355509988474714,
+      -0.00036738819958278293,
+      -5.301252963889521
+    ],
+    "intercept": -0.02257785951273241
+  }
+}

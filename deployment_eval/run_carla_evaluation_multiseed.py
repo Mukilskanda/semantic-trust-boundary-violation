@@ -31,6 +31,7 @@ sys.path.insert(0, str(HERE))
 
 from carla_bridge import CarlaSession, snapshot_vehicle, build_cam_message
 from carla_scenarios import SCENARIOS
+from carla_trace import evaluate_window, evaluation_config
 
 from pipeline.orchestrator import ISCEPipeline
 from b1_scsv.scsv import SCSV
@@ -47,6 +48,7 @@ def main():
         sys.exit(1)
     seed = int(sys.argv[1])
 
+    b3_config = evaluation_config()
     import psutil
     import torch
 
@@ -103,12 +105,11 @@ def main():
             window, ground_truth = fn(sess, vehicles, sim_time_s, STATION_BASE, msg_counter, state)
             offered_count += len(window)
 
-            t0 = time.perf_counter()
-            res = pipeline.run(list(window), context="urban")
-            wall_ms = (time.perf_counter() - t0) * 1000.0
+            res, wall_ms, trace = evaluate_window(pipeline, window)
 
             row = {
                 "scenario": name,
+                "trace": trace,
                 "ground_truth": ground_truth,
                 "tick": tick_i,
                 "sim_time_s": sim_time_s,
@@ -158,6 +159,7 @@ def main():
         "device": str(device),
         "gpu_name": torch.cuda.get_device_name(0) if device.type == "cuda" else None,
         "b3_load_ms": b3_load_ms,
+        "b3_config": b3_config,
         "dropped_messages": dropped_count,
         "offered_messages": offered_count,
         "note": "Seeded reproducibility rerun of the final-checkpoint CARLA "
@@ -176,6 +178,7 @@ def main():
         "per_message": all_rows,
     }
     out_path = HERE / "carla_results_final_checkpoint" / f"carla_deployment_eval_results_seed{seed}.json"
+    out_path = out_path.with_name(f"{out_path.stem}_trace_{time.time_ns()}.json")
     out_path.write_text(json.dumps(out, indent=2, default=str), encoding="utf-8")
     print(f"\n[seed={seed}] Eval wall time: {eval_wall_s:.1f}s for {len(all_rows)} messages "
           f"({len(all_rows) / eval_wall_s:.2f} msg/s)")

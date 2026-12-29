@@ -1,0 +1,53 @@
+\newcommand{\CarlaSeeds}{10}
+\newcommand{\CarlaWindows}{4000}
+\newcommand{\CarlaAttacksForwarded}{0}
+\newcommand{\VtwobDevelopmentCount}{10098}
+\newcommand{\CarlaHonestBaselineAccept}{963}
+\newcommand{\CarlaHonestBaselineAcceptPct}{59.8}
+\newcommand{\CarlaHonestBaselineCaution}{647}
+\newcommand{\CarlaHonestBaselineCautionPct}{40.2}
+\newcommand{\CarlaHonestBaselineReject}{0}
+\newcommand{\CarlaHonestBaselineRejectPct}{0.0}
+\newcommand{\CarlaHonestTotal}{1610}
+\newcommand{\CarlaHonestDeferralAccept}{394}
+\newcommand{\CarlaHonestDeferralAcceptPct}{24.5}
+\newcommand{\CarlaHonestDeferralCaution}{1216}
+\newcommand{\CarlaHonestDeferralCautionPct}{75.5}
+\newcommand{\CarlaHonestDeferralReject}{0}
+\newcommand{\CarlaHonestDeferralRejectPct}{0.0}
+\newcommand{\CarlaAttackBaselineAccept}{737}
+\newcommand{\CarlaAttackBaselineAcceptPct}{30.8}
+\newcommand{\CarlaAttackBaselineCaution}{853}
+\newcommand{\CarlaAttackBaselineCautionPct}{35.7}
+\newcommand{\CarlaAttackBaselineReject}{800}
+\newcommand{\CarlaAttackBaselineRejectPct}{33.5}
+\newcommand{\CarlaAttackTotal}{2390}
+\newcommand{\CarlaAttackDeferralAccept}{0}
+\newcommand{\CarlaAttackDeferralAcceptPct}{0.0}
+\newcommand{\CarlaAttackDeferralCaution}{1590}
+\newcommand{\CarlaAttackDeferralCautionPct}{66.5}
+\newcommand{\CarlaAttackDeferralReject}{800}
+\newcommand{\CarlaAttackDeferralRejectPct}{33.5}
+\newcommand{\SumoWindows}{450}
+\newcommand{\SumoRequests}{191}
+\newcommand{\SumoHonestTotal}{330}
+\newcommand{\SumoHonestTimeouts}{71}
+\newcommand{\SumoHonestReleased}{80}
+\newcommand{\SumoAttacksForwarded}{0}
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\caption{Live CARLA development decisions over \CarlaSeeds{} seeds.}
+\label{tab:carla_development}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Input & Policy & Accept & Caution & Reject \\
+\midrule
+Honest & Baseline & 963 & 647 & 0 \\
+Honest & Deferral & 394 & 1216 & 0 \\
+Attack & Baseline & 737 & 853 & 800 \\
+Attack & Deferral & 0 & 1590 & 800 \\
+\bottomrule
+\end{tabular}
+\end{table}

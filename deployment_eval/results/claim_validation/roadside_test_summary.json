@@ -1,0 +1,112 @@
+{
+  "cases": 450,
+  "scenarios": {
+    "honest_blocked": {
+      "CONSISTENT": 30
+    },
+    "false_blocked": {
+      "CONTRADICTED": 30
+    },
+    "false_clear": {
+      "CONTRADICTED": 30
+    },
+    "honest_clear": {
+      "CONSISTENT": 30
+    },
+    "red_light": {
+      "UNKNOWN": 30
+    },
+    "congestion": {
+      "UNKNOWN": 30
+    },
+    "one_lane": {
+      "CONSISTENT": 30
+    },
+    "oncoming": {
+      "CONSISTENT": 30
+    },
+    "unspecified": {
+      "UNKNOWN": 30
+    },
+    "sparse": {
+      "UNKNOWN": 30
+    },
+    "collusion": {
+      "CONTRADICTED": 30
+    },
+    "delay_0": {
+      "UNKNOWN": 30
+    },
+    "delay_2": {
+      "UNKNOWN": 30
+    },
+    "delay_5": {
+      "CONSISTENT": 30
+    },
+    "delay_10": {
+      "CONSISTENT": 30
+    }
+  },
+  "extraction": {
+    "BLOCKED/BLOCKED": 300,
+    "CLEAR/CLEAR": 150
+  },
+  "honest_false_contradictions": [
+    0,
+    330
+  ],
+  "eligible_attack_contradictions": [
+    90,
+    90
+  ],
+  "gate": {
+    "false_contradictions_at_most_5_percent": true,
+    "eligible_recall_at_least_70_percent": true
+  },
+  "eligible_without_collusion": [
+    60,
+    60
+  ],
+  "all_attack_contradictions": [
+    90,
+    120
+  ],
+  "unknown": 180,
+  "honest": {
+    "before": {
+      "ACCEPT": 150,
+      "REJECT": 140,
+      "CAUTION": 40
+    },
+    "after": {
+      "ACCEPT": 150,
+      "REJECT": 140,
+      "CAUTION": 40
+    }
+  },
+  "attacks": {
+    "before": {
+      "ACCEPT": 40,
+      "REJECT": 60,
+      "CAUTION": 20
+    },
+    "after": {
+      "CAUTION": 40,
+      "REJECT": 60,
+      "ACCEPT": 20
+    }
+  },
+  "b3_benign_attacks_escalated": 20,
+  "check_ms_p95_p99": [
+    0.2572999999999999,
+    0.35890699999999975
+  ],
+  "peer_only": {
+    "CONTRADICTED": 60,
+    "UNKNOWN": 30,
+    "CONSISTENT": 30
+  },
+  "collusion": {
+    "CONSISTENT/CONTRADICTED": 30
+  }
+}

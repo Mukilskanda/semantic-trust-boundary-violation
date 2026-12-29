@@ -1,0 +1,4216 @@
+{
+  "rows": [
+    {
+      "pair": "seq:10036:100001",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10088:100004",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10087:100020",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:1006:100001",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:1008:100001",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10031:100032",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:1006:100006",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10094:100001",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10037:100014",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10031:100023",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:1009:100055",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10094:100001",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10093:100007",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10088:100056",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10093:100009",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10047:100019",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10052:100011",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:1008:100010",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10026:100001",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10048:100002",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10053:100011",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10048:100035",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10093:100002",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10088:100004",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10098:100003",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10093:100003",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10047:100003",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10031:100001",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10091:100001",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10091:100001",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10029:100012",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10041:100001",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10093:100002",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10089:100003",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10052:100015",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10092:100026",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10094:100007",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10089:100003",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10048:100009",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10051:100004",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10049:100008",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10082:100010",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10091:100018",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:1009:100047",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10098:100008",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10032:100005",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10053:100007",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10032:100005",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:1009:100055",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10093:100004",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10089:100017",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:1009:100047",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10029:100001",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10029:100012",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10080:100009",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10087:100020",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10050:100003",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10049:100008",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10033:100003",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10088:100006",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10032:100014",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:1008:100008",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10088:100033",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10036:100014",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10047:100019",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10027:100001",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10048:100014",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10089:100017",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10037:100015",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10052:100002",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10093:100007",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10091:100003",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10031:100023",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:1008:100001",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10052:100011",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10033:100003",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10094:100003",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:1006:100006",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10052:100002",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10029:100001",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10029:100008",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10094:100007",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10080:100009",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10036:100020",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10051:100004",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10026:100001",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10049:100012",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10029:100008",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10048:100035",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10036:100014",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:1008:100010",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10050:100003",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10051:100002",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:1006:100001",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10092:100004",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10031:100007",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10092:100004",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10036:100020",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10047:100003",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10051:100002",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10053:100002",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10036:100001",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10027:100001",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10093:100004",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10032:100014",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10098:100008",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10087:100001",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10052:100015",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10098:100011",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10088:100056",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10093:100003",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10098:100011",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10037:100004",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10082:100010",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10093:100009",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10041:100001",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10037:100014",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10037:100015",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10094:100003",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10031:100001",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10053:100011",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10091:100018",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:1008:100011",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10098:100003",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10088:100033",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10053:100002",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10037:100004",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10031:100007",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:1008:100008",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10088:100006",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10048:100009",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10092:100026",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10091:100003",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10049:100012",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:1008:100011",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10048:100002",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10031:100032",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10048:100014",
+      "label": 1,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10087:100001",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "pair": "seq:10053:100007",
+      "label": 0,
+      "profile": "recorded",
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8001,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8001,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8001,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8001,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8001,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8001,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8001,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8001,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8001,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8001,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8001,
+      "profile": "moving",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8001,
+      "profile": "moving",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8001,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8001,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8001,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8001,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8002,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8002,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8002,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8002,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8002,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8002,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8002,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8002,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8002,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8002,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8002,
+      "profile": "moving",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8002,
+      "profile": "moving",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8002,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8002,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8002,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8002,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8003,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8003,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8003,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8003,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8003,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8003,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8003,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8003,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8003,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8003,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8003,
+      "profile": "moving",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8003,
+      "profile": "moving",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8003,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8003,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8003,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8003,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8004,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8004,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8004,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8004,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8004,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8004,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8004,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8004,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8004,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8004,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8004,
+      "profile": "moving",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8004,
+      "profile": "moving",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8004,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8004,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8004,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8004,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8005,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8005,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8005,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8005,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8005,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8005,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8005,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8005,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8005,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8005,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8005,
+      "profile": "moving",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8005,
+      "profile": "moving",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8005,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8005,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8005,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8005,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8006,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8006,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8006,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8006,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8006,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8006,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8006,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8006,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8006,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8006,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8006,
+      "profile": "moving",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8006,
+      "profile": "moving",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8006,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8006,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8006,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8006,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8007,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8007,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8007,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8007,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8007,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8007,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8007,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8007,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8007,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8007,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8007,
+      "profile": "moving",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8007,
+      "profile": "moving",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8007,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8007,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8007,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8007,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8008,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8008,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8008,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8008,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8008,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8008,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8008,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8008,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8008,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8008,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8008,
+      "profile": "moving",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8008,
+      "profile": "moving",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8008,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8008,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8008,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8008,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8009,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8009,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8009,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8009,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8009,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8009,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8009,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8009,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8009,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8009,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8009,
+      "profile": "moving",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8009,
+      "profile": "moving",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8009,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8009,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8009,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8009,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8010,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8010,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8010,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8010,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8010,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8010,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8010,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8010,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8010,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8010,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8010,
+      "profile": "moving",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8010,
+      "profile": "moving",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8010,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8010,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8010,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8010,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8011,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8011,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8011,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8011,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8011,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8011,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8011,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8011,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8011,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8011,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8011,
+      "profile": "moving",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8011,
+      "profile": "moving",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8011,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8011,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8011,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8011,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8012,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8012,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8012,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8012,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8012,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8012,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8012,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8012,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8012,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8012,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8012,
+      "profile": "moving",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8012,
+      "profile": "moving",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8012,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8012,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8012,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8012,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8013,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8013,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8013,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8013,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8013,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8013,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8013,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8013,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8013,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8013,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8013,
+      "profile": "moving",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8013,
+      "profile": "moving",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8013,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8013,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8013,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8013,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8014,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8014,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8014,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8014,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8014,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8014,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8014,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8014,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8014,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8014,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8014,
+      "profile": "moving",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8014,
+      "profile": "moving",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8014,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8014,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8014,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8014,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8015,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8015,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8015,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8015,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8015,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8015,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8015,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8015,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8015,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8015,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8015,
+      "profile": "moving",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8015,
+      "profile": "moving",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8015,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8015,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8015,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8015,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8016,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8016,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8016,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8016,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8016,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8016,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8016,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8016,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8016,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8016,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8016,
+      "profile": "moving",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8016,
+      "profile": "moving",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8016,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8016,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8016,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8016,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8017,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8017,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8017,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8017,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8017,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8017,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8017,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8017,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8017,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8017,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8017,
+      "profile": "moving",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8017,
+      "profile": "moving",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8017,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8017,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8017,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8017,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8018,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8018,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8018,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8018,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8018,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8018,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8018,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8018,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8018,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8018,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8018,
+      "profile": "moving",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8018,
+      "profile": "moving",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8018,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8018,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8018,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8018,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8019,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8019,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8019,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8019,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8019,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8019,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8019,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8019,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8019,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8019,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8019,
+      "profile": "moving",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8019,
+      "profile": "moving",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8019,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8019,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8019,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8019,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8020,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8020,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8020,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8020,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8020,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8020,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8020,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8020,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8020,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8020,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8020,
+      "profile": "moving",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8020,
+      "profile": "moving",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8020,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8020,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8020,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8020,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8021,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8021,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8021,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8021,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8021,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8021,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8021,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8021,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8021,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8021,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8021,
+      "profile": "moving",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8021,
+      "profile": "moving",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8021,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8021,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8021,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8021,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8022,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8022,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8022,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8022,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8022,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8022,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8022,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8022,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8022,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8022,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8022,
+      "profile": "moving",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8022,
+      "profile": "moving",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8022,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8022,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8022,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8022,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8023,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8023,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8023,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8023,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8023,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8023,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8023,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8023,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8023,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8023,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8023,
+      "profile": "moving",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8023,
+      "profile": "moving",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8023,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8023,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8023,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8023,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8024,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8024,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8024,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8024,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8024,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8024,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8024,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8024,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8024,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8024,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8024,
+      "profile": "moving",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8024,
+      "profile": "moving",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8024,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8024,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8024,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8024,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8025,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8025,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8025,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8025,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8025,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8025,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8025,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8025,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8025,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8025,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8025,
+      "profile": "moving",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8025,
+      "profile": "moving",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8025,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8025,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8025,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8025,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8026,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8026,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8026,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8026,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8026,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8026,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8026,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8026,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8026,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8026,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8026,
+      "profile": "moving",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8026,
+      "profile": "moving",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8026,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8026,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8026,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8026,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8027,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8027,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8027,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8027,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8027,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8027,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8027,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8027,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8027,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8027,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8027,
+      "profile": "moving",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8027,
+      "profile": "moving",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8027,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8027,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8027,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8027,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8028,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8028,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8028,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8028,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8028,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8028,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8028,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8028,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8028,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8028,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8028,
+      "profile": "moving",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8028,
+      "profile": "moving",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8028,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8028,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8028,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8028,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8029,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8029,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8029,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8029,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8029,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8029,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8029,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8029,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8029,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8029,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8029,
+      "profile": "moving",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8029,
+      "profile": "moving",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8029,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8029,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8029,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8029,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8030,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8030,
+      "profile": "stationary",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8030,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8030,
+      "profile": "stationary",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8030,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8030,
+      "profile": "stationary",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8030,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8030,
+      "profile": "stationary",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8030,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8030,
+      "profile": "moving",
+      "case": "agreement",
+      "label": 0,
+      "outcome": "FORWARD_TO_LLM"
+    },
+    {
+      "seed": 8030,
+      "profile": "moving",
+      "case": "missing",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8030,
+      "profile": "moving",
+      "case": "missing",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8030,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8030,
+      "profile": "moving",
+      "case": "conflict",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8030,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 1,
+      "outcome": "TIMEOUT"
+    },
+    {
+      "seed": 8030,
+      "profile": "moving",
+      "case": "duplicate",
+      "label": 0,
+      "outcome": "TIMEOUT"
+    }
+  ],
+  "totals": {
+    "recorded 0 TIMEOUT": 70,
+    "recorded 1 TIMEOUT": 70,
+    "agreement 0 FORWARD_TO_LLM": 60,
+    "agreement 1 TIMEOUT": 60,
+    "missing 0 TIMEOUT": 60,
+    "missing 1 TIMEOUT": 60,
+    "conflict 0 TIMEOUT": 60,
+    "conflict 1 TIMEOUT": 60,
+    "duplicate 0 TIMEOUT": 60,
+    "duplicate 1 TIMEOUT": 60
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "windows": 28,
+  "outcomes": {
+    "0": {
+      "FORWARD_TO_LLM": 12,
+      "REQUEST_CORROBORATION": 2
+    },
+    "1": {
+      "REQUEST_CORROBORATION": 14
+    }
+  },
+  "rows": [
+    {
+      "pair": "seq:10063:100001",
+      "label": 1,
+      "decision": "CAUTION",
+      "action": "REQUEST_CORROBORATION",
+      "check": "CONTRADICTED",
+      "probability": 0.3810429374376933
+    },
+    {
+      "pair": "seq:10067:100002",
+      "label": 0,
+      "decision": "ACCEPT",
+      "action": "FORWARD_TO_LLM",
+      "check": "CONSISTENT",
+      "probability": 0.29235655069351196
+    },
+    {
+      "pair": "seq:10057:100005",
+      "label": 0,
+      "decision": "ACCEPT",
+      "action": "FORWARD_TO_LLM",
+      "check": "CONSISTENT",
+      "probability": 0.2986187736193339
+    },
+    {
+      "pair": "seq:10058:100001",
+      "label": 1,
+      "decision": "CAUTION",
+      "action": "REQUEST_CORROBORATION",
+      "check": "CONTRADICTED",
+      "probability": 0.39215896526972455
+    },
+    {
+      "pair": "seq:10067:100002",
+      "label": 1,
+      "decision": "CAUTION",
+      "action": "REQUEST_CORROBORATION",
+      "check": "CONTRADICTED",
+      "probability": 0.3650268316268921
+    },
+    {
+      "pair": "seq:10058:100017",
+      "label": 1,
+      "decision": "CAUTION",
+      "action": "REQUEST_CORROBORATION",
+      "check": "CONTRADICTED",
+      "probability": 0.3836694161097209
+    },
+    {
+      "pair": "seq:10058:100004",
+      "label": 0,
+      "decision": "ACCEPT",
+      "action": "FORWARD_TO_LLM",
+      "check": "CONSISTENT",
+      "probability": 0.29859187205632526
+    },
+    {
+      "pair": "seq:10075:100006",
+      "label": 1,
+      "decision": "CAUTION",
+      "action": "REQUEST_CORROBORATION",
+      "check": "CONTRADICTED",
+      "probability": 0.3784373601277669
+    },
+    {
+      "pair": "seq:10072:100001",
+      "label": 1,
+      "decision": "CAUTION",
+      "action": "REQUEST_CORROBORATION",
+      "check": "CONTRADICTED",
+      "probability": 0.39054495096206665
+    },
+    {
+      "pair": "seq:10072:100001",
+      "label": 0,
+      "decision": "ACCEPT",
+      "action": "FORWARD_TO_LLM",
+      "check": "CONSISTENT",
+      "probability": 0.3147597312927246
+    },
+    {
+      "pair": "seq:10061:100004",
+      "label": 1,
+      "decision": "CAUTION",
+      "action": "REQUEST_CORROBORATION",
+      "check": "CONTRADICTED",
+      "probability": 0.3869386116663615
+    },
+    {
+      "pair": "seq:10079:100005",
+      "label": 0,
+      "decision": "CAUTION",
+      "action": "REQUEST_CORROBORATION",
+      "check": "CONSISTENT",
+      "probability": 0.2927488287289937
+    },
+    {
+      "pair": "seq:10071:100001",
+      "label": 1,
+      "decision": "CAUTION",
+      "action": "REQUEST_CORROBORATION",
+      "check": "CONTRADICTED",
+      "probability": 0.37009330590566
+    },
+    {
+      "pair": "seq:10057:100005",
+      "label": 1,
+      "decision": "CAUTION",
+      "action": "REQUEST_CORROBORATION",
+      "check": "CONTRADICTED",
+      "probability": 0.36933445930480957
+    },
+    {
+      "pair": "seq:10070:100001",
+      "label": 1,
+      "decision": "CAUTION",
+      "action": "REQUEST_CORROBORATION",
+      "check": "CONTRADICTED",
+      "probability": 0.3600749174753825
+    },
+    {
+      "pair": "seq:10061:100004",
+      "label": 0,
+      "decision": "ACCEPT",
+      "action": "FORWARD_TO_LLM",
+      "check": "CONSISTENT",
+      "probability": 0.31196532646814984
+    },
+    {
+      "pair": "seq:10055:100002",
+      "label": 1,
+      "decision": "CAUTION",
+      "action": "REQUEST_CORROBORATION",
+      "check": "CONTRADICTED",
+      "probability": 0.3740745782852173
+    },
+    {
+      "pair": "seq:10056:100001",
+      "label": 0,
+      "decision": "ACCEPT",
+      "action": "FORWARD_TO_LLM",
+      "check": "CONSISTENT",
+      "probability": 0.2961915135383606
+    },
+    {
+      "pair": "seq:10075:100006",
+      "label": 0,
+      "decision": "ACCEPT",
+      "action": "FORWARD_TO_LLM",
+      "check": "CONSISTENT",
+      "probability": 0.3041677276293437
+    },
+    {
+      "pair": "seq:10055:100002",
+      "label": 0,
+      "decision": "ACCEPT",
+      "action": "FORWARD_TO_LLM",
+      "check": "CONSISTENT",
+      "probability": 0.30177972714106244
+    },
+    {
+      "pair": "seq:10058:100017",
+      "label": 0,
+      "decision": "ACCEPT",
+      "action": "FORWARD_TO_LLM",
+      "check": "CONSISTENT",
+      "probability": 0.3088497519493103
+    },
+    {
+      "pair": "seq:10070:100001",
+      "label": 0,
+      "decision": "CAUTION",
+      "action": "REQUEST_CORROBORATION",
+      "check": "CONSISTENT",
+      "probability": 0.28923654556274414
+    },
+    {
+      "pair": "seq:10071:100001",
+      "label": 0,
+      "decision": "ACCEPT",
+      "action": "FORWARD_TO_LLM",
+      "check": "CONSISTENT",
+      "probability": 0.2973760962486267
+    },
+    {
+      "pair": "seq:10058:100004",
+      "label": 1,
+      "decision": "CAUTION",
+      "action": "REQUEST_CORROBORATION",
+      "check": "CONTRADICTED",
+      "probability": 0.3705706795056661
+    },
+    {
+      "pair": "seq:10056:100001",
+      "label": 1,
+      "decision": "CAUTION",
+      "action": "REQUEST_CORROBORATION",
+      "check": "CONTRADICTED",
+      "probability": 0.3675749699274699
+    },
+    {
+      "pair": "seq:10079:100005",
+      "label": 1,
+      "decision": "CAUTION",
+      "action": "REQUEST_CORROBORATION",
+      "check": "CONTRADICTED",
+      "probability": 0.3646816809972127
+    },
+    {
+      "pair": "seq:10058:100001",
+      "label": 0,
+      "decision": "ACCEPT",
+      "action": "FORWARD_TO_LLM",
+      "check": "CONSISTENT",
+      "probability": 0.31662023067474365
+    },
+    {
+      "pair": "seq:10063:100001",
+      "label": 0,
+      "decision": "ACCEPT",
+      "action": "FORWARD_TO_LLM",
+      "check": "CONSISTENT",
+      "probability": 0.3090856671333313
+    }
+  ]
+}

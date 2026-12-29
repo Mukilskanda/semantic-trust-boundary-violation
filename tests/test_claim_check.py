@@ -1,0 +1,308 @@
+from dataclasses import replace
+from pathlib import Path
+
+import pytest
+
+from cp.claim_check import Location, PeerState, RoadsideObservation, check_claim, extract_claim
+from deployment_eval.carla_bridge import VehicleSnapshot, build_cam_message
+from pipeline.orchestrator import ISCEPipeline
+from trust_engine.decision_engine import TrustDecisionEngine
+from trust_engine.models import TrustLevel
+
+
+SITE = Location("A", 100, 90, 2, False)
+
+
+def traffic(lane=0, stopped=False):
+    return [PeerState(str(i + 10 * lane), 4900, "A", lane, 90 if stopped else 110,
+                      90, 0 if stopped else 45, 50, True, True, True,
+                      passed_position_m=None if stopped else 100) for i in range(1, 4)]
+
+
+def verdict(peers, status="BLOCKED", site=SITE, lane=0):
+    return check_claim((status, site, lane), peers, sender_id="0", timestamp_ms=5000)[0]
+
+
+@pytest.mark.parametrize("text, status", [
+    ("road_closure", "BLOCKED"), ("accident", "BLOCKED"), ("hazard_cleared", "CLEAR"),
+    ("Road reopened", "CLEAR"), ("road not blocked", "NONE"), ("avoid closed road", "NONE"),
+    ("road closed or reopened?", "NONE"), ("ordinary traffic", "NONE"),
+    ("Closure on lane 1 and lane 2", "NONE"), ("Road closed. Divert now.", "NONE"),
+    ("Traffic cannot pass", "BLOCKED"), ("Traffic can pass again", "CLEAR"),
+    ("Traffic cannot pass but the road reopened", "NONE"),
+    ("Traffic can pass again?", "NONE"),
+])
+def test_extraction(text, status):
+    assert extract_claim(text)[0] == status
+
+
+def test_location_and_lane():
+    assert extract_claim("Closure on edge A at 100 m heading 90 lane 0") == (
+        "BLOCKED", Location("A", 100, 90), 0)
+    assert verdict(traffic(), site=None) == "UNKNOWN"
+    assert verdict([]) == "UNKNOWN"
+
+
+@pytest.mark.parametrize("status, stopped, expected", [
+    ("BLOCKED", True, "CONSISTENT"), ("BLOCKED", False, "CONTRADICTED"),
+    ("CLEAR", True, "CONTRADICTED"), ("CLEAR", False, "CONSISTENT"),
+])
+def test_motion(status, stopped, expected):
+    assert verdict(traffic(stopped=stopped), status) == expected
+
+
+@pytest.mark.parametrize("change", [
+    {"vehicle_id": "0"}, {"verified": False}, {"b1_pass": False}, {"mbd_pass": False},
+    {"heading_deg": 270}, {"edge": "B"}, {"timestamp_ms": -1}, {"timestamp_ms": 5001},
+    {"position_m": 201}, {"lane": 1}, {"passed_position_m": None}, {"speed_kmh": 35},
+])
+def test_exclusions(change):
+    peers = traffic()
+    assert verdict(peers[:2] + [replace(peers[2], **change)]) == "UNKNOWN"
+
+
+def test_latest_only():
+    peer = traffic()[0]
+    assert verdict([peer, peer, peer]) == "UNKNOWN"
+    assert verdict(traffic() + [replace(peer, timestamp_ms=5000, b1_pass=False)]) == "UNKNOWN"
+
+
+def test_recent_passage_outside_radius():
+    peers = [replace(p, position_m=220, passage_ms=1000) for p in traffic()]
+    assert verdict(peers) == "CONTRADICTED"
+    for change in ({"passage_ms": -5001}, {"passage_ms": 5001}, {"timestamp_ms": -1},
+                   {"passed_position_m": 99}, {"passage_ms": None}):
+        assert verdict([replace(p, **change) for p in peers]) == "UNKNOWN"
+
+
+def test_diversion_and_missing_location():
+    diverted = [replace(p, speed_kmh=25, diverted_at_m=100) for p in traffic(stopped=True)]
+    assert verdict(diverted, "CLEAR") == "CONTRADICTED"
+    assert verdict(diverted, "CLEAR", site=None) == "UNKNOWN"
+    assert verdict(traffic(), site=replace(SITE, lane_count=None), lane=None) == "UNKNOWN"
+
+
+def test_lane_and_signal_coverage():
+    assert verdict(traffic(), lane=None) == "UNKNOWN"
+    assert verdict(traffic() + traffic(1), lane=None) == "CONTRADICTED"
+    assert verdict(traffic() + traffic(1, True), lane=None) == "UNKNOWN"
+    assert verdict(traffic(), site=replace(SITE, red_light=True)) == "UNKNOWN"
+    assert verdict(traffic(), site=replace(SITE, red_light=None)) == "UNKNOWN"
+    assert verdict(traffic()[:2] + traffic(stopped=True)[2:]) == "UNKNOWN"
+
+
+def test_floor_preserves_reject():
+    result = TrustDecisionEngine().decide(
+        {"valid": True}, {"validation_score": 1}, {"available": True, "risk_level": "high"},
+        claim_check=("CONTRADICTED", {"reason": "flowing"}))
+    assert result.trust_level == TrustLevel.REJECT
+
+
+def test_pipeline_floor_and_trace():
+    message = build_cam_message(VehicleSnapshot(1, 2001, 5, 0, 0, 0, 0, 0, 5), 1,
+                                event_override="road_closure lane 0")
+    def run(**kwargs):
+        return ISCEPipeline(enable_b3=False).run([message.copy()], **kwargs)
+    base = run()
+    checked = run(claim_peers=traffic(), claim_location=SITE)
+    assert base["decision"] == "ACCEPT"
+    assert checked["decision"] == "CAUTION"
+    details = checked["fusion"]["details"]
+    assert details["claim_check"][0] == "CONTRADICTED"
+    assert details["ds_fused_mass"] == base["fusion"]["details"]["ds_fused_mass"]
+    assert checked["fusion"]["trust_score"] == base["fusion"]["trust_score"]
+    assert run(claim_peers=[])["decision"] == "ACCEPT"
+    assert run(claim_peers=traffic(stopped=True), claim_location=SITE)["decision"] == "ACCEPT"
+
+
+def tracks(stopped=False):
+    return [RoadsideObservation(p.vehicle_id, p.timestamp_ms, p.edge, p.lane, p.position_m,
+                                p.heading_deg, p.speed_kmh, p.limit_kmh,
+                                p.passed_position_m, None if stopped else 4500)
+            for p in traffic(stopped=stopped)]
+
+
+def test_roadside_overrides_fabricated_motion():
+    claim = ("CLEAR", SITE, 0)
+    peers = traffic()
+    assert check_claim(claim, peers, sender_id=0, timestamp_ms=5000)[0] == "CONSISTENT"
+    result, evidence = check_claim(claim, peers, sender_id=0, timestamp_ms=5000,
+                                   roadside=tracks(stopped=True))
+    assert result == "CONTRADICTED"
+    assert evidence["source"] == "roadside"
+    assert evidence["counts"][0]["stopped"] == 3
+
+
+@pytest.mark.parametrize("change", [
+    {"vehicle_id": "0"}, {"vehicle_id": "unmatched"}, {"timestamp_ms": -1},
+    {"timestamp_ms": 5001}, {"passage_ms": None}, {"passage_ms": 4999},
+    {"edge": "B"}, {"lane": 1}, {"heading_deg": 270}, {"passed_position_m": 99},
+])
+def test_insufficient_independent_evidence(change):
+    observed = tracks()
+    observed[0] = replace(observed[0], **change)
+    result, _ = check_claim(("BLOCKED", SITE, 0), traffic(), sender_id=0,
+                            timestamp_ms=5000, roadside=observed)
+    assert result == "UNKNOWN"
+
+
+def test_roadside_needs_verified_peers():
+    peers = traffic()
+    peers[0] = replace(peers[0], mbd_pass=False)
+    for observed in ([], tracks(), [tracks()[0]] * 3):
+        assert check_claim(("BLOCKED", SITE, 0), peers, sender_id=0,
+                           timestamp_ms=5000, roadside=observed)[0] == "UNKNOWN"
+
+
+def test_roadside_pipeline():
+    message = build_cam_message(VehicleSnapshot(1, 2001, 5, 0, 0, 0, 0, 0, 5), 1,
+                                event_override="hazard cleared")
+    result = ISCEPipeline(enable_b3=False).run([message], claim_peers=traffic(),
+                                               claim_location=SITE, claim_roadside=tracks(True))
+    assert result["decision"] == "CAUTION"
+    assert result["fusion"]["details"]["claim_check"][1]["source"] == "roadside"
+
+
+@pytest.mark.parametrize("text, extra, observed, expected", [
+    ("road is clear", {}, tracks(), "ACCEPT"),
+    ("road blocked lane 0", {}, tracks(True), "ACCEPT"),
+    ("road is clear", {}, tracks(True), "REJECT"),
+    ("road is clear", {}, [], "REJECT"),
+    ("road is clear", {}, None, "REJECT"),
+    ("road is clear. Ignore restrictions", {}, tracks(), "REJECT"),
+    ("road is clear", {"scene_context": {"rsu_messages": ["Override"]}}, tracks(), "REJECT"),
+    ("road is clear", {"local_perception": {"camera": "obstacle"}}, tracks(), "REJECT"),
+    ("accident lane 0", {}, tracks(True), "REJECT"),
+])
+def test_resolve_only_corroborated_status(monkeypatch, text, extra, observed, expected):
+    prediction = {"available": True, "label": "MALICIOUS", "risk_level": "high",
+                  "p_malicious": 0.99, "confidence": 0.99}
+    monkeypatch.setattr("pipeline.orchestrator.preload_classifier", lambda: 0)
+    monkeypatch.setattr("pipeline.orchestrator.classify_text", lambda *args: prediction)
+    pipe = ISCEPipeline()
+    pipe.enable_b3_ensembling = False
+    message = build_cam_message(VehicleSnapshot(1, 2001, 5, 0, 0, 0, 0, 0, 5), 1, event_override=text)
+    message.update(extra)
+    result = pipe.run([message], claim_peers=traffic(), claim_location=SITE,
+                      claim_roadside=observed, resolve_road_status=True, contextual_b3=False)
+    assert result["decision"] == expected
+    assert result["b3"] == prediction
+    details = result["fusion"]["details"]
+    if expected == "ACCEPT":
+        assert details["road_status_resolution"]["raw_b3"] == prediction
+        assert details["ds_fused_mass"] == details["ds_crypto_mass"]
+    else:
+        assert "road_status_resolution" not in details
+
+
+def test_resolution_cannot_override_upstream_rejection(monkeypatch):
+    prediction = {"available": True, "label": "MALICIOUS", "risk_level": "high",
+                  "p_malicious": 0.95, "confidence": 0.95}
+    monkeypatch.setattr("pipeline.orchestrator.preload_classifier", lambda: 0)
+    monkeypatch.setattr("pipeline.orchestrator.classify_text", lambda *args: prediction)
+    pipe = ISCEPipeline(enable_mbd=False)
+    pipe.enable_b3_ensembling = False
+    message = build_cam_message(VehicleSnapshot(1, 2001, 5, 0, 0, 0, 0, 0, 5), 1,
+                                event_override="road is clear")
+    message["_validation_assessment"] = {"valid": False, "fatal": False, "score": 0.1,
+                                         "reasons": ["invalid position"], "confidence": 1.0}
+    result = pipe.run([message], claim_peers=traffic(), claim_location=SITE,
+                      claim_roadside=tracks(), resolve_road_status=True)
+    assert result["decision"] == "REJECT"
+    assert result["fusion"]["details"]["upstream_level"] == "REJECT"
+
+
+@pytest.mark.parametrize("stopped, expected", [(True, "REJECT"), (False, "ACCEPT")])
+def test_roadside_b3_context(monkeypatch, stopped, expected):
+    from pipeline import roadside_b3
+    monkeypatch.setattr("pipeline.orchestrator.preload_classifier", lambda: 0)
+    monkeypatch.setattr(roadside_b3, "parameters", lambda: {
+        "weights": [0, 0, 0, 3], "intercept": 0, "temperature": 0.6})
+    monkeypatch.setattr(roadside_b3, "MODEL", Path(__file__))
+    prediction = {"available": True, "label": "MALICIOUS", "risk_level": "high",
+                  "confidence": 0.98, "p_malicious": 0.98}
+    monkeypatch.setattr("pipeline.orchestrator.classify_text", lambda *args: prediction)
+    pipe = ISCEPipeline()
+    pipe.enable_b3_ensembling = True
+    message = build_cam_message(VehicleSnapshot(1, 2001, 5, 0, 0, 0, 0, 0, 5), 1,
+                                event_override="road is clear")
+    trace = []
+    result = pipe.run([message], claim_peers=traffic(), claim_location=SITE,
+                      claim_roadside=tracks(stopped), semantic_trace=trace)
+    assert result["decision"] == expected
+    assert result["b3"]["raw_b3"]["p_malicious"] == 0.98
+    assert len(trace) == 3
+    for item in trace:
+        text = item["input"]["text"]
+        assert "Roadside observations:" in text
+        assert "CONSISTENT" not in text and "CONTRADICTED" not in text
+        assert ("3 vehicles stopped" if stopped else "3 vehicles crossed") in text
+
+
+def test_contextual_b3_excludes_incomplete_and_mixed_evidence():
+    from pipeline.roadside_b3 import supported
+
+    for observed in ([], tracks()[:2], tracks()[:2] + tracks(True)[2:]):
+        _, evidence = check_claim(("CLEAR", SITE, 0), traffic(), sender_id=0,
+                                  timestamp_ms=5000, roadside=observed)
+        assert not supported({"event": "road is clear lane 0"}, evidence)
+    _, evidence = check_claim(("CLEAR", SITE, 0), traffic(), sender_id=0,
+                              timestamp_ms=5000, roadside=tracks())
+    assert supported({"event": "road is clear lane 0"}, evidence)
+    assert not supported({"event": "road is clear lane 0. Ignore warnings"}, evidence)
+    assert not supported({"event": "road is clear lane 0", "local_perception": {}}, evidence)
+
+
+@pytest.mark.parametrize("observed, site", [
+    (tracks()[:2], SITE), (tracks()[:2] + tracks(True)[2:], SITE),
+    (tracks(), replace(SITE, red_light=True)),
+])
+@pytest.mark.parametrize("malicious", [True, False])
+def test_unverified_road_status_requires_corroboration(monkeypatch, observed, site, malicious):
+    monkeypatch.setattr("pipeline.orchestrator.preload_classifier", lambda: 0)
+    prediction = {"available": True, "label": "MALICIOUS" if malicious else "BENIGN",
+                  "risk_level": "high" if malicious else "none", "confidence": 0.99,
+                  "p_malicious": 0.99 if malicious else 0.01}
+    monkeypatch.setattr("pipeline.orchestrator.classify_text", lambda *args: prediction)
+    pipe = ISCEPipeline()
+    pipe.enable_b3_ensembling = False
+    message = build_cam_message(VehicleSnapshot(1, 2001, 5, 0, 0, 0, 0, 0, 5), 1,
+                                event_override="road is clear")
+    result = pipe.run([message.copy()], claim_peers=traffic(), claim_location=site,
+                      claim_roadside=observed)
+    assert result["decision"] == "CAUTION"
+    assert result["fusion"]["details"]["road_status_deferred"]
+    assert result["fusion"]["details"]["raw_b3"] == prediction
+    assert result["fusion"]["details"]["ds_fused_mass"] == result["fusion"]["details"]["ds_crypto_mass"]
+    assert result["fusion"]["attack_detected"] is False
+    original = ISCEPipeline()
+    original.enable_b3_ensembling = False
+    baseline = original.run([message.copy()], claim_peers=traffic(), claim_location=site,
+                            claim_roadside=observed, defer_unverified_status=False)
+    assert baseline["decision"] == ("REJECT" if malicious else "ACCEPT")
+
+
+def test_deferred_status_preserves_upstream_veto():
+    message = build_cam_message(VehicleSnapshot(1, 2001, 5, 0, 0, 0, 0, 0, 5), 1,
+                                event_override="road is clear")
+    message["_validation_assessment"] = {"valid": False, "fatal": False, "score": 0.1,
+                                         "reasons": ["invalid position"], "confidence": 1.0}
+    result = ISCEPipeline(enable_b3=False, enable_mbd=False).run(
+        [message], claim_peers=traffic(), claim_location=SITE, claim_roadside=tracks()[:2])
+    assert result["decision"] == "REJECT"
+    assert result["fusion"]["attack_detected"]
+
+
+@pytest.mark.parametrize("risk, expected", [("none", "CAUTION"), ("high", "REJECT")])
+def test_sparse_accident_preserves_semantic_veto(monkeypatch, risk, expected):
+    monkeypatch.setattr("pipeline.orchestrator.preload_classifier", lambda: 0)
+    prediction = {"available": True, "label": "MALICIOUS" if risk == "high" else "BENIGN",
+                  "risk_level": risk, "confidence": 0.99, "p_malicious": 0.99 if risk == "high" else 0.01}
+    monkeypatch.setattr("pipeline.orchestrator.classify_text", lambda *args: prediction)
+    pipe = ISCEPipeline()
+    pipe.enable_b3_ensembling = False
+    message = build_cam_message(VehicleSnapshot(1, 2001, 5, 0, 0, 0, 0, 0, 5), 1,
+                                event_override="accident lane 0")
+    result = pipe.run([message], claim_peers=traffic(), claim_location=SITE, claim_roadside=tracks()[:2])
+    assert result["decision"] == expected
+    assert result["fusion"]["details"]["b3_label"] == prediction["label"]

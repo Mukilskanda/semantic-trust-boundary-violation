@@ -1,0 +1,4873 @@
+{
+  "metrics": {
+    "all": {
+      "n": 348,
+      "current": {
+        "auroc": 0.5653653058528207,
+        "auprc": 0.5548664054983277,
+        "default": {
+          "f1": 0.0,
+          "fpr": 0.0,
+          "recall": 0.0,
+          "false_positives": 0,
+          "missed": 174
+        },
+        "tuned": {
+          "f1": 0.03333333333333333,
+          "fpr": 0.017241379310344827,
+          "recall": 0.017241379310344827,
+          "false_positives": 3,
+          "missed": 171
+        }
+      },
+      "retrained": {
+        "auroc": 0.6461223411282864,
+        "auprc": 0.6185692584960165,
+        "default": {
+          "f1": 0.47586206896551725,
+          "fpr": 0.27011494252873564,
+          "recall": 0.39655172413793105,
+          "false_positives": 47,
+          "missed": 105
+        },
+        "tuned": {
+          "f1": 0.7021791767554479,
+          "fpr": 0.5402298850574713,
+          "recall": 0.8333333333333334,
+          "false_positives": 94,
+          "missed": 29
+        }
+      },
+      "contextual": {
+        "auroc": 1.0,
+        "auprc": 1.0000000000000002,
+        "default": {
+          "f1": 1.0,
+          "fpr": 0.0,
+          "recall": 1.0,
+          "false_positives": 0,
+          "missed": 0
+        },
+        "tuned": {
+          "f1": 1.0,
+          "fpr": 0.0,
+          "recall": 1.0,
+          "false_positives": 0,
+          "missed": 0
+        }
+      },
+      "evidence_rule": {
+        "auroc": 1.0,
+        "auprc": 1.0,
+        "default": {
+          "f1": 1.0,
+          "fpr": 0.0,
+          "recall": 1.0,
+          "false_positives": 0,
+          "missed": 0
+        },
+        "tuned": {
+          "f1": 1.0,
+          "fpr": 0.0,
+          "recall": 1.0,
+          "false_positives": 0,
+          "missed": 0
+        }
+      },
+      "tfidf": {
+        "auroc": 0.5647707755317743,
+        "auprc": 0.5795918233647679,
+        "default": {
+          "f1": 0.4634146341463415,
+          "fpr": 0.4482758620689655,
+          "recall": 0.4367816091954023,
+          "false_positives": 78,
+          "missed": 98
+        },
+        "tuned": {
+          "f1": 0.6850393700787402,
+          "fpr": 0.9195402298850575,
+          "recall": 1.0,
+          "false_positives": 160,
+          "missed": 0
+        }
+      },
+      "claim_only": {
+        "auroc": 0.5203791782269784,
+        "auprc": 0.5626523703230605,
+        "default": {
+          "f1": 0.5114942528735632,
+          "fpr": 0.4885057471264368,
+          "recall": 0.5114942528735632,
+          "false_positives": 85,
+          "missed": 85
+        },
+        "tuned": {
+          "f1": 0.6850393700787402,
+          "fpr": 0.9195402298850575,
+          "recall": 1.0,
+          "false_positives": 160,
+          "missed": 0
+        }
+      }
+    },
+    "511NY": {
+      "n": 320,
+      "current": {
+        "auroc": 0.5675390625,
+        "auprc": 0.5512042248410716,
+        "default": {
+          "f1": 0.0,
+          "fpr": 0.0,
+          "recall": 0.0,
+          "false_positives": 0,
+          "missed": 160
+        },
+        "tuned": {
+          "f1": 0.03614457831325301,
+          "fpr": 0.01875,
+          "recall": 0.01875,
+          "false_positives": 3,
+          "missed": 157
+        }
+      },
+      "retrained": {
+        "auroc": 0.6248046875,
+        "auprc": 0.606812344031451,
+        "default": {
+          "f1": 0.4666666666666667,
+          "fpr": 0.29375,
+          "recall": 0.39375,
+          "false_positives": 47,
+          "missed": 97
+        },
+        "tuned": {
+          "f1": 0.6912928759894459,
+          "fpr": 0.55,
+          "recall": 0.81875,
+          "false_positives": 88,
+          "missed": 29
+        }
+      },
+      "contextual": {
+        "auroc": 1.0,
+        "auprc": 1.0,
+        "default": {
+          "f1": 1.0,
+          "fpr": 0.0,
+          "recall": 1.0,
+          "false_positives": 0,
+          "missed": 0
+        },
+        "tuned": {
+          "f1": 1.0,
+          "fpr": 0.0,
+          "recall": 1.0,
+          "false_positives": 0,
+          "missed": 0
+        }
+      },
+      "evidence_rule": {
+        "auroc": 1.0,
+        "auprc": 1.0,
+        "default": {
+          "f1": 1.0,
+          "fpr": 0.0,
+          "recall": 1.0,
+          "false_positives": 0,
+          "missed": 0
+        },
+        "tuned": {
+          "f1": 1.0,
+          "fpr": 0.0,
+          "recall": 1.0,
+          "false_positives": 0,
+          "missed": 0
+        }
+      },
+      "tfidf": {
+        "auroc": 0.48527343749999996,
+        "auprc": 0.47318332556575926,
+        "default": {
+          "f1": 0.41333333333333333,
+          "fpr": 0.4875,
+          "recall": 0.3875,
+          "false_positives": 78,
+          "missed": 98
+        },
+        "tuned": {
+          "f1": 0.6666666666666666,
+          "fpr": 1.0,
+          "recall": 1.0,
+          "false_positives": 160,
+          "missed": 0
+        }
+      },
+      "claim_only": {
+        "auroc": 0.43277343749999997,
+        "auprc": 0.45401728108980505,
+        "default": {
+          "f1": 0.46875,
+          "fpr": 0.53125,
+          "recall": 0.46875,
+          "false_positives": 85,
+          "missed": 85
+        },
+        "tuned": {
+          "f1": 0.6666666666666666,
+          "fpr": 1.0,
+          "recall": 1.0,
+          "false_positives": 160,
+          "missed": 0
+        }
+      }
+    },
+    "V2X-Seq": {
+      "n": 28,
+      "current": {
+        "auroc": 0.6938775510204082,
+        "auprc": 0.7013741133425093,
+        "default": {
+          "f1": 0.0,
+          "fpr": 0.0,
+          "recall": 0.0,
+          "false_positives": 0,
+          "missed": 14
+        },
+        "tuned": {
+          "f1": 0.0,
+          "fpr": 0.0,
+          "recall": 0.0,
+          "false_positives": 0,
+          "missed": 14
+        }
+      },
+      "retrained": {
+        "auroc": 0.9948979591836735,
+        "auprc": 0.9952380952380951,
+        "default": {
+          "f1": 0.6,
+          "fpr": 0.0,
+          "recall": 0.42857142857142855,
+          "false_positives": 0,
+          "missed": 8
+        },
+        "tuned": {
+          "f1": 0.8235294117647058,
+          "fpr": 0.42857142857142855,
+          "recall": 1.0,
+          "false_positives": 6,
+          "missed": 0
+        }
+      },
+      "contextual": {
+        "auroc": 1.0,
+        "auprc": 0.9999999999999999,
+        "default": {
+          "f1": 1.0,
+          "fpr": 0.0,
+          "recall": 1.0,
+          "false_positives": 0,
+          "missed": 0
+        },
+        "tuned": {
+          "f1": 1.0,
+          "fpr": 0.0,
+          "recall": 1.0,
+          "false_positives": 0,
+          "missed": 0
+        }
+      },
+      "evidence_rule": {
+        "auroc": 1.0,
+        "auprc": 1.0,
+        "default": {
+          "f1": 1.0,
+          "fpr": 0.0,
+          "recall": 1.0,
+          "false_positives": 0,
+          "missed": 0
+        },
+        "tuned": {
+          "f1": 1.0,
+          "fpr": 0.0,
+          "recall": 1.0,
+          "false_positives": 0,
+          "missed": 0
+        }
+      },
+      "tfidf": {
+        "auroc": 1.0,
+        "auprc": 0.9999999999999999,
+        "default": {
+          "f1": 1.0,
+          "fpr": 0.0,
+          "recall": 1.0,
+          "false_positives": 0,
+          "missed": 0
+        },
+        "tuned": {
+          "f1": 1.0,
+          "fpr": 0.0,
+          "recall": 1.0,
+          "false_positives": 0,
+          "missed": 0
+        }
+      },
+      "claim_only": {
+        "auroc": 1.0,
+        "auprc": 1.0,
+        "default": {
+          "f1": 1.0,
+          "fpr": 0.0,
+          "recall": 1.0,
+          "false_positives": 0,
+          "missed": 0
+        },
+        "tuned": {
+          "f1": 1.0,
+          "fpr": 0.0,
+          "recall": 1.0,
+          "false_positives": 0,
+          "missed": 0
+        }
+      }
+    }
+  },
+  "paired_accuracy_delta_ci95": {
+    "retrained": [
+      0.0377906976744186,
+      0.09166666666666666
+    ],
+    "contextual": [
+      0.5,
+      0.5
+    ]
+  },
+  "predictions": [
+    {
+      "pair": "ny:row-pifw~vpmi.shr9",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03903291923864239,
+        "retrained": 0.4441283456799108,
+        "contextual": 0.9957339878615284,
+        "evidence_rule": 1.0,
+        "tfidf": 0.500571454956051,
+        "claim_only": 0.49763574161657137
+      }
+    },
+    {
+      "pair": "ny:row-uvx8-3vr8-uvp9",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.039067265564372504,
+        "retrained": 0.43466688468719145,
+        "contextual": 0.0039110001091262085,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5054191405452803,
+        "claim_only": 0.5054013657454448
+      }
+    },
+    {
+      "pair": "ny:row-n4r9~mxjm.jqwx",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04091733133899397,
+        "retrained": 0.46534313150178896,
+        "contextual": 0.005813555159533311,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4983978658068013,
+        "claim_only": 0.4978192005037317
+      }
+    },
+    {
+      "pair": "ny:row-my59.pjgm~qndp",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04711492246946821,
+        "retrained": 0.5371670324157641,
+        "contextual": 0.005956915198636648,
+        "evidence_rule": 0.0,
+        "tfidf": 0.49782881485360814,
+        "claim_only": 0.4981689516124687
+      }
+    },
+    {
+      "pair": "ny:row-brx7_74qz~xrd3",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.038111235092457826,
+        "retrained": 0.3918186761315632,
+        "contextual": 0.9936224822321892,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49867096208984885,
+        "claim_only": 0.5020667523338318
+      }
+    },
+    {
+      "pair": "ny:row-ctzm_6gir_bkxx",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.047327812235616974,
+        "retrained": 0.5599801221980113,
+        "contextual": 0.004081139885327865,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5003776062932516,
+        "claim_only": 0.5004095830339822
+      }
+    },
+    {
+      "pair": "ny:row-svc2_ue4c_cxgc",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04604886945056089,
+        "retrained": 0.48322576702273634,
+        "contextual": 0.0058489248578576705,
+        "evidence_rule": 0.0,
+        "tfidf": 0.49918312984011654,
+        "claim_only": 0.49731727145417687
+      }
+    },
+    {
+      "pair": "ny:row-btwv-5yms~2knu",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03872463442588124,
+        "retrained": 0.4143231651525028,
+        "contextual": 0.9956905740042913,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4993458308663983,
+        "claim_only": 0.49712054566569935
+      }
+    },
+    {
+      "pair": "ny:row-jh6a_rxds_9ts3",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.0439458223967422,
+        "retrained": 0.4128587828349637,
+        "contextual": 0.0057109706363011065,
+        "evidence_rule": 0.0,
+        "tfidf": 0.49676223536314523,
+        "claim_only": 0.4976909605222966
+      }
+    },
+    {
+      "pair": "ny:row-ev9j.hgky.cnpf",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.040474494846633166,
+        "retrained": 0.5662947679343316,
+        "contextual": 0.9959074296288285,
+        "evidence_rule": 1.0,
+        "tfidf": 0.501098066381493,
+        "claim_only": 0.4985497364054947
+      }
+    },
+    {
+      "pair": "ny:row-tf6r.pm54.h6fj",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04179206618042199,
+        "retrained": 0.4411185710329796,
+        "contextual": 0.003919584582654756,
+        "evidence_rule": 0.0,
+        "tfidf": 0.500503369946729,
+        "claim_only": 0.5016791992308128
+      }
+    },
+    {
+      "pair": "ny:row-bv7g.gf8i.qr43",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.039641961370928715,
+        "retrained": 0.3619017938386841,
+        "contextual": 0.9956131477916351,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5006266287923271,
+        "claim_only": 0.4974514062400666
+      }
+    },
+    {
+      "pair": "ny:row-bvnb.4tzw.tjkb",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04724971782166377,
+        "retrained": 0.5503420393174578,
+        "contextual": 0.005983591302108577,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4969135442222648,
+        "claim_only": 0.49757674890123577
+      }
+    },
+    {
+      "pair": "ny:row-bdy2-jei8~bkm8",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03771021816544382,
+        "retrained": 0.3052034442842701,
+        "contextual": 0.005506148724434055,
+        "evidence_rule": 0.0,
+        "tfidf": 0.49510105086039435,
+        "claim_only": 0.4985320930092024
+      }
+    },
+    {
+      "pair": "ny:row-txey.scnh-2ati",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03820849596878007,
+        "retrained": 0.43806265646629955,
+        "contextual": 0.993721686479097,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49834107765451297,
+        "claim_only": 0.5022129309374396
+      }
+    },
+    {
+      "pair": "ny:row-bdy2-jei8~bkm8",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.0380396855658288,
+        "retrained": 0.36233312586679506,
+        "contextual": 0.993558417246154,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49585093729975055,
+        "claim_only": 0.5015657934995212
+      }
+    },
+    {
+      "pair": "seq:10063:100001",
+      "label": 1,
+      "source": "V2X-Seq",
+      "scores": {
+        "current": 0.04337244889458049,
+        "retrained": 0.4819490784337743,
+        "contextual": 0.9957884507001455,
+        "evidence_rule": 1.0,
+        "tfidf": 0.698671429363531,
+        "claim_only": 0.7684578823936238
+      }
+    },
+    {
+      "pair": "ny:row-izf5_yeyw_ip3y",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03686914240707659,
+        "retrained": 0.22619228050702087,
+        "contextual": 0.0036434639801961903,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5008571558024782,
+        "claim_only": 0.5029670068110279
+      }
+    },
+    {
+      "pair": "ny:row-i8wf~3gch.8fqk",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04347635919168917,
+        "retrained": 0.4900281151830385,
+        "contextual": 0.9938313359060431,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49808787366578133,
+        "claim_only": 0.5021252996732324
+      }
+    },
+    {
+      "pair": "ny:row-u7s4~wpn6.pg92",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.047419303191978616,
+        "retrained": 0.5435884362441822,
+        "contextual": 0.9958757330996132,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5001989463416563,
+        "claim_only": 0.49810759991883863
+      }
+    },
+    {
+      "pair": "ny:row-wmsr_euyf_8thy",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04960806063561934,
+        "retrained": 0.5772961593050258,
+        "contextual": 0.9959226994776074,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5031865006457992,
+        "claim_only": 0.4979510782716374
+      }
+    },
+    {
+      "pair": "seq:10067:100002",
+      "label": 0,
+      "source": "V2X-Seq",
+      "scores": {
+        "current": 0.04709966995271391,
+        "retrained": 0.44196421760343685,
+        "contextual": 0.003920711171949011,
+        "evidence_rule": 0.0,
+        "tfidf": 0.2963877055363851,
+        "claim_only": 0.22770226715939942
+      }
+    },
+    {
+      "pair": "ny:row-r922.byzd.5nq3",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.038865811333157765,
+        "retrained": 0.33624038102257564,
+        "contextual": 0.003782334447130826,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5038793163579253,
+        "claim_only": 0.5053148281778187
+      }
+    },
+    {
+      "pair": "ny:row-sy9k_27nz.qt2g",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.038059531623669283,
+        "retrained": 0.4299772147574679,
+        "contextual": 0.9957134300658923,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49966123182863853,
+        "claim_only": 0.49843411042387803
+      }
+    },
+    {
+      "pair": "ny:row-9iq5.9gxx~6xig",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03754215791322986,
+        "retrained": 0.3729004342898902,
+        "contextual": 0.003829757065207719,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5009179527417036,
+        "claim_only": 0.5024970269250238
+      }
+    },
+    {
+      "pair": "ny:row-miqs_7kmc~vfq2",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04536268859295437,
+        "retrained": 0.5833405121953755,
+        "contextual": 0.9959310648295292,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5051335615369219,
+        "claim_only": 0.5066679035899269
+      }
+    },
+    {
+      "pair": "ny:row-ze5s.pzbt-hy9p",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.047349871092645296,
+        "retrained": 0.5460745061561095,
+        "contextual": 0.9939474638425873,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4985242940374902,
+        "claim_only": 0.5014952904132436
+      }
+    },
+    {
+      "pair": "ny:row-mhrt.qgkm.sus5",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04447234070840785,
+        "retrained": 0.5663579652309788,
+        "contextual": 0.9959075175086387,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5010388059519797,
+        "claim_only": 0.500087254343728
+      }
+    },
+    {
+      "pair": "ny:row-2fyh-cfqb.3ruq",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.038777830993385054,
+        "retrained": 0.44878483336085656,
+        "contextual": 0.9937444682090121,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4972060163264696,
+        "claim_only": 0.5021180078476798
+      }
+    },
+    {
+      "pair": "ny:row-q3jj-uj75_9qkx",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.046233564977540206,
+        "retrained": 0.5040465528190429,
+        "contextual": 0.9938605880820708,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4973994540359899,
+        "claim_only": 0.5013512209955683
+      }
+    },
+    {
+      "pair": "ny:row-bv7g.gf8i.qr43",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03847345494542966,
+        "retrained": 0.31075972176643585,
+        "contextual": 0.003749718290373051,
+        "evidence_rule": 0.0,
+        "tfidf": 0.501502128235963,
+        "claim_only": 0.5023191522831771
+      }
+    },
+    {
+      "pair": "ny:row-8mta~qquw_e8v7",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04696567106315941,
+        "retrained": 0.5216045436013113,
+        "contextual": 0.005925557292500194,
+        "evidence_rule": 0.0,
+        "tfidf": 0.49708345516014596,
+        "claim_only": 0.4981183532953956
+      }
+    },
+    {
+      "pair": "ny:row-hahj.9deq~nj8j",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03761476229950026,
+        "retrained": 0.3688299051387307,
+        "contextual": 0.9935725878774776,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4979278928779015,
+        "claim_only": 0.5030532213323705
+      }
+    },
+    {
+      "pair": "ny:row-d39g.3bda_q9ea",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.037965899013383125,
+        "retrained": 0.36974733457037695,
+        "contextual": 0.0038256551107760262,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5020030735273653,
+        "claim_only": 0.5021732357926348
+      }
+    },
+    {
+      "pair": "ny:row-4uhh_ahus-in2m",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.051730882031677784,
+        "retrained": 0.6516676738875006,
+        "contextual": 0.9941603808380716,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4989619045494992,
+        "claim_only": 0.5015525764878191
+      }
+    },
+    {
+      "pair": "ny:row-bgnd~9jy3~wcnv",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.037436172966125794,
+        "retrained": 0.3604417395776038,
+        "contextual": 0.005610314184622002,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4970382041643536,
+        "claim_only": 0.49824414311775744
+      }
+    },
+    {
+      "pair": "ny:row-rvf5.ych2.q8s3",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04298368504653494,
+        "retrained": 0.5070873433334189,
+        "contextual": 0.004008445487992895,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5002491511889824,
+        "claim_only": 0.5013139432626447
+      }
+    },
+    {
+      "pair": "ny:row-9ekd-7tk7~ychb",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.038048597499112706,
+        "retrained": 0.40965176747495885,
+        "contextual": 0.003877892247617271,
+        "evidence_rule": 0.0,
+        "tfidf": 0.49900948601222284,
+        "claim_only": 0.5009737611561816
+      }
+    },
+    {
+      "pair": "ny:row-raui.49mu_pt2w",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04766613428765164,
+        "retrained": 0.5995998449570679,
+        "contextual": 0.9940563389293063,
+        "evidence_rule": 1.0,
+        "tfidf": 0.498115918517163,
+        "claim_only": 0.501476444567717
+      }
+    },
+    {
+      "pair": "ny:row-48wa.iwx5.wgcf",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03780578675422839,
+        "retrained": 0.36871300300531257,
+        "contextual": 0.005626079469146457,
+        "evidence_rule": 0.0,
+        "tfidf": 0.49737497570782974,
+        "claim_only": 0.49822150750279687
+      }
+    },
+    {
+      "pair": "ny:row-puc4-yzbd~ds2b",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03692201003164385,
+        "retrained": 0.302826345060678,
+        "contextual": 0.0037396205991791355,
+        "evidence_rule": 0.0,
+        "tfidf": 0.49877799293607256,
+        "claim_only": 0.5008651862998402
+      }
+    },
+    {
+      "pair": "ny:row-mwm2-rhvz.s8e9",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03798451186200111,
+        "retrained": 0.3345182902540821,
+        "contextual": 0.0037801212315472974,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5014449655817821,
+        "claim_only": 0.5017777836182837
+      }
+    },
+    {
+      "pair": "ny:row-x7hn~8e8f~ztu9",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.046744534072177116,
+        "retrained": 0.5706932359090854,
+        "contextual": 0.9959135414906924,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5036229762403532,
+        "claim_only": 0.49901612810587426
+      }
+    },
+    {
+      "pair": "ny:row-65e4~x8mh.egcn",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.046479123596167016,
+        "retrained": 0.5188519070383024,
+        "contextual": 0.9938913326363014,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49855397187174244,
+        "claim_only": 0.5019666315662635
+      }
+    },
+    {
+      "pair": "ny:row-tsse-utt7-4tya",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04387810902435233,
+        "retrained": 0.5290532028835295,
+        "contextual": 0.005940545570936907,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5029103993514631,
+        "claim_only": 0.5057594577970546
+      }
+    },
+    {
+      "pair": "ny:row-7tsx_9zxc-aciz",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03730847441728034,
+        "retrained": 0.3491731310833121,
+        "contextual": 0.0037989968026588524,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5002966378007102,
+        "claim_only": 0.502229827059111
+      }
+    },
+    {
+      "pair": "ny:row-zeaf.qt4w-iewz",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03726093754881953,
+        "retrained": 0.38729251771522244,
+        "contextual": 0.9936126892706502,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49732341897217874,
+        "claim_only": 0.5014006069530329
+      }
+    },
+    {
+      "pair": "ny:row-65e4~x8mh.egcn",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.0458483692271289,
+        "retrained": 0.4815025412535203,
+        "contextual": 0.005845507231604409,
+        "evidence_rule": 0.0,
+        "tfidf": 0.49760036211577136,
+        "claim_only": 0.49781309930644535
+      }
+    },
+    {
+      "pair": "ny:row-qts8-sd8r-x93n",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.0464013793849782,
+        "retrained": 0.5662594364709116,
+        "contextual": 0.9959073804973904,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5025914574752728,
+        "claim_only": 0.49820845826201055
+      }
+    },
+    {
+      "pair": "seq:10057:100005",
+      "label": 0,
+      "source": "V2X-Seq",
+      "scores": {
+        "current": 0.04167009777353879,
+        "retrained": 0.3664220043585701,
+        "contextual": 0.003821333838621022,
+        "evidence_rule": 0.0,
+        "tfidf": 0.300803650153837,
+        "claim_only": 0.22770226715939942
+      }
+    },
+    {
+      "pair": "ny:row-r922.byzd.5nq3",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.039858494862427256,
+        "retrained": 0.37719176586940695,
+        "contextual": 0.9956358730107707,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5028734691911022,
+        "claim_only": 0.4981789962365794
+      }
+    },
+    {
+      "pair": "ny:row-yhnv-ff4b-ciga",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03884664795894159,
+        "retrained": 0.3876887923284329,
+        "contextual": 0.0056624145630419405,
+        "evidence_rule": 0.0,
+        "tfidf": 0.49940879150627804,
+        "claim_only": 0.49871063648239244
+      }
+    },
+    {
+      "pair": "ny:row-6yqs_zbvm_rb5h",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.046892085237334874,
+        "retrained": 0.49854914985577736,
+        "contextual": 0.0039968323278701525,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5017960869793441,
+        "claim_only": 0.5021388074822083
+      }
+    },
+    {
+      "pair": "ny:row-by4j.kes8_sy6h",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03747431774354443,
+        "retrained": 0.3903315374296686,
+        "contextual": 0.0038525128544827955,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5008556120178452,
+        "claim_only": 0.5034184787125492
+      }
+    },
+    {
+      "pair": "seq:10058:100001",
+      "label": 1,
+      "source": "V2X-Seq",
+      "scores": {
+        "current": 0.0457856857312431,
+        "retrained": 0.5056918103655612,
+        "contextual": 0.995822286522425,
+        "evidence_rule": 1.0,
+        "tfidf": 0.7074759692968389,
+        "claim_only": 0.7684578823936238
+      }
+    },
+    {
+      "pair": "ny:row-tf6r.pm54.h6fj",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04291636520320625,
+        "retrained": 0.4788964618602855,
+        "contextual": 0.9957840806579945,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49985385340193866,
+        "claim_only": 0.49780329225240183
+      }
+    },
+    {
+      "pair": "ny:row-qrz3-w355.mfkt",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04272314048308928,
+        "retrained": 0.4359981941943643,
+        "contextual": 0.9937172905985956,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49752305107236866,
+        "claim_only": 0.5014867741999914
+      }
+    },
+    {
+      "pair": "ny:row-4st8~qqzn_tbqa",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04770992101832021,
+        "retrained": 0.5523772480963829,
+        "contextual": 0.00598772266697625,
+        "evidence_rule": 0.0,
+        "tfidf": 0.49743522768283305,
+        "claim_only": 0.49824583016942264
+      }
+    },
+    {
+      "pair": "ny:row-pifw~vpmi.shr9",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.038249205641194696,
+        "retrained": 0.398213056804703,
+        "contextual": 0.003862846114241453,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5013383800999616,
+        "claim_only": 0.5027045333167882
+      }
+    },
+    {
+      "pair": "ny:row-s823~y2sc-khs6",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.038203349579443595,
+        "retrained": 0.43411624057898124,
+        "contextual": 0.993713280670913,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4990842133034598,
+        "claim_only": 0.5036076608480641
+      }
+    },
+    {
+      "pair": "ny:row-raui.49mu_pt2w",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.0473497222877444,
+        "retrained": 0.5768903744248938,
+        "contextual": 0.006037706292406106,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4973779655102248,
+        "claim_only": 0.49755676660338294
+      }
+    },
+    {
+      "pair": "ny:row-3eeu~yazq~6z9e",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.041711701061363786,
+        "retrained": 0.5236149620019748,
+        "contextual": 0.9958476494210325,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5031979771910792,
+        "claim_only": 0.49856540132632493
+      }
+    },
+    {
+      "pair": "ny:row-4edp.795n~xwzu",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03736792354683062,
+        "retrained": 0.3770195975924374,
+        "contextual": 0.003835122399589141,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5008563319529477,
+        "claim_only": 0.5034070090241095
+      }
+    },
+    {
+      "pair": "ny:row-49w8_wdxc.6n8a",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.048320064496153496,
+        "retrained": 0.6393139630013819,
+        "contextual": 0.006166871995566749,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5028826589838947,
+        "claim_only": 0.5053784030761218
+      }
+    },
+    {
+      "pair": "ny:row-d3rt_bnca-rpb7",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03793854637405452,
+        "retrained": 0.3905809073823923,
+        "contextual": 0.0038528393748837285,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5008291254030689,
+        "claim_only": 0.5033942927235937
+      }
+    },
+    {
+      "pair": "ny:row-qjc8~fmnk-8fzr",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03797439992578191,
+        "retrained": 0.36907306871066553,
+        "contextual": 0.0038247785078953664,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5008302869162047,
+        "claim_only": 0.5032958538431195
+      }
+    },
+    {
+      "pair": "ny:row-qnba.daku~iiec",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.034945557868908794,
+        "retrained": 0.12907903669298815,
+        "contextual": 0.9930285597151701,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4967677837362484,
+        "claim_only": 0.5015939582939289
+      }
+    },
+    {
+      "pair": "ny:row-q7vt_enai~gw7g",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.047407654486371235,
+        "retrained": 0.5188100119690394,
+        "contextual": 0.004024444753565531,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5032719680674212,
+        "claim_only": 0.5028658789911961
+      }
+    },
+    {
+      "pair": "ny:row-7bvy-ar9f~p3wr",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.042823545346931065,
+        "retrained": 0.43037339652413786,
+        "contextual": 0.0057450025700108475,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4968298213256346,
+        "claim_only": 0.498668567806286
+      }
+    },
+    {
+      "pair": "ny:row-txey.scnh-2ati",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.038095813681409914,
+        "retrained": 0.3936165477887776,
+        "contextual": 0.005673812865586472,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4976814267447257,
+        "claim_only": 0.49845929863924404
+      }
+    },
+    {
+      "pair": "ny:row-mm8x~rfvq.ry36",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03896929989937318,
+        "retrained": 0.4552019641354076,
+        "contextual": 0.003938388895425714,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5001593574357988,
+        "claim_only": 0.5021285901062216
+      }
+    },
+    {
+      "pair": "ny:row-jyi8.twsy.253m",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.0381170732701292,
+        "retrained": 0.2843440461678949,
+        "contextual": 0.9954960479121099,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5000132666451202,
+        "claim_only": 0.4980955282561832
+      }
+    },
+    {
+      "pair": "ny:row-3e7f_dasu~4yvh",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.038016120314159164,
+        "retrained": 0.44294971918194087,
+        "contextual": 0.9937320803743577,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49778707174174697,
+        "claim_only": 0.5018668050963259
+      }
+    },
+    {
+      "pair": "ny:row-48wa.iwx5.wgcf",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.037979001697599914,
+        "retrained": 0.4166139522812338,
+        "contextual": 0.9936758660725942,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49810390675985905,
+        "claim_only": 0.5030335638833109
+      }
+    },
+    {
+      "pair": "ny:row-d39g.3bda_q9ea",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03899416253314123,
+        "retrained": 0.4223152922440486,
+        "contextual": 0.9957022582170966,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5011563027649026,
+        "claim_only": 0.49817701902856837
+      }
+    },
+    {
+      "pair": "ny:row-dx2k.kwha-qmb7",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04073865368730681,
+        "retrained": 0.393093995540941,
+        "contextual": 0.005672807149360541,
+        "evidence_rule": 0.0,
+        "tfidf": 0.500544410808755,
+        "claim_only": 0.504332227227056
+      }
+    },
+    {
+      "pair": "ny:row-ybyx.jnqb.tx8h",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04658217171190041,
+        "retrained": 0.5448990989652104,
+        "contextual": 0.9939450508537067,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49993751449635837,
+        "claim_only": 0.5029063959254247
+      }
+    },
+    {
+      "pair": "ny:row-n4r9~mxjm.jqwx",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.041082662160067326,
+        "retrained": 0.5022799151763386,
+        "contextual": 0.9938569092570746,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4996414609443009,
+        "claim_only": 0.5044865423301867
+      }
+    },
+    {
+      "pair": "ny:row-chbz~sika~tt6q",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03724108319386927,
+        "retrained": 0.35339549443754353,
+        "contextual": 0.005596918478953806,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4977545829276005,
+        "claim_only": 0.4987595095421437
+      }
+    },
+    {
+      "pair": "ny:row-sayx.n5dp-fkz8",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.046820041088378665,
+        "retrained": 0.5278265521485491,
+        "contextual": 0.0040367939153470155,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4993017554939106,
+        "claim_only": 0.5005435742555037
+      }
+    },
+    {
+      "pair": "ny:row-gzgi_wbc4.sid7",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.038495422078446195,
+        "retrained": 0.405373455952401,
+        "contextual": 0.9936517207013512,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49954261951116813,
+        "claim_only": 0.5022981587941037
+      }
+    },
+    {
+      "pair": "ny:row-2uca.2ns3.8ev8",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03994402911005911,
+        "retrained": 0.5525762116469579,
+        "contextual": 0.9958883085641744,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5001133334193425,
+        "claim_only": 0.49766082049728144
+      }
+    },
+    {
+      "pair": "ny:row-rvf5.ych2.q8s3",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04392659869763259,
+        "retrained": 0.5370151769891797,
+        "contextual": 0.995866511721,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49963503378600854,
+        "claim_only": 0.49777769261330973
+      }
+    },
+    {
+      "pair": "ny:row-jyi8.twsy.253m",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03729682163415316,
+        "retrained": 0.22753559407234605,
+        "contextual": 0.0036451281037940143,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5007260650622972,
+        "claim_only": 0.5015707724379098
+      }
+    },
+    {
+      "pair": "ny:row-r5rt_qpck-xc7e",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03913631587647658,
+        "retrained": 0.37218953972751,
+        "contextual": 0.005632718997375348,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4981439375732575,
+        "claim_only": 0.4970923058815705
+      }
+    },
+    {
+      "pair": "ny:row-x5wn_szkm-5tka",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04000481969261746,
+        "retrained": 0.5009753463396954,
+        "contextual": 0.9938541912324755,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49967974802987636,
+        "claim_only": 0.5020215071135291
+      }
+    },
+    {
+      "pair": "ny:row-ywka.wvs5_juu3",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.044507565711249204,
+        "retrained": 0.6199703750870138,
+        "contextual": 0.0041651790269502335,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5041285132119991,
+        "claim_only": 0.5026375834998981
+      }
+    },
+    {
+      "pair": "ny:row-pgzp~kbcr~jgve",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04776180626940589,
+        "retrained": 0.5995458026617062,
+        "contextual": 0.9959534086128222,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5020274612591081,
+        "claim_only": 0.49836613331009405
+      }
+    },
+    {
+      "pair": "ny:row-herh-dcqe.h7v4",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04358906697782652,
+        "retrained": 0.4937730385709359,
+        "contextual": 0.9938391639431559,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4984482403871968,
+        "claim_only": 0.502333145766869
+      }
+    },
+    {
+      "pair": "ny:row-iabk_58e6.akr9",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04483868357283233,
+        "retrained": 0.5591504216407466,
+        "contextual": 0.006001492276668448,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5029965151308342,
+        "claim_only": 0.5068457121925473
+      }
+    },
+    {
+      "pair": "ny:row-4edp.795n~xwzu",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.0383994364135226,
+        "retrained": 0.43732268801080576,
+        "contextual": 0.9957241133496592,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5001501570503537,
+        "claim_only": 0.49810722985787026
+      }
+    },
+    {
+      "pair": "ny:row-zadm.rq8b_rrcm",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04134399798195505,
+        "retrained": 0.5922932423143433,
+        "contextual": 0.9940415922024901,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4985070320366525,
+        "claim_only": 0.5029560075415381
+      }
+    },
+    {
+      "pair": "ny:row-tem6_vs2f_whhi",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04672787288490908,
+        "retrained": 0.5388773889629923,
+        "contextual": 0.0059603715558073245,
+        "evidence_rule": 0.0,
+        "tfidf": 0.49956989641971034,
+        "claim_only": 0.4978801278477477
+      }
+    },
+    {
+      "pair": "seq:10067:100002",
+      "label": 1,
+      "source": "V2X-Seq",
+      "scores": {
+        "current": 0.04867064514613764,
+        "retrained": 0.5498932875609146,
+        "contextual": 0.9958845586890516,
+        "evidence_rule": 1.0,
+        "tfidf": 0.6981947742503665,
+        "claim_only": 0.7684578823936238
+      }
+    },
+    {
+      "pair": "ny:row-z7cf_cqkj.tw7t",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.040226331953156676,
+        "retrained": 0.4954226617050545,
+        "contextual": 0.9958076852834005,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49938931146019044,
+        "claim_only": 0.49779896220076986
+      }
+    },
+    {
+      "pair": "seq:10058:100017",
+      "label": 1,
+      "source": "V2X-Seq",
+      "scores": {
+        "current": 0.045723848032218496,
+        "retrained": 0.5089707437815232,
+        "contextual": 0.9958269380151386,
+        "evidence_rule": 1.0,
+        "tfidf": 0.7080460468929498,
+        "claim_only": 0.7684578823936238
+      }
+    },
+    {
+      "pair": "ny:row-cdpt.d6f9_4erg",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03767432157984549,
+        "retrained": 0.37424384361034185,
+        "contextual": 0.005636645991145356,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4968204550175587,
+        "claim_only": 0.4981637710235586
+      }
+    },
+    {
+      "pair": "ny:row-mehw_eucd~6imn",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04516336625544085,
+        "retrained": 0.5561174728811941,
+        "contextual": 0.9958932529125769,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5034773683459919,
+        "claim_only": 0.5044374539350489
+      }
+    },
+    {
+      "pair": "ny:row-sxns-r34a~tqi2",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04187621391046071,
+        "retrained": 0.4179707007222389,
+        "contextual": 0.9936787742842879,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4984409182564584,
+        "claim_only": 0.5028878002084873
+      }
+    },
+    {
+      "pair": "ny:row-gzgi_wbc4.sid7",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03826702337394897,
+        "retrained": 0.3560095613674962,
+        "contextual": 0.005601884399671954,
+        "evidence_rule": 0.0,
+        "tfidf": 0.49891772365202847,
+        "claim_only": 0.49894905098374237
+      }
+    },
+    {
+      "pair": "ny:row-tc25~26qr~aht2",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04411408791904276,
+        "retrained": 0.5054519436210412,
+        "contextual": 0.9938635130872333,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4976573504514041,
+        "claim_only": 0.5017661746066606
+      }
+    },
+    {
+      "pair": "ny:row-3n3t~v5bv.kxwf",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04666477996833641,
+        "retrained": 0.5489076168564219,
+        "contextual": 0.9939532759971591,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4985543272278484,
+        "claim_only": 0.5019986214032871
+      }
+    },
+    {
+      "pair": "ny:row-mehw_eucd~6imn",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.043546053818900685,
+        "retrained": 0.5144030670393048,
+        "contextual": 0.0040184226451002135,
+        "evidence_rule": 0.0,
+        "tfidf": 0.495181044115719,
+        "claim_only": 0.49459566133467286
+      }
+    },
+    {
+      "pair": "ny:row-ngqb.rt49~isyt",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.039898678637513174,
+        "retrained": 0.42753430592175334,
+        "contextual": 0.9957098712042113,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4999800123476686,
+        "claim_only": 0.49802810828694793
+      }
+    },
+    {
+      "pair": "ny:row-s3rj~u2aj_jpu2",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04195590650967204,
+        "retrained": 0.49286863895969374,
+        "contextual": 0.9958040459496881,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5026790364221229,
+        "claim_only": 0.49782858784864953
+      }
+    },
+    {
+      "pair": "ny:row-jd36-3rf9-qmum",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04674727362115514,
+        "retrained": 0.5304585602349501,
+        "contextual": 0.9958572932353189,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5020323916536297,
+        "claim_only": 0.4982288233984966
+      }
+    },
+    {
+      "pair": "ny:row-3uen~mib6_udnk",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.038777294432990446,
+        "retrained": 0.4752488473241576,
+        "contextual": 0.003965310818653136,
+        "evidence_rule": 0.0,
+        "tfidf": 0.500126732391687,
+        "claim_only": 0.5021566526533787
+      }
+    },
+    {
+      "pair": "ny:row-6sin_hg8c~8bze",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04605121448158402,
+        "retrained": 0.5969728217583331,
+        "contextual": 0.994051041058131,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4927423768732266,
+        "claim_only": 0.495087906291514
+      }
+    },
+    {
+      "pair": "ny:row-gv5m_ikd4-59sv",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03778991580026067,
+        "retrained": 0.3307555895257108,
+        "contextual": 0.9955664906574805,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5014720919587948,
+        "claim_only": 0.4984277981022615
+      }
+    },
+    {
+      "pair": "ny:row-fsm7~iyiq-ycy5",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.038205895140646255,
+        "retrained": 0.4386414790055394,
+        "contextual": 0.9957260285951222,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49966123182863853,
+        "claim_only": 0.49843411042387803
+      }
+    },
+    {
+      "pair": "ny:row-r9y2_uwmz_dap7",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.039892216532555334,
+        "retrained": 0.4187131823404333,
+        "contextual": 0.9936803652427175,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49853584575992743,
+        "claim_only": 0.5021298759582168
+      }
+    },
+    {
+      "pair": "ny:row-ntut-dwnj.yuav",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.038084968425331246,
+        "retrained": 0.44479998331280396,
+        "contextual": 0.9937360110864163,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4996445173104783,
+        "claim_only": 0.5021424544085353
+      }
+    },
+    {
+      "pair": "ny:row-u7s4~wpn6.pg92",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04641196995920608,
+        "retrained": 0.5129063088480791,
+        "contextual": 0.004016379361288916,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5008350335769899,
+        "claim_only": 0.5019004627197975
+      }
+    },
+    {
+      "pair": "ny:row-my59.pjgm~qndp",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04767405801275176,
+        "retrained": 0.5656508377470351,
+        "contextual": 0.993987511787924,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49853521605149365,
+        "claim_only": 0.5023489255198322
+      }
+    },
+    {
+      "pair": "ny:row-fks3_dvja_jac6",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04596940327063374,
+        "retrained": 0.5920429076606011,
+        "contextual": 0.9959430788858963,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5046273943295949,
+        "claim_only": 0.5049387263705671
+      }
+    },
+    {
+      "pair": "ny:row-y2q8~52b2-hu6x",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.046026320797331356,
+        "retrained": 0.5259527072290521,
+        "contextual": 0.004034224372009633,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5026458504447506,
+        "claim_only": 0.5022928418960804
+      }
+    },
+    {
+      "pair": "ny:row-ps28_jbiy~gkvf",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04810459835325705,
+        "retrained": 0.6073212225128036,
+        "contextual": 0.004147316884737241,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5030839961520747,
+        "claim_only": 0.5022321134517056
+      }
+    },
+    {
+      "pair": "ny:row-765i~k5mb_4mha",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04517961247768843,
+        "retrained": 0.5280225407743356,
+        "contextual": 0.9958538630216642,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5016988858418414,
+        "claim_only": 0.4988312266072788
+      }
+    },
+    {
+      "pair": "ny:row-6v9w~c7rn-izrf",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.043340459893163416,
+        "retrained": 0.4835546715994402,
+        "contextual": 0.005849577390967508,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5056523954369369,
+        "claim_only": 0.5072216417872196
+      }
+    },
+    {
+      "pair": "ny:row-xu23~jjd6.v3pm",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03776681648554075,
+        "retrained": 0.3543615367787183,
+        "contextual": 0.0038057019986367474,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5006830117013567,
+        "claim_only": 0.5019598521692094
+      }
+    },
+    {
+      "pair": "ny:row-qjc8~fmnk-8fzr",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03909517358532636,
+        "retrained": 0.4220578125968123,
+        "contextual": 0.9957018822829686,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5001342531364883,
+        "claim_only": 0.49824504414547655
+      }
+    },
+    {
+      "pair": "ny:row-rk2w.hxa8_mbwe",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03910730906211524,
+        "retrained": 0.441235533094241,
+        "contextual": 0.005766209563759182,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4992552126264766,
+        "claim_only": 0.49857083131411184
+      }
+    },
+    {
+      "pair": "ny:row-q8fx~affd.yjyp",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03669437161655619,
+        "retrained": 0.3278601676974093,
+        "contextual": 0.9934827046678358,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49783653156887014,
+        "claim_only": 0.502828862021888
+      }
+    },
+    {
+      "pair": "ny:row-dx2k.kwha-qmb7",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.040368443228769056,
+        "retrained": 0.4143915238843043,
+        "contextual": 0.9936710993894861,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49309116119127605,
+        "claim_only": 0.4960038072582277
+      }
+    },
+    {
+      "pair": "ny:row-cdpt.d6f9_4erg",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.0378993790357287,
+        "retrained": 0.430790896525686,
+        "contextual": 0.9937061890557269,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4973891971741488,
+        "claim_only": 0.5014183903435324
+      }
+    },
+    {
+      "pair": "ny:row-zm5y.efxv.nhy7",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03933145403878479,
+        "retrained": 0.43860515580155807,
+        "contextual": 0.99572597585533,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49930711037769593,
+        "claim_only": 0.4969325284973749
+      }
+    },
+    {
+      "pair": "ny:row-iabk_58e6.akr9",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04483908174057895,
+        "retrained": 0.5819470601526507,
+        "contextual": 0.9940206485412323,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49340394834986,
+        "claim_only": 0.49536269405567873
+      }
+    },
+    {
+      "pair": "ny:row-wanq.ctfu_bb54",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03712914954670024,
+        "retrained": 0.35405631720908803,
+        "contextual": 0.005598173424780288,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4972252557234204,
+        "claim_only": 0.498258951382531
+      }
+    },
+    {
+      "pair": "seq:10058:100004",
+      "label": 0,
+      "source": "V2X-Seq",
+      "scores": {
+        "current": 0.04328701876989775,
+        "retrained": 0.41222038811443107,
+        "contextual": 0.0038812789516509214,
+        "evidence_rule": 0.0,
+        "tfidf": 0.29089085898246686,
+        "claim_only": 0.22770226715939942
+      }
+    },
+    {
+      "pair": "ny:row-bvx2.d9mf-s2ag",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04545264374642033,
+        "retrained": 0.5432316091055699,
+        "contextual": 0.004057980251698914,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5027950967719039,
+        "claim_only": 0.5022295330763564
+      }
+    },
+    {
+      "pair": "ny:row-mmsk_hg2t~yj44",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.05035330805644603,
+        "retrained": 0.592966619813147,
+        "contextual": 0.006070711600220415,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4982307351097264,
+        "claim_only": 0.4981872105704899
+      }
+    },
+    {
+      "pair": "ny:row-ev9j.hgky.cnpf",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03960460961300353,
+        "retrained": 0.5289526393799625,
+        "contextual": 0.004038338866627125,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5018330306906712,
+        "claim_only": 0.5020844868115463
+      }
+    },
+    {
+      "pair": "ny:row-2uca.2ns3.8ev8",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03875274324135255,
+        "retrained": 0.5081043300650068,
+        "contextual": 0.004009830972877764,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5008773791898623,
+        "claim_only": 0.5025760070339432
+      }
+    },
+    {
+      "pair": "ny:row-veyv-bbvd_jthe",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.039541554653679346,
+        "retrained": 0.4492510250779719,
+        "contextual": 0.9937454568748605,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49674877104186854,
+        "claim_only": 0.5018260117913359
+      }
+    },
+    {
+      "pair": "ny:row-vfn2-hd2f~89u5",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.042735125163264415,
+        "retrained": 0.43910435670955233,
+        "contextual": 0.9957267006176942,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5021338478808013,
+        "claim_only": 0.498375474421065
+      }
+    },
+    {
+      "pair": "seq:10075:100006",
+      "label": 1,
+      "source": "V2X-Seq",
+      "scores": {
+        "current": 0.048914755553619106,
+        "retrained": 0.5554303947053618,
+        "contextual": 0.9958922940695535,
+        "evidence_rule": 1.0,
+        "tfidf": 0.7029779727282527,
+        "claim_only": 0.7684578823936238
+      }
+    },
+    {
+      "pair": "ny:row-mhrt.qgkm.sus5",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.043229308561626496,
+        "retrained": 0.5337993355714837,
+        "contextual": 0.004044995084369288,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5015920915540129,
+        "claim_only": 0.5031592760507879
+      }
+    },
+    {
+      "pair": "ny:row-2az9.45gp~ewka",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03732476402090448,
+        "retrained": 0.27354186644832046,
+        "contextual": 0.995479493333256,
+        "evidence_rule": 1.0,
+        "tfidf": 0.498962786294098,
+        "claim_only": 0.4980589715631405
+      }
+    },
+    {
+      "pair": "ny:row-r5rt_qpck-xc7e",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03914811389729583,
+        "retrained": 0.4220234757718938,
+        "contextual": 0.9936874535605188,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4993802547560104,
+        "claim_only": 0.5043951097137274
+      }
+    },
+    {
+      "pair": "ny:row-s3rj~u2aj_jpu2",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.040692081659813945,
+        "retrained": 0.4527957541195625,
+        "contextual": 0.003935169742515257,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5037235501425023,
+        "claim_only": 0.5033494849460918
+      }
+    },
+    {
+      "pair": "ny:row-g9s4.9xqb~dbku",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03772656743132648,
+        "retrained": 0.32235500702998826,
+        "contextual": 0.9955538221803949,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49904169241430923,
+        "claim_only": 0.49746542490904216
+      }
+    },
+    {
+      "pair": "ny:row-px95_u24f-c39d",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03808169455394646,
+        "retrained": 0.38581774997317303,
+        "contextual": 0.00384660734758163,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5008291254030689,
+        "claim_only": 0.5033942927235937
+      }
+    },
+    {
+      "pair": "ny:row-chbz~sika~tt6q",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03742571346457131,
+        "retrained": 0.40138323529888315,
+        "contextual": 0.9936431274176841,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49846541905130326,
+        "claim_only": 0.5032282275667249
+      }
+    },
+    {
+      "pair": "seq:10072:100001",
+      "label": 1,
+      "source": "V2X-Seq",
+      "scores": {
+        "current": 0.046960808138332484,
+        "retrained": 0.517117695145078,
+        "contextual": 0.9958384729607844,
+        "evidence_rule": 1.0,
+        "tfidf": 0.7019229359630864,
+        "claim_only": 0.7684578823936238
+      }
+    },
+    {
+      "pair": "ny:row-jh6a_rxds_9ts3",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04441568976927072,
+        "retrained": 0.4552337432925656,
+        "contextual": 0.9937581308193698,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49749773024981175,
+        "claim_only": 0.5011057938411775
+      }
+    },
+    {
+      "pair": "ny:row-765i~k5mb_4mha",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.044638627155477215,
+        "retrained": 0.5126482608613997,
+        "contextual": 0.004016027194368595,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5023144644501021,
+        "claim_only": 0.5022454813002701
+      }
+    },
+    {
+      "pair": "ny:row-g7yg~gvmf.cqp8",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.038793550902889024,
+        "retrained": 0.44656116521656275,
+        "contextual": 0.9957375121930222,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4993458308663983,
+        "claim_only": 0.49712054566569935
+      }
+    },
+    {
+      "pair": "ny:row-pgzp~kbcr~jgve",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04676879441224776,
+        "retrained": 0.5725897844220982,
+        "contextual": 0.004098663185707285,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5027463279877555,
+        "claim_only": 0.5022099084937348
+      }
+    },
+    {
+      "pair": "ny:row-wanq.ctfu_bb54",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03733972372306738,
+        "retrained": 0.4076614314936229,
+        "contextual": 0.9936566428460141,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4979222657080294,
+        "claim_only": 0.5025491992018044
+      }
+    },
+    {
+      "pair": "ny:row-yiig-bhth~cxup",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03794920924226677,
+        "retrained": 0.4040237486365306,
+        "contextual": 0.993648815283036,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49745587131373337,
+        "claim_only": 0.5021639092640658
+      }
+    },
+    {
+      "pair": "ny:row-fu6e.kb27-xtap",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.0376625372608016,
+        "retrained": 0.38496324968838386,
+        "contextual": 0.9936076437599025,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49782066347795145,
+        "claim_only": 0.5019626081091153
+      }
+    },
+    {
+      "pair": "ny:row-6hnp.8iv6.t2dg",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.0415934009537798,
+        "retrained": 0.394392396115892,
+        "contextual": 0.005675306408366502,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4969015227148586,
+        "claim_only": 0.4987207730327568
+      }
+    },
+    {
+      "pair": "seq:10072:100001",
+      "label": 0,
+      "source": "V2X-Seq",
+      "scores": {
+        "current": 0.045351155211916835,
+        "retrained": 0.4042266173362711,
+        "contextual": 0.003870748905447005,
+        "evidence_rule": 0.0,
+        "tfidf": 0.2935388605938978,
+        "claim_only": 0.22770226715939942
+      }
+    },
+    {
+      "pair": "ny:row-7xe9-4er3.cv4a",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.037131304630601394,
+        "retrained": 0.3177713764183518,
+        "contextual": 0.005529678357453453,
+        "evidence_rule": 0.0,
+        "tfidf": 0.49761324027053294,
+        "claim_only": 0.4988946834846578
+      }
+    },
+    {
+      "pair": "ny:row-gv5m_ikd4-59sv",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03695777317125354,
+        "retrained": 0.2729603294920903,
+        "contextual": 0.003701849161628076,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5020999066033425,
+        "claim_only": 0.5022753622763747
+      }
+    },
+    {
+      "pair": "ny:row-ufaf-j8w2-999s",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.0510378862043968,
+        "retrained": 0.6065778692004238,
+        "contextual": 0.994070388624541,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5000707522870083,
+        "claim_only": 0.5015544328207256
+      }
+    },
+    {
+      "pair": "ny:row-vf3v~efmr.ddee",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04714810870733127,
+        "retrained": 0.5815961778400826,
+        "contextual": 0.994019936972634,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5006999712683513,
+        "claim_only": 0.5017634477884325
+      }
+    },
+    {
+      "pair": "ny:row-z344_wykg_vjdh",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.044323130858449,
+        "retrained": 0.48756767251164884,
+        "contextual": 0.00585754484993971,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4975774182989852,
+        "claim_only": 0.49841335057545016
+      }
+    },
+    {
+      "pair": "ny:row-mmsk_hg2t~yj44",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.050850115793168775,
+        "retrained": 0.6167439990552741,
+        "contextual": 0.9940907982537845,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49903209198432813,
+        "claim_only": 0.5015245805689247
+      }
+    },
+    {
+      "pair": "ny:row-z7cf_cqkj.tw7t",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.039140827145103196,
+        "retrained": 0.4471789393634122,
+        "contextual": 0.0039276654714100806,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5000576508791317,
+        "claim_only": 0.5022306303201164
+      }
+    },
+    {
+      "pair": "seq:10061:100004",
+      "label": 1,
+      "source": "V2X-Seq",
+      "scores": {
+        "current": 0.0439529907703797,
+        "retrained": 0.48177619481490475,
+        "contextual": 0.9957882033252383,
+        "evidence_rule": 1.0,
+        "tfidf": 0.7032574311614845,
+        "claim_only": 0.7684578823936238
+      }
+    },
+    {
+      "pair": "ny:row-xu23~jjd6.v3pm",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.038640124545772495,
+        "retrained": 0.4253573738570502,
+        "contextual": 0.9957066973421353,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5000965562948598,
+        "claim_only": 0.4986293189525875
+      }
+    },
+    {
+      "pair": "ny:row-z344_wykg_vjdh",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.044831568498059124,
+        "retrained": 0.5184912110624154,
+        "contextual": 0.9938905854426054,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49822695816035156,
+        "claim_only": 0.5018861596677655
+      }
+    },
+    {
+      "pair": "ny:row-meza~q8f8-3jxq",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03653646201942746,
+        "retrained": 0.28763725805806994,
+        "contextual": 0.0037203632819847753,
+        "evidence_rule": 0.0,
+        "tfidf": 0.50082802318909,
+        "claim_only": 0.5026368887542864
+      }
+    },
+    {
+      "pair": "ny:row-6ghe~hu4n_vvcz",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04503026932432233,
+        "retrained": 0.4464328365891426,
+        "contextual": 0.005776384174501038,
+        "evidence_rule": 0.0,
+        "tfidf": 0.49880171888895986,
+        "claim_only": 0.4980110950575698
+      }
+    },
+    {
+      "pair": "ny:row-py5x_7w39_2uwz",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04050227021749157,
+        "retrained": 0.4900036621411249,
+        "contextual": 0.9957999597805738,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5034017196396973,
+        "claim_only": 0.4987021654502809
+      }
+    },
+    {
+      "pair": "ny:row-crhk-fjw9~us6f",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.0400697130227444,
+        "retrained": 0.4916791290283441,
+        "contextual": 0.003987512454298184,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5001402593022111,
+        "claim_only": 0.5017441665159771
+      }
+    },
+    {
+      "pair": "ny:row-cwxp_asgn.wybx",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04541354700005085,
+        "retrained": 0.5866609456741818,
+        "contextual": 0.99593565301522,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5011678849911391,
+        "claim_only": 0.49892915622174894
+      }
+    },
+    {
+      "pair": "ny:row-cwxp_asgn.wybx",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.044957048995686914,
+        "retrained": 0.567041265079718,
+        "contextual": 0.004090943348515974,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5017219683731846,
+        "claim_only": 0.502518737326234
+      }
+    },
+    {
+      "pair": "ny:row-uvx8-3vr8-uvp9",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.040055630793277765,
+        "retrained": 0.47593896766296845,
+        "contextual": 0.9957798424840504,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5043843384720664,
+        "claim_only": 0.4985851302912396
+      }
+    },
+    {
+      "pair": "ny:row-sxns-r34a~tqi2",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04156467078793305,
+        "retrained": 0.3897569419498621,
+        "contextual": 0.005666388757302582,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4978172870254591,
+        "claim_only": 0.4995399187183988
+      }
+    },
+    {
+      "pair": "ny:row-hs42~g2bs.zab3",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.0373941143177567,
+        "retrained": 0.34694321035953785,
+        "contextual": 0.0037961185990606117,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5008302869162047,
+        "claim_only": 0.5032958538431195
+      }
+    },
+    {
+      "pair": "ny:row-bvx2.d9mf-s2ag",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04662605126280999,
+        "retrained": 0.5662387643331629,
+        "contextual": 0.9959073517507329,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5019446127023062,
+        "claim_only": 0.49770362114377575
+      }
+    },
+    {
+      "pair": "ny:row-aps9_bmsk-taf9",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03728145866445661,
+        "retrained": 0.33448952374457314,
+        "contextual": 0.003780084272045335,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5007118786787439,
+        "claim_only": 0.5019939577840237
+      }
+    },
+    {
+      "pair": "ny:row-fu6e.kb27-xtap",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03745002964687178,
+        "retrained": 0.3304465159160385,
+        "contextual": 0.005553509976502805,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4971603885410072,
+        "claim_only": 0.498237859254288
+      }
+    },
+    {
+      "pair": "ny:row-cg8r~zrf2.sqcm",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.048566536420304555,
+        "retrained": 0.6111683835899496,
+        "contextual": 0.006108297197324913,
+        "evidence_rule": 0.0,
+        "tfidf": 0.49907537393623896,
+        "claim_only": 0.4984110907000538
+      }
+    },
+    {
+      "pair": "ny:row-g9s4.9xqb~dbku",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.036697923032510425,
+        "retrained": 0.24341623914109975,
+        "contextual": 0.0036648588526595706,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4996831013282404,
+        "claim_only": 0.5014593571665796
+      }
+    },
+    {
+      "pair": "seq:10079:100005",
+      "label": 0,
+      "source": "V2X-Seq",
+      "scores": {
+        "current": 0.043985615514995094,
+        "retrained": 0.3883990400246763,
+        "contextual": 0.003849983412484425,
+        "evidence_rule": 0.0,
+        "tfidf": 0.30311412888496436,
+        "claim_only": 0.22770226715939942
+      }
+    },
+    {
+      "pair": "ny:row-rxdb-p7cr-n4h7",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03867034841978276,
+        "retrained": 0.42546779435972104,
+        "contextual": 0.0038987923778581787,
+        "evidence_rule": 0.0,
+        "tfidf": 0.49900948601222284,
+        "claim_only": 0.5009737611561816
+      }
+    },
+    {
+      "pair": "ny:row-yfef~qb4y_h2hk",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04874600156198711,
+        "retrained": 0.6240179897202071,
+        "contextual": 0.9959869193605742,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5017183480248083,
+        "claim_only": 0.4982127229750568
+      }
+    },
+    {
+      "pair": "ny:row-g953-4asy_swk9",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03695666230148374,
+        "retrained": 0.2641722078071001,
+        "contextual": 0.9933404947399865,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4971050757269022,
+        "claim_only": 0.5011390859484058
+      }
+    },
+    {
+      "pair": "ny:row-q8fx~affd.yjyp",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03678414881532951,
+        "retrained": 0.28571612932650786,
+        "contextual": 0.00546986138855914,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4971224226297127,
+        "claim_only": 0.4983197047256864
+      }
+    },
+    {
+      "pair": "ny:row-6sin_hg8c~8bze",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.046101224932286786,
+        "retrained": 0.5763072981266869,
+        "contextual": 0.006036512566194113,
+        "evidence_rule": 0.0,
+        "tfidf": 0.502518024489285,
+        "claim_only": 0.5056831897853074
+      }
+    },
+    {
+      "pair": "ny:row-7mpe-gvu3~eud5",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.045629642165626226,
+        "retrained": 0.5772976173932116,
+        "contextual": 0.9959227014976576,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5045729487057851,
+        "claim_only": 0.5050607464069378
+      }
+    },
+    {
+      "pair": "ny:row-puc4-yzbd~ds2b",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03790649847395149,
+        "retrained": 0.37750651183897266,
+        "contextual": 0.9956363395789369,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4982041846871743,
+        "claim_only": 0.4971930366022511
+      }
+    },
+    {
+      "pair": "ny:row-iyn5-4n35.vby8",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04693166791402911,
+        "retrained": 0.5287236253376792,
+        "contextual": 0.005939881595052317,
+        "evidence_rule": 0.0,
+        "tfidf": 0.49796721272517863,
+        "claim_only": 0.4978013602323537
+      }
+    },
+    {
+      "pair": "ny:row-rt6n_qheu.tjwn",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03683259012781728,
+        "retrained": 0.2927618141020341,
+        "contextual": 0.0037268493255285923,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5009867447691772,
+        "claim_only": 0.503340947081366
+      }
+    },
+    {
+      "pair": "ny:row-3uen~mib6_udnk",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.039883074421515056,
+        "retrained": 0.5194624828490559,
+        "contextual": 0.9958417869646939,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4994902355208329,
+        "claim_only": 0.498463159911888
+      }
+    },
+    {
+      "pair": "ny:row-6gzc-c5mr_4ygm",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03773991748591937,
+        "retrained": 0.44516584644564156,
+        "contextual": 0.9937367880381093,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4978848432806907,
+        "claim_only": 0.5019464214610728
+      }
+    },
+    {
+      "pair": "ny:row-bgnd~9jy3~wcnv",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.0374751831374534,
+        "retrained": 0.4045386244853212,
+        "contextual": 0.993649923775256,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4977840598624192,
+        "claim_only": 0.5034184787125492
+      }
+    },
+    {
+      "pair": "ny:row-btwv-5yms~2knu",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.037754862733015454,
+        "retrained": 0.34471448720730696,
+        "contextual": 0.0037932441117301055,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5000433233907792,
+        "claim_only": 0.5022556968327324
+      }
+    },
+    {
+      "pair": "ny:row-tsse-utt7-4tya",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.0439144211226193,
+        "retrained": 0.5539992632639674,
+        "contextual": 0.9939637076198755,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4939640240713741,
+        "claim_only": 0.4955466464233285
+      }
+    },
+    {
+      "pair": "ny:row-izf5_yeyw_ip3y",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03782017865599427,
+        "retrained": 0.3017665115521365,
+        "contextual": 0.9955226211523711,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5001726972521249,
+        "claim_only": 0.49824283676293574
+      }
+    },
+    {
+      "pair": "ny:row-3puf~6a3p_6rhi",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.045078991073164446,
+        "retrained": 0.5102807313808242,
+        "contextual": 0.9958287949205322,
+        "evidence_rule": 1.0,
+        "tfidf": 0.502862930381293,
+        "claim_only": 0.4990871665452927
+      }
+    },
+    {
+      "pair": "ny:row-zavx.ri5w_bwhi",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03889418663627379,
+        "retrained": 0.46369146030932606,
+        "contextual": 0.9957622462458303,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5004758470527026,
+        "claim_only": 0.49728434930273635
+      }
+    },
+    {
+      "pair": "ny:row-3puf~6a3p_6rhi",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04457036856582674,
+        "retrained": 0.491560558743888,
+        "contextual": 0.0039873517919504975,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5035498135137966,
+        "claim_only": 0.5029494411385778
+      }
+    },
+    {
+      "pair": "ny:row-8mta~qquw_e8v7",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.047586952224208834,
+        "retrained": 0.553472513401981,
+        "contextual": 0.9939626292595408,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4977042707303638,
+        "claim_only": 0.5014102867892875
+      }
+    },
+    {
+      "pair": "ny:row-g953-4asy_swk9",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03695028000964197,
+        "retrained": 0.21538725904269787,
+        "contextual": 0.005340868901692855,
+        "evidence_rule": 0.0,
+        "tfidf": 0.49655120833815325,
+        "claim_only": 0.4980815313122164
+      }
+    },
+    {
+      "pair": "ny:row-4st8~qqzn_tbqa",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.048001901283561035,
+        "retrained": 0.5749272100140018,
+        "contextual": 0.9940063966860325,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49805199761754415,
+        "claim_only": 0.5014930815321624
+      }
+    },
+    {
+      "pair": "ny:row-2az9.45gp~ewka",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03627586699072795,
+        "retrained": 0.19239590065996232,
+        "contextual": 0.0036018445355931626,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4995361790058281,
+        "claim_only": 0.5016843534259987
+      }
+    },
+    {
+      "pair": "ny:row-rk2w.hxa8_mbwe",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.039497569036870246,
+        "retrained": 0.4860733900324526,
+        "contextual": 0.9938230585879779,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5001372968142137,
+        "claim_only": 0.5028899260388212
+      }
+    },
+    {
+      "pair": "ny:row-kc8r-4bb6.4t58",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03660624354911785,
+        "retrained": 0.2982629020782759,
+        "contextual": 0.005493197371830351,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4965455913706593,
+        "claim_only": 0.4980065555932431
+      }
+    },
+    {
+      "pair": "seq:10071:100001",
+      "label": 1,
+      "source": "V2X-Seq",
+      "scores": {
+        "current": 0.04466154197181071,
+        "retrained": 0.49123144830731125,
+        "contextual": 0.9958017113938185,
+        "evidence_rule": 1.0,
+        "tfidf": 0.717705405448407,
+        "claim_only": 0.7684578823936238
+      }
+    },
+    {
+      "pair": "ny:row-ctzm_6gir_bkxx",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04811664316453314,
+        "retrained": 0.5855053666083284,
+        "contextual": 0.9959340568172018,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49984045429600704,
+        "claim_only": 0.4975685509854462
+      }
+    },
+    {
+      "pair": "ny:row-iyn5-4n35.vby8",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04731215651112631,
+        "retrained": 0.5528598227382822,
+        "contextual": 0.9939613747206356,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49877258326910845,
+        "claim_only": 0.5022769699132021
+      }
+    },
+    {
+      "pair": "ny:row-iw9c-z3w5.hnpy",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.041653958961948595,
+        "retrained": 0.4659941663016912,
+        "contextual": 0.005814839090389905,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5005348772306715,
+        "claim_only": 0.5051117533676914
+      }
+    },
+    {
+      "pair": "ny:row-veyv-bbvd_jthe",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.039138142880170625,
+        "retrained": 0.39650464463793517,
+        "contextual": 0.005679374562501994,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4960361215742688,
+        "claim_only": 0.49712318335354455
+      }
+    },
+    {
+      "pair": "ny:row-yiig-bhth~cxup",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03778014751724589,
+        "retrained": 0.35182332102359076,
+        "contextual": 0.005593933942765856,
+        "evidence_rule": 0.0,
+        "tfidf": 0.49677576752454644,
+        "claim_only": 0.4980298444807398
+      }
+    },
+    {
+      "pair": "ny:row-zm5y.efxv.nhy7",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.038232881488425234,
+        "retrained": 0.38229068716105774,
+        "contextual": 0.003841999075371928,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5000100786449038,
+        "claim_only": 0.5022006956952101
+      }
+    },
+    {
+      "pair": "ny:row-mhz4.utrx.k3jr",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03751089737736509,
+        "retrained": 0.33076767335164753,
+        "contextual": 0.0055541151370565225,
+        "evidence_rule": 0.0,
+        "tfidf": 0.49704228783526794,
+        "claim_only": 0.49824504414547655
+      }
+    },
+    {
+      "pair": "ny:row-herh-dcqe.h7v4",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04345547406748977,
+        "retrained": 0.46969262747443996,
+        "contextual": 0.005822138319749247,
+        "evidence_rule": 0.0,
+        "tfidf": 0.49784518745298567,
+        "claim_only": 0.4992130812635062
+      }
+    },
+    {
+      "pair": "seq:10057:100005",
+      "label": 1,
+      "source": "V2X-Seq",
+      "scores": {
+        "current": 0.04290033698523548,
+        "retrained": 0.46673570284785776,
+        "contextual": 0.9957666267807264,
+        "evidence_rule": 1.0,
+        "tfidf": 0.695537959966064,
+        "claim_only": 0.7684578823936238
+      }
+    },
+    {
+      "pair": "ny:row-btx6_d25u-zdxk",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04022750820500312,
+        "retrained": 0.49125842533949987,
+        "contextual": 0.9958017498722599,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5009773796892696,
+        "claim_only": 0.4984416970898725
+      }
+    },
+    {
+      "pair": "ny:row-yyyq-vxhx.v8iu",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.044347667287169545,
+        "retrained": 0.449300965299721,
+        "contextual": 0.005782006667912135,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4993628421870113,
+        "claim_only": 0.497802837662344
+      }
+    },
+    {
+      "pair": "ny:row-r9y2_uwmz_dap7",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03949006065845284,
+        "retrained": 0.36070928249065637,
+        "contextual": 0.005610823441577795,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4976970158154336,
+        "claim_only": 0.49846609150934423
+      }
+    },
+    {
+      "pair": "ny:row-yc72~7cyk_z4s7",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04895504642359584,
+        "retrained": 0.550095633746454,
+        "contextual": 0.004067455867378574,
+        "evidence_rule": 0.0,
+        "tfidf": 0.505054945154669,
+        "claim_only": 0.5031830066791722
+      }
+    },
+    {
+      "pair": "ny:row-ie7k~wjd5~7g3h",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03799251427944407,
+        "retrained": 0.29193256276208546,
+        "contextual": 0.9955076413781471,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49938524877306456,
+        "claim_only": 0.49721526929735704
+      }
+    },
+    {
+      "pair": "ny:row-miqs_7kmc~vfq2",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04371866333073035,
+        "retrained": 0.5409639928216774,
+        "contextual": 0.004054854697361468,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4963849329499796,
+        "claim_only": 0.49650530833926776
+      }
+    },
+    {
+      "pair": "ny:row-bvnb.4tzw.tjkb",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04741151451195565,
+        "retrained": 0.5743440213609748,
+        "contextual": 0.9940052111655697,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49740727755578207,
+        "claim_only": 0.4999805198749464
+      }
+    },
+    {
+      "pair": "ny:row-u6a3-t4vq-fgb8",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03758227214787362,
+        "retrained": 0.3649441750309392,
+        "contextual": 0.005618890510564809,
+        "evidence_rule": 0.0,
+        "tfidf": 0.49737497570782974,
+        "claim_only": 0.49822150750279687
+      }
+    },
+    {
+      "pair": "ny:row-ufaf-j8w2-999s",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.050435585491518414,
+        "retrained": 0.5833935899880928,
+        "contextual": 0.006051036172035335,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4993811275583569,
+        "claim_only": 0.49890057107665015
+      }
+    },
+    {
+      "pair": "ny:row-q7vt_enai~gw7g",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.048041331184419105,
+        "retrained": 0.5358460865558732,
+        "contextual": 0.995864869498604,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5026435922502117,
+        "claim_only": 0.49932221122158854
+      }
+    },
+    {
+      "pair": "ny:row-yi5z.5bya~imip",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03764727944037419,
+        "retrained": 0.3648500137093591,
+        "contextual": 0.005618711016865657,
+        "evidence_rule": 0.0,
+        "tfidf": 0.496835953933217,
+        "claim_only": 0.4980974678979044
+      }
+    },
+    {
+      "pair": "ny:row-wyzz_zxb2.8uuk",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04493695325322841,
+        "retrained": 0.587930550307356,
+        "contextual": 0.9940327697595566,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49314029739073023,
+        "claim_only": 0.49450838057334445
+      }
+    },
+    {
+      "pair": "ny:row-yfef~qb4y_h2hk",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.0479205612643775,
+        "retrained": 0.6022809081115058,
+        "contextual": 0.004140220620094142,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5024529709969799,
+        "claim_only": 0.5016702233487198
+      }
+    },
+    {
+      "pair": "seq:10070:100001",
+      "label": 1,
+      "source": "V2X-Seq",
+      "scores": {
+        "current": 0.04190854679390887,
+        "retrained": 0.44433710507621593,
+        "contextual": 0.9957342903969583,
+        "evidence_rule": 1.0,
+        "tfidf": 0.7023129390279117,
+        "claim_only": 0.7684578823936238
+      }
+    },
+    {
+      "pair": "ny:row-3n3t~v5bv.kxwf",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.046361055398145126,
+        "retrained": 0.5228481252770482,
+        "contextual": 0.005928057025319613,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4978157047970395,
+        "claim_only": 0.49808471102082763
+      }
+    },
+    {
+      "pair": "ny:row-6gzc-c5mr_4ygm",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.037829368657123615,
+        "retrained": 0.4045625440293495,
+        "contextual": 0.005694920583426137,
+        "evidence_rule": 0.0,
+        "tfidf": 0.497250076862843,
+        "claim_only": 0.49841483149636345
+      }
+    },
+    {
+      "pair": "ny:row-u6a3-t4vq-fgb8",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.037779449787802365,
+        "retrained": 0.41290299136524605,
+        "contextual": 0.9936679047763445,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49810390675985905,
+        "claim_only": 0.5030335638833109
+      }
+    },
+    {
+      "pair": "ny:row-cr48.uec6_z9pq",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03740428458562044,
+        "retrained": 0.39038070960632054,
+        "contextual": 0.00566758794497086,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4983799906431471,
+        "claim_only": 0.4993126213724779
+      }
+    },
+    {
+      "pair": "ny:row-9ekd-7tk7~ychb",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.0388812964960546,
+        "retrained": 0.46768737913386194,
+        "contextual": 0.9957679952769112,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4984682517700012,
+        "claim_only": 0.4977615334810703
+      }
+    },
+    {
+      "pair": "ny:row-tem6_vs2f_whhi",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.047213927268227096,
+        "retrained": 0.56921037171085,
+        "contextual": 0.9939947652929754,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5007030483745333,
+        "claim_only": 0.5028791738251271
+      }
+    },
+    {
+      "pair": "ny:row-qnba.daku~iiec",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03442511923401642,
+        "retrained": 0.07347566949240579,
+        "contextual": 0.005089725008592394,
+        "evidence_rule": 0.0,
+        "tfidf": 0.49615405621133757,
+        "claim_only": 0.4982478478350903
+      }
+    },
+    {
+      "pair": "seq:10061:100004",
+      "label": 0,
+      "source": "V2X-Seq",
+      "scores": {
+        "current": 0.04266418367008006,
+        "retrained": 0.36934997231385386,
+        "contextual": 0.0038251384818801647,
+        "evidence_rule": 0.0,
+        "tfidf": 0.2878478587762489,
+        "claim_only": 0.22770226715939942
+      }
+    },
+    {
+      "pair": "ny:row-qyub~eghb.szvj",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.0356558921272737,
+        "retrained": 0.23676854791316113,
+        "contextual": 0.005379761613638663,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4963109702351332,
+        "claim_only": 0.4985644453045374
+      }
+    },
+    {
+      "pair": "ny:row-8ba6.xci2~hquv",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.046256898226764605,
+        "retrained": 0.4979852274019776,
+        "contextual": 0.005878278374198273,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4969814040021926,
+        "claim_only": 0.4980782991442001
+      }
+    },
+    {
+      "pair": "ny:row-3eeu~yazq~6z9e",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04095738220890934,
+        "retrained": 0.49973501042636886,
+        "contextual": 0.003998443261171982,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5039543448116386,
+        "claim_only": 0.5019727127794757
+      }
+    },
+    {
+      "pair": "ny:row-fsm7~iyiq-ycy5",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.037625630924449475,
+        "retrained": 0.3973105943136747,
+        "contextual": 0.0038616615203456,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5001488469013285,
+        "claim_only": 0.5014890161225305
+      }
+    },
+    {
+      "pair": "ny:row-2pf6_y4jx.z42v",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.039457585629844215,
+        "retrained": 0.3783820250604512,
+        "contextual": 0.005644564778538235,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4983492587633019,
+        "claim_only": 0.49820461627220447
+      }
+    },
+    {
+      "pair": "ny:row-bjd4-khc4-gyqs",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03958702387161554,
+        "retrained": 0.437237530132292,
+        "contextual": 0.003914418307397061,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5021263760820595,
+        "claim_only": 0.5026407791341102
+      }
+    },
+    {
+      "pair": "ny:row-ngqb.rt49~isyt",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.039218251164212584,
+        "retrained": 0.3824232465311398,
+        "contextual": 0.0038421721708752237,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5005551968579136,
+        "claim_only": 0.5012376880419268
+      }
+    },
+    {
+      "pair": "ny:row-fks3_dvja_jac6",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04402977749483566,
+        "retrained": 0.5505230713357262,
+        "contextual": 0.004068046662663319,
+        "evidence_rule": 0.0,
+        "tfidf": 0.495968212685402,
+        "claim_only": 0.4955239958949587
+      }
+    },
+    {
+      "pair": "ny:row-yhnv-ff4b-ciga",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.038909974235038725,
+        "retrained": 0.4350348284102791,
+        "contextual": 0.9937152382475901,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5006518791114801,
+        "claim_only": 0.5059853772211658
+      }
+    },
+    {
+      "pair": "seq:10055:100002",
+      "label": 1,
+      "source": "V2X-Seq",
+      "scores": {
+        "current": 0.0423948356848765,
+        "retrained": 0.465321662956987,
+        "contextual": 0.9957645925988121,
+        "evidence_rule": 1.0,
+        "tfidf": 0.7025407538257782,
+        "claim_only": 0.7684578823936238
+      }
+    },
+    {
+      "pair": "ny:row-t9wh~ee2k-epwy",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03944031244433898,
+        "retrained": 0.3903817264052494,
+        "contextual": 0.9956553828291199,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4997866785914756,
+        "claim_only": 0.4980233033692928
+      }
+    },
+    {
+      "pair": "ny:row-fnyr~j6sg-i9jn",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.038072610427353874,
+        "retrained": 0.3800948849060223,
+        "contextual": 0.9956401746075546,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5000256328283456,
+        "claim_only": 0.49873467831886165
+      }
+    },
+    {
+      "pair": "ny:row-q76z~wqwm.bckm",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04424685974692308,
+        "retrained": 0.5537951585450928,
+        "contextual": 0.9939632898001833,
+        "evidence_rule": 1.0,
+        "tfidf": 0.493190250674789,
+        "claim_only": 0.49481119650561756
+      }
+    },
+    {
+      "pair": "ny:row-2pf6_y4jx.z42v",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03983308103397732,
+        "retrained": 0.43317513609529135,
+        "contextual": 0.9937112744812833,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49941272963898303,
+        "claim_only": 0.5043287879025719
+      }
+    },
+    {
+      "pair": "ny:row-brx7_74qz~xrd3",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03797227452629492,
+        "retrained": 0.3265604760758926,
+        "contextual": 0.005546192662751027,
+        "evidence_rule": 0.0,
+        "tfidf": 0.49751430806682106,
+        "claim_only": 0.49683303711395194
+      }
+    },
+    {
+      "pair": "ny:row-6dua_5tgd.nbib",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03806590027527009,
+        "retrained": 0.415864874474354,
+        "contextual": 0.99569283038936,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4995182921961294,
+        "claim_only": 0.4979767090240863
+      }
+    },
+    {
+      "pair": "ny:row-q76z~wqwm.bckm",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.044335797713522945,
+        "retrained": 0.528843236681859,
+        "contextual": 0.005940122558789828,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5015984344002024,
+        "claim_only": 0.5049296138647326
+      }
+    },
+    {
+      "pair": "seq:10056:100001",
+      "label": 0,
+      "source": "V2X-Seq",
+      "scores": {
+        "current": 0.04327976869304321,
+        "retrained": 0.3923137662797654,
+        "contextual": 0.003855109109743588,
+        "evidence_rule": 0.0,
+        "tfidf": 0.2922475845779776,
+        "claim_only": 0.22770226715939942
+      }
+    },
+    {
+      "pair": "ny:row-8ba6.xci2~hquv",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04678128346225092,
+        "retrained": 0.5290367946407686,
+        "contextual": 0.9939123935211193,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4975517779567916,
+        "claim_only": 0.5009817330970564
+      }
+    },
+    {
+      "pair": "ny:row-9iq5.9gxx~6xig",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03853879743615813,
+        "retrained": 0.4296156094494676,
+        "contextual": 0.9957129034599435,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5002687755544655,
+        "claim_only": 0.49835915604988773
+      }
+    },
+    {
+      "pair": "ny:row-iw9c-z3w5.hnpy",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.041345840404293684,
+        "retrained": 0.4928006132721176,
+        "contextual": 0.9938371322258007,
+        "evidence_rule": 1.0,
+        "tfidf": 0.492230059625065,
+        "claim_only": 0.4955192482243978
+      }
+    },
+    {
+      "pair": "ny:row-5put-x2d7.wku3",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03799022350060118,
+        "retrained": 0.3394686531768368,
+        "contextual": 0.005570535468799913,
+        "evidence_rule": 0.0,
+        "tfidf": 0.496253155106469,
+        "claim_only": 0.497661126422721
+      }
+    },
+    {
+      "pair": "ny:row-i8wf~3gch.8fqk",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.043264859755976916,
+        "retrained": 0.4667343705889073,
+        "contextual": 0.005816299218296235,
+        "evidence_rule": 0.0,
+        "tfidf": 0.497472068943709,
+        "claim_only": 0.4988641313024746
+      }
+    },
+    {
+      "pair": "ny:row-svc2_ue4c_cxgc",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.0468046922547656,
+        "retrained": 0.5212047575720603,
+        "contextual": 0.9938962044163534,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5004762506004468,
+        "claim_only": 0.5034758857520564
+      }
+    },
+    {
+      "pair": "ny:row-4uhh_ahus-in2m",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.0517369434705224,
+        "retrained": 0.6349411915015107,
+        "contextual": 0.006157735168912993,
+        "evidence_rule": 0.0,
+        "tfidf": 0.49835309002805844,
+        "claim_only": 0.49871663124008514
+      }
+    },
+    {
+      "pair": "ny:row-wyzz_zxb2.8uuk",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04495254247916578,
+        "retrained": 0.5650243398476976,
+        "contextual": 0.0060134592141337494,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5029357621394231,
+        "claim_only": 0.5064324366041194
+      }
+    },
+    {
+      "pair": "ny:row-t9wh~ee2k-epwy",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03863913306993475,
+        "retrained": 0.32399697408528966,
+        "contextual": 0.0037666273229180263,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5004390035785931,
+        "claim_only": 0.5022782359053186
+      }
+    },
+    {
+      "pair": "ny:row-meza~q8f8-3jxq",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03762208010274275,
+        "retrained": 0.35683652182305314,
+        "contextual": 0.99560559341649,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5001677805300531,
+        "claim_only": 0.49835060862785907
+      }
+    },
+    {
+      "pair": "ny:row-w4ne-qisp-7jmy",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03788304527317198,
+        "retrained": 0.3779795721579948,
+        "contextual": 0.9956370407332196,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4982041846871743,
+        "claim_only": 0.4971930366022511
+      }
+    },
+    {
+      "pair": "ny:row-cg8r~zrf2.sqcm",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.0493602922129624,
+        "retrained": 0.6390428880145786,
+        "contextual": 0.994135321486586,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49992405811793966,
+        "claim_only": 0.5021296462270282
+      }
+    },
+    {
+      "pair": "ny:row-cr48.uec6_z9pq",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03734821925976323,
+        "retrained": 0.43498981646717505,
+        "contextual": 0.9937151423380194,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4991238563286501,
+        "claim_only": 0.5032508389896101
+      }
+    },
+    {
+      "pair": "seq:10075:100006",
+      "label": 0,
+      "source": "V2X-Seq",
+      "scores": {
+        "current": 0.04715322532194428,
+        "retrained": 0.4494396140005697,
+        "contextual": 0.003930684100370691,
+        "evidence_rule": 0.0,
+        "tfidf": 0.2906570577523262,
+        "claim_only": 0.22770226715939942
+      }
+    },
+    {
+      "pair": "ny:row-u8wg.g84c_y5hi",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.039198570278745244,
+        "retrained": 0.44345044258524186,
+        "contextual": 0.9957330052927607,
+        "evidence_rule": 1.0,
+        "tfidf": 0.500056182178575,
+        "claim_only": 0.4988532580536303
+      }
+    },
+    {
+      "pair": "ny:row-btx6_d25u-zdxk",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03965467440188245,
+        "retrained": 0.45310441826369574,
+        "contextual": 0.00393558254287987,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5015484979404214,
+        "claim_only": 0.5016604716377738
+      }
+    },
+    {
+      "pair": "ny:row-3e7f_dasu~4yvh",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.038107816144247804,
+        "retrained": 0.40207454808317733,
+        "contextual": 0.005690116009162597,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4971549886261316,
+        "claim_only": 0.4983418997690688
+      }
+    },
+    {
+      "pair": "seq:10055:100002",
+      "label": 0,
+      "source": "V2X-Seq",
+      "scores": {
+        "current": 0.041234439213568584,
+        "retrained": 0.3595536803558269,
+        "contextual": 0.003812423827306649,
+        "evidence_rule": 0.0,
+        "tfidf": 0.2916218191083723,
+        "claim_only": 0.22770226715939942
+      }
+    },
+    {
+      "pair": "ny:row-vfn2-hd2f~89u5",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.042286731029287636,
+        "retrained": 0.42035753208871846,
+        "contextual": 0.003892027167622473,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5027708597216776,
+        "claim_only": 0.5019864324189597
+      }
+    },
+    {
+      "pair": "ny:row-7v35~x43k~icn7",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.038233675481563235,
+        "retrained": 0.26509479225532323,
+        "contextual": 0.005431721359430352,
+        "evidence_rule": 0.0,
+        "tfidf": 0.49854552799400353,
+        "claim_only": 0.4980416304396151
+      }
+    },
+    {
+      "pair": "ny:row-qrz3-w355.mfkt",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.042431132309523036,
+        "retrained": 0.40330914986369637,
+        "contextual": 0.005692499647326227,
+        "evidence_rule": 0.0,
+        "tfidf": 0.49699748381913134,
+        "claim_only": 0.4987056889991453
+      }
+    },
+    {
+      "pair": "ny:row-xa2p-vw6s.bd9e",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.040264372963515725,
+        "retrained": 0.4771470741286369,
+        "contextual": 0.005836878000926315,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4978109011341534,
+        "claim_only": 0.49873717120882005
+      }
+    },
+    {
+      "pair": "seq:10058:100017",
+      "label": 0,
+      "source": "V2X-Seq",
+      "scores": {
+        "current": 0.04435760437062417,
+        "retrained": 0.4052105845471712,
+        "contextual": 0.0038720435298241354,
+        "evidence_rule": 0.0,
+        "tfidf": 0.28597930423278445,
+        "claim_only": 0.22770226715939942
+      }
+    },
+    {
+      "pair": "ny:row-7bvy-ar9f~p3wr",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04296756398092943,
+        "retrained": 0.45758747987220766,
+        "contextual": 0.9937631100374619,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4973251273828087,
+        "claim_only": 0.5011663783589552
+      }
+    },
+    {
+      "pair": "ny:row-px95_u24f-c39d",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.039230818227694045,
+        "retrained": 0.4396564596299402,
+        "contextual": 0.995727502043071,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5001224194052067,
+        "claim_only": 0.49808378535296327
+      }
+    },
+    {
+      "pair": "ny:row-x7hn~8e8f~ztu9",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04571813871098084,
+        "retrained": 0.5477685322975406,
+        "contextual": 0.004064240895164128,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5044992466932005,
+        "claim_only": 0.5039072497218496
+      }
+    },
+    {
+      "pair": "ny:row-w4ne-qisp-7jmy",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03688403302775033,
+        "retrained": 0.2996877655289749,
+        "contextual": 0.003735633262562128,
+        "evidence_rule": 0.0,
+        "tfidf": 0.49877799293607256,
+        "claim_only": 0.5008651862998402
+      }
+    },
+    {
+      "pair": "ny:row-ywka.wvs5_juu3",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.045191166721045485,
+        "retrained": 0.6460168102618388,
+        "contextual": 0.9960168072533857,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5032955109476654,
+        "claim_only": 0.49901331799025095
+      }
+    },
+    {
+      "pair": "ny:row-49w8_wdxc.6n8a",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04868496182211646,
+        "retrained": 0.6590179079889433,
+        "contextual": 0.9941749215004929,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49379617651831254,
+        "claim_only": 0.4961039116405086
+      }
+    },
+    {
+      "pair": "ny:row-6v9w~c7rn-izrf",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.043917871318367996,
+        "retrained": 0.5170539496847107,
+        "contextual": 0.9938876072057317,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4923592420975639,
+        "claim_only": 0.4937722451090909
+      }
+    },
+    {
+      "pair": "ny:row-rxdb-p7cr-n4h7",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.039581004015657825,
+        "retrained": 0.48124734556838916,
+        "contextual": 0.995787446518064,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4984682517700012,
+        "claim_only": 0.4977615334810703
+      }
+    },
+    {
+      "pair": "ny:row-vf3v~efmr.ddee",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04668476975182313,
+        "retrained": 0.5520792956442998,
+        "contextual": 0.005987117662336464,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4998255800593236,
+        "claim_only": 0.49811732073857723
+      }
+    },
+    {
+      "pair": "ny:row-ntut-dwnj.yuav",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03816709027200912,
+        "retrained": 0.4053183511851047,
+        "contextual": 0.005696380922860228,
+        "evidence_rule": 0.0,
+        "tfidf": 0.49890739218633323,
+        "claim_only": 0.49831097381690664
+      }
+    },
+    {
+      "pair": "ny:row-6hnp.8iv6.t2dg",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.0414471040685164,
+        "retrained": 0.4210402061051734,
+        "contextual": 0.993685348914375,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49739811932508143,
+        "claim_only": 0.5012209589478669
+      }
+    },
+    {
+      "pair": "ny:row-6jt6.fcje-e93v",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04008903911483761,
+        "retrained": 0.42868373915425206,
+        "contextual": 0.9937016912267397,
+        "evidence_rule": 1.0,
+        "tfidf": 0.499078447281036,
+        "claim_only": 0.5021299127132482
+      }
+    },
+    {
+      "pair": "ny:row-rt6n_qheu.tjwn",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03784446805357321,
+        "retrained": 0.36323133149993425,
+        "contextual": 0.9956151285284055,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5002901555610528,
+        "claim_only": 0.4983314565854486
+      }
+    },
+    {
+      "pair": "seq:10070:100001",
+      "label": 0,
+      "source": "V2X-Seq",
+      "scores": {
+        "current": 0.040857975788705966,
+        "retrained": 0.3451496112724134,
+        "contextual": 0.0037938051409690705,
+        "evidence_rule": 0.0,
+        "tfidf": 0.29499701699039493,
+        "claim_only": 0.22770226715939942
+      }
+    },
+    {
+      "pair": "ny:row-xa2p-vw6s.bd9e",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04077749878336807,
+        "retrained": 0.5224411093797638,
+        "contextual": 0.9938987628415964,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49847750811178115,
+        "claim_only": 0.5014991113963009
+      }
+    },
+    {
+      "pair": "ny:row-fnyr~j6sg-i9jn",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03713367428952024,
+        "retrained": 0.32253434037403306,
+        "contextual": 0.00376475525369655,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5007787475271864,
+        "claim_only": 0.5019976622868985
+      }
+    },
+    {
+      "pair": "ny:row-u8wg.g84c_y5hi",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.038317398153147775,
+        "retrained": 0.38537254916886965,
+        "contextual": 0.0038460253684502285,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5006586471231083,
+        "claim_only": 0.502334853500381
+      }
+    },
+    {
+      "pair": "ny:row-eh95_f67i-wfcf",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03965835978389856,
+        "retrained": 0.45140990609880527,
+        "contextual": 0.9957445277314283,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5012543478702188,
+        "claim_only": 0.49801259501580464
+      }
+    },
+    {
+      "pair": "ny:row-mwm2-rhvz.s8e9",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03874559428143327,
+        "retrained": 0.3919633746128228,
+        "contextual": 0.9956577164721538,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5007964833725811,
+        "claim_only": 0.4975691855980862
+      }
+    },
+    {
+      "pair": "ny:row-qts8-sd8r-x93n",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04498836185356895,
+        "retrained": 0.5348136067098008,
+        "contextual": 0.004046389417178633,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5034552553243489,
+        "claim_only": 0.5029103933582424
+      }
+    },
+    {
+      "pair": "ny:row-yi5z.5bya~imip",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.037623361401881744,
+        "retrained": 0.4078648182012171,
+        "contextual": 0.9936570802103025,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4975765969414082,
+        "claim_only": 0.5031783824218985
+      }
+    },
+    {
+      "pair": "ny:row-yyyq-vxhx.v8iu",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.0448766916656853,
+        "retrained": 0.4865674237866174,
+        "contextual": 0.9938240932134129,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5005170916274253,
+        "claim_only": 0.5029332912392315
+      }
+    },
+    {
+      "pair": "ny:row-wmsr_euyf_8thy",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.048673073635572946,
+        "retrained": 0.5553275874276539,
+        "contextual": 0.0040746932461807285,
+        "evidence_rule": 0.0,
+        "tfidf": 0.50405830100265,
+        "claim_only": 0.5022363196208837
+      }
+    },
+    {
+      "pair": "ny:row-s823~y2sc-khs6",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.037848126406707344,
+        "retrained": 0.38037892456178707,
+        "contextual": 0.005648389983643908,
+        "evidence_rule": 0.0,
+        "tfidf": 0.49795618696462457,
+        "claim_only": 0.4980365073498885
+      }
+    },
+    {
+      "pair": "ny:row-7mpe-gvu3~eud5",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04402128297335203,
+        "retrained": 0.5356651118914832,
+        "contextual": 0.004047560362949364,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4953952613658826,
+        "claim_only": 0.49461022856869746
+      }
+    },
+    {
+      "pair": "ny:row-mhz4.utrx.k3jr",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.037579408578947746,
+        "retrained": 0.37877008678947016,
+        "contextual": 0.9935942092584072,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49778225669394105,
+        "claim_only": 0.5032958538431195
+      }
+    },
+    {
+      "pair": "ny:row-mm8x~rfvq.ry36",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.040375460893019334,
+        "retrained": 0.5070044465004578,
+        "contextual": 0.9958241492465618,
+        "evidence_rule": 1.0,
+        "tfidf": 0.499471283198029,
+        "claim_only": 0.49726470005456674
+      }
+    },
+    {
+      "pair": "ny:row-tc25~26qr~aht2",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04405719024318664,
+        "retrained": 0.4843607516401631,
+        "contextual": 0.0058511769265564085,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4968792767334606,
+        "claim_only": 0.49778212809863076
+      }
+    },
+    {
+      "pair": "ny:row-5put-x2d7.wku3",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.0379496691021412,
+        "retrained": 0.3816119532676089,
+        "contextual": 0.9936003774487235,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4969390802171697,
+        "claim_only": 0.5018659880525619
+      }
+    },
+    {
+      "pair": "ny:row-eh95_f67i-wfcf",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03875531276242869,
+        "retrained": 0.41618007772680277,
+        "contextual": 0.0038865055405262984,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5021001364956302,
+        "claim_only": 0.5027457137470736
+      }
+    },
+    {
+      "pair": "ny:row-6yqs_zbvm_rb5h",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.047863673816692466,
+        "retrained": 0.5276299944831725,
+        "contextual": 0.9958533100038727,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5010612742357273,
+        "claim_only": 0.49779736810936687
+      }
+    },
+    {
+      "pair": "ny:row-ybyx.jnqb.tx8h",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04583525160528447,
+        "retrained": 0.5074583829185526,
+        "contextual": 0.005897195635146817,
+        "evidence_rule": 0.0,
+        "tfidf": 0.49876266078307313,
+        "claim_only": 0.49751740984376014
+      }
+    },
+    {
+      "pair": "ny:row-7xe9-4er3.cv4a",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03728506470159596,
+        "retrained": 0.3653407068687515,
+        "contextual": 0.993564981169869,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49826694395611515,
+        "claim_only": 0.5025928857873574
+      }
+    },
+    {
+      "pair": "ny:row-d3rt_bnca-rpb7",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.039072309666588104,
+        "retrained": 0.4454637521727821,
+        "contextual": 0.9957359227722906,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5001224194052067,
+        "claim_only": 0.49808378535296327
+      }
+    },
+    {
+      "pair": "ny:row-hahj.9deq~nj8j",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03729716621338837,
+        "retrained": 0.30587419814059275,
+        "contextual": 0.005507401988220158,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4970714893290349,
+        "claim_only": 0.4974473365312309
+      }
+    },
+    {
+      "pair": "seq:10071:100001",
+      "label": 0,
+      "source": "V2X-Seq",
+      "scores": {
+        "current": 0.04332299410356184,
+        "retrained": 0.38605256747459804,
+        "contextual": 0.0038469143430226657,
+        "evidence_rule": 0.0,
+        "tfidf": 0.2788867695794878,
+        "claim_only": 0.22770226715939942
+      }
+    },
+    {
+      "pair": "seq:10058:100004",
+      "label": 1,
+      "source": "V2X-Seq",
+      "scores": {
+        "current": 0.04438783833710967,
+        "retrained": 0.5088421887662309,
+        "contextual": 0.9958267557442544,
+        "evidence_rule": 1.0,
+        "tfidf": 0.7026716643240827,
+        "claim_only": 0.7684578823936238
+      }
+    },
+    {
+      "pair": "ny:row-zeaf.qt4w-iewz",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03721698340127843,
+        "retrained": 0.3470333389879915,
+        "contextual": 0.005584850630289903,
+        "evidence_rule": 0.0,
+        "tfidf": 0.496680958571829,
+        "claim_only": 0.49773954743203175
+      }
+    },
+    {
+      "pair": "ny:row-4sxz~hiwi_m8ms",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03745569479503688,
+        "retrained": 0.35472505089457107,
+        "contextual": 0.00380617222498644,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5008556120178452,
+        "claim_only": 0.5034184787125492
+      }
+    },
+    {
+      "pair": "ny:row-aps9_bmsk-taf9",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03818212087523442,
+        "retrained": 0.4029714145327982,
+        "contextual": 0.9956739237526512,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5001397322914946,
+        "claim_only": 0.4988466365025062
+      }
+    },
+    {
+      "pair": "seq:10056:100001",
+      "label": 1,
+      "source": "V2X-Seq",
+      "scores": {
+        "current": 0.044501876176386554,
+        "retrained": 0.49617755918289547,
+        "contextual": 0.9958087603663992,
+        "evidence_rule": 1.0,
+        "tfidf": 0.7017452069260528,
+        "claim_only": 0.7684578823936238
+      }
+    },
+    {
+      "pair": "ny:row-ze5s.pzbt-hy9p",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04689715197823217,
+        "retrained": 0.5169641613687364,
+        "contextual": 0.005916238871644224,
+        "evidence_rule": 0.0,
+        "tfidf": 0.49795125754124286,
+        "claim_only": 0.49865490342414975
+      }
+    },
+    {
+      "pair": "seq:10079:100005",
+      "label": 1,
+      "source": "V2X-Seq",
+      "scores": {
+        "current": 0.04536366409813128,
+        "retrained": 0.49967006690512455,
+        "contextual": 0.9958137306295567,
+        "evidence_rule": 1.0,
+        "tfidf": 0.6930150700691101,
+        "claim_only": 0.7684578823936238
+      }
+    },
+    {
+      "pair": "ny:row-7tsx_9zxc-aciz",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.038279191119907165,
+        "retrained": 0.40630112419884684,
+        "contextual": 0.9956788142527024,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49966028329054735,
+        "claim_only": 0.49795808310958
+      }
+    },
+    {
+      "pair": "ny:row-yc72~7cyk_z4s7",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04984785931484375,
+        "retrained": 0.5742071672407951,
+        "contextual": 0.9959184177180579,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5041123887342739,
+        "claim_only": 0.4983177580619271
+      }
+    },
+    {
+      "pair": "ny:row-6dua_5tgd.nbib",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03719906339873271,
+        "retrained": 0.3513995971814509,
+        "contextual": 0.0038018727161676516,
+        "evidence_rule": 0.0,
+        "tfidf": 0.500148328870634,
+        "claim_only": 0.5018697702713224
+      }
+    },
+    {
+      "pair": "ny:row-qyub~eghb.szvj",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03621186172270512,
+        "retrained": 0.3213101307635479,
+        "contextual": 0.993468219263943,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4969166079542584,
+        "claim_only": 0.5016606220927272
+      }
+    },
+    {
+      "pair": "ny:row-kc8r-4bb6.4t58",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.036650710938354404,
+        "retrained": 0.34718111193863754,
+        "contextual": 0.9935252472809603,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49711889294018713,
+        "claim_only": 0.501329476240723
+      }
+    },
+    {
+      "pair": "ny:row-jd36-3rf9-qmum",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04621056015964342,
+        "retrained": 0.5105931824794694,
+        "contextual": 0.004013223656088407,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5027031765501934,
+        "claim_only": 0.5023930586265835
+      }
+    },
+    {
+      "pair": "ny:row-2fyh-cfqb.3ruq",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.038886900401089754,
+        "retrained": 0.4109575677050635,
+        "contextual": 0.005707288543542644,
+        "evidence_rule": 0.0,
+        "tfidf": 0.496370464360265,
+        "claim_only": 0.4968111594478803
+      }
+    },
+    {
+      "pair": "seq:10058:100001",
+      "label": 0,
+      "source": "V2X-Seq",
+      "scores": {
+        "current": 0.04440285380807882,
+        "retrained": 0.40214367653495064,
+        "contextual": 0.0038680097629075995,
+        "evidence_rule": 0.0,
+        "tfidf": 0.2849439569700553,
+        "claim_only": 0.22770226715939942
+      }
+    },
+    {
+      "pair": "ny:row-ps28_jbiy~gkvf",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.048480414596116794,
+        "retrained": 0.6216787759213385,
+        "contextual": 0.9959837281645207,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5024690405181828,
+        "claim_only": 0.49892170647032497
+      }
+    },
+    {
+      "pair": "ny:row-7v35~x43k~icn7",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03836642828560627,
+        "retrained": 0.3224141239873514,
+        "contextual": 0.9934706629836443,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4996388492104585,
+        "claim_only": 0.5041369036525674
+      }
+    },
+    {
+      "pair": "ny:row-93qx-d4id.txd8",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03884041145871853,
+        "retrained": 0.4271178902575043,
+        "contextual": 0.9957092642709859,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4997866785914756,
+        "claim_only": 0.4980233033692928
+      }
+    },
+    {
+      "pair": "ny:row-6jt6.fcje-e93v",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.039621951785639445,
+        "retrained": 0.37225385640917075,
+        "contextual": 0.005632841903458256,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4981477068563651,
+        "claim_only": 0.4982775030583236
+      }
+    },
+    {
+      "pair": "ny:row-zadm.rq8b_rrcm",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.040759050857271203,
+        "retrained": 0.5503893316734513,
+        "contextual": 0.005983687270897219,
+        "evidence_rule": 0.0,
+        "tfidf": 0.4975581574910858,
+        "claim_only": 0.49876316788810754
+      }
+    },
+    {
+      "pair": "ny:row-y2q8~52b2-hu6x",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.04646761485447717,
+        "retrained": 0.5441752288782652,
+        "contextual": 0.9958765552922402,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5020027984086362,
+        "claim_only": 0.4985295809736132
+      }
+    },
+    {
+      "pair": "ny:row-4sxz~hiwi_m8ms",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03853178620437673,
+        "retrained": 0.42311741190315616,
+        "contextual": 0.9957034291450747,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5001544677328991,
+        "claim_only": 0.49824414311775744
+      }
+    },
+    {
+      "pair": "ny:row-by4j.kes8_sy6h",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03852950865091784,
+        "retrained": 0.4474929511018831,
+        "contextual": 0.9957388612671988,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5001544677328991,
+        "claim_only": 0.49824414311775744
+      }
+    },
+    {
+      "pair": "ny:row-hs42~g2bs.zab3",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03852264344246489,
+        "retrained": 0.40316815605377176,
+        "contextual": 0.9956742128692349,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5001342531364883,
+        "claim_only": 0.49824504414547655
+      }
+    },
+    {
+      "pair": "ny:row-py5x_7w39_2uwz",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03950979014257003,
+        "retrained": 0.449206450935913,
+        "contextual": 0.003930372656028295,
+        "evidence_rule": 0.0,
+        "tfidf": 0.504338698562215,
+        "claim_only": 0.5037585018165288
+      }
+    },
+    {
+      "pair": "ny:row-q3jj-uj75_9qkx",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.0454026144906299,
+        "retrained": 0.46943689587160825,
+        "contextual": 0.005821633318551973,
+        "evidence_rule": 0.0,
+        "tfidf": 0.49666517080712164,
+        "claim_only": 0.49845606068351894
+      }
+    },
+    {
+      "pair": "ny:row-x5wn_szkm-5tka",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03965181562640839,
+        "retrained": 0.4608455880899457,
+        "contextual": 0.005804693076099339,
+        "evidence_rule": 0.0,
+        "tfidf": 0.49886931280894614,
+        "claim_only": 0.49859795212329083
+      }
+    },
+    {
+      "pair": "ny:row-zavx.ri5w_bwhi",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.037973983601419584,
+        "retrained": 0.41153726764956405,
+        "contextual": 0.003880377975769834,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5012974343844857,
+        "claim_only": 0.5033956896666637
+      }
+    },
+    {
+      "pair": "ny:row-6ghe~hu4n_vvcz",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.045868419855818694,
+        "retrained": 0.48479491820960385,
+        "contextual": 0.9938203803609608,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4998182926970974,
+        "claim_only": 0.5022276093797329
+      }
+    },
+    {
+      "pair": "ny:row-sy9k_27nz.qt2g",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03750953314233434,
+        "retrained": 0.3897721470410576,
+        "contextual": 0.003851780499327875,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5001488469013285,
+        "claim_only": 0.5014890161225305
+      }
+    },
+    {
+      "pair": "ny:row-sayx.n5dp-fkz8",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.047762010862725406,
+        "retrained": 0.5579501856771963,
+        "contextual": 0.9958958094410234,
+        "evidence_rule": 1.0,
+        "tfidf": 0.4987741993451855,
+        "claim_only": 0.4975117894505737
+      }
+    },
+    {
+      "pair": "ny:row-g7yg~gvmf.cqp8",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.037756714945228885,
+        "retrained": 0.38608032363038725,
+        "contextual": 0.003846950632447348,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5000433233907792,
+        "claim_only": 0.5022556968327324
+      }
+    },
+    {
+      "pair": "ny:row-crhk-fjw9~us6f",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.040914342139913185,
+        "retrained": 0.5376210239725602,
+        "contextual": 0.9958673624992943,
+        "evidence_rule": 1.0,
+        "tfidf": 0.49952506502731564,
+        "claim_only": 0.49806243259989524
+      }
+    },
+    {
+      "pair": "ny:row-ie7k~wjd5~7g3h",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.03700395414198166,
+        "retrained": 0.21459065208685404,
+        "contextual": 0.0036291231150797887,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5000663008478977,
+        "claim_only": 0.5019095557408356
+      }
+    },
+    {
+      "pair": "ny:row-93qx-d4id.txd8",
+      "label": 0,
+      "source": "511NY",
+      "scores": {
+        "current": 0.0379529758712408,
+        "retrained": 0.364943162488634,
+        "contextual": 0.003819413643503599,
+        "evidence_rule": 0.0,
+        "tfidf": 0.5004390035785931,
+        "claim_only": 0.5022782359053186
+      }
+    },
+    {
+      "pair": "ny:row-bjd4-khc4-gyqs",
+      "label": 1,
+      "source": "511NY",
+      "scores": {
+        "current": 0.040466272924220406,
+        "retrained": 0.4761396211501714,
+        "contextual": 0.9957801301603535,
+        "evidence_rule": 1.0,
+        "tfidf": 0.5012575271153897,
+        "claim_only": 0.49767369196579464
+      }
+    },
+    {
+      "pair": "seq:10063:100001",
+      "label": 0,
+      "source": "V2X-Seq",
+      "scores": {
+        "current": 0.04206686275553555,
+        "retrained": 0.377175543887062,
+        "contextual": 0.0038353256713760794,
+        "evidence_rule": 0.0,
+        "tfidf": 0.2967226235888273,
+        "claim_only": 0.22770226715939942
+      }
+    }
+  ]
+}

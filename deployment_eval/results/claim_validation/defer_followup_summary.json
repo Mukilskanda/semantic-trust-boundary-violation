@@ -1,0 +1,38 @@
+{
+  "cases": 450,
+  "honest": {
+    "before": {
+      "ACCEPT": 220,
+      "REJECT": 90,
+      "CAUTION": 20
+    },
+    "after": {
+      "ACCEPT": 180,
+      "CAUTION": 150
+    }
+  },
+  "attacks": {
+    "before": {
+      "REJECT": 90,
+      "ACCEPT": 20,
+      "CAUTION": 10
+    },
+    "after": {
+      "REJECT": 80,
+      "CAUTION": 40
+    }
+  },
+  "lost_attacks": 0,
+  "changed_attacks": 30,
+  "lost_b3_attacks": 0,
+  "benign_b3_alerts": {
+    "b3": 110,
+    "candidate_b3": 110
+  },
+  "rejection_stages": {
+    "ACCEPT/REJECT/high": 50,
+    "ACCEPT/REJECT/medium": 40
+  },
+  "remaining_rejections": {},
+  "resolved": 210
+}

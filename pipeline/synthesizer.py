@@ -46,6 +46,8 @@ import math
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
+from bridges.message_adapter import reported_event
+
 
 # ---------------------------------------------------------------------------
 # Internal helpers (unchanged from A2)
@@ -383,6 +385,7 @@ class _ClusterPeerFact:
     heading:           Optional[Any]
     yaw_rate:          Optional[Any]
     gen_dt:            Optional[Any]
+    event:             Optional[str]
 
 
 @dataclass
@@ -647,6 +650,7 @@ def _parse_cluster_peer_fact(
         heading=tel["heading"],
         yaw_rate=tel["yaw_rate"],
         gen_dt=tel["gen_dt"],
+        event=reported_event(peer_msg),
     )
 
 
@@ -681,26 +685,7 @@ def _extract_evidence(
     lat          = tel["lat"]
     lon          = tel["lon"]
 
-    # Ego (target) vehicle's own asserted event/cause, if any -- e.g. a
-    # top-level "event" string (CARLA's live bridge sets this directly) or
-    # a DENM cause code. Checked in the same precedence order used
-    # elsewhere in the pipeline for consistency (bridges/message_adapter.py
-    # ::_extract_denm_event).
-    ego_event: Optional[str] = target_msg.get("event") or target_msg.get("cause")
-    if ego_event is None:
-        _denm_cause = (
-            target_msg.get("denm", {})
-                      .get("management", {})
-                      .get("event_type", {})
-                      .get("cause_code")
-        )
-        if _denm_cause is not None:
-            _CAUSE_MAP = {
-                1: "traffic_condition", 2: "accident", 3: "road_works",
-                6: "adverse_weather", 9: "hazardous_location", 14: "wrong_way_driving",
-                97: "obstacle_on_road", 98: "animal_on_road", 99: "person_on_road",
-            }
-            ego_event = _CAUSE_MAP.get(int(_denm_cause), f"denm_cause_{_denm_cause}")
+    ego_event = reported_event(target_msg)
 
     # Local sensor observations
     local_perception: Dict[str, Any] = target_msg.get("local_perception") or {}
@@ -817,12 +802,13 @@ def _default_rsu_message(fact: _RSUMessageFact) -> str:
 def _default_cluster_peer(fact: _ClusterPeerFact) -> str:
     """Render one cluster peer fact in DEFAULT format.
 
-    Output is byte-for-byte identical to the A2 ``_serialize_cluster_peer``
-    function operating on the same raw message.
+    Include the peer's own event alongside its telemetry when present.
     """
     parts: List[str] = [f"Cluster peer {fact.index}"]
     if fact.station_id is not None:
         parts.append(f"(station {fact.station_id}, type={fact.station_type_name})")
+    if fact.event is not None:
+        parts.append(f"reports: {fact.event}")
     if fact.lat is not None and fact.lon is not None:
         parts.append(f"position=(lat={fact.lat}, lon={fact.lon})")
         if fact.distance_m is not None:
@@ -999,6 +985,9 @@ def _narrative_cluster_peer(fact: _ClusterPeerFact) -> str:
     if kinematic:
         sentence += ", moving at " + ", ".join(kinematic)
 
+    if fact.event is not None:
+        sentence += f". {subject} reports: {fact.event}"
+
     if fact.gen_dt is not None:
         sentence += f". The CAM timestamp is {fact.gen_dt}"
 
@@ -1150,6 +1139,8 @@ def _structured_cluster_peer_lines(fact: _ClusterPeerFact) -> List[str]:
         header = f"(unknown station){dist_suffix}"
 
     lines = [f"[{fact.index}] {header}"]
+    if fact.event is not None:
+        lines.append(f"    Reported event: {fact.event}")
 
     if fact.lat is not None and fact.lon is not None:
         lines.append(f"    Position: lat={fact.lat}, lon={fact.lon}")

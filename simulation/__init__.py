@@ -7,5 +7,6 @@ audit finding D5 -- "decision_engine" is reserved exclusively for
 trust_engine/decision_engine.py."""
 
 from simulation.llm_dispatcher import llm_dispatcher, compute_ttc
+from simulation.receiver import Receiver
 
-__all__ = ["llm_dispatcher", "compute_ttc"]
+__all__ = ["llm_dispatcher", "compute_ttc", "Receiver"]

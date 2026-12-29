@@ -1,0 +1,390 @@
+{
+  "metrics": {
+    "all": {
+      "n": 940,
+      "current": {
+        "auroc": 0.5498596650067904,
+        "auprc": 0.5588037576755112,
+        "default": {
+          "f1": 0.0,
+          "fpr": 0.0,
+          "recall": 0.0,
+          "false_positives": 0,
+          "missed": 470
+        },
+        "tuned": {
+          "f1": 0.45893719806763283,
+          "fpr": 0.3574468085106383,
+          "recall": 0.40425531914893614,
+          "false_positives": 168,
+          "missed": 280
+        }
+      },
+      "retrained": {
+        "auroc": 0.5803802625622454,
+        "auprc": 0.57512827528211,
+        "default": {
+          "f1": 0.6457990115321252,
+          "fpr": 0.7489361702127659,
+          "recall": 0.8340425531914893,
+          "false_positives": 352,
+          "missed": 78
+        },
+        "tuned": {
+          "f1": 0.664167916041979,
+          "fpr": 0.8957446808510638,
+          "recall": 0.9425531914893617,
+          "false_positives": 421,
+          "missed": 27
+        }
+      },
+      "contextual": {
+        "auroc": 0.9980398370303305,
+        "auprc": 0.9985966650842993,
+        "default": {
+          "f1": 0.9936170212765958,
+          "fpr": 0.006382978723404255,
+          "recall": 0.9936170212765958,
+          "false_positives": 3,
+          "missed": 3
+        },
+        "tuned": {
+          "f1": 0.9936170212765958,
+          "fpr": 0.006382978723404255,
+          "recall": 0.9936170212765958,
+          "false_positives": 3,
+          "missed": 3
+        }
+      },
+      "evidence_rule": {
+        "auroc": 0.9957175192394747,
+        "auprc": 0.9935991443744779,
+        "default": {
+          "f1": 0.9936305732484076,
+          "fpr": 0.00851063829787234,
+          "recall": 0.9957446808510638,
+          "false_positives": 4,
+          "missed": 2
+        },
+        "tuned": {
+          "f1": 0.9936305732484076,
+          "fpr": 0.00851063829787234,
+          "recall": 0.9957446808510638,
+          "false_positives": 4,
+          "missed": 2
+        }
+      },
+      "tfidf": {
+        "auroc": 0.5722498868266184,
+        "auprc": 0.5365096260909035,
+        "default": {
+          "f1": 0.43727598566308246,
+          "fpr": 0.39148936170212767,
+          "recall": 0.3893617021276596,
+          "false_positives": 184,
+          "missed": 287
+        },
+        "tuned": {
+          "f1": 0.6761194029850747,
+          "fpr": 0.8872340425531915,
+          "recall": 0.9638297872340426,
+          "false_positives": 417,
+          "missed": 17
+        }
+      },
+      "claim_only": {
+        "auroc": 0.5665912177455863,
+        "auprc": 0.574392525946833,
+        "default": {
+          "f1": 0.5276595744680851,
+          "fpr": 0.4723404255319149,
+          "recall": 0.5276595744680851,
+          "false_positives": 222,
+          "missed": 222
+        },
+        "tuned": {
+          "f1": 0.6761194029850747,
+          "fpr": 0.8872340425531915,
+          "recall": 0.9638297872340426,
+          "false_positives": 417,
+          "missed": 17
+        }
+      }
+    },
+    "511NY": {
+      "n": 800,
+      "current": {
+        "auroc": 0.553325,
+        "auprc": 0.561411847576385,
+        "default": {
+          "f1": 0.0,
+          "fpr": 0.0,
+          "recall": 0.0,
+          "false_positives": 0,
+          "missed": 400
+        },
+        "tuned": {
+          "f1": 0.48728246318607765,
+          "fpr": 0.4125,
+          "recall": 0.455,
+          "false_positives": 165,
+          "missed": 218
+        }
+      },
+      "retrained": {
+        "auroc": 0.5872999999999999,
+        "auprc": 0.5818536289077454,
+        "default": {
+          "f1": 0.6462093862815884,
+          "fpr": 0.875,
+          "recall": 0.895,
+          "false_positives": 350,
+          "missed": 42
+        },
+        "tuned": {
+          "f1": 0.661498708010336,
+          "fpr": 0.9425,
+          "recall": 0.96,
+          "false_positives": 377,
+          "missed": 16
+        }
+      },
+      "contextual": {
+        "auroc": 1.0,
+        "auprc": 1.0,
+        "default": {
+          "f1": 1.0,
+          "fpr": 0.0,
+          "recall": 1.0,
+          "false_positives": 0,
+          "missed": 0
+        },
+        "tuned": {
+          "f1": 1.0,
+          "fpr": 0.0,
+          "recall": 1.0,
+          "false_positives": 0,
+          "missed": 0
+        }
+      },
+      "evidence_rule": {
+        "auroc": 1.0,
+        "auprc": 1.0,
+        "default": {
+          "f1": 1.0,
+          "fpr": 0.0,
+          "recall": 1.0,
+          "false_positives": 0,
+          "missed": 0
+        },
+        "tuned": {
+          "f1": 1.0,
+          "fpr": 0.0,
+          "recall": 1.0,
+          "false_positives": 0,
+          "missed": 0
+        }
+      },
+      "tfidf": {
+        "auroc": 0.5014687500000001,
+        "auprc": 0.4636482079318648,
+        "default": {
+          "f1": 0.37302725968436157,
+          "fpr": 0.4175,
+          "recall": 0.325,
+          "false_positives": 167,
+          "missed": 270
+        },
+        "tuned": {
+          "f1": 0.6666666666666666,
+          "fpr": 1.0,
+          "recall": 1.0,
+          "false_positives": 400,
+          "missed": 0
+        }
+      },
+      "claim_only": {
+        "auroc": 0.4940625,
+        "auprc": 0.49680384208527106,
+        "default": {
+          "f1": 0.4875,
+          "fpr": 0.5125,
+          "recall": 0.4875,
+          "false_positives": 205,
+          "missed": 205
+        },
+        "tuned": {
+          "f1": 0.6666666666666666,
+          "fpr": 1.0,
+          "recall": 1.0,
+          "false_positives": 400,
+          "missed": 0
+        }
+      }
+    },
+    "V2X-Seq": {
+      "n": 140,
+      "current": {
+        "auroc": 0.5679591836734693,
+        "auprc": 0.5849823377864583,
+        "default": {
+          "f1": 0.0,
+          "fpr": 0.0,
+          "recall": 0.0,
+          "false_positives": 0,
+          "missed": 70
+        },
+        "tuned": {
+          "f1": 0.19753086419753085,
+          "fpr": 0.04285714285714286,
+          "recall": 0.11428571428571428,
+          "false_positives": 3,
+          "missed": 62
+        }
+      },
+      "retrained": {
+        "auroc": 0.7873469387755102,
+        "auprc": 0.847624715852634,
+        "default": {
+          "f1": 0.6415094339622641,
+          "fpr": 0.02857142857142857,
+          "recall": 0.4857142857142857,
+          "false_positives": 2,
+          "missed": 36
+        },
+        "tuned": {
+          "f1": 0.6820809248554913,
+          "fpr": 0.6285714285714286,
+          "recall": 0.8428571428571429,
+          "false_positives": 44,
+          "missed": 11
+        }
+      },
+      "contextual": {
+        "auroc": 0.9906122448979592,
+        "auprc": 0.9913371487947085,
+        "default": {
+          "f1": 0.9571428571428572,
+          "fpr": 0.04285714285714286,
+          "recall": 0.9571428571428572,
+          "false_positives": 3,
+          "missed": 3
+        },
+        "tuned": {
+          "f1": 0.9571428571428572,
+          "fpr": 0.04285714285714286,
+          "recall": 0.9571428571428572,
+          "false_positives": 3,
+          "missed": 3
+        }
+      },
+      "evidence_rule": {
+        "auroc": 0.9702040816326531,
+        "auprc": 0.9563958916900093,
+        "default": {
+          "f1": 0.9577464788732394,
+          "fpr": 0.05714285714285714,
+          "recall": 0.9714285714285714,
+          "false_positives": 4,
+          "missed": 2
+        },
+        "tuned": {
+          "f1": 0.9577464788732394,
+          "fpr": 0.05714285714285714,
+          "recall": 0.9714285714285714,
+          "false_positives": 4,
+          "missed": 2
+        }
+      },
+      "tfidf": {
+        "auroc": 0.7704081632653061,
+        "auprc": 0.6223248384777273,
+        "default": {
+          "f1": 0.7571428571428571,
+          "fpr": 0.24285714285714285,
+          "recall": 0.7571428571428571,
+          "false_positives": 17,
+          "missed": 17
+        },
+        "tuned": {
+          "f1": 0.7571428571428571,
+          "fpr": 0.24285714285714285,
+          "recall": 0.7571428571428571,
+          "false_positives": 17,
+          "missed": 17
+        }
+      },
+      "claim_only": {
+        "auroc": 0.7571428571428571,
+        "auprc": 0.6946938775510204,
+        "default": {
+          "f1": 0.7571428571428571,
+          "fpr": 0.24285714285714285,
+          "recall": 0.7571428571428571,
+          "false_positives": 17,
+          "missed": 17
+        },
+        "tuned": {
+          "f1": 0.7571428571428571,
+          "fpr": 0.24285714285714285,
+          "recall": 0.7571428571428571,
+          "false_positives": 17,
+          "missed": 17
+        }
+      }
+    }
+  },
+  "paired_accuracy_delta_ci95": {
+    "retrained": [
+      0.027471021303258146,
+      0.058701776567464156
+    ],
+    "contextual": [
+      0.48544698544698545,
+      0.5
+    ]
+  },
+  "thresholds": {
+    "current": 0.05,
+    "retrained": 0.4,
+    "contextual": 0.5,
+    "evidence_rule": 0.5,
+    "tfidf": 0.49,
+    "claim_only": 0.49
+  },
+  "replay": {
+    "0": {
+      "FORWARD_TO_LLM": 63,
+      "REJECT": 2,
+      "REQUEST_CORROBORATION": 5
+    },
+    "1": {
+      "REQUEST_CORROBORATION": 66,
+      "REJECT": 2,
+      "FORWARD_TO_LLM": 2
+    }
+  },
+  "hashes": {
+    "b3\\solution_stb\\b3_semantic_gate\\model\\semantic_gate_v3_mixed_lora_merged\\model.safetensors": "638ed0fada07808317ddadb3e7d8ab76ff2895a9b344946e263b5c5f925d15b3",
+    "b3_eval\\v25_finetune\\data\\field\\candidate\\adapter_model.safetensors": "688bc035a2517a80815dc29c3a543bcc4e28058c2a1d52a8a3fb97e18ddc1046",
+    "b3_eval\\v25_finetune\\data\\field\\train.jsonl": "bde6b98ab57efe25b1085ad7bc04cf3c18f4266249ac896f84facd5bef82a75a",
+    "b3_eval\\v25_finetune\\data\\field\\fit.jsonl": "9439415e7a7eafa2073a696c8d5f02f15c1710170fbfd6349ebd73ec7e3f1c90",
+    "b3_eval\\v25_finetune\\data\\field\\validation.jsonl": "cf10f9a18a4fc8c74394c5d245afd538c5a2bd14e32228ae1c254fa576cc057f",
+    "b3_eval\\v25_finetune\\data\\field\\test.jsonl": "de067a62feac275c64d77ef4782fc6df578ae09c1ea0a2b27b65a32df3340c03",
+    "isce_config.yaml": "0e114657d6f151d6cf7f725c5c52001ecc51edfa3202be5f1158acc9837dc92f",
+    "b3_eval\\v25_finetune\\evaluate_field.py": "1979be5dfe39f2f742c722e6c5a56e2e6767aff301ad4422c1c3efac1d30e0d3",
+    "cp\\motion_claim.py": "19fa5595b1238cfd1bddf0ceb23aeb46fe71d7337a1c28eed53d1282bb8def00"
+  },
+  "overlap": {
+    "511NY": {
+      "n": 800,
+      "exact": 0,
+      "flagged": 0
+    },
+    "V2X-Seq": {
+      "n": 140,
+      "exact": 0,
+      "flagged": 140
+    }
+  }
+}

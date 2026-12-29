@@ -6,12 +6,12 @@ Live-CARLA deployment evaluation of the COMPLETE, frozen trust pipeline
 (PKI -> B1/SCSV -> MBD -> B2/Explainability -> Cooperative Perception (CP)
 -> Synthesizer -> B3 Semantic Trust Gate -> Trust Decision Engine),
 driven by a REAL, running CARLA 0.9.16 server (verified installed at
-C:\\Users\\mukil\\Downloads\\CARLA_0.9.16, launched headless via
+<local-installation>, launched headless via
 `CarlaUE4.exe -RenderOffScreen`), not a replayed trace.
 
 Must run under the Python 3.12 interpreter that has both the CARLA
 0.9.16 client wheel AND this repo's torch/transformers stack installed
-(C:\\Users\\mukil\\anaconda3\\python.exe in this environment -- the
+(<local-installation> in this environment -- the
 project's default Python 3.13 interpreter cannot import `carla`, whose
 wheel is cp312-only).
 
@@ -34,6 +34,7 @@ sys.path.insert(0, str(HERE))
 
 from carla_bridge import CarlaSession, snapshot_vehicle, build_cam_message
 from carla_scenarios import SCENARIOS
+from carla_trace import evaluate_window, evaluation_config
 
 from pipeline.orchestrator import ISCEPipeline
 from b1_scsv.scsv import SCSV
@@ -45,6 +46,7 @@ STATION_BASE = 2000
 
 
 def main():
+    b3_config = evaluation_config()
     import psutil
     import torch
 
@@ -98,12 +100,11 @@ def main():
             window, ground_truth = fn(sess, vehicles, sim_time_s, STATION_BASE, msg_counter, state)
             offered_count += len(window)
 
-            t0 = time.perf_counter()
-            res = pipeline.run(list(window), context="urban")
-            wall_ms = (time.perf_counter() - t0) * 1000.0
+            res, wall_ms, trace = evaluate_window(pipeline, window)
 
             row = {
                 "scenario": name,
+                "trace": trace,
                 "ground_truth": ground_truth,
                 "tick": tick_i,
                 "sim_time_s": sim_time_s,
@@ -158,6 +159,7 @@ def main():
         "device": str(device),
         "gpu_name": torch.cuda.get_device_name(0) if device.type == "cuda" else None,
         "b3_load_ms": b3_load_ms,
+        "b3_config": b3_config,
         "dropped_messages": dropped_count,
         "offered_messages": offered_count,
         "note": "Single persistent ISCEPipeline instance (enable_mbd/cp/b3=True), "
@@ -175,6 +177,7 @@ def main():
         "per_message": all_rows,
     }
     out_path = HERE / "carla_results_final_checkpoint" / "carla_deployment_eval_results_final_checkpoint.json"
+    out_path = out_path.with_name(f"{out_path.stem}_trace_{time.time_ns()}.json")
     out_path.write_text(json.dumps(out, indent=2, default=str), encoding="utf-8")
     print(f"\nEval wall time: {eval_wall_s:.1f}s for {len(all_rows)} messages "
           f"({len(all_rows) / eval_wall_s:.2f} msg/s)")

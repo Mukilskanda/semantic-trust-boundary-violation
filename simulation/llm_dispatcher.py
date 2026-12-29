@@ -100,6 +100,11 @@ def llm_dispatcher(
             "boundary_stopped_at": "TrustDecisionEngine",
         }
 
+    if trust_level_value == "CAUTION":
+        return {"decision": "REQUEST_CORROBORATION", "reason": "CAUTION_PENDING_EVIDENCE"}
+    if trust_level_value != "ACCEPT":
+        return {"decision": "IGNORE", "reason": "UNKNOWN_TRUST_LEVEL"}
+
     event = scene.get("event")
     if event is None:
         return {

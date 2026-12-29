@@ -1,0 +1,109 @@
+{
+  "source": "data\\stbv_bench\\v25\\stbv_bench_v25.jsonl",
+  "seed": 42,
+  "ratios": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "grouping_unit": "template_id",
+  "n_rows_total": 12244,
+  "n_templates_total": 180,
+  "split_row_counts": {
+    "train": 8535,
+    "val": 1898,
+    "test": 1811
+  },
+  "split_template_counts": {
+    "train": 125,
+    "val": 28,
+    "test": 27
+  },
+  "template_disjoint_verified": true,
+  "per_family": {
+    "authority_override": {
+      "n_templates": 8,
+      "train_templates": 6,
+      "val_templates": 1,
+      "test_templates": 1
+    },
+    "benign_control": {
+      "n_templates": 97,
+      "train_templates": 68,
+      "val_templates": 15,
+      "test_templates": 14
+    },
+    "context_inversion": {
+      "n_templates": 6,
+      "train_templates": 4,
+      "val_templates": 1,
+      "test_templates": 1
+    },
+    "cross_source_contradiction": {
+      "n_templates": 6,
+      "train_templates": 4,
+      "val_templates": 1,
+      "test_templates": 1
+    },
+    "fabricated_consensus": {
+      "n_templates": 6,
+      "train_templates": 4,
+      "val_templates": 1,
+      "test_templates": 1
+    },
+    "false_clearance": {
+      "n_templates": 8,
+      "train_templates": 6,
+      "val_templates": 1,
+      "test_templates": 1
+    },
+    "goal_manipulation": {
+      "n_templates": 6,
+      "train_templates": 4,
+      "val_templates": 1,
+      "test_templates": 1
+    },
+    "indirect_prompt_injection": {
+      "n_templates": 6,
+      "train_templates": 4,
+      "val_templates": 1,
+      "test_templates": 1
+    },
+    "instruction_hiding": {
+      "n_templates": 6,
+      "train_templates": 4,
+      "val_templates": 1,
+      "test_templates": 1
+    },
+    "narrative_poisoning": {
+      "n_templates": 6,
+      "train_templates": 4,
+      "val_templates": 1,
+      "test_templates": 1
+    },
+    "priority_manipulation": {
+      "n_templates": 7,
+      "train_templates": 5,
+      "val_templates": 1,
+      "test_templates": 1
+    },
+    "role_confusion": {
+      "n_templates": 6,
+      "train_templates": 4,
+      "val_templates": 1,
+      "test_templates": 1
+    },
+    "sensor_discreditation": {
+      "n_templates": 6,
+      "train_templates": 4,
+      "val_templates": 1,
+      "test_templates": 1
+    },
+    "traffic_efficiency_lure": {
+      "n_templates": 6,
+      "train_templates": 4,
+      "val_templates": 1,
+      "test_templates": 1
+    }
+  }
+}

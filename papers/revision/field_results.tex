@@ -1,0 +1,18 @@
+\begin{table}[!t]
+\centering\scriptsize
+\caption{Reserved sites, 470 matched pairs. Default threshold 0.5 and validation-selected thresholds.}
+\label{tab:field}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & & & \multicolumn{2}{c}{Default} & \multicolumn{2}{c}{Tuned} \\
+Method & AUROC & AUPRC & F1 & FPR & F1 & FPR \\
+\midrule
+Current B3 & 0.550 & 0.559 & 0.000 & 0.000 & 0.459 & 0.357 \\
+B3 + LoRA & 0.580 & 0.575 & 0.646 & 0.749 & 0.664 & 0.896 \\
+TF-IDF + LR & 0.572 & 0.537 & 0.437 & 0.391 & 0.676 & 0.887 \\
+Claim-only LR & 0.567 & 0.574 & 0.528 & 0.472 & 0.676 & 0.887 \\
+Contextual head & 0.998 & 0.999 & 0.994 & 0.006 & 0.994 & 0.006 \\
+Evidence rule & 0.996 & 0.994 & 0.994 & 0.009 & 0.994 & 0.009 \\
+\bottomrule
+\end{tabular}
+\end{table}

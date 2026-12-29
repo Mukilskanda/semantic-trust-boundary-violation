@@ -43,8 +43,6 @@ import math
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
 
-import carla  # type: ignore
-
 # Arbitrary but fixed real-world anchor point (central Germany), matching
 # the same order of magnitude as this repo's existing fixed-point test
 # fixtures (e.g. test_messages/benign/normal_car.json's 485512345 /
@@ -156,7 +154,11 @@ def build_cam_message(
     timestamp_ms = timestamp_override_ms if timestamp_override_ms is not None else snap.sim_time_s * 1000.0
 
     msg: Dict[str, Any] = {
-        "header": {"station_id": snap.station_id, "message_id": message_id},
+        # SCSV interprets message_id as the protocol type. Preserve the
+        # caller's per-station counter separately for replay diagnostics.
+        "header": {"station_id": snap.station_id,
+                   "message_id": 2 if denm_cause_code is not None else 1,
+                   "sequence_number": message_id},
         "cam": {
             "generation_delta_time": timestamp_ms,
             "cam_parameters": {
@@ -202,6 +204,7 @@ class CarlaSession:
     town: str = "Town01"
     fixed_delta_seconds: float = 0.1
     tm_seed: Optional[int] = None
+    tm_port: int = 8000
     client: Any = field(default=None, init=False)
     world: Any = field(default=None, init=False)
     tm: Any = field(default=None, init=False)
@@ -210,6 +213,8 @@ class CarlaSession:
     _orig_settings: Any = field(default=None, init=False)
 
     def connect(self) -> None:
+        import carla
+
         self.client = carla.Client(self.host, self.port)
         self.client.set_timeout(60.0)
         self.world = self.client.get_world()
@@ -220,7 +225,7 @@ class CarlaSession:
         settings.synchronous_mode = True
         settings.fixed_delta_seconds = self.fixed_delta_seconds
         self.world.apply_settings(settings)
-        self.tm = self.client.get_trafficmanager(8000)
+        self.tm = self.client.get_trafficmanager(self.tm_port)
         self.tm.set_synchronous_mode(True)
         self.tm.set_global_distance_to_leading_vehicle(2.0)
         if self.tm_seed is not None:
@@ -244,12 +249,14 @@ class CarlaSession:
         spawn_points = self.world.get_map().get_spawn_points()
         rng.shuffle(spawn_points)
         spawned = []
-        for i in range(min(n_vehicles, len(spawn_points))):
+        for point in spawn_points:
+            if len(spawned) == n_vehicles:
+                break
             bp = rng.choice(vehicle_bps)
             if bp.has_attribute("color"):
                 colors = bp.get_attribute("color").recommended_values
                 bp.set_attribute("color", rng.choice(colors))
-            actor = self.world.try_spawn_actor(bp, spawn_points[i])
+            actor = self.world.try_spawn_actor(bp, point)
             if actor is None:
                 continue
             if autopilot:
@@ -270,6 +277,8 @@ class CarlaSession:
         origin if none given) and saves one RGB frame -- used for the
         'CARLA scene' figure. Uses a temporary sensor.camera.rgb actor,
         destroyed immediately after one frame."""
+        import carla
+
         bp_lib = self.world.get_blueprint_library()
         cam_bp = bp_lib.find("sensor.camera.rgb")
         cam_bp.set_attribute("image_size_x", "1280")
@@ -303,6 +312,8 @@ class CarlaSession:
         self.world.tick()
 
     def cleanup(self) -> None:
+        if self.tm is not None:
+            self.tm.set_synchronous_mode(False)
         for actor in self.actors:
             try:
                 if actor.is_alive:
@@ -313,8 +324,3 @@ class CarlaSession:
         if self._orig_settings is not None and self.world is not None:
             self._orig_settings.synchronous_mode = False
             self.world.apply_settings(self._orig_settings)
-        if self.tm is not None:
-            try:
-                self.tm.set_synchronous_mode(False)
-            except Exception:
-                pass

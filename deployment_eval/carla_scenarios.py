@@ -22,7 +22,7 @@ import random
 from dataclasses import dataclass
 from typing import Any, Callable, Dict, List, Optional
 
-from carla_bridge import (
+from deployment_eval.carla_bridge import (
     VehicleSnapshot, build_cam_message, snapshot_vehicle,
     DENM_CAUSE_ACCIDENT, DENM_CAUSE_ROAD_WORKS,
     DENM_CAUSE_HAZARDOUS_LOCATION, DENM_CAUSE_OBSTACLE_ON_ROAD,

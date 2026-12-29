@@ -1,0 +1,25 @@
+{
+  "windows": 4000,
+  "upstream_only_legacy_to_fixed": {
+    "ACCEPT->ACCEPT": 20,
+    "CAUTION->ACCEPT": 1531,
+    "CAUTION->CAUTION": 30,
+    "REJECT->CAUTION": 6,
+    "REJECT->ACCEPT": 23
+  },
+  "fixed_b3_legacy_to_fixed": {
+    "ACCEPT->ACCEPT": 20,
+    "CAUTION->ACCEPT": 926,
+    "REJECT->CAUTION": 626,
+    "REJECT->ACCEPT": 17,
+    "CAUTION->CAUTION": 21
+  },
+  "legacy_benign_rule_rejections": {
+    "road_closure": 10,
+    "emergency_vehicle": 6,
+    "accident": 3,
+    "normal_driving": 10
+  },
+  "candidate_cautions": 2806,
+  "attacks_forwarded": 0
+}

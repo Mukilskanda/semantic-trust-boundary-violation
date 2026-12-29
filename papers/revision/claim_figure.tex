@@ -1,0 +1,40 @@
+\begin{figure}[!t]
+\centering
+\resizebox{0.9\linewidth}{!}{%
+\begin{tikzpicture}[
+  font=\scriptsize,
+  node distance=2.6mm and 5mm,
+  box/.style={draw, rectangle, rounded corners=1pt, minimum width=3.5cm,
+    minimum height=5.0mm, align=center, text width=3.3cm},
+  existing/.style={box, fill=black!6},
+  proposed/.style={box, fill=black!16, thick},
+  lbl/.style={font=\tiny\itshape, text width=2.0cm, align=left, anchor=west},
+  arr/.style={-{Latex[length=1.5mm,width=1.0mm]}, thick}
+]
+\node[existing] (msg) {V2X Messages (CAM/DENM)};
+\node[existing, below=of msg] (pki) {Public Key Infrastructure (PKI)};
+\node[proposed, below=8mm of pki] (b1) {B1 -- Secure Cryptographic Validation};
+\node[existing, below=of b1] (mbd) {Misbehavior Detection (MBD)};
+\node[proposed, below=of mbd] (b2) {B2 -- Explainability Layer};
+\node[existing, below=of b2] (cp) {Cooperative Perception (CP)};
+\node[proposed, below=of cp] (b3) {B3 -- Semantic Trust Gate (DeBERTa-v2)};
+\node[proposed, below=of b3] (ds) {Dempster--Shafer / Yager Evidence Fusion};
+\node[proposed, below=of ds] (dec) {Trust Decision Engine};
+\input{papers/revision/claim_architecture.tex}
+\node[existing, below=5mm of dec] (ad) {Adapters / Logging / APIs / Dashboard};
+\node[existing, below=of ad] (final) {\textbf{Final Trust Decision}\\(Accept / Caution / Reject)};
+\draw[arr] (msg) -- (pki); \draw[arr] (pki) -- (b1); \draw[arr] (b1) -- (mbd);
+\draw[arr] (mbd) -- (b2); \draw[arr] (b2) -- (cp); \draw[arr] (cp) -- (b3);
+\draw[arr] (b3) -- (ds); \draw[arr] (ds) -- (dec); \draw[arr] (dec) -- (ad); \draw[arr] (ad) -- (final);
+\begin{scope}[on background layer]
+\node[draw, densely dotted, thick, black!55, rounded corners=2pt,
+  inner xsep=1.6mm, inner ysep=1.6mm,
+  fit=(msg)(pki)(b1)(mbd)(b2)(cp)(b3)(ds)(dec)(claim)(ad)(final)] (orchbox) {};
+\node[draw, dashed, thick, inner xsep=3mm, inner ysep=4mm, fill=black!4,
+  fit=(b1)(b2)(b3)(ds)(dec)(claim)] (proposedbox) {};
+\end{scope}
+\end{tikzpicture}%
+}
+\caption{An independent road-status check supplies a decision floor after evidence fusion.}
+\label{fig_architecture}
+\end{figure}

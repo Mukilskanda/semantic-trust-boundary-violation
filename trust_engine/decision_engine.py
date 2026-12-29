@@ -110,6 +110,8 @@ class TrustDecisionEngine:
         validation_assessment: Dict[str, Any],
         explainability_report: Dict[str, Any],
         semantic_result: Dict[str, Any],
+        *,
+        claim_check=None,
     ) -> FinalTrustDecision:
         if validation_assessment is None:
             raise MissingLayerInputError("TrustDecisionEngine.decide: validation_assessment (B1) is required.")
@@ -139,6 +141,7 @@ class TrustDecisionEngine:
                 contributors=["B1"],
                 details={
                     "b1_score": float(validation_assessment.get("score", 0.0)),
+                    **({"claim_check": claim_check} if claim_check is not None else {}),
                 },
             )
 
@@ -207,15 +210,10 @@ class TrustDecisionEngine:
         else:
             fused_level = TrustLevel.ACCEPT
 
-        # Conservative-bias ceiling: B3 (or CP folded into crypto) may make
-        # the decision MORE cautious than crypto alone, never less. Absence
-        # of semantic risk (B3 "NONE") must not inflate trust past what
-        # crypto/structural evidence already earned -- this preserves the
-        # system's conservative-bias design property while still using
-        # real DS fusion (not a hand-picked constant) to determine how
-        # much worse things get when semantic evidence IS unfavorable.
+        # Preserve the decision for the same upstream inputs with B3 absent.
+        # This applies to the label, even when the fused score increases.
         _RANK = {TrustLevel.ACCEPT: 0, TrustLevel.CAUTION: 1, TrustLevel.REJECT: 2}
-        trust_level = crypto_level_alone if _RANK[crypto_level_alone] >= _RANK[fused_level] else fused_level
+        trust_level = max(crypto_level_alone, fused_level, key=_RANK.get)
 
         # --- Explicit policy floors on top of the fused score ---
         # Yager's rule correctly reports strong disagreement as elevated
@@ -239,6 +237,12 @@ class TrustDecisionEngine:
         elif semantic_risk in (SemanticRisk.MEDIUM, SemanticRisk.LOW):
             if _RANK[trust_level] < _RANK[TrustLevel.CAUTION]:
                 trust_level = TrustLevel.CAUTION
+        claim_note = ""
+        if claim_check is not None:
+            verdict, evidence = claim_check
+            if verdict == "CONTRADICTED":
+                trust_level = max(trust_level, TrustLevel.CAUTION, key=_RANK.get)
+            claim_note = f" Claim check: {verdict} ({evidence['reason']})."
         attack_detected = trust_level == TrustLevel.REJECT
 
         crypto_note = (
@@ -259,9 +263,9 @@ class TrustDecisionEngine:
                 f"-> mass m_not_A={semantic_mass.m_not_A:.2f} m_theta={semantic_mass.m_theta:.2f}."
             )
         reasoning = (
-            f"{crypto_note} {b3_note} Dempster combination: conflict K={conflict_mass:.3f}, "
+            f"{crypto_note} {b3_note} Yager combination: conflict K={conflict_mass:.3f}, "
             f"fused mass m_A={fused_mass.m_A:.2f} m_not_A={fused_mass.m_not_A:.2f} m_theta={fused_mass.m_theta:.2f}, "
-            f"pignistic trust_score={trust_score:.3f}. Final decision: {trust_level.value}."
+            f"pignistic trust_score={trust_score:.3f}.{claim_note} Final decision: {trust_level.value}."
         )
 
         return FinalTrustDecision(
@@ -278,6 +282,9 @@ class TrustDecisionEngine:
                 "explanation": explainability_report.get("explanation_text"),
                 "b3_label": semantic_result.get("label"),
                 "b3_confidence": semantic_result.get("confidence"),
+                "upstream_level": crypto_level_alone.value,
+                "fused_level": fused_level.value,
+                **({"claim_check": claim_check} if claim_check is not None else {}),
                 "ds_conflict_K": conflict_mass,
                 "ds_fused_mass": {"m_A": fused_mass.m_A, "m_not_A": fused_mass.m_not_A, "m_theta": fused_mass.m_theta},
                 "ds_crypto_mass": {"m_A": crypto_mass.m_A, "m_not_A": crypto_mass.m_not_A, "m_theta": crypto_mass.m_theta},

@@ -1,0 +1,4 @@
+% Insert beside the decision engine in the VTC TikZ architecture.
+\node[proposed, right=4mm of dec, text width=2.9cm, minimum width=3.1cm]
+  (claim) {Road-status check\\Verified peers and roadside tracks};
+\draw[arr] (claim.west) -- (dec.east);

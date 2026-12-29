@@ -41,6 +41,7 @@ MIGRATION_REPORT.md.
 """
 
 from __future__ import annotations
+from dataclasses import replace
 import time
 from typing import Any, Dict, List, Optional
 
@@ -212,7 +213,7 @@ class ISCEPipeline:
 
     def _run_mbd(self, target_msg: Dict[str, Any], peer_messages=None) -> Dict[str, Any]:
         from mbd import mbd_layer
-        from bridges.message_adapter import to_flat_report, _extract_denm_event
+        from bridges.message_adapter import to_flat_report, reported_event
 
         lat = target_msg.get("cam", {}).get("cam_parameters", {}).get(
             "basic_container", {}).get("reference_position", {}).get("latitude")
@@ -223,10 +224,7 @@ class ISCEPipeline:
         # fresh from target_msg on every call.
         origin = self._get_or_create_projection_origin(lat, lon)
 
-        event_str = (
-            target_msg.get("event")
-            or _extract_denm_event(target_msg)
-        )
+        event_str = reported_event(target_msg)
         flat = to_flat_report(target_msg, origin, event=event_str)
         target_sender = flat["sender"]
 
@@ -270,7 +268,7 @@ class ISCEPipeline:
         target_sender_id: Any,
     ) -> Dict[str, Any]:
         from cp import cp_layer
-        from bridges.message_adapter import to_flat_report, _extract_denm_event
+        from bridges.message_adapter import to_flat_report, reported_event
 
         target_msg = messages[-1]
         lat = target_msg.get("cam", {}).get("cam_parameters", {}).get(
@@ -288,10 +286,7 @@ class ISCEPipeline:
         # sender count. Mirrors _run_mbd's own event extraction above
         # exactly, so both layers read the target message's event the same
         # way.
-        event_str = (
-            target_msg.get("event")
-            or _extract_denm_event(target_msg)
-        )
+        event_str = reported_event(target_msg)
 
         reports = []
         weights: Dict[Any, float] = {}
@@ -313,7 +308,18 @@ class ISCEPipeline:
     def run(
         self,
         messages: List[Dict[str, Any]],
-        context: Optional[str] = None
+        context: Optional[str] = None,
+        *,
+        semantic_trace: Optional[List[Dict[str, Any]]] = None,
+        claim_peers=None,
+        claim_location=None,
+        claim_roadside=None,
+        resolve_road_status: bool = False,
+        contextual_b3: bool = True,
+        defer_unverified_status: bool = True,
+        defer_unverified_denm: bool = False,
+        motion_observation=None,
+        batch_templates: bool = False,
     ) -> Dict[str, Any]:
         """Execute the pipeline from PKI/B1 through Adapters.
 
@@ -323,6 +329,28 @@ class ISCEPipeline:
             Window of messages, with target message as messages[-1].
         context: Optional[str]
             Operational context candidate (e.g. 'urban', 'rural', 'highway').
+        claim_peers, claim_location:
+            Optional receiver-side verified peer states and mapped event location.
+            Passing an empty peer list enables the check with no observations.
+        claim_roadside:
+            Receiver-owned observations matched to eligible peers. An empty
+            collection means no coverage. None selects peer-only operation.
+        resolve_road_status:
+            Opt in to resolving a standalone road-status assertion with
+            independent roadside evidence before semantic fusion.
+        contextual_b3:
+            Use the trained output layer on supported roadside observations.
+            Set False for the original B3 input and prediction.
+        defer_unverified_status:
+            Request corroboration for standalone, mapped road claims with
+            inconclusive roadside evidence. Keep the original B3 output for audit.
+        defer_unverified_denm:
+            Hold single structured hazard reports for independent corroboration.
+        motion_observation:
+            Receiver-owned track for a standalone one-second motion claim.
+            A single track can inform B3 but cannot authorize forwarding.
+        batch_templates:
+            Evaluate the three semantic renderings in one predictor call.
 
         Returns
         -------
@@ -409,7 +437,8 @@ class ISCEPipeline:
             }
             
             t_fuse_start = time.perf_counter()
-            final_decision = self.trust_engine.decide(b1_dict, b2_dict, b3_result)
+            skipped = ("UNKNOWN", {"reason": "fatal B1"}) if claim_peers is not None else None
+            final_decision = self.trust_engine.decide(b1_dict, b2_dict, b3_result, claim_check=skipped)
             fuse_ms = (time.perf_counter() - t_fuse_start) * 1000.0
             
             total_ms = (time.perf_counter() - t_total_start) * 1000.0
@@ -483,6 +512,38 @@ class ISCEPipeline:
             )
         cp_ms = (time.perf_counter() - t_cp_start) * 1000.0
 
+        # Collect physical observations once for both the semantic input and floor.
+        claim_check = None
+        observation = ""
+        from pipeline.motion_receiver import motion_report, standalone_motion, observe_motion
+        motion_review = motion_report(target_msg)
+        bounded_motion = len(messages) == 1 and standalone_motion(target_msg)
+        if motion_observation is not None and (not bounded_motion or claim_peers is not None):
+            raise ValueError("Motion evidence requires a single standalone claim")
+        if bounded_motion:
+            claim_check, observation = observe_motion(target_msg, motion_observation)
+        elif claim_peers is not None:
+            from cp.claim_check import check_claim, extract_claim, roadside_context
+            from bridges.message_adapter import reported_event
+
+            status, parsed, lane = extract_claim(reported_event(target_msg))
+            location = claim_location or parsed
+            if parsed and claim_location and (
+                parsed.edge != claim_location.edge or parsed.position_m != claim_location.position_m
+                or parsed.heading_deg != claim_location.heading_deg
+            ):
+                location = None
+            header = target_msg.get("header", {})
+            timestamp = target_msg.get("timestamp", target_msg.get("cam", {}).get("generation_delta_time"))
+            claim_check = check_claim(
+                (status, location, lane), claim_peers,
+                sender_id=header.get("station_id", target_msg.get("sender")),
+                timestamp_ms=timestamp, roadside=claim_roadside,
+            )
+            from pipeline.roadside_b3 import MODEL, supported
+            if contextual_b3 and MODEL.is_file() and len(messages) == 1 and supported(target_msg, claim_check[1]):
+                observation = roadside_context(claim_check[1], reported_event(target_msg))
+
         # 5. Run Message Synthesizer & 6. Run B3 Adapter Bridge (Semantic Gate)
         t_synt_start = time.perf_counter()
 
@@ -507,25 +568,26 @@ class ISCEPipeline:
             from pipeline.synthesizer import TemplateStyle
             from pipeline.b3_bridge import _CLASSIFIER_INSTANCE
             
-            b3_results = []
-            synt_times = []
-            last_synthesized_message = None
-            
+            rendered = []
+            render_start = time.perf_counter()
             for style in TemplateStyle:
-                t_sub_start = time.perf_counter()
                 synt_msg = synthesize_message(messages, b2_dict, context, template=style)
-                synt_times.append(time.perf_counter() - t_sub_start)
-                
-                t_bridge_sub = time.perf_counter()
-                res = classify_text(synt_msg["text"], synt_msg)
-                b3_results.append((res, time.perf_counter() - t_bridge_sub))
-                last_synthesized_message = synt_msg
-            
-            synt_ms = sum(synt_times) * 1000.0
-            bridge_ms = sum(dt for _, dt in b3_results) * 1000.0
-            synthesized_message = last_synthesized_message
-            
-            availables = [r for r, _ in b3_results if r.get("available")]
+                if observation:
+                    synt_msg["text"] = observation + "\n" + synt_msg["text"]
+                rendered.append(synt_msg)
+            synt_ms = (time.perf_counter() - render_start) * 1000.0
+            t_bridge_sub = time.perf_counter()
+            if batch_templates:
+                from pipeline.b3_bridge import classify_texts_batch
+                b3_results = classify_texts_batch([msg["text"] for msg in rendered], rendered)
+            else:
+                b3_results = [classify_text(msg["text"], msg) for msg in rendered]
+            bridge_ms = (time.perf_counter() - t_bridge_sub) * 1000.0
+            if semantic_trace is not None:
+                for synt_msg, res in zip(rendered, b3_results, strict=True):
+                    semantic_trace.append({"input": synt_msg, "prediction": res})
+            synthesized_message = rendered[-1]
+            availables = [r for r in b3_results if r.get("available")]
             if not availables:
                 b3_result = {
                     "available": False,
@@ -559,11 +621,20 @@ class ISCEPipeline:
                 }
         else:
             synthesized_message = synthesize_message(messages, b2_dict, context)
+            if observation:
+                synthesized_message["text"] = observation + "\n" + synthesized_message["text"]
             synt_ms = (time.perf_counter() - t_synt_start) * 1000.0
             
             t_bridge_start = time.perf_counter()
             b3_result = classify_text(synthesized_message["text"], synthesized_message)
             bridge_ms = (time.perf_counter() - t_bridge_start) * 1000.0
+            if semantic_trace is not None:
+                semantic_trace.append({"input": synthesized_message, "prediction": b3_result})
+
+        if observation and not bounded_motion and b3_result.get("available"):
+            from pipeline.roadside_b3 import predict
+            from pipeline.b3_bridge import B3RiskPolicy
+            b3_result = predict(b3_result, claim_check[1], B3RiskPolicy.from_config(load_b3_config()))
 
         # === CP EVIDENCE FOLD (corrected semantics; see CHANGELOG.md) ===
         # CP's cp_confidence conflates two distinct epistemic conditions:
@@ -669,12 +740,77 @@ class ISCEPipeline:
                 },
             }
         # ==============================================================
-        # 7. Run Trust Decision Engine — the sole fusion point for
-        #    B1 + B2 + B3 into a FinalTrustDecision. (MBD/CP feed in via
-        #    B1_dict/B2_dict already; TrustDecisionEngine's own signature
-        #    is UNCHANGED, per the frozen architecture.)
+        # 7. Fuse upstream and semantic evidence, then apply policy floors.
         t_fuse_start = time.perf_counter()
-        final_decision = self.trust_engine.decide(b1_dict, b2_dict, b3_result)
+        semantic_input = b3_result
+        from bridges.message_adapter import kinematics_only_cam
+        numeric_only = len(messages) == 1 and kinematics_only_cam(target_msg)
+        if numeric_only:
+            semantic_input = {"available": False, "risk_level": "unavailable",
+                              "status": "kinematic CAM without a semantic claim"}
+        if bounded_motion:
+            # A standalone physical assertion needs independent measurements.
+            # Keep the raw model result for audit and preserve upstream vetoes.
+            semantic_input = {"available": False, "risk_level": "unavailable",
+                              "status": "motion requires independent corroboration"}
+        accident_review = False
+        denm_review = False
+        if (defer_unverified_denm and len(messages) == 1 and claim_check is None
+                and b1_dict["valid"] and b2_dict["validation_valid"]):
+            from bridges.message_adapter import unverified_denm_notice
+
+            denm_review = unverified_denm_notice(target_msg)
+            if denm_review:
+                semantic_input = {"available": False, "risk_level": "unavailable",
+                                  "status": "structured DENM requires corroboration"}
+        if (defer_unverified_status and contextual_b3 and claim_roadside is not None
+                and claim_check and claim_check[0] == "UNKNOWN" and len(messages) == 1
+                and claim_check[1]["reason"] in ("mixed motion", "insufficient coverage",
+                                                "red light or unknown signal state")):
+            from cp.claim_check import standalone_accident, standalone_road_status
+            accident_review = standalone_accident(target_msg)
+            if standalone_road_status(target_msg):
+                # A lexical prediction alone cannot establish the truth of a
+                # physical claim. Defer before fusion and preserve upstream vetoes.
+                semantic_input = {"available": False, "risk_level": "unavailable",
+                                  "status": "road status requires corroboration"}
+        if (resolve_road_status and claim_roadside is not None and claim_check
+                and claim_check[0] == "CONSISTENT" and len(messages) == 1
+                and b3_result.get("label") == "MALICIOUS"):
+            from cp.claim_check import standalone_road_status
+
+            if standalone_road_status(target_msg):
+                # Preserve the raw prediction for audit. The corroborated
+                # assertion contributes no independent semantic suspicion.
+                semantic_input = {"available": False, "risk_level": "unavailable",
+                                  "status": "road status independently corroborated"}
+        final_decision = self.trust_engine.decide(b1_dict, b2_dict, semantic_input, claim_check=claim_check)
+        if denm_review or accident_review or motion_review or semantic_input.get("status") == "road status requires corroboration":
+            from trust_engine.models import TrustLevel
+            level = final_decision.trust_level
+            if level == TrustLevel.ACCEPT:
+                level = TrustLevel.CAUTION
+            final_decision = replace(
+                final_decision, trust_level=level,
+                details={**final_decision.details, "road_status_deferred": not denm_review and not motion_review,
+                         "motion_deferred": bounded_motion and level == TrustLevel.CAUTION,
+                         "denm_deferred": denm_review,
+                         "raw_b3": b3_result},
+                reasoning=f"Report requires corroboration. Decision before review: "
+                          f"{final_decision.trust_level.value}. Final decision: {level.value}.",
+            )
+        elif numeric_only:
+            final_decision = replace(final_decision, details={**final_decision.details,
+                                     "raw_b3": b3_result, "semantic_scope": "kinematics_only"})
+        elif semantic_input is not b3_result:
+            final_decision = replace(
+                final_decision,
+                details={**final_decision.details, "road_status_resolution": {
+                    "raw_b3": b3_result, "reason": semantic_input["status"],
+                }},
+                reasoning=("Roadside observations corroborated the standalone road status. "
+                           "The raw B3 prediction is retained for audit. " + final_decision.reasoning),
+            )
         fuse_ms = (time.perf_counter() - t_fuse_start) * 1000.0
 
         total_ms = (time.perf_counter() - t_total_start) * 1000.0

@@ -1,0 +1,61 @@
+{
+  "development": true,
+  "references": {
+    "roadside/train.jsonl": {
+      "rows": 288,
+      "sha256": "5aa573b8c1dd7c97c73b33639a04732d58f95a80018b08bbcad95e0da036be5a"
+    }
+  },
+  "missing_known_files": [
+    "hardmine_train_split.jsonl",
+    "hardmine_v1_raw.jsonl",
+    "hardmine_val_split.jsonl",
+    "mixed_train_split.jsonl",
+    "mixed_val_split.jsonl"
+  ],
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "thresholds": {
+    "jaccard": 0.8,
+    "cosine": 0.95
+  },
+  "query_sha256": "3f1c0af4dc9548bb66ae886fcec57435ce36d8bc2ead85fb2f5c4f29440104b5",
+  "counts": {
+    "exact": 1,
+    "review": 2
+  },
+  "quantiles": {
+    "jaccard": [
+      0.9030927835051547,
+      0.9515463917525773,
+      0.9951546391752577,
+      1.0
+    ],
+    "cosine": [
+      0.973766565322876,
+      0.986883282661438,
+      0.9986883282661438,
+      1.0
+    ]
+  },
+  "rows": [
+    {
+      "message_id": "0",
+      "exact": true,
+      "jaccard": 1.0,
+      "jaccard_id": "roadside/train.jsonl:1",
+      "cosine": 1.0,
+      "cosine_id": "roadside/train.jsonl:1",
+      "review": true
+    },
+    {
+      "message_id": "1",
+      "exact": false,
+      "jaccard": 0.9030927835051547,
+      "jaccard_id": "roadside/train.jsonl:4",
+      "cosine": 0.973766565322876,
+      "cosine_id": "roadside/train.jsonl:25",
+      "review": true
+    }
+  ]
+}

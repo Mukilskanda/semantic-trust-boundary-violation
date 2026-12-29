@@ -1,0 +1,41 @@
+{
+  "cases": 450,
+  "honest": {
+    "before": {
+      "REJECT": 170,
+      "ACCEPT": 140,
+      "CAUTION": 20
+    },
+    "after": {
+      "ACCEPT": 220,
+      "REJECT": 90,
+      "CAUTION": 20
+    }
+  },
+  "attacks": {
+    "before": {
+      "REJECT": 80,
+      "CAUTION": 20,
+      "ACCEPT": 20
+    },
+    "after": {
+      "REJECT": 80,
+      "CAUTION": 20,
+      "ACCEPT": 20
+    }
+  },
+  "lost_attacks": 0,
+  "changed_attacks": 0,
+  "rejection_stages": {
+    "ACCEPT/REJECT/medium": 100,
+    "ACCEPT/REJECT/high": 70
+  },
+  "remaining_rejections": {
+    "red_light": 30,
+    "congestion": 30,
+    "unspecified": 10,
+    "delay_0": 10,
+    "delay_2": 10
+  },
+  "resolved": 80
+}

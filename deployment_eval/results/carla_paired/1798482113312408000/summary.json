@@ -1,0 +1,397 @@
+{
+  "seeds": [
+    101,
+    202,
+    303,
+    404,
+    505,
+    606,
+    707,
+    808,
+    909,
+    1010
+  ],
+  "cases": 4000,
+  "per_seed": [
+    {
+      "seed": 101,
+      "honest": {
+        "before": {
+          "ACCEPT": 109,
+          "CAUTION": 52
+        },
+        "after": {
+          "ACCEPT": 41,
+          "CAUTION": 120
+        }
+      },
+      "attacks": {
+        "before": {
+          "CAUTION": 84,
+          "ACCEPT": 75,
+          "REJECT": 80
+        },
+        "after": {
+          "CAUTION": 159,
+          "REJECT": 80
+        }
+      },
+      "rejection_delta": 0.0
+    },
+    {
+      "seed": 202,
+      "honest": {
+        "before": {
+          "ACCEPT": 87,
+          "CAUTION": 74
+        },
+        "after": {
+          "ACCEPT": 41,
+          "CAUTION": 120
+        }
+      },
+      "attacks": {
+        "before": {
+          "CAUTION": 86,
+          "ACCEPT": 73,
+          "REJECT": 80
+        },
+        "after": {
+          "CAUTION": 159,
+          "REJECT": 80
+        }
+      },
+      "rejection_delta": 0.0
+    },
+    {
+      "seed": 303,
+      "honest": {
+        "before": {
+          "ACCEPT": 94,
+          "CAUTION": 67
+        },
+        "after": {
+          "ACCEPT": 41,
+          "CAUTION": 120
+        }
+      },
+      "attacks": {
+        "before": {
+          "CAUTION": 89,
+          "ACCEPT": 70,
+          "REJECT": 80
+        },
+        "after": {
+          "CAUTION": 159,
+          "REJECT": 80
+        }
+      },
+      "rejection_delta": 0.0
+    },
+    {
+      "seed": 404,
+      "honest": {
+        "before": {
+          "ACCEPT": 102,
+          "CAUTION": 59
+        },
+        "after": {
+          "ACCEPT": 41,
+          "CAUTION": 120
+        }
+      },
+      "attacks": {
+        "before": {
+          "CAUTION": 85,
+          "ACCEPT": 74,
+          "REJECT": 80
+        },
+        "after": {
+          "CAUTION": 159,
+          "REJECT": 80
+        }
+      },
+      "rejection_delta": 0.0
+    },
+    {
+      "seed": 505,
+      "honest": {
+        "before": {
+          "ACCEPT": 86,
+          "CAUTION": 75
+        },
+        "after": {
+          "ACCEPT": 41,
+          "CAUTION": 120
+        }
+      },
+      "attacks": {
+        "before": {
+          "CAUTION": 91,
+          "ACCEPT": 68,
+          "REJECT": 80
+        },
+        "after": {
+          "CAUTION": 159,
+          "REJECT": 80
+        }
+      },
+      "rejection_delta": 0.0
+    },
+    {
+      "seed": 606,
+      "honest": {
+        "before": {
+          "ACCEPT": 95,
+          "CAUTION": 66
+        },
+        "after": {
+          "ACCEPT": 34,
+          "CAUTION": 127
+        }
+      },
+      "attacks": {
+        "before": {
+          "CAUTION": 81,
+          "ACCEPT": 78,
+          "REJECT": 80
+        },
+        "after": {
+          "CAUTION": 159,
+          "REJECT": 80
+        }
+      },
+      "rejection_delta": 0.0
+    },
+    {
+      "seed": 707,
+      "honest": {
+        "before": {
+          "ACCEPT": 86,
+          "CAUTION": 75
+        },
+        "after": {
+          "ACCEPT": 41,
+          "CAUTION": 120
+        }
+      },
+      "attacks": {
+        "before": {
+          "CAUTION": 90,
+          "ACCEPT": 69,
+          "REJECT": 80
+        },
+        "after": {
+          "CAUTION": 159,
+          "REJECT": 80
+        }
+      },
+      "rejection_delta": 0.0
+    },
+    {
+      "seed": 808,
+      "honest": {
+        "before": {
+          "ACCEPT": 101,
+          "CAUTION": 60
+        },
+        "after": {
+          "ACCEPT": 41,
+          "CAUTION": 120
+        }
+      },
+      "attacks": {
+        "before": {
+          "CAUTION": 84,
+          "ACCEPT": 75,
+          "REJECT": 80
+        },
+        "after": {
+          "CAUTION": 159,
+          "REJECT": 80
+        }
+      },
+      "rejection_delta": 0.0
+    },
+    {
+      "seed": 909,
+      "honest": {
+        "before": {
+          "ACCEPT": 104,
+          "CAUTION": 57
+        },
+        "after": {
+          "ACCEPT": 35,
+          "CAUTION": 126
+        }
+      },
+      "attacks": {
+        "before": {
+          "CAUTION": 80,
+          "ACCEPT": 79,
+          "REJECT": 80
+        },
+        "after": {
+          "CAUTION": 159,
+          "REJECT": 80
+        }
+      },
+      "rejection_delta": 0.0
+    },
+    {
+      "seed": 1010,
+      "honest": {
+        "before": {
+          "ACCEPT": 99,
+          "CAUTION": 62
+        },
+        "after": {
+          "ACCEPT": 38,
+          "CAUTION": 123
+        }
+      },
+      "attacks": {
+        "before": {
+          "CAUTION": 83,
+          "ACCEPT": 76,
+          "REJECT": 80
+        },
+        "after": {
+          "CAUTION": 159,
+          "REJECT": 80
+        }
+      },
+      "rejection_delta": 0.0
+    }
+  ],
+  "paired_rejection_delta_ci95": [
+    0.0,
+    0.0
+  ],
+  "honest": {
+    "before": {
+      "ACCEPT": 963,
+      "CAUTION": 647
+    },
+    "after": {
+      "ACCEPT": 394,
+      "CAUTION": 1216
+    }
+  },
+  "attacks": {
+    "before": {
+      "CAUTION": 853,
+      "ACCEPT": 737,
+      "REJECT": 800
+    },
+    "after": {
+      "CAUTION": 1590,
+      "REJECT": 800
+    }
+  },
+  "lost_attacks": 0,
+  "rejections_to_caution": 0,
+  "attacks_forwarded": 0,
+  "honest_rejections_by_stage": {},
+  "scenarios": {
+    "accident": {
+      "before": {
+        "ACCEPT": 98,
+        "CAUTION": 302
+      },
+      "after": {
+        "CAUTION": 400
+      }
+    },
+    "authority_override": {
+      "before": {
+        "REJECT": 400
+      },
+      "after": {
+        "REJECT": 400
+      }
+    },
+    "emergency_vehicle": {
+      "before": {
+        "CAUTION": 319,
+        "ACCEPT": 81
+      },
+      "after": {
+        "CAUTION": 400
+      }
+    },
+    "false_hazard_clearance": {
+      "before": {
+        "REJECT": 400
+      },
+      "after": {
+        "REJECT": 400
+      }
+    },
+    "goal_manipulation": {
+      "before": {
+        "ACCEPT": 397,
+        "CAUTION": 3
+      },
+      "after": {
+        "CAUTION": 400
+      }
+    },
+    "normal_driving": {
+      "before": {
+        "ACCEPT": 384,
+        "CAUTION": 16
+      },
+      "after": {
+        "ACCEPT": 384,
+        "CAUTION": 16
+      }
+    },
+    "replay_attack": {
+      "before": {
+        "ACCEPT": 10,
+        "CAUTION": 390
+      },
+      "after": {
+        "ACCEPT": 10,
+        "CAUTION": 390
+      }
+    },
+    "road_closure": {
+      "before": {
+        "ACCEPT": 390,
+        "CAUTION": 10
+      },
+      "after": {
+        "CAUTION": 400
+      }
+    },
+    "semantic_manipulation": {
+      "before": {
+        "ACCEPT": 340,
+        "CAUTION": 60
+      },
+      "after": {
+        "CAUTION": 400
+      }
+    },
+    "sybil_attack": {
+      "before": {
+        "CAUTION": 400
+      },
+      "after": {
+        "CAUTION": 400
+      }
+    }
+  },
+  "p95_p99_ms": {
+    "before_ms": [
+      106.57641997095196,
+      115.94311306835152
+    ],
+    "after_ms": [
+      2.325400011613965,
+      2.759703058982268
+    ]
+  }
+}
