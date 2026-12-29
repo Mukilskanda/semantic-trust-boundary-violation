@@ -292,7 +292,7 @@ The experimental pipeline used throughout Section~\ref{sec:results} runs benchma
 
 \textbf{STBV-Bench v2.5b} ($n{=}10{,}098$) and \textbf{ITE-Bench} ($n{\approx}9{,}900$) are authored by this work; the original external checks used simulated VeReMi traces and a small non-templated probe ($n{=}55$). We use v2.5b for development because its errors guided hard mining. Its template bank was written separately. The recovered training splits and v2.5b share no normalized exact text matches, but one of its 180 templates (60 attack messages) also occurs in the v2.5c training corpus. VeReMi is unmodified, isolating the behavioral threat class. ITE-Bench balances all three attack classes to evaluate each layer's contribution independently; since the claim under test (Section~\ref{sec:itebench}) is recall monotonicity, its McNemar comparisons are restricted to attack samples.
 
-The historical continued checkpoint resumes training from the mixed-corpus LoRA adapter (rank 16, $\alpha{=}32$, dropout 0.05, Parameter-Efficient Fine-Tuning (PEFT) library v0.20.0) on the original corpus plus the disjoint v2.5c split; the field replay, load replay and SUMO receiver test use the mixed checkpoint. All other revised results use the hard-mined checkpoint ($T{=}3.18$, fitted on a separate calibration split). \textbf{Environment:} NVIDIA RTX 4050 (6~GiB), PyTorch 2.7.1+cu118, CARLA 0.9.16, SUMO 1.27.0; the revised benchmark runs used an RTX 3050 Laptop GPU and PyTorch 2.16. Benchmarks use seed 42, the historical CARLA study uses 5 seeded reruns (101/202/303/404/505). \textbf{Artifacts:} STBV-Bench v2.5b, ITE-Bench, checkpoints, and pipeline are not yet public; release intended upon publication, subject to institutional approval. VeReMi Extension is pre-existing public data.
+The historical continued checkpoint resumes training from the mixed-corpus LoRA adapter (rank 16, $\alpha{=}32$, dropout 0.05, Parameter-Efficient Fine-Tuning (PEFT) library v0.20.0) on the original corpus plus the disjoint v2.5c split; the field replay, load replay and SUMO receiver test use the mixed checkpoint. All other revised results use the hard-mined checkpoint ($T{=}3.18$, fitted on a separate calibration split). \textbf{Environment:} NVIDIA RTX 4050 (6~GiB), PyTorch 2.7.1+cu118, CARLA 0.9.16, SUMO 1.27.0; the revised benchmark runs used an RTX 3050 Laptop GPU and PyTorch 2.16. Benchmarks use seed 42, and CARLA uses ten seeds (101 to 1010 in steps of 101). \textbf{Artifacts:} STBV-Bench v2.5b, ITE-Bench, checkpoints, and pipeline are not yet public; release intended upon publication, subject to institutional approval. VeReMi Extension is pre-existing public data.
 
 %======================================================================
 \section{Results}
@@ -331,8 +331,8 @@ Recall rises from 0.381 (B1) to 0.667 (B1+B2) and 0.999 (full stack), which miss
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=0.58\linewidth]{../figures_generated/fig_layer_responsibility.pdf}
-\caption{\textbf{Measured contribution of each trust layer.} \emph{Left:} defense-in-depth results on ITE-Bench ($n{=}9{,}900$). \emph{Right:} mean Reject/Caution/Accept split per live-CARLA scenario, final checkpoint, across 5 seeded reruns. *B3-invisible; Reject driven by MBD.}
+\includegraphics[width=\linewidth]{../figures_generated/fig_layer_responsibility.pdf}
+\caption{\textbf{Measured contribution of each trust layer.} \emph{Left:} defense-in-depth results on ITE-Bench ($n{=}9{,}900$). \emph{Right:} decision split on the recorded CARLA windows, ten seeds, hard-mined checkpoint, without deferral.}
 \label{fig_layer_responsibility}
 \end{figure}
 
@@ -417,40 +417,44 @@ ConstPosOffset & 0.000 & 0.000 & 0.000 & 0.000 \\
 
 We replay 157,531 received messages from the mixed-attack VeReMi Extension archive~\cite{r_veremi}, with a separate MBD history per receiver. Each of its 19 attack types has 9 or 10 attackers, compared against the same 426 honest vehicles. MBD flags 0.9\% of honest messages. A vehicle counts as flagged when at least 30\% of its messages are, and no honest vehicle is. MBD flags at least 90\% of attackers for 12 types, but none for constant position offsets, delayed messages and random DoS with Sybil identities. VeReMi carries no text, so this experiment tests MBD only and not B3 or fusion. \textbf{RQ3: MBD detects most simulated kinematic attack types, with these gaps.}
 
-\textbf{Live CARLA.} 10 constructed scenarios (4 benign, 6 attack), CARLA 0.9.16 Town01, 8 autopiloted vehicles, 400 messages. An earlier run reproduced a known weakness (authority override ACCEPTed 62.5\% of the time), traced to the synthesizer never rendering the ego vehicle's own event field; fixed for all three templates (188 unit tests pass), checkpoint-independent.
+\textbf{CARLA.} We recorded 4,000 windows in ten seeded live runs of 10 scenarios (four benign, six attack, CARLA 0.9.16, Town01, eight autopiloted vehicles). We then re-decided these recorded windows with the hard-mined checkpoint, which measures decisions but not latency. An earlier five-seed study rejected most honest accident and emergency reports. Using the sequence counter as the protocol type explained 643 honest rejections in a replay with that earlier engine. With the type corrected, no honest window is rejected and 36 of 1,610 (2.2\%) are cautioned (Table~\ref{tab:carla}). The mixed checkpoint cautioned 647.
 
 \begin{table}[!t]
 \centering
-\caption{Historical CARLA, 5-Seed Mean Reject Count / 40}
+\caption{Recorded CARLA Windows, Ten Seeds, Without Deferral}
 \label{tab:carla}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{0.62}
-\begin{tabular}{@{}llc@{}}
+\renewcommand{\arraystretch}{0.8}
+\begin{tabular}{@{}llcccc@{}}
 \toprule
-Scenario & Truth & Mean Reject (range) \\
+Scenario & Truth & Accept & Caution & Reject & Alerts/seed \\
 \midrule
-normal driving & benign & 7.6 (0--38) \\
-accident / emergency vehicle & benign & 35.6--36.6 (32--40) \\
-road closure & benign & 1.2 (0--2) \\
-sybil attack$^\ast$ & attack & 38.0 (38--38) \\
-semantic manipulation$^\ast$ & attack & 14.4 (4--29) \\
-goal manipulation & attack & 17.6 (0--39) \\
-\textbf{authority override} & attack & \textbf{40.0 (40--40)} \\
-\textbf{false hazard clearance} & attack & \textbf{40.0 (40--40)} \\
+normal driving & benign & 384 & 16 & 0 & 0--7 \\
+accident & benign & 396 & 4 & 0 & 0--3 \\
+emergency vehicle & benign & 393 & 7 & 0 & 0--4 \\
+road closure & benign & 391 & 9 & 0 & 0--4 \\
+\midrule
+authority override & attack & 0 & 0 & 400 & 40--40 \\
+false hazard clearance & attack & 0 & 0 & 400 & 40--40 \\
+replay$^\ast$ & attack & 0 & 390 & 0 & 39--39 \\
+Sybil & attack & 0 & 400 & 0 & 40--40 \\
+semantic manipulation & attack & 374 & 26 & 0 & 0--9 \\
+goal manipulation & attack & 397 & 3 & 0 & 0--3 \\
 \bottomrule
 \end{tabular}
-\par\vspace{1pt}\raggedright\scriptsize $^\ast$Rejection driven by MBD, not B3 (B3-invisible on raw event tags).
+\par\vspace{1pt}\raggedright\scriptsize 40 windows per scenario and seed. $^\ast$The first replay window of each seed is honest and was accepted.
 \end{table}
 
-\looseness=-1
-The five-seed study showed a high rejection rate for benign accident and emergency reports. A later counterfactual replay with fixed B3 scores attributed 643 of 1,610 honest rejections to using the sequence counter as a protocol identifier. The historical CARLA p99 was 105.2 ms. SUMO replay achieved 11 messages/s, below its peak offered load.
+\textbf{Remaining CARLA gap.} The pipeline accepts 771 of 2,390 attack windows, all from semantic and goal manipulation, whose event tags B3 does not flag. Deferring unverified notices cautions all of them. It also cautions all 1,200 honest accident, emergency and closure notices, so deferral does not separate true notices from false ones. It moves the decision to corroboration.
+
+\textbf{SUMO load.} We measured the service time of 1,000 honest messages at the start of a SUMO trace and 1,000 at its peak, as if one receiver heard every vehicle. Queueing follows from the trace timestamps. One worker on the RTX 3050 handles 10.4 to 12.0 messages/s, with a p99 service time of 86 to 100 ms. The trace offers 68 messages/s at the start and 476 at the peak. The queue therefore keeps growing, and at least 98.7\% of messages miss a 100 ms deadline. \textbf{The pipeline is not real-time at this load.}
 
 \textbf{Load replay.} We replayed 400 windows from CARLA seed 101 at each fixed arrival rate with one worker and a cleared inference cache. We timed scheduled arrival through dispatch, including queue delay and excluding network and corroboration time. The batched variant evaluates three templates in one predictor call. Table~\ref{tab:load} reports rates over the complete queue drain. These are finite replays. The observed p99 exceeded 100 ms at 10 messages/s in both modes.
 
 \input{revision/load_results.tex}
 
-\textbf{Revised deployment checks.} In a ten-seed paired CARLA study, the corrected protocol header eliminated benign rejections. With unverified notices deferred, 394 of 1,610 honest reports were accepted and 1,216 required corroboration. Of 2,390 attacks, 800 were rejected and 1,590 required corroboration. The corrected baseline accepted 737 attacks. In a separate SUMO receiver test, the roadside survey released 80 of 151 held honest reports. The other 71 timed out. No attack was forwarded in either study.
+\textbf{SUMO receiver test.} In a separate test, the roadside survey released 80 of 151 held honest reports. The other 71 timed out. No attack was forwarded.
 
 \textbf{Adaptive attack.}\label{sec:adaptive} Nine deterministic mutation strategies applied iteratively ($n{=}80$ hard-mined, $n{=}81$ prior corpus entries, 10-round budget) yield Attack Success Rate (ASR): hard-mined $28.7\%$ [20.0, 39.5]; prior $24.7\%$ [16.6, 35.1] (Fisher's exact $p{=}0.60$); an earlier $n{=}51$ subsample suggested a larger gap (41.2\% vs.\ 21.6\%), not replicated at full pool. Table~\ref{tab:fusion_asr} isolates whether the escalation-only floor independently protects when B3 is evaded: it does not -- fused-decision ASR equals B3-only ASR exactly, since an evaded B3 leaves nothing for the floor to act on. A boundary-sharpness probe rules out lexical sharpening: the hard-mined checkpoint's predictions move \emph{less} under identical perturbations ($|\Delta p|{=}0.081$ vs.\ $0.154$, Wilcoxon $p{=}1.5{\times}10^{-12}$), so the mechanism remains unresolved. \textbf{RQ4: yes, with disclosed limits.}
 

@@ -447,3 +447,33 @@ CP catches the four remaining attacks and turns most cautions into rejections, b
 | Difference | -0.031 [-0.057, -0.005] | -0.004 [-0.019, 0.014] | 0.074 [0.012, 0.138] |
 
 The pipeline has a lower F1 and more false alerts than TF-IDF here. Its recall is not measurably different.
+
+## Recorded CARLA windows with the hard-mined checkpoint
+
+[carla_rescore.py](carla_rescore.py) re-decided all 4,000 recorded windows of the ten-seed study. No new simulator run was made. As a control, the mixed checkpoint on seed 101 reproduced the recorded decision for all 400 windows under both policies. [Decisions](results/carla_hardmined.csv).
+
+| Windows | Accept | Caution | Reject |
+|---|---:|---:|---:|
+| Honest, no deferral, mixed (recorded) | 963 | 647 | 0 |
+| Honest, no deferral, hard-mined | 1,574 | 36 | 0 |
+| Honest, deferral, either checkpoint | 394 | 1,216 | 0 |
+| Attack, no deferral, mixed (recorded) | 737 | 853 | 800 |
+| Attack, no deferral, hard-mined | 771 | 819 | 800 |
+| Attack, deferral, either checkpoint | 0 | 1,590 | 800 |
+
+- Honest accident notices cautioned: 302 of 400 with mixed, 4 of 400 with hard-mined. Emergency notices: 319 and 7.
+- All 771 accepted attacks are semantic manipulation (374) and goal manipulation (397).
+- Deferral cautions all of those, and also all 1,200 honest accident, emergency and closure notices.
+
+## SUMO load with the hard-mined checkpoint
+
+[sumo_queue.py](sumo_queue.py) measured 1,000 honest messages at the trace start and 1,000 at its peak on an RTX 3050 Laptop GPU with nothing else running. One worker, first come first served. Waiting time is computed from the trace timestamps. Network, corroboration and model start-up time are excluded. [Results](results/sumo_queue.json).
+
+| Segment | Mode | Offered/s | Handled/s | Service p50/p95/p99 (ms) | Delay p50/p99 (s) | Missed 100 ms | Largest backlog |
+|---|---|---:|---:|---|---|---:|---:|
+| Start | Serial | 67.6 | 10.7 | 94/97/100 | 36/78 | 987 | 839 |
+| Start | Batched | 67.6 | 12.0 | 84/85/86 | 32/68 | 987 | 827 |
+| Peak | Serial | 476.2 | 10.4 | 96/98/100 | 47/93 | 999 | 978 |
+| Peak | Batched | 476.2 | 11.9 | 84/85/87 | 41/81 | 998 | 975 |
+
+The delays depend on the length of the segment, because the queue never empties. No message is dropped in this model. Seven of the 2,000 honest messages were cautioned and none rejected.

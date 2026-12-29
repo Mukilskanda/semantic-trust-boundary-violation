@@ -1,0 +1,88 @@
+{
+  "checkpoint": "semantic_gate_v3_mixed_lora_hardmine_merged",
+  "hardware": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "start_serial": {
+    "messages": 1000,
+    "offered_per_s": 67.6,
+    "capacity_per_s": 10.7,
+    "service_ms_p50_p95_p99": [
+      94.0,
+      97.0,
+      100.3
+    ],
+    "delay_ms_p50_p95_p99": [
+      36157.4,
+      74680.0,
+      78238.4
+    ],
+    "missed_100ms": 987,
+    "max_backlog": 839,
+    "decisions": {
+      "ACCEPT": 997,
+      "CAUTION": 3
+    }
+  },
+  "start_batched": {
+    "messages": 1000,
+    "offered_per_s": 67.6,
+    "capacity_per_s": 12.0,
+    "service_ms_p50_p95_p99": [
+      83.6,
+      84.8,
+      85.8
+    ],
+    "delay_ms_p50_p95_p99": [
+      31756.4,
+      65149.6,
+      68185.1
+    ],
+    "missed_100ms": 987,
+    "max_backlog": 827,
+    "decisions": {
+      "ACCEPT": 997,
+      "CAUTION": 3
+    }
+  },
+  "peak_serial": {
+    "messages": 1000,
+    "offered_per_s": 476.2,
+    "capacity_per_s": 10.4,
+    "service_ms_p50_p95_p99": [
+      95.9,
+      97.9,
+      100.1
+    ],
+    "delay_ms_p50_p95_p99": [
+      47041.4,
+      89273.2,
+      93003.4
+    ],
+    "missed_100ms": 999,
+    "max_backlog": 978,
+    "decisions": {
+      "ACCEPT": 996,
+      "CAUTION": 4
+    }
+  },
+  "peak_batched": {
+    "messages": 1000,
+    "offered_per_s": 476.2,
+    "capacity_per_s": 11.9,
+    "service_ms_p50_p95_p99": [
+      84.1,
+      85.2,
+      86.8
+    ],
+    "delay_ms_p50_p95_p99": [
+      41059.2,
+      77778.2,
+      81007.9
+    ],
+    "missed_100ms": 998,
+    "max_backlog": 975,
+    "decisions": {
+      "ACCEPT": 996,
+      "CAUTION": 4
+    }
+  }
+}
