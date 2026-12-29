@@ -1,21 +1,6 @@
 """
-figures_generated/scripts/generate_pr_curve_fig.py
-===============================================================
-Precision-Recall (AUC-PR) curve for B3 on STBV-Bench v2.5b, computed
-from real per-message raw_score + is_attacker labels in
-b3_eval/v25_finetune/ablation_results/v25b_full_hardmine/config_4.csv --
-the exact per-message file that reproduces the paper's already-published
-Full-STBV confusion counts (FP=1,491, FN=6, Fig. fig_v25b_confusion_grid)
-and the abstract's precision=0.782 / recall=0.999 operating point:
-    recall  = (5364-6)/5364 = 0.9989 (paper reports 0.999)
-    precision = 5358/(5358+1491) = 0.7823 (paper reports 0.782)
-This confirms config_4.csv's raw_score/is_attacker columns are the
-correct underlying score/label data for this operating point, so the
-curve and its AUC-PR are drawn from real logged scores, not invented.
-
-Style matches generate_simple_deployment_figs.py (plain matplotlib
-defaults, not the pubstyle house style, per the same simple-figure
-convention used for the other RQ2 figures in this section).
+Precision-recall curve of B3 on STBV-Bench v2.5b, from papers/revision/run_benchmarks.py.
+The marker is the full pipeline, counting Caution and Reject as alerts.
 """
 import csv, pathlib
 import matplotlib
@@ -28,19 +13,18 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 OUT = ROOT / "figures_generated"
 plt.rcParams.update({"figure.dpi": 150})
 
-rows = list(csv.DictReader(open(ROOT / "b3_eval/v25_finetune/ablation_results/v25b_full_hardmine/config_4.csv", encoding="utf-8")))
+rows = list(csv.DictReader(open(ROOT / "papers/revision/results/v25b_hardmined.csv", encoding="utf-8")))
 y = np.array([1 if r["is_attacker"] == "True" else 0 for r in rows])
-s = np.array([float(r["raw_score"]) for r in rows])
+s = np.array([float(r["p_malicious"]) for r in rows])
 
 precision, recall, thresholds = precision_recall_curve(y, s)
 ap = average_precision_score(y, s)
 
-# Operating point actually reported in the paper (recall=0.999,
-# precision=0.782), reproduced directly from this same file's decision
+# Operating point from this same file's full-pipeline decision
 # column (not re-derived from the continuous score threshold, since the
 # real fusion decision uses ensembling + a confidence floor on top of
 # raw_score, not raw_score alone).
-flagged = np.array([r["decision"] != "ACCEPT" for r in rows])
+flagged = np.array([r["full"] != "ACCEPT" for r in rows])
 tp = int(((y == 1) & flagged).sum())
 fp = int(((y == 0) & flagged).sum())
 fn = int(((y == 1) & ~flagged).sum())

@@ -1,14 +1,9 @@
 """
-Defense-in-Depth Staircase (replaces the checkmark/triangle/dash "Layer-wise
-Threat Coverage Matrix" per LAYER_FIGURE_REDESIGN.md: a binary-symbol matrix
-was judged to communicate almost no information, since every "checkmark"
-cell looked identical regardless of the real magnitude behind it).
-
-Every value plotted is copied directly from Table II (tab:ite_ablation,
-ITE-Bench recall progression, n=9,900) and Table V (tab:carla, this
-session's real, freshly-rerun final-checkpoint live-CARLA results) --
-no new metric is computed here.
+Left: ITE-Bench recall by layer. Right: decisions on the recorded live CARLA windows, ten seeds.
+Both come from papers/revision/run_benchmarks.py and carla_rescore.py, except the B1-only recall,
+which is archived in ite_bench/results/ite_config_1.csv.
 """
+import csv
 import pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import pubstyle as ps
@@ -20,13 +15,19 @@ plt.rcParams["font.family"] = "DejaVu Sans"
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 OUT = ROOT / "figures_generated"
 
-# Real recall progression, ITE-Bench, Table II (tab:ite_ablation).
-# CP (Cooperative Perception) is part of the architecture but is omitted from
-# this benchmark progression: its event-field gate is unpopulated on
-# ITE-Bench, so B1+B2+CP is numerically identical to B1+B2 here and adds no
-# plottable point (see prose discussion in Section on Layer Validation).
+def read(path):
+    return list(csv.DictReader(open(ROOT / path, encoding="utf-8")))
+
+
+def recall_of(rows, column):
+    attacks = [r for r in rows if r["is_attacker"] == "True"]
+    return sum(r[column] != "ACCEPT" for r in attacks) / len(attacks)
+
+
 stages = ["B1", "B1+B2", "Full\nSTBV"]
-recall = [0.381, 0.667, 1.000]
+ite = read("papers/revision/results/ite_hardmined.csv")
+recall = [recall_of(read("ite_bench/results/ite_config_1.csv"), "decision"),
+          recall_of(ite, "upstream"), recall_of(ite, "full")]
 gains = [recall[0]] + [recall[i] - recall[i-1] for i in range(1, len(recall))]
 closes = ["closes\ncommunication", "closes\nbehavioral", "closes\nsemantic"]
 
@@ -53,20 +54,15 @@ fig.subplots_adjust(bottom=0.28)
 for spine in ("top", "right"):
     ax1.spines[spine].set_visible(False)
 
-# Panel B: real mean Reject/Caution/Accept split per live-CARLA scenario,
-# final checkpoint, averaged over 5 seeded traffic-manager reruns
-# (CARLA_MULTISEED_EVALUATION.md Sec. 3 -- real per-seed R/C/A counts,
-# out of 40 messages/scenario; mean taken here, not a new experiment).
-# Deliberately uses the multi-seed means rather than the single unseeded
-# run shown in Table VI, since several scenarios (road_closure,
-# semantic_manipulation, goal_manipulation) do not reproduce as flat
-# 40/0/0 under seeding -- this panel shows the real, seed-averaged spread.
-scen_labels = ["authority_override", "false_hazard_clearance", "replay_attack", "sybil_attack",
-               "emergency_vehicle", "accident", "normal_driving", "goal_manipulation",
-               "semantic_manipulation*", "road_closure"]
-scen_reject  = [40.0, 40.0, 39.0, 38.0, 36.6, 35.6, 7.6, 17.6, 14.4, 1.2]
-scen_caution = [0.0, 0.0, 1.0, 2.0, 3.4, 4.4, 31.4, 22.4, 25.6, 38.8]
-scen_accept  = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+carla = read("papers/revision/results/carla_hardmined.csv")
+order = ["normal_driving", "road_closure", "accident", "emergency_vehicle", "authority_override",
+         "false_hazard_clearance", "replay_attack", "sybil_attack", "goal_manipulation", "semantic_manipulation"]
+scen_labels = [name.replace("_", " ") + (" (honest)" if i < 4 else "") for i, name in enumerate(order)]
+# The replay scenario starts with honest messages, which are left out of its attack bar.
+groups = [[r["before"] for r in carla if r["scenario"] == name and (r["ground_truth"] == "benign") == (i < 4)]
+          for i, name in enumerate(order)]
+scen_reject, scen_caution, scen_accept = ([100 * g.count(level) / len(g) for g in groups]
+                                          for level in ("REJECT", "CAUTION", "ACCEPT"))
 
 ypos = np.arange(len(scen_labels))
 ax2.barh(ypos, scen_reject, color=ps.FAIL_C, height=0.62, label="Reject", edgecolor="0.2", linewidth=0.4)
@@ -75,9 +71,9 @@ ax2.barh(ypos, scen_accept, left=[r + c for r, c in zip(scen_reject, scen_cautio
          color=ps.SUCCESS_C, height=0.62, label="Accept", edgecolor="0.2", linewidth=0.4)
 ax2.set_yticks(ypos); ax2.set_yticklabels(scen_labels, fontsize=6.6)
 ax2.invert_yaxis()
-ax2.set_xlim(0, 40)
-ax2.set_xlabel("Messages (of 40), mean across 5 seeds", fontsize=7.6)
-ax2.set_title("Live CARLA, final checkpoint: mean decision\nsplit per scenario across 5 seeded reruns", fontsize=8.6)
+ax2.set_xlim(0, 100)
+ax2.set_xlabel("Share of windows (%), ten seeds", fontsize=7.6)
+ax2.set_title("Recorded CARLA windows:\ndecision split per scenario", fontsize=8.6)
 ax2.legend(loc="lower right", fontsize=6.3, framealpha=0.9)
 for spine in ("top", "right"):
     ax2.spines[spine].set_visible(False)

@@ -1,0 +1,9 @@
+{
+  "benchmark": "v25b",
+  "samples": 10098,
+  "stride": 1,
+  "checkpoint": "semantic_gate_v3_mixed_lora_hardmine_merged",
+  "temperature": 3.18,
+  "confidence_aware_benign": false,
+  "device": "cuda"
+}

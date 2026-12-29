@@ -328,7 +328,7 @@ MBD treated millisecond timestamps as seconds unless `source` was `carla_live`. 
 
 The benign windows are synthetic constant-speed traces, so the zero FPR does not transfer to real driving.
 
-**Results that must be rerun before publication.**
+**Results that had to be rerun.** The first three were rerun on 29 December (see below). STBV-Bench windows built from VeReMi traces were not.
 
 - The VeReMi table. The archived companion run reports 250.00 s between messages 0.25 s apart, and the table's runner had both unit errors. The raw VeReMi reports are not in this repository.
 - The full STBV row on ITE-Bench, which needs B3.
@@ -360,3 +360,55 @@ Commit `ec3a7e53` changed the active checkpoint from hard-mined to mixed and `co
 **FPR 0.329 and 0.315.** Both appear in the archived hard-mined v2.5b runs. Omitting CP does not explain the difference because CP is silent for single messages. On a sample of 404 messages, a new GPU run of commit `6b116fc1` matched the B3 scores behind 0.329 to within 0.000001. The scores behind 0.315 (configurations 4 and 5) differ by 0.011 on average and were not reproduced by the committed code. The published full-pipeline row (F1 0.877, FPR 0.315) therefore needs replacing. The reproducible values for that configuration are F1 0.873 and FPR 0.329.
 
 **Regenerating v2.5b.** `python benchmark/stbv_bench_v25b.py --benign 5000 --malicious 6200` reproduces all 10,098 archived sample IDs and families in order. The default arguments give 9,120 messages.
+
+## Hard-mined checkpoint made active (29 December 2026)
+
+The project owner chose the hard-mined checkpoint (SHA-256 `d126cc3c…`) with temperature 3.18 and `confidence_aware_benign: false`. The paper describes this checkpoint, and the temperature was fitted for it. The flag stays off because turning it on raises v2.5b FPR from 0.189 to 0.329 in the archived 10,098-message comparison. [test_b3_configuration.py](../../tests/test_b3_configuration.py) fails if the checkpoint, temperature, flag and roadside layer stop matching.
+
+**Roadside layer.** Refitted on the hard-mined scores with the same 96 training and 24 calibration windows. As a control, refitting on the mixed checkpoint reproduced the committed weights to within 0.000001. Validation was unchanged: 0 of 16 honest claims alerted and 0 of 16 false claims missed.
+
+**Still based on the mixed checkpoint.** The field study, the SUMO claim and receiver studies, the motion replay and the load replay.
+
+## ITE-Bench rerun
+
+[run_benchmarks.py](run_benchmarks.py) and [benchmark_results.py](benchmark_results.py), all 9,900 messages, results in [ite_hardmined.csv](results/ite_hardmined.csv).
+
+| Rule | Accuracy | Precision | Recall | F1 | FPR |
+|---|---:|---:|---:|---:|---:|
+| B1+B2 | 0.750 | 1.000 | 0.667 | 0.800 | 0.000 |
+| B3 only | 0.666 | 1.000 | 0.555 | 0.714 | 0.000 |
+| Average score | 0.728 | 0.997 | 0.640 | 0.779 | 0.006 |
+| Dempster, no floors | 0.666 | 1.000 | 0.555 | 0.714 | 0.000 |
+| Yager, no floors | 0.729 | 1.000 | 0.639 | 0.780 | 0.000 |
+| Maximum severity | 0.999 | 1.000 | 0.999 | 1.000 | 0.000 |
+| Full STBV | 0.999 | 1.000 | 0.999 | 1.000 | 0.000 |
+
+The engine and the maximum rule raise the same alerts on every message. They differ on 26 messages, where the engine rejects instead of cautioning. The gain comes from the maximum, not from Yager.
+
+The six misses are false-clearance attacks. The 825 benign semantic messages contain only three distinct sentences, so the zero FPR says little about real traffic.
+
+## v2.5b template overlap
+
+The generators built `template_id` with Python's `hash()`, which changes in every process. The v2.5c audit compared those IDs across processes, so its zero overlap was not evidence. Comparing the templates directly shows one of 180 shared between v2.5b and the v2.5c training corpus (60 v2.5b attacks). The v2.5 and v2.5b templates do not overlap. IDs now use CRC-32 and the texts are unchanged. The archived v2.5 train, validation and test split cannot be regenerated without the original files.
+
+## Baselines on v2.5b
+
+| Method | Training data | F1 | FPR | AUC |
+|---|---|---:|---:|---:|
+| [TF-IDF + logistic regression](text_baseline.py) | v2.5 and v2.5c, no v2.5b | 0.948 | 0.115 | 0.996 |
+| [ProtectAI guard v2](guard_baseline.py) | Its own prompt-injection data | 0.470 | 0.162 | 0.631 |
+| B3 direct (published) | v2.5, v1, v2.5c and 80 hard-mined | 0.957 | | 0.989 |
+
+A lexical model nearly matches B3 without seeing v2.5b, so this benchmark cannot show that B3 understands meaning. Llama Prompt Guard was not run because its weights need an accepted licence.
+
+## VeReMi rerun
+
+The published table had both unit errors and merged all receivers into one history. Each broadcast reaches 2.7 receivers on average, so the copies looked like replays. [veremi_mbd.py](veremi_mbd.py) gives every receiver its own history and identifies senders by pseudonym.
+
+The three original archives are no longer in the authors' public folder. This run uses its mixed-attack archive (`VeReMi_79200_82800_2025-11-15_13.52.29.zip`): 157,531 received messages, 426 honest vehicles and 9 or 10 attackers for each of 19 types. [All results](results/veremi_mbd.json).
+
+- Honest messages flagged: 0.9%. Honest vehicles flagged: 0 of 426.
+- At least 90% of attackers flagged: 12 of 19 types.
+- No attackers flagged: ConstPosOffset, DelayedMessages and DoSRandomSybil.
+
+These numbers are not comparable with the published ones, because both the archive and the protocol changed.

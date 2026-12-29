@@ -57,7 +57,8 @@ DEG_PER_M = 1.0 / 111_000.0
 def make_msg(station_id, msg_id, t_ms, lat, lon, speed_kmh, heading_deg,
              is_attacker, event=None):
     m = {
-        "header": {"station_id": station_id, "message_id": msg_id},
+        # message_id is the protocol type (1 CAM, 2 DENM), not a counter.
+        "header": {"station_id": station_id, "message_id": 1 if event is None else 2, "sequence_number": msg_id},
         "cam": {
             "generation_delta_time": t_ms,
             "cam_parameters": {
@@ -67,7 +68,8 @@ def make_msg(station_id, msg_id, t_ms, lat, lon, speed_kmh, heading_deg,
                 },
                 "high_frequency_container": {
                     "basic_vehicle_container_high_frequency": {
-                        "speed": speed_kmh, "heading": heading_deg % 360.0,
+                        # CAM units: 0.01 m/s and 0.1 degrees
+                        "speed": round(speed_kmh / 3.6 * 100), "heading": round(heading_deg % 360.0 * 10),
                         "yaw_rate": 0, "steering_wheel_angle": 0,
                         "lateral_acceleration": 0, "longitudinal_acceleration": 0,
                     }

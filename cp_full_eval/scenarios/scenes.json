@@ -6,7 +6,8 @@
       {
         "header": {
           "station_id": 6000,
-          "message_id": 0
+          "message_id": 2,
+          "sequence_number": 0
         },
         "cam": {
           "generation_delta_time": 0,
@@ -20,8 +21,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 82.81562312638566,
-                "heading": 88.37506983364605,
+                "speed": 2300,
+                "heading": 884,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -36,7 +37,8 @@
       {
         "header": {
           "station_id": 6001,
-          "message_id": 1
+          "message_id": 2,
+          "sequence_number": 1
         },
         "cam": {
           "generation_delta_time": 100,
@@ -50,8 +52,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 86.07639004515246,
-                "heading": 89.6225261983218,
+                "speed": 2391,
+                "heading": 896,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -66,7 +68,8 @@
       {
         "header": {
           "station_id": 6002,
-          "message_id": 2
+          "message_id": 2,
+          "sequence_number": 2
         },
         "cam": {
           "generation_delta_time": 200,
@@ -80,8 +83,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 86.20003279986618,
-                "heading": 87.5429971881049,
+                "speed": 2394,
+                "heading": 875,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -96,7 +99,8 @@
       {
         "header": {
           "station_id": 6003,
-          "message_id": 3
+          "message_id": 2,
+          "sequence_number": 3
         },
         "cam": {
           "generation_delta_time": 300,
@@ -110,8 +114,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 86.936211843037,
-                "heading": 91.0285360872029,
+                "speed": 2415,
+                "heading": 910,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -126,7 +130,8 @@
       {
         "header": {
           "station_id": 6004,
-          "message_id": 4
+          "message_id": 2,
+          "sequence_number": 4
         },
         "cam": {
           "generation_delta_time": 400,
@@ -140,8 +145,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 81.65796056651791,
-                "heading": 86.05875794474528,
+                "speed": 2268,
+                "heading": 861,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -156,7 +161,8 @@
       {
         "header": {
           "station_id": 6005,
-          "message_id": 5
+          "message_id": 2,
+          "sequence_number": 5
         },
         "cam": {
           "generation_delta_time": 500,
@@ -170,8 +176,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 85.56636729183046,
-                "heading": 88.09271343254389,
+                "speed": 2377,
+                "heading": 881,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -193,7 +199,8 @@
       {
         "header": {
           "station_id": 6010,
-          "message_id": 0
+          "message_id": 2,
+          "sequence_number": 0
         },
         "cam": {
           "generation_delta_time": 0,
@@ -207,8 +214,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 48.51197912985765,
-                "heading": 342.08711750024963,
+                "speed": 1348,
+                "heading": 3421,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -223,7 +230,8 @@
       {
         "header": {
           "station_id": 6011,
-          "message_id": 1
+          "message_id": 2,
+          "sequence_number": 1
         },
         "cam": {
           "generation_delta_time": 100,
@@ -237,8 +245,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 48.82135884568481,
-                "heading": 336.06047117615657,
+                "speed": 1356,
+                "heading": 3361,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -253,7 +261,8 @@
       {
         "header": {
           "station_id": 6012,
-          "message_id": 2
+          "message_id": 2,
+          "sequence_number": 2
         },
         "cam": {
           "generation_delta_time": 200,
@@ -267,8 +276,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 50.692160531484745,
-                "heading": 337.9496907643146,
+                "speed": 1408,
+                "heading": 3379,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -283,7 +292,8 @@
       {
         "header": {
           "station_id": 6013,
-          "message_id": 3
+          "message_id": 2,
+          "sequence_number": 3
         },
         "cam": {
           "generation_delta_time": 300,
@@ -297,8 +307,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 48.24723295853974,
-                "heading": 339.4994786516166,
+                "speed": 1340,
+                "heading": 3395,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -313,7 +323,8 @@
       {
         "header": {
           "station_id": 6014,
-          "message_id": 4
+          "message_id": 2,
+          "sequence_number": 4
         },
         "cam": {
           "generation_delta_time": 400,
@@ -327,8 +338,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 48.56930996489067,
-                "heading": 343.845386574018,
+                "speed": 1349,
+                "heading": 3438,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -343,7 +354,8 @@
       {
         "header": {
           "station_id": 6015,
-          "message_id": 5
+          "message_id": 2,
+          "sequence_number": 5
         },
         "cam": {
           "generation_delta_time": 500,
@@ -357,8 +369,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 50.81099533754207,
-                "heading": 336.20878911864156,
+                "speed": 1411,
+                "heading": 3362,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -380,7 +392,8 @@
       {
         "header": {
           "station_id": 6020,
-          "message_id": 0
+          "message_id": 2,
+          "sequence_number": 0
         },
         "cam": {
           "generation_delta_time": 0,
@@ -394,8 +407,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 58.12562744870848,
-                "heading": 151.9797735364774,
+                "speed": 1615,
+                "heading": 1520,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -410,7 +423,8 @@
       {
         "header": {
           "station_id": 6021,
-          "message_id": 1
+          "message_id": 2,
+          "sequence_number": 1
         },
         "cam": {
           "generation_delta_time": 100,
@@ -424,8 +438,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 55.69884454786832,
-                "heading": 148.4375449229813,
+                "speed": 1547,
+                "heading": 1484,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -440,7 +454,8 @@
       {
         "header": {
           "station_id": 6022,
-          "message_id": 2
+          "message_id": 2,
+          "sequence_number": 2
         },
         "cam": {
           "generation_delta_time": 200,
@@ -454,8 +469,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 59.432173157502376,
-                "heading": 153.89750063134724,
+                "speed": 1651,
+                "heading": 1539,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -470,7 +485,8 @@
       {
         "header": {
           "station_id": 6023,
-          "message_id": 3
+          "message_id": 2,
+          "sequence_number": 3
         },
         "cam": {
           "generation_delta_time": 300,
@@ -484,8 +500,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 60.779583262804934,
-                "heading": 147.2384903587508,
+                "speed": 1688,
+                "heading": 1472,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -500,7 +516,8 @@
       {
         "header": {
           "station_id": 6024,
-          "message_id": 4
+          "message_id": 2,
+          "sequence_number": 4
         },
         "cam": {
           "generation_delta_time": 400,
@@ -514,8 +531,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 59.16005090315736,
-                "heading": 150.3559526554483,
+                "speed": 1643,
+                "heading": 1504,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -530,7 +547,8 @@
       {
         "header": {
           "station_id": 6025,
-          "message_id": 5
+          "message_id": 2,
+          "sequence_number": 5
         },
         "cam": {
           "generation_delta_time": 500,
@@ -544,8 +562,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 57.41093023896688,
-                "heading": 148.15981194600914,
+                "speed": 1595,
+                "heading": 1482,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -567,7 +585,8 @@
       {
         "header": {
           "station_id": 6030,
-          "message_id": 0
+          "message_id": 2,
+          "sequence_number": 0
         },
         "cam": {
           "generation_delta_time": 0,
@@ -581,8 +600,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 69.88765937440283,
-                "heading": 95.28087420230688,
+                "speed": 1941,
+                "heading": 953,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -597,7 +616,8 @@
       {
         "header": {
           "station_id": 6031,
-          "message_id": 1
+          "message_id": 2,
+          "sequence_number": 1
         },
         "cam": {
           "generation_delta_time": 100,
@@ -611,8 +631,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 70.76488272941755,
-                "heading": 91.22848882849253,
+                "speed": 1966,
+                "heading": 912,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -627,7 +647,8 @@
       {
         "header": {
           "station_id": 6032,
-          "message_id": 2
+          "message_id": 2,
+          "sequence_number": 2
         },
         "cam": {
           "generation_delta_time": 200,
@@ -641,8 +662,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 72.30058795941147,
-                "heading": 96.20057334192423,
+                "speed": 2008,
+                "heading": 962,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -657,7 +678,8 @@
       {
         "header": {
           "station_id": 6033,
-          "message_id": 3
+          "message_id": 2,
+          "sequence_number": 3
         },
         "cam": {
           "generation_delta_time": 300,
@@ -671,8 +693,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 69.46471450415235,
-                "heading": 87.19700070660625,
+                "speed": 1930,
+                "heading": 872,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -687,7 +709,8 @@
       {
         "header": {
           "station_id": 6034,
-          "message_id": 4
+          "message_id": 2,
+          "sequence_number": 4
         },
         "cam": {
           "generation_delta_time": 400,
@@ -701,8 +724,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 71.70439435140702,
-                "heading": 88.080617983622,
+                "speed": 1992,
+                "heading": 881,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -717,7 +740,8 @@
       {
         "header": {
           "station_id": 6035,
-          "message_id": 5
+          "message_id": 2,
+          "sequence_number": 5
         },
         "cam": {
           "generation_delta_time": 500,
@@ -731,8 +755,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 71.44223901702865,
-                "heading": 87.94240964078509,
+                "speed": 1985,
+                "heading": 879,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -754,7 +778,8 @@
       {
         "header": {
           "station_id": 6040,
-          "message_id": 0
+          "message_id": 2,
+          "sequence_number": 0
         },
         "cam": {
           "generation_delta_time": 0,
@@ -768,8 +793,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 76.10182983844453,
-                "heading": 86.10532302299778,
+                "speed": 2114,
+                "heading": 861,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -784,7 +809,8 @@
       {
         "header": {
           "station_id": 6041,
-          "message_id": 1
+          "message_id": 2,
+          "sequence_number": 1
         },
         "cam": {
           "generation_delta_time": 100,
@@ -798,8 +824,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 73.81847203729353,
-                "heading": 90.01714698796036,
+                "speed": 2051,
+                "heading": 900,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -814,7 +840,8 @@
       {
         "header": {
           "station_id": 6042,
-          "message_id": 2
+          "message_id": 2,
+          "sequence_number": 2
         },
         "cam": {
           "generation_delta_time": 200,
@@ -828,8 +855,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 74.0834587115104,
-                "heading": 86.99676552658883,
+                "speed": 2058,
+                "heading": 870,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -844,7 +871,8 @@
       {
         "header": {
           "station_id": 6043,
-          "message_id": 3
+          "message_id": 2,
+          "sequence_number": 3
         },
         "cam": {
           "generation_delta_time": 300,
@@ -858,8 +886,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 76.18116954566638,
-                "heading": 90.84209165853133,
+                "speed": 2116,
+                "heading": 908,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -874,7 +902,8 @@
       {
         "header": {
           "station_id": 6044,
-          "message_id": 4
+          "message_id": 2,
+          "sequence_number": 4
         },
         "cam": {
           "generation_delta_time": 400,
@@ -888,8 +917,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 77.39878045020318,
-                "heading": 86.85287870249267,
+                "speed": 2150,
+                "heading": 869,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -904,7 +933,8 @@
       {
         "header": {
           "station_id": 6045,
-          "message_id": 5
+          "message_id": 2,
+          "sequence_number": 5
         },
         "cam": {
           "generation_delta_time": 500,
@@ -918,8 +948,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 76.90326498784808,
-                "heading": 89.91944303581212,
+                "speed": 2136,
+                "heading": 899,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -941,7 +971,8 @@
       {
         "header": {
           "station_id": 7000,
-          "message_id": 0
+          "message_id": 2,
+          "sequence_number": 0
         },
         "cam": {
           "generation_delta_time": 0,
@@ -955,8 +986,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 74.82530297751873,
-                "heading": 104.36974617898018,
+                "speed": 2078,
+                "heading": 1044,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -971,7 +1002,8 @@
       {
         "header": {
           "station_id": 7001,
-          "message_id": 1
+          "message_id": 2,
+          "sequence_number": 1
         },
         "cam": {
           "generation_delta_time": 100,
@@ -985,8 +1017,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 77.04264308305987,
-                "heading": 107.039085982564,
+                "speed": 2140,
+                "heading": 1070,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -1001,7 +1033,8 @@
       {
         "header": {
           "station_id": 7002,
-          "message_id": 2
+          "message_id": 2,
+          "sequence_number": 2
         },
         "cam": {
           "generation_delta_time": 200,
@@ -1015,8 +1048,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 74.53822267597997,
-                "heading": 99.87523875181986,
+                "speed": 2071,
+                "heading": 999,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -1031,7 +1064,8 @@
       {
         "header": {
           "station_id": 7003,
-          "message_id": 3
+          "message_id": 2,
+          "sequence_number": 3
         },
         "cam": {
           "generation_delta_time": 300,
@@ -1045,8 +1079,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 74.88701869948426,
-                "heading": 105.11019549211484,
+                "speed": 2080,
+                "heading": 1051,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -1061,7 +1095,8 @@
       {
         "header": {
           "station_id": 7004,
-          "message_id": 4
+          "message_id": 2,
+          "sequence_number": 4
         },
         "cam": {
           "generation_delta_time": 400,
@@ -1075,8 +1110,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 72.59903130899663,
-                "heading": 107.3762472420996,
+                "speed": 2017,
+                "heading": 1074,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -1091,7 +1126,8 @@
       {
         "header": {
           "station_id": 7005,
-          "message_id": 5
+          "message_id": 2,
+          "sequence_number": 5
         },
         "cam": {
           "generation_delta_time": 500,
@@ -1105,8 +1141,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 32.11139335044258,
-                "heading": 2.1831664605573593,
+                "speed": 892,
+                "heading": 22,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -1128,7 +1164,8 @@
       {
         "header": {
           "station_id": 7010,
-          "message_id": 0
+          "message_id": 2,
+          "sequence_number": 0
         },
         "cam": {
           "generation_delta_time": 0,
@@ -1142,8 +1179,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 70.60080539156242,
-                "heading": 254.03949647785288,
+                "speed": 1961,
+                "heading": 2540,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -1158,7 +1195,8 @@
       {
         "header": {
           "station_id": 7011,
-          "message_id": 1
+          "message_id": 2,
+          "sequence_number": 1
         },
         "cam": {
           "generation_delta_time": 100,
@@ -1172,8 +1210,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 68.5456486684415,
-                "heading": 257.68350887380495,
+                "speed": 1904,
+                "heading": 2577,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -1188,7 +1226,8 @@
       {
         "header": {
           "station_id": 7012,
-          "message_id": 2
+          "message_id": 2,
+          "sequence_number": 2
         },
         "cam": {
           "generation_delta_time": 200,
@@ -1202,8 +1241,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 68.93619804394305,
-                "heading": 258.37722477667467,
+                "speed": 1915,
+                "heading": 2584,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -1218,7 +1257,8 @@
       {
         "header": {
           "station_id": 7013,
-          "message_id": 3
+          "message_id": 2,
+          "sequence_number": 3
         },
         "cam": {
           "generation_delta_time": 300,
@@ -1232,8 +1272,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 73.59181686491249,
-                "heading": 253.88794662491276,
+                "speed": 2044,
+                "heading": 2539,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -1248,7 +1288,8 @@
       {
         "header": {
           "station_id": 7014,
-          "message_id": 4
+          "message_id": 2,
+          "sequence_number": 4
         },
         "cam": {
           "generation_delta_time": 400,
@@ -1262,8 +1303,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 69.66388966952492,
-                "heading": 258.2107288097641,
+                "speed": 1935,
+                "heading": 2582,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -1278,7 +1319,8 @@
       {
         "header": {
           "station_id": 7015,
-          "message_id": 5
+          "message_id": 2,
+          "sequence_number": 5
         },
         "cam": {
           "generation_delta_time": 500,
@@ -1292,8 +1334,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 125.58472929970586,
-                "heading": 142.35966472692166,
+                "speed": 3488,
+                "heading": 1424,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -1315,7 +1357,8 @@
       {
         "header": {
           "station_id": 7020,
-          "message_id": 0
+          "message_id": 2,
+          "sequence_number": 0
         },
         "cam": {
           "generation_delta_time": 0,
@@ -1329,8 +1372,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 51.41950009796732,
-                "heading": 35.928110949184365,
+                "speed": 1428,
+                "heading": 359,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -1345,7 +1388,8 @@
       {
         "header": {
           "station_id": 7021,
-          "message_id": 1
+          "message_id": 2,
+          "sequence_number": 1
         },
         "cam": {
           "generation_delta_time": 100,
@@ -1359,8 +1403,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 50.45836280930429,
-                "heading": 34.04221908620072,
+                "speed": 1402,
+                "heading": 340,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -1375,7 +1419,8 @@
       {
         "header": {
           "station_id": 7022,
-          "message_id": 2
+          "message_id": 2,
+          "sequence_number": 2
         },
         "cam": {
           "generation_delta_time": 200,
@@ -1389,8 +1434,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 51.81009182904176,
-                "heading": 37.34080784118049,
+                "speed": 1439,
+                "heading": 373,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -1405,7 +1450,8 @@
       {
         "header": {
           "station_id": 7023,
-          "message_id": 3
+          "message_id": 2,
+          "sequence_number": 3
         },
         "cam": {
           "generation_delta_time": 300,
@@ -1419,8 +1465,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 52.78878574914754,
-                "heading": 36.42701286574045,
+                "speed": 1466,
+                "heading": 364,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -1435,7 +1481,8 @@
       {
         "header": {
           "station_id": 7024,
-          "message_id": 4
+          "message_id": 2,
+          "sequence_number": 4
         },
         "cam": {
           "generation_delta_time": 400,
@@ -1449,8 +1496,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 54.12741396152136,
-                "heading": 35.28984172922027,
+                "speed": 1504,
+                "heading": 353,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -1465,7 +1512,8 @@
       {
         "header": {
           "station_id": 7025,
-          "message_id": 5
+          "message_id": 2,
+          "sequence_number": 5
         },
         "cam": {
           "generation_delta_time": 500,
@@ -1479,8 +1527,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 107.50602531103588,
-                "heading": 144.65279494901839,
+                "speed": 2986,
+                "heading": 1447,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -1502,7 +1550,8 @@
       {
         "header": {
           "station_id": 7030,
-          "message_id": 0
+          "message_id": 2,
+          "sequence_number": 0
         },
         "cam": {
           "generation_delta_time": 0,
@@ -1516,8 +1565,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 53.39277230975147,
-                "heading": 125.59294062368855,
+                "speed": 1483,
+                "heading": 1256,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -1532,7 +1581,8 @@
       {
         "header": {
           "station_id": 7031,
-          "message_id": 1
+          "message_id": 2,
+          "sequence_number": 1
         },
         "cam": {
           "generation_delta_time": 100,
@@ -1546,8 +1596,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 50.68771300304285,
-                "heading": 123.6285248381344,
+                "speed": 1408,
+                "heading": 1236,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -1562,7 +1612,8 @@
       {
         "header": {
           "station_id": 7032,
-          "message_id": 2
+          "message_id": 2,
+          "sequence_number": 2
         },
         "cam": {
           "generation_delta_time": 200,
@@ -1576,8 +1627,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 50.59677529708789,
-                "heading": 122.97074787745512,
+                "speed": 1405,
+                "heading": 1230,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -1592,7 +1643,8 @@
       {
         "header": {
           "station_id": 7033,
-          "message_id": 3
+          "message_id": 2,
+          "sequence_number": 3
         },
         "cam": {
           "generation_delta_time": 300,
@@ -1606,8 +1658,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 56.11504090055032,
-                "heading": 122.35730522360815,
+                "speed": 1559,
+                "heading": 1224,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -1622,7 +1674,8 @@
       {
         "header": {
           "station_id": 7034,
-          "message_id": 4
+          "message_id": 2,
+          "sequence_number": 4
         },
         "cam": {
           "generation_delta_time": 400,
@@ -1636,8 +1689,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 55.73025518138698,
-                "heading": 125.30074666029938,
+                "speed": 1548,
+                "heading": 1253,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -1652,7 +1705,8 @@
       {
         "header": {
           "station_id": 7035,
-          "message_id": 5
+          "message_id": 2,
+          "sequence_number": 5
         },
         "cam": {
           "generation_delta_time": 500,
@@ -1666,8 +1720,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": -0.20210640421392156,
-                "heading": 193.04165955914448,
+                "speed": -6,
+                "heading": 1930,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -1689,7 +1743,8 @@
       {
         "header": {
           "station_id": 7040,
-          "message_id": 0
+          "message_id": 2,
+          "sequence_number": 0
         },
         "cam": {
           "generation_delta_time": 0,
@@ -1703,8 +1758,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 65.48436315738634,
-                "heading": 324.89209368376646,
+                "speed": 1819,
+                "heading": 3249,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -1719,7 +1774,8 @@
       {
         "header": {
           "station_id": 7041,
-          "message_id": 1
+          "message_id": 2,
+          "sequence_number": 1
         },
         "cam": {
           "generation_delta_time": 100,
@@ -1733,8 +1789,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 66.25323889539216,
-                "heading": 315.591416502096,
+                "speed": 1840,
+                "heading": 3156,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -1749,7 +1805,8 @@
       {
         "header": {
           "station_id": 7042,
-          "message_id": 2
+          "message_id": 2,
+          "sequence_number": 2
         },
         "cam": {
           "generation_delta_time": 200,
@@ -1763,8 +1820,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 65.45394869133955,
-                "heading": 323.8794656269159,
+                "speed": 1818,
+                "heading": 3239,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -1779,7 +1836,8 @@
       {
         "header": {
           "station_id": 7043,
-          "message_id": 3
+          "message_id": 2,
+          "sequence_number": 3
         },
         "cam": {
           "generation_delta_time": 300,
@@ -1793,8 +1851,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 65.10463304781429,
-                "heading": 321.7989155189305,
+                "speed": 1808,
+                "heading": 3218,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -1809,7 +1867,8 @@
       {
         "header": {
           "station_id": 7044,
-          "message_id": 4
+          "message_id": 2,
+          "sequence_number": 4
         },
         "cam": {
           "generation_delta_time": 400,
@@ -1823,8 +1882,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 63.51407728558371,
-                "heading": 316.6797233575533,
+                "speed": 1764,
+                "heading": 3167,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -1839,7 +1898,8 @@
       {
         "header": {
           "station_id": 7045,
-          "message_id": 5
+          "message_id": 2,
+          "sequence_number": 5
         },
         "cam": {
           "generation_delta_time": 500,
@@ -1853,8 +1913,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 103.48773599055629,
-                "heading": 219.27267592111656,
+                "speed": 2875,
+                "heading": 2193,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -1876,7 +1936,8 @@
       {
         "header": {
           "station_id": 7050,
-          "message_id": 0
+          "message_id": 2,
+          "sequence_number": 0
         },
         "cam": {
           "generation_delta_time": 0,
@@ -1890,8 +1951,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 69.10671815379764,
-                "heading": 311.7599958192632,
+                "speed": 1920,
+                "heading": 3118,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -1906,7 +1967,8 @@
       {
         "header": {
           "station_id": 7051,
-          "message_id": 1
+          "message_id": 2,
+          "sequence_number": 1
         },
         "cam": {
           "generation_delta_time": 100,
@@ -1920,8 +1982,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 65.62170466196021,
-                "heading": 313.89223760395276,
+                "speed": 1823,
+                "heading": 3139,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -1936,7 +1998,8 @@
       {
         "header": {
           "station_id": 7052,
-          "message_id": 2
+          "message_id": 2,
+          "sequence_number": 2
         },
         "cam": {
           "generation_delta_time": 200,
@@ -1950,8 +2013,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 68.7907445101928,
-                "heading": 318.36017905511244,
+                "speed": 1911,
+                "heading": 3184,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -1966,7 +2029,8 @@
       {
         "header": {
           "station_id": 7053,
-          "message_id": 3
+          "message_id": 2,
+          "sequence_number": 3
         },
         "cam": {
           "generation_delta_time": 300,
@@ -1980,8 +2044,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 66.81682073735458,
-                "heading": 309.6858351551423,
+                "speed": 1856,
+                "heading": 3097,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -1996,7 +2060,8 @@
       {
         "header": {
           "station_id": 7054,
-          "message_id": 4
+          "message_id": 2,
+          "sequence_number": 4
         },
         "cam": {
           "generation_delta_time": 400,
@@ -2010,8 +2075,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 67.63319016843751,
-                "heading": 312.3553177024256,
+                "speed": 1879,
+                "heading": 3124,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -2026,7 +2091,8 @@
       {
         "header": {
           "station_id": 7055,
-          "message_id": 5
+          "message_id": 2,
+          "sequence_number": 5
         },
         "cam": {
           "generation_delta_time": 500,
@@ -2040,8 +2106,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 106.47416807966357,
-                "heading": 47.18934379401583,
+                "speed": 2958,
+                "heading": 472,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -2063,7 +2129,8 @@
       {
         "header": {
           "station_id": 8000,
-          "message_id": 0
+          "message_id": 2,
+          "sequence_number": 0
         },
         "cam": {
           "generation_delta_time": 0,
@@ -2077,8 +2144,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 70.92771568469159,
-                "heading": 213.77517917052688,
+                "speed": 1970,
+                "heading": 2138,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -2093,7 +2160,8 @@
       {
         "header": {
           "station_id": 8001,
-          "message_id": 1
+          "message_id": 2,
+          "sequence_number": 1
         },
         "cam": {
           "generation_delta_time": 100,
@@ -2107,8 +2175,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 74.73466074539795,
-                "heading": 217.93290567333355,
+                "speed": 2076,
+                "heading": 2179,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -2123,7 +2191,8 @@
       {
         "header": {
           "station_id": 8002,
-          "message_id": 2
+          "message_id": 2,
+          "sequence_number": 2
         },
         "cam": {
           "generation_delta_time": 200,
@@ -2137,8 +2206,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 74.21780557462152,
-                "heading": 214.03697223997915,
+                "speed": 2062,
+                "heading": 2140,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -2153,7 +2222,8 @@
       {
         "header": {
           "station_id": 8003,
-          "message_id": 3
+          "message_id": 2,
+          "sequence_number": 3
         },
         "cam": {
           "generation_delta_time": 300,
@@ -2167,8 +2237,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 74.23245930222808,
-                "heading": 211.81021569858228,
+                "speed": 2062,
+                "heading": 2118,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -2183,7 +2253,8 @@
       {
         "header": {
           "station_id": 8004,
-          "message_id": 4
+          "message_id": 2,
+          "sequence_number": 4
         },
         "cam": {
           "generation_delta_time": 400,
@@ -2197,8 +2268,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 73.24849298591053,
-                "heading": 218.9431844651117,
+                "speed": 2035,
+                "heading": 2189,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -2213,7 +2284,8 @@
       {
         "header": {
           "station_id": 8005,
-          "message_id": 5
+          "message_id": 2,
+          "sequence_number": 5
         },
         "cam": {
           "generation_delta_time": 500,
@@ -2227,8 +2299,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 41.74256719602437,
-                "heading": 167.242647103962,
+                "speed": 1160,
+                "heading": 1672,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -2243,7 +2315,8 @@
       {
         "header": {
           "station_id": 8006,
-          "message_id": 6
+          "message_id": 2,
+          "sequence_number": 6
         },
         "cam": {
           "generation_delta_time": 600,
@@ -2257,8 +2330,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 42.0817167693772,
-                "heading": 169.6045972275232,
+                "speed": 1169,
+                "heading": 1696,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -2273,7 +2346,8 @@
       {
         "header": {
           "station_id": 8007,
-          "message_id": 7
+          "message_id": 2,
+          "sequence_number": 7
         },
         "cam": {
           "generation_delta_time": 700,
@@ -2287,8 +2361,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 38.81307261579801,
-                "heading": 170.7333548126579,
+                "speed": 1078,
+                "heading": 1707,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -2310,7 +2384,8 @@
       {
         "header": {
           "station_id": 8010,
-          "message_id": 0
+          "message_id": 2,
+          "sequence_number": 0
         },
         "cam": {
           "generation_delta_time": 0,
@@ -2324,8 +2399,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 86.08350867718482,
-                "heading": 182.0164168867705,
+                "speed": 2391,
+                "heading": 1820,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -2340,7 +2415,8 @@
       {
         "header": {
           "station_id": 8011,
-          "message_id": 1
+          "message_id": 2,
+          "sequence_number": 1
         },
         "cam": {
           "generation_delta_time": 100,
@@ -2354,8 +2430,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 87.38556681952772,
-                "heading": 181.35246909522996,
+                "speed": 2427,
+                "heading": 1814,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -2370,7 +2446,8 @@
       {
         "header": {
           "station_id": 8012,
-          "message_id": 2
+          "message_id": 2,
+          "sequence_number": 2
         },
         "cam": {
           "generation_delta_time": 200,
@@ -2384,8 +2461,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 87.89871318404907,
-                "heading": 176.21314112320985,
+                "speed": 2442,
+                "heading": 1762,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -2400,7 +2477,8 @@
       {
         "header": {
           "station_id": 8013,
-          "message_id": 3
+          "message_id": 2,
+          "sequence_number": 3
         },
         "cam": {
           "generation_delta_time": 300,
@@ -2414,8 +2492,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 88.32243093655764,
-                "heading": 179.76621424935908,
+                "speed": 2453,
+                "heading": 1798,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -2430,7 +2508,8 @@
       {
         "header": {
           "station_id": 8014,
-          "message_id": 4
+          "message_id": 2,
+          "sequence_number": 4
         },
         "cam": {
           "generation_delta_time": 400,
@@ -2444,8 +2523,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 86.279593273371,
-                "heading": 181.83294878382932,
+                "speed": 2397,
+                "heading": 1818,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -2460,7 +2539,8 @@
       {
         "header": {
           "station_id": 8015,
-          "message_id": 5
+          "message_id": 2,
+          "sequence_number": 5
         },
         "cam": {
           "generation_delta_time": 500,
@@ -2474,8 +2554,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 121.62378159454087,
-                "heading": 113.21607599510388,
+                "speed": 3378,
+                "heading": 1132,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -2490,7 +2570,8 @@
       {
         "header": {
           "station_id": 8016,
-          "message_id": 6
+          "message_id": 2,
+          "sequence_number": 6
         },
         "cam": {
           "generation_delta_time": 600,
@@ -2504,8 +2585,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 118.85217667960929,
-                "heading": 116.47540859008579,
+                "speed": 3301,
+                "heading": 1165,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -2520,7 +2601,8 @@
       {
         "header": {
           "station_id": 8017,
-          "message_id": 7
+          "message_id": 2,
+          "sequence_number": 7
         },
         "cam": {
           "generation_delta_time": 700,
@@ -2534,8 +2616,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 119.51265724640479,
-                "heading": 116.22311619532118,
+                "speed": 3320,
+                "heading": 1162,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -2557,7 +2639,8 @@
       {
         "header": {
           "station_id": 8020,
-          "message_id": 0
+          "message_id": 2,
+          "sequence_number": 0
         },
         "cam": {
           "generation_delta_time": 0,
@@ -2571,8 +2654,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 68.50832558375902,
-                "heading": 201.06645101527266,
+                "speed": 1903,
+                "heading": 2011,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -2587,7 +2670,8 @@
       {
         "header": {
           "station_id": 8021,
-          "message_id": 1
+          "message_id": 2,
+          "sequence_number": 1
         },
         "cam": {
           "generation_delta_time": 100,
@@ -2601,8 +2685,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 69.27617796031831,
-                "heading": 194.05120408468824,
+                "speed": 1924,
+                "heading": 1941,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -2617,7 +2701,8 @@
       {
         "header": {
           "station_id": 8022,
-          "message_id": 2
+          "message_id": 2,
+          "sequence_number": 2
         },
         "cam": {
           "generation_delta_time": 200,
@@ -2631,8 +2716,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 67.14541940309827,
-                "heading": 195.12450332715906,
+                "speed": 1865,
+                "heading": 1951,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -2647,7 +2732,8 @@
       {
         "header": {
           "station_id": 8023,
-          "message_id": 3
+          "message_id": 2,
+          "sequence_number": 3
         },
         "cam": {
           "generation_delta_time": 300,
@@ -2661,8 +2747,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 67.70501621691483,
-                "heading": 197.55863153063845,
+                "speed": 1881,
+                "heading": 1976,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -2677,7 +2763,8 @@
       {
         "header": {
           "station_id": 8024,
-          "message_id": 4
+          "message_id": 2,
+          "sequence_number": 4
         },
         "cam": {
           "generation_delta_time": 400,
@@ -2691,8 +2778,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 68.09891121979123,
-                "heading": 201.26175780872373,
+                "speed": 1892,
+                "heading": 2013,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -2707,7 +2794,8 @@
       {
         "header": {
           "station_id": 8025,
-          "message_id": 5
+          "message_id": 2,
+          "sequence_number": 5
         },
         "cam": {
           "generation_delta_time": 500,
@@ -2721,8 +2809,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 96.50832292979855,
-                "heading": 136.72310407608566,
+                "speed": 2681,
+                "heading": 1367,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -2737,7 +2825,8 @@
       {
         "header": {
           "station_id": 8026,
-          "message_id": 6
+          "message_id": 2,
+          "sequence_number": 6
         },
         "cam": {
           "generation_delta_time": 600,
@@ -2751,8 +2840,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 97.37766724833918,
-                "heading": 138.7028937264645,
+                "speed": 2705,
+                "heading": 1387,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -2767,7 +2856,8 @@
       {
         "header": {
           "station_id": 8027,
-          "message_id": 7
+          "message_id": 2,
+          "sequence_number": 7
         },
         "cam": {
           "generation_delta_time": 700,
@@ -2781,8 +2871,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 97.49877305162617,
-                "heading": 135.47233009594717,
+                "speed": 2708,
+                "heading": 1355,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -2804,7 +2894,8 @@
       {
         "header": {
           "station_id": 8030,
-          "message_id": 0
+          "message_id": 2,
+          "sequence_number": 0
         },
         "cam": {
           "generation_delta_time": 0,
@@ -2818,8 +2909,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 53.81901552339558,
-                "heading": 33.42007913385177,
+                "speed": 1495,
+                "heading": 334,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -2834,7 +2925,8 @@
       {
         "header": {
           "station_id": 8031,
-          "message_id": 1
+          "message_id": 2,
+          "sequence_number": 1
         },
         "cam": {
           "generation_delta_time": 100,
@@ -2848,8 +2940,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 51.531194524585956,
-                "heading": 38.59592278754139,
+                "speed": 1431,
+                "heading": 386,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -2864,7 +2956,8 @@
       {
         "header": {
           "station_id": 8032,
-          "message_id": 2
+          "message_id": 2,
+          "sequence_number": 2
         },
         "cam": {
           "generation_delta_time": 200,
@@ -2878,8 +2971,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 53.02795304218335,
-                "heading": 37.667228973714835,
+                "speed": 1473,
+                "heading": 377,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -2894,7 +2987,8 @@
       {
         "header": {
           "station_id": 8033,
-          "message_id": 3
+          "message_id": 2,
+          "sequence_number": 3
         },
         "cam": {
           "generation_delta_time": 300,
@@ -2908,8 +3002,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 53.20571744249945,
-                "heading": 33.56740010377594,
+                "speed": 1478,
+                "heading": 336,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -2924,7 +3018,8 @@
       {
         "header": {
           "station_id": 8034,
-          "message_id": 4
+          "message_id": 2,
+          "sequence_number": 4
         },
         "cam": {
           "generation_delta_time": 400,
@@ -2938,8 +3033,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 54.2849721194492,
-                "heading": 38.85058740063377,
+                "speed": 1508,
+                "heading": 389,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -2954,7 +3049,8 @@
       {
         "header": {
           "station_id": 8035,
-          "message_id": 5
+          "message_id": 2,
+          "sequence_number": 5
         },
         "cam": {
           "generation_delta_time": 500,
@@ -2968,8 +3064,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 91.97674359928352,
-                "heading": 74.7091747565512,
+                "speed": 2555,
+                "heading": 747,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -2984,7 +3080,8 @@
       {
         "header": {
           "station_id": 8036,
-          "message_id": 6
+          "message_id": 2,
+          "sequence_number": 6
         },
         "cam": {
           "generation_delta_time": 600,
@@ -2998,8 +3095,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 92.20773190621472,
-                "heading": 75.38178409914761,
+                "speed": 2561,
+                "heading": 754,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -3014,7 +3111,8 @@
       {
         "header": {
           "station_id": 8037,
-          "message_id": 7
+          "message_id": 2,
+          "sequence_number": 7
         },
         "cam": {
           "generation_delta_time": 700,
@@ -3028,8 +3126,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 93.27380042063308,
-                "heading": 74.65552362749219,
+                "speed": 2591,
+                "heading": 747,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -3051,7 +3149,8 @@
       {
         "header": {
           "station_id": 8040,
-          "message_id": 0
+          "message_id": 2,
+          "sequence_number": 0
         },
         "cam": {
           "generation_delta_time": 0,
@@ -3065,8 +3164,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 53.708419305677154,
-                "heading": 352.35452013199017,
+                "speed": 1492,
+                "heading": 3524,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -3081,7 +3180,8 @@
       {
         "header": {
           "station_id": 8041,
-          "message_id": 1
+          "message_id": 2,
+          "sequence_number": 1
         },
         "cam": {
           "generation_delta_time": 100,
@@ -3095,8 +3195,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 56.42141920929085,
-                "heading": 353.1100710184441,
+                "speed": 1567,
+                "heading": 3531,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -3111,7 +3211,8 @@
       {
         "header": {
           "station_id": 8042,
-          "message_id": 2
+          "message_id": 2,
+          "sequence_number": 2
         },
         "cam": {
           "generation_delta_time": 200,
@@ -3125,8 +3226,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 58.115955421750606,
-                "heading": 351.71090526436956,
+                "speed": 1614,
+                "heading": 3517,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -3141,7 +3242,8 @@
       {
         "header": {
           "station_id": 8043,
-          "message_id": 3
+          "message_id": 2,
+          "sequence_number": 3
         },
         "cam": {
           "generation_delta_time": 300,
@@ -3155,8 +3257,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 53.98675847659616,
-                "heading": 352.27710452973514,
+                "speed": 1500,
+                "heading": 3523,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -3171,7 +3273,8 @@
       {
         "header": {
           "station_id": 8044,
-          "message_id": 4
+          "message_id": 2,
+          "sequence_number": 4
         },
         "cam": {
           "generation_delta_time": 400,
@@ -3185,8 +3288,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 54.368367483510234,
-                "heading": 352.2286488364662,
+                "speed": 1510,
+                "heading": 3522,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -3201,7 +3304,8 @@
       {
         "header": {
           "station_id": 8045,
-          "message_id": 5
+          "message_id": 2,
+          "sequence_number": 5
         },
         "cam": {
           "generation_delta_time": 500,
@@ -3215,8 +3319,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 32.83344676356262,
-                "heading": 284.54992616200303,
+                "speed": 912,
+                "heading": 2845,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -3231,7 +3335,8 @@
       {
         "header": {
           "station_id": 8046,
-          "message_id": 6
+          "message_id": 2,
+          "sequence_number": 6
         },
         "cam": {
           "generation_delta_time": 600,
@@ -3245,8 +3350,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 30.426221103490484,
-                "heading": 282.14332156219103,
+                "speed": 845,
+                "heading": 2821,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -3261,7 +3366,8 @@
       {
         "header": {
           "station_id": 8047,
-          "message_id": 7
+          "message_id": 2,
+          "sequence_number": 7
         },
         "cam": {
           "generation_delta_time": 700,
@@ -3275,8 +3381,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 32.64643228545099,
-                "heading": 283.4300277470871,
+                "speed": 907,
+                "heading": 2834,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -3298,7 +3404,8 @@
       {
         "header": {
           "station_id": 9000,
-          "message_id": 0
+          "message_id": 2,
+          "sequence_number": 0
         },
         "cam": {
           "generation_delta_time": 0,
@@ -3312,8 +3419,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 67.59051992440158,
-                "heading": 161.2111020454792,
+                "speed": 1878,
+                "heading": 1612,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -3328,7 +3435,8 @@
       {
         "header": {
           "station_id": 9001,
-          "message_id": 1
+          "message_id": 2,
+          "sequence_number": 1
         },
         "cam": {
           "generation_delta_time": 100,
@@ -3342,8 +3450,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 65.72964855275346,
-                "heading": 163.68054245930367,
+                "speed": 1826,
+                "heading": 1637,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -3358,7 +3466,8 @@
       {
         "header": {
           "station_id": 9000,
-          "message_id": 2
+          "message_id": 2,
+          "sequence_number": 2
         },
         "cam": {
           "generation_delta_time": 200,
@@ -3372,8 +3481,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 68.50531330482568,
-                "heading": 163.17769361282004,
+                "speed": 1903,
+                "heading": 1632,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -3395,7 +3504,8 @@
       {
         "header": {
           "station_id": 9010,
-          "message_id": 0
+          "message_id": 2,
+          "sequence_number": 0
         },
         "cam": {
           "generation_delta_time": 0,
@@ -3409,8 +3519,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 67.86145933368076,
-                "heading": 221.83880871923162,
+                "speed": 1885,
+                "heading": 2218,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -3425,7 +3535,8 @@
       {
         "header": {
           "station_id": 9011,
-          "message_id": 1
+          "message_id": 2,
+          "sequence_number": 1
         },
         "cam": {
           "generation_delta_time": 100,
@@ -3439,8 +3550,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 67.76096765420878,
-                "heading": 223.49764007406057,
+                "speed": 1882,
+                "heading": 2235,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -3455,7 +3566,8 @@
       {
         "header": {
           "station_id": 9010,
-          "message_id": 2
+          "message_id": 2,
+          "sequence_number": 2
         },
         "cam": {
           "generation_delta_time": 200,
@@ -3469,8 +3581,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 69.66177944221893,
-                "heading": 220.0461749008873,
+                "speed": 1935,
+                "heading": 2200,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -3492,7 +3604,8 @@
       {
         "header": {
           "station_id": 9020,
-          "message_id": 0
+          "message_id": 2,
+          "sequence_number": 0
         },
         "cam": {
           "generation_delta_time": 0,
@@ -3506,8 +3619,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 84.82834691616827,
-                "heading": 339.69732174274225,
+                "speed": 2356,
+                "heading": 3397,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -3522,7 +3635,8 @@
       {
         "header": {
           "station_id": 9021,
-          "message_id": 1
+          "message_id": 2,
+          "sequence_number": 1
         },
         "cam": {
           "generation_delta_time": 100,
@@ -3536,8 +3650,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 86.74634644725369,
-                "heading": 337.5044990368244,
+                "speed": 2410,
+                "heading": 3375,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -3552,7 +3666,8 @@
       {
         "header": {
           "station_id": 9020,
-          "message_id": 2
+          "message_id": 2,
+          "sequence_number": 2
         },
         "cam": {
           "generation_delta_time": 200,
@@ -3566,8 +3681,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 86.61558956248922,
-                "heading": 341.45315416763736,
+                "speed": 2406,
+                "heading": 3415,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -3589,7 +3704,8 @@
       {
         "header": {
           "station_id": 9030,
-          "message_id": 0
+          "message_id": 2,
+          "sequence_number": 0
         },
         "cam": {
           "generation_delta_time": 0,
@@ -3603,8 +3719,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 64.43786356686878,
-                "heading": 220.11661944299004,
+                "speed": 1790,
+                "heading": 2201,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -3619,7 +3735,8 @@
       {
         "header": {
           "station_id": 9031,
-          "message_id": 1
+          "message_id": 2,
+          "sequence_number": 1
         },
         "cam": {
           "generation_delta_time": 100,
@@ -3633,8 +3750,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 62.57677908136861,
-                "heading": 222.9641440082989,
+                "speed": 1738,
+                "heading": 2230,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -3649,7 +3766,8 @@
       {
         "header": {
           "station_id": 9030,
-          "message_id": 2
+          "message_id": 2,
+          "sequence_number": 2
         },
         "cam": {
           "generation_delta_time": 200,
@@ -3663,8 +3781,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 62.92016105830482,
-                "heading": 220.23218031456742,
+                "speed": 1748,
+                "heading": 2202,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -3686,7 +3804,8 @@
       {
         "header": {
           "station_id": 10000,
-          "message_id": 0
+          "message_id": 2,
+          "sequence_number": 0
         },
         "cam": {
           "generation_delta_time": 0,
@@ -3700,8 +3819,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 67.63283105488615,
-                "heading": 32.14662124970219,
+                "speed": 1879,
+                "heading": 321,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -3716,7 +3835,8 @@
       {
         "header": {
           "station_id": 10001,
-          "message_id": 1
+          "message_id": 2,
+          "sequence_number": 1
         },
         "cam": {
           "generation_delta_time": 150,
@@ -3730,8 +3850,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 70.66230736430482,
-                "heading": 37.36619309064858,
+                "speed": 1963,
+                "heading": 374,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -3746,7 +3866,8 @@
       {
         "header": {
           "station_id": 10002,
-          "message_id": 2
+          "message_id": 2,
+          "sequence_number": 2
         },
         "cam": {
           "generation_delta_time": 300,
@@ -3760,8 +3881,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 72.3625521558577,
-                "heading": 43.82524534367491,
+                "speed": 2010,
+                "heading": 438,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -3776,7 +3897,8 @@
       {
         "header": {
           "station_id": 10003,
-          "message_id": 3
+          "message_id": 2,
+          "sequence_number": 3
         },
         "cam": {
           "generation_delta_time": 450,
@@ -3790,8 +3912,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 73.28637899563938,
-                "heading": 29.23079239081583,
+                "speed": 2036,
+                "heading": 292,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -3806,7 +3928,8 @@
       {
         "header": {
           "station_id": 10004,
-          "message_id": 4
+          "message_id": 2,
+          "sequence_number": 4
         },
         "cam": {
           "generation_delta_time": 600,
@@ -3820,8 +3943,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 72.73366087077643,
-                "heading": 37.641601209543985,
+                "speed": 2020,
+                "heading": 376,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -3836,7 +3959,8 @@
       {
         "header": {
           "station_id": 10005,
-          "message_id": 5
+          "message_id": 2,
+          "sequence_number": 5
         },
         "cam": {
           "generation_delta_time": 750,
@@ -3850,8 +3974,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 74.48536738834324,
-                "heading": 50.540592593206746,
+                "speed": 2069,
+                "heading": 505,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -3873,7 +3997,8 @@
       {
         "header": {
           "station_id": 10010,
-          "message_id": 0
+          "message_id": 2,
+          "sequence_number": 0
         },
         "cam": {
           "generation_delta_time": 0,
@@ -3887,8 +4012,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 49.34019976621779,
-                "heading": 59.204408583854914,
+                "speed": 1371,
+                "heading": 592,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -3903,7 +4028,8 @@
       {
         "header": {
           "station_id": 10011,
-          "message_id": 1
+          "message_id": 2,
+          "sequence_number": 1
         },
         "cam": {
           "generation_delta_time": 150,
@@ -3917,8 +4043,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 47.161775729127115,
-                "heading": 74.0933739928763,
+                "speed": 1310,
+                "heading": 741,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -3933,7 +4059,8 @@
       {
         "header": {
           "station_id": 10012,
-          "message_id": 2
+          "message_id": 2,
+          "sequence_number": 2
         },
         "cam": {
           "generation_delta_time": 300,
@@ -3947,8 +4074,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 57.45794638623235,
-                "heading": 65.78073475770933,
+                "speed": 1596,
+                "heading": 658,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -3963,7 +4090,8 @@
       {
         "header": {
           "station_id": 10013,
-          "message_id": 3
+          "message_id": 2,
+          "sequence_number": 3
         },
         "cam": {
           "generation_delta_time": 450,
@@ -3977,8 +4105,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 56.02992587090763,
-                "heading": 69.48736824898172,
+                "speed": 1556,
+                "heading": 695,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -3993,7 +4121,8 @@
       {
         "header": {
           "station_id": 10014,
-          "message_id": 4
+          "message_id": 2,
+          "sequence_number": 4
         },
         "cam": {
           "generation_delta_time": 600,
@@ -4007,8 +4136,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 56.232775070193576,
-                "heading": 67.91430510101526,
+                "speed": 1562,
+                "heading": 679,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -4023,7 +4152,8 @@
       {
         "header": {
           "station_id": 10015,
-          "message_id": 5
+          "message_id": 2,
+          "sequence_number": 5
         },
         "cam": {
           "generation_delta_time": 750,
@@ -4037,8 +4167,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 58.671576329829854,
-                "heading": 71.86851549475786,
+                "speed": 1630,
+                "heading": 719,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -4060,7 +4190,8 @@
       {
         "header": {
           "station_id": 10020,
-          "message_id": 0
+          "message_id": 2,
+          "sequence_number": 0
         },
         "cam": {
           "generation_delta_time": 0,
@@ -4074,8 +4205,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 56.48735262104263,
-                "heading": 322.595967864215,
+                "speed": 1569,
+                "heading": 3226,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -4090,7 +4221,8 @@
       {
         "header": {
           "station_id": 10021,
-          "message_id": 1
+          "message_id": 2,
+          "sequence_number": 1
         },
         "cam": {
           "generation_delta_time": 150,
@@ -4104,8 +4236,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 49.397102369251655,
-                "heading": 328.20716012777046,
+                "speed": 1372,
+                "heading": 3282,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -4120,7 +4252,8 @@
       {
         "header": {
           "station_id": 10022,
-          "message_id": 2
+          "message_id": 2,
+          "sequence_number": 2
         },
         "cam": {
           "generation_delta_time": 300,
@@ -4134,8 +4267,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 42.87863709744158,
-                "heading": 314.39495905913515,
+                "speed": 1191,
+                "heading": 3144,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -4150,7 +4283,8 @@
       {
         "header": {
           "station_id": 10023,
-          "message_id": 3
+          "message_id": 2,
+          "sequence_number": 3
         },
         "cam": {
           "generation_delta_time": 450,
@@ -4164,8 +4298,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 54.23826957592898,
-                "heading": 312.9275093631751,
+                "speed": 1507,
+                "heading": 3129,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -4180,7 +4314,8 @@
       {
         "header": {
           "station_id": 10024,
-          "message_id": 4
+          "message_id": 2,
+          "sequence_number": 4
         },
         "cam": {
           "generation_delta_time": 600,
@@ -4194,8 +4329,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 56.012301376818385,
-                "heading": 306.7659068931536,
+                "speed": 1556,
+                "heading": 3068,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -4210,7 +4345,8 @@
       {
         "header": {
           "station_id": 10025,
-          "message_id": 5
+          "message_id": 2,
+          "sequence_number": 5
         },
         "cam": {
           "generation_delta_time": 750,
@@ -4224,8 +4360,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 58.034369322009084,
-                "heading": 313.85054301691235,
+                "speed": 1612,
+                "heading": 3139,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -4247,7 +4383,8 @@
       {
         "header": {
           "station_id": 10030,
-          "message_id": 0
+          "message_id": 2,
+          "sequence_number": 0
         },
         "cam": {
           "generation_delta_time": 0,
@@ -4261,8 +4398,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 73.62730835694407,
-                "heading": 173.1085071006763,
+                "speed": 2045,
+                "heading": 1731,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -4277,7 +4414,8 @@
       {
         "header": {
           "station_id": 10031,
-          "message_id": 1
+          "message_id": 2,
+          "sequence_number": 1
         },
         "cam": {
           "generation_delta_time": 150,
@@ -4291,8 +4429,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 65.55262234918335,
-                "heading": 185.9654209001796,
+                "speed": 1821,
+                "heading": 1860,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -4307,7 +4445,8 @@
       {
         "header": {
           "station_id": 10032,
-          "message_id": 2
+          "message_id": 2,
+          "sequence_number": 2
         },
         "cam": {
           "generation_delta_time": 300,
@@ -4321,8 +4460,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 74.73079536677291,
-                "heading": 189.28275139888885,
+                "speed": 2076,
+                "heading": 1893,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -4337,7 +4476,8 @@
       {
         "header": {
           "station_id": 10033,
-          "message_id": 3
+          "message_id": 2,
+          "sequence_number": 3
         },
         "cam": {
           "generation_delta_time": 450,
@@ -4351,8 +4491,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 73.23584132446975,
-                "heading": 186.80330540345304,
+                "speed": 2034,
+                "heading": 1868,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -4367,7 +4507,8 @@
       {
         "header": {
           "station_id": 10034,
-          "message_id": 4
+          "message_id": 2,
+          "sequence_number": 4
         },
         "cam": {
           "generation_delta_time": 600,
@@ -4381,8 +4522,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 72.51528011360341,
-                "heading": 179.86051542187155,
+                "speed": 2014,
+                "heading": 1799,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,
@@ -4397,7 +4538,8 @@
       {
         "header": {
           "station_id": 10035,
-          "message_id": 5
+          "message_id": 2,
+          "sequence_number": 5
         },
         "cam": {
           "generation_delta_time": 750,
@@ -4411,8 +4553,8 @@
             },
             "high_frequency_container": {
               "basic_vehicle_container_high_frequency": {
-                "speed": 78.2341711122361,
-                "heading": 187.24242433452278,
+                "speed": 2173,
+                "heading": 1872,
                 "yaw_rate": 0,
                 "steering_wheel_angle": 0,
                 "lateral_acceleration": 0,

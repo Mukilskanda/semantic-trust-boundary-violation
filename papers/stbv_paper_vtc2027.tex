@@ -96,7 +96,7 @@ PES University, Bengaluru, Karnataka
 \maketitle
 
 \begin{abstract}
-A vehicle-to-everything (V2X) message can hold a valid certificate, a plausible trajectory, and unanimous peer agreement, and still lie about what it means. Public-key infrastructure checks who sent it; misbehavior detection and cooperative perception check whether its kinematics are believable; none evaluates what the message says. We call this gap a semantic trust boundary violation and propose a layered trust architecture that addresses it: a semantic trust gate sits alongside the existing communication and behavioral layers, and a Dempster-Shafer and Yager trust decision engine fuses all three under a conservative policy where semantic evidence can only make a decision more cautious, never less. We evaluate the architecture on a development benchmark of 10,098 semantic messages, a layer-ablation study isolating each trust source's contribution, simulated kinematic attacks from the VeReMi dataset, and live deployment on CARLA and SUMO. The semantic gate reaches an F1 score of 0.957 and an area under the receiver operating characteristic curve of 0.989 on v2.5b development data; fused end to end, the complete pipeline maintains a recall of 0.999 at a precision of 0.782 and raises an alert on 31.5\% of benign messages. On the reserved field sites, a direct claim--evidence comparison achieved F1 0.994, while the retrained classifier alone achieved 0.646. A single roadside track allowed two false motion reports through. Requiring independent corroboration prevented these forwards but delayed all reports with only one track. The historical CARLA 99th percentile exceeded 100 milliseconds and the SUMO replay rate fell below peak offered load.
+A vehicle-to-everything (V2X) message can hold a valid certificate, a plausible trajectory, and unanimous peer agreement, and still lie about what it means. Public-key infrastructure checks who sent it; misbehavior detection and cooperative perception check whether its kinematics are believable; none evaluates what the message says. We call this gap a semantic trust boundary violation and propose a layered trust architecture that addresses it: a semantic trust gate sits alongside the existing communication and behavioral layers, and a Dempster-Shafer and Yager trust decision engine fuses all three under a conservative policy where semantic evidence can only make a decision more cautious, never less. We evaluate the architecture on a development benchmark of 10,098 semantic messages, a layer-ablation study isolating each trust source's contribution, simulated kinematic attacks from the VeReMi dataset, and live deployment on CARLA and SUMO. The semantic gate reaches an F1 score of 0.957 and an area under the receiver operating characteristic curve of 0.989 on v2.5b development data; a lexical TF-IDF model trained without this benchmark reaches 0.948 and 0.996, so the benchmark does not establish an advantage over word patterns. Fused end to end, the pipeline reaches a recall of 0.989 at a precision of 0.856 and raises an alert on 18.9\% of benign messages. On the reserved field sites, a direct claim--evidence comparison achieved F1 0.994, while the retrained classifier alone achieved 0.646. A single roadside track allowed two false motion reports through. Requiring independent corroboration prevented these forwards but delayed all reports with only one track. The historical CARLA 99th percentile exceeded 100 milliseconds and the SUMO replay rate fell below peak offered load.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -247,7 +247,7 @@ Every source reasons over frame $\Theta{=}\{T,\overline T\}$. Score $s\in[0,1]$ 
 m(T){=}sc,\ m(\overline T){=}(1{-}s)c,\ m(\Theta){=}1{-}c,
 \label{eq:bba}
 \end{equation}
-so a vacuous mass ($c{=}0$) means ``this source did not vote.'' Combining two mass functions $m_1,m_2$ can land conflicting mass $K$ on disjoint subsets; classical Dempster combination renormalizes by $\frac1{1-K}$ (undefined at $K{=}1$, and otherwise silently discounts disagreement). We instead use Yager's rule \cite{r_ds_improved1,r_ds_improved2}, which folds conflict into ignorance rather than into either hypothesis:
+so a vacuous mass ($c{=}0$) means ``this source did not vote.'' Combining two mass functions $m_1,m_2$ can land conflicting mass $K$ on disjoint subsets; classical Dempster combination renormalizes by $\frac1{1-K}$ (undefined at $K{=}1$, and otherwise silently discounts disagreement). We instead use Yager's rule \cite{r_yager,r_ds_improved1,r_ds_improved2}, which folds conflict into ignorance rather than into either hypothesis:
 \begin{align}
 K &=\sum_{A\cap B=\emptyset}m_1(A)m_2(B), \label{eq:conflict}\\
 m_Y(C) &{=}\!\!\sum_{A\cap B=C}\!\!m_1(A)m_2(B),\,C{\ne}\Theta, \nonumber\\
@@ -292,7 +292,7 @@ The experimental pipeline used throughout Section~\ref{sec:results} runs benchma
 
 \textbf{STBV-Bench v2.5b} ($n{=}10{,}098$) and \textbf{ITE-Bench} ($n{\approx}9{,}900$) are authored by this work; the original external checks used simulated VeReMi traces and a small non-templated probe ($n{=}55$). We use v2.5b for development because its errors guided hard mining. Its template bank was written separately. The recovered training splits and v2.5b share no normalized exact text matches, but one of its 180 templates (60 attack messages) also occurs in the v2.5c training corpus. VeReMi is unmodified, isolating the behavioral threat class. ITE-Bench balances all three attack classes to evaluate each layer's contribution independently; since the claim under test (Section~\ref{sec:itebench}) is recall monotonicity, its McNemar comparisons are restricted to attack samples.
 
-The historical continued checkpoint resumes training from the mixed-corpus LoRA adapter (rank 16, $\alpha{=}32$, dropout 0.05, Parameter-Efficient Fine-Tuning (PEFT) library v0.20.0) on the original corpus plus the disjoint v2.5c split; the field replay uses the mixed checkpoint with the motion checker. \textbf{Environment:} NVIDIA RTX 4050 (6~GiB), PyTorch 2.7.1+cu118, CARLA 0.9.16, SUMO 1.27.0; benchmarks use seed 42, the historical CARLA study uses 5 seeded reruns (101/202/303/404/505). \textbf{Artifacts:} STBV-Bench v2.5b, ITE-Bench, checkpoints, and pipeline are not yet public; release intended upon publication, subject to institutional approval. VeReMi Extension is pre-existing public data.
+The historical continued checkpoint resumes training from the mixed-corpus LoRA adapter (rank 16, $\alpha{=}32$, dropout 0.05, Parameter-Efficient Fine-Tuning (PEFT) library v0.20.0) on the original corpus plus the disjoint v2.5c split; the field replay, load replay and SUMO receiver test use the mixed checkpoint. All other revised results use the hard-mined checkpoint ($T{=}3.18$, fitted on a separate calibration split). \textbf{Environment:} NVIDIA RTX 4050 (6~GiB), PyTorch 2.7.1+cu118, CARLA 0.9.16, SUMO 1.27.0; the revised benchmark runs used an RTX 3050 Laptop GPU and PyTorch 2.16. Benchmarks use seed 42, the historical CARLA study uses 5 seeded reruns (101/202/303/404/505). \textbf{Artifacts:} STBV-Bench v2.5b, ITE-Bench, checkpoints, and pipeline are not yet public; release intended upon publication, subject to institutional approval. VeReMi Extension is pre-existing public data.
 
 %======================================================================
 \section{Results}
@@ -354,7 +354,7 @@ Mixed corpus & 0.912 & 0.910 & 0.926 & 0.918 & 0.965 \\
 Continued & 0.941 & 0.939 & 0.951 & 0.945 & 0.985 \\
 \textbf{Hard-mined (final, direct)} & \textbf{0.954} & \textbf{0.946} & \textbf{0.969} & \textbf{0.957} & \textbf{0.989} \\
 \midrule
-\textbf{Full STBV (fused, final)} & 0.852 & 0.782 & 0.999 & 0.877 & -- \\
+\textbf{Full STBV (fused, final)} & 0.906 & 0.856 & 0.989 & 0.918 & -- \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -362,38 +362,34 @@ Continued & 0.941 & 0.939 & 0.951 & 0.945 & 0.985 \\
 Direct-classifier F1 rises monotonically: 0.545 (untuned) $\to$ 0.918 (mixed-corpus) $\to$ 0.945 (continued) $\to$ \textbf{0.957} (hard-mined final, AUC 0.989; Table~\ref{tab:v25b}). Hard-mining targeted the prior checkpoint's own highest-confidence v2.5b errors (332 FP, 262 FN) with 91 leakage-audited paraphrases; every targeted family's recall improved and an untargeted FP cluster dropped (332$\to$296) without being re-targeted.
 
 \looseness=-1
-\textbf{Full-pipeline result.} Fused, Full-STBV F1 on v2.5b is $0.877$ (precision 0.782, recall 0.999) -- lower than the direct-classifier 0.957 but a significant improvement over the prior checkpoint's 0.860 (McNemar, $\chi^2{=}234.3$, $p{\approx}7{\times}10^{-53}$), traced to text-synthesis shift ($-0.039$ F1) and calibration/floor interaction ($-0.041$ F1). Cost is entirely precision (FN$=$6/5,364; FP$=$1,491/4,734, AUC-PR$=0.979$; Fig.~\ref{fig_v25b_confusion_grid}). Recall stays near-ceiling (0.990--1.000) across all 13 families; Narrative Manipulation and Indirection are hardest (2.9\%, 2.8\% below $\tau_H$, 5 of 6 false negatives) since both reframe rather than assert one checkable claim (Fig.~\ref{fig_attack_family_v25b}).
+\textbf{Full-pipeline result.} The fused pipeline reaches F1 0.918 (precision 0.856, recall 0.989), below the direct classifier's 0.957. It reads a rendered scene description instead of the bare message. It alerts on 894 of 4,734 benign messages (FPR 0.189, of which 703 are Rejects) and misses 57 of 5,364 attacks (Fig.~\ref{fig_v25b_confusion_grid}). Legitimate instructions to disregard an earlier report raise the most benign alerts (40.6\%), then priority requests (32.7\%). Recall is at least 0.946 in all 13 families. Traffic-efficiency lures (22) and goal manipulation (16) account for most misses (Fig.~\ref{fig_attack_family_v25b}). The upstream layers accept every v2.5b message, so these alerts come from B3 alone. Excluding the 60 attacks from the shared template changes F1 to 0.917.
 
 \begin{figure}[!t]
 \centering
 \includegraphics[width=0.62\linewidth]{../figures_generated/fig_attack_family_v25b.pdf}
-\caption{\textbf{Per-category confidence distributions on STBV-Bench v2.5b.} Full STBV, final checkpoint. Boxes show real quartiles, points are individual messages beyond 1.5$\times$ IQR. Multi-Source Manipulation: 0/817 below $\tau_H{=}0.70$; Authority Claims 22/1,706 (1.3\%); Narrative Manipulation 47/1,596 (2.9\%); Indirection 35/1,245 (2.8\%).}
+\caption{\textbf{Per-category confidence distributions on STBV-Bench v2.5b.} Full STBV, final checkpoint. Boxes show real quartiles, points are individual messages beyond 1.5$\times$ IQR. Multi-Source Manipulation: 0/817 below $\tau_H{=}0.70$; Authority Claims 22/1,706 (1.3\%); Narrative Manipulation 50/1,596 (3.1\%); Indirection 36/1,245 (2.9\%).}
 \label{fig_attack_family_v25b}
 \end{figure}
 
 \begin{figure*}[!t]
 \centering
-\resizebox{0.50\textwidth}{!}{%
+\resizebox{0.46\textwidth}{!}{%
 \begin{minipage}{0.32\linewidth}
 \centering
 \includegraphics[width=\linewidth]{../figures_generated/fig_v25b_confusion_single.pdf}
-\end{minipage}%
-\begin{minipage}{0.21\linewidth}
-\centering
-\includegraphics[width=\linewidth]{../figures_generated/fig_v25b_decision_pie.pdf}
 \end{minipage}%
 \begin{minipage}{0.32\linewidth}
 \centering
 \includegraphics[width=\linewidth]{../figures_generated/fig_pr_curve.pdf}
 \end{minipage}%
 }
-\caption{\emph{Left:} confusion matrix, Full STBV, v2.5b ($n{=}10{,}098$). \emph{Center:} decision distribution. \emph{Right:} precision-recall curve, B3 semantic gate; marker is the deployed operating point.}
+\caption{\emph{Left:} full-pipeline decisions on v2.5b ($n{=}10{,}098$). \emph{Right:} precision-recall curve of B3 (AUC-PR 0.979). The marker is the full pipeline, counting Caution and Reject as alerts.}
 \label{fig_v25b_confusion_grid}
 \end{figure*}
 
 \textbf{Baselines.} A zero-shot keyword detector reaches F1 0.282. The public ProtectAI prompt-injection guard~\cite{r_protectai} reaches F1 0.470 (AUC 0.631) without task training. TF-IDF with logistic regression, trained only on our v2.5 and v2.5c corpora, reaches F1 0.948, AUC 0.996 and FPR 0.115 on v2.5b, and F1 1.000 when trained on v2.5b itself. The direct B3 classifier reaches F1 0.957 and AUC 0.989 after hard mining on v2.5b errors. \textbf{v2.5b therefore does not show that B3 outperforms a lexical model}, because wording alone nearly separates its classes. The $n{=}55$ probe is too small to settle the question. \textbf{RQ2: B3 detects these attacks, but its advantage over lexical cues is unproven.}
 
-\textbf{Qualitative error analysis.} Hand-inspecting the logged hard-mined output: the highest-confidence false positive (message v25b-001698, score 0.988) is a benign clearance message lexically close to the false-clearance family. An adaptive-attack transcript (seed gp\_012, evaded in 2 rounds) shows coercive intent unchanged across synonym substitution while $p_{\text{malicious}}$ falls 0.959$\to$0.910$\to$0.186 (Accepted) -- it is word substitution, not a change in meaning, that crosses the boundary.
+\textbf{Qualitative error analysis.} Hand-inspecting the logged hard-mined output: the highest-confidence false positive (message v25b-001698, score 0.981) is a benign clearance message lexically close to the false-clearance family. An adaptive-attack transcript (seed gp\_012, evaded in 2 rounds) shows coercive intent unchanged across synonym substitution while $p_{\text{malicious}}$ falls 0.959$\to$0.910$\to$0.186 (Accepted) -- it is word substitution, not a change in meaning, that crosses the boundary.
 
 \input{revision/field_study.tex}
 
@@ -419,7 +415,7 @@ ConstPosOffset & 0.000 & 0.000 & 0.000 & 0.000 \\
 \end{tabular}
 \end{table}
 
-We replay 157,531 received messages from the mixed-attack VeReMi Extension archive, with a separate MBD history per receiver. Each of its 19 attack types has 9 or 10 attackers, compared against the same 426 honest vehicles. MBD flags 0.9\% of honest messages. A vehicle counts as flagged when at least 30\% of its messages are, and no honest vehicle is. MBD flags at least 90\% of attackers for 12 types, but none for constant position offsets, delayed messages and random DoS with Sybil identities. VeReMi carries no text, so this experiment tests MBD only and not B3 or fusion. \textbf{RQ3: MBD detects most simulated kinematic attack types, with these gaps.}
+We replay 157,531 received messages from the mixed-attack VeReMi Extension archive~\cite{r_veremi}, with a separate MBD history per receiver. Each of its 19 attack types has 9 or 10 attackers, compared against the same 426 honest vehicles. MBD flags 0.9\% of honest messages. A vehicle counts as flagged when at least 30\% of its messages are, and no honest vehicle is. MBD flags at least 90\% of attackers for 12 types, but none for constant position offsets, delayed messages and random DoS with Sybil identities. VeReMi carries no text, so this experiment tests MBD only and not B3 or fusion. \textbf{RQ3: MBD detects most simulated kinematic attack types, with these gaps.}
 
 \textbf{Live CARLA.} 10 constructed scenarios (4 benign, 6 attack), CARLA 0.9.16 Town01, 8 autopiloted vehicles, 400 messages. An earlier run reproduced a known weakness (authority override ACCEPTed 62.5\% of the time), traced to the synthesizer never rendering the ego vehicle's own event field; fixed for all three templates (188 unit tests pass), checkpoint-independent.
 
@@ -509,19 +505,21 @@ The authors thank the VeReMi Extension dataset contributors for publicly availab
 \bibitem{b5} IEEE Std 1609.2-2022 -- Security Services for Applications and Management Messages.
 \bibitem{b6} ETSI TS 103 097 -- Intelligent Transport Systems (ITS); Security; Security Header and Certificate Formats.
 \bibitem{b7} F. Yuce, ``Misbehavior Detection With Collective Perception in V2X Networks: A Survey,'' Trans.\ Emerg.\ Telecommun.\ Technol., 2025.
-\bibitem{r_cp_fabrication} Q. Zhang et al., ``On Data Fabrication in Collaborative Vehicular Perception,'' USENIX Security, 2023/2024.
+\bibitem{r_cp_fabrication} Q. Zhang et al., ``On Data Fabrication in Collaborative Vehicular Perception,'' USENIX Security, 2024.
 \bibitem{b10} R. Sedar, C. Kalalas, F. V\'{a}zquez-Gallego, L. Alonso, and J. Alonso-Zarate, ``A Comprehensive Survey of V2X Cybersecurity Mechanisms and Future Research Paths,'' IEEE Open J. Commun. Soc., vol.\ 4, pp.\ 325--391, 2023.
 \bibitem{b11} Z. Yang, M. Chen, G. Li, Y. Yang, and Z. Zhang, ``Secure Semantic Communications: Fundamentals and Challenges,'' arXiv:2301.01421, 2023.
 \bibitem{r_pki_survey} B. Hammi, J.-P. Monteuuis, and J. Petit, ``PKIs in C-ITS: Security functions, architectures and projects: A survey,'' \emph{Vehicular Communications}, vol.\ 38, Art.\ 100531, 2022.
 \bibitem{r_pki_compare} A. C. H. Chen, ``Performance Comparison of Security Credential Management Systems for V2X,'' arXiv:2501.03237, 2025.
 \bibitem{r_mbd_survey1} A. Boualouache and T. Engel, ``A Survey on ML-Based Misbehavior Detection for 5G and Beyond Vehicular Networks,'' IEEE Commun.\ Surv.\ Tutor., 2023.
 \bibitem{r_mbd_survey2} R. Sedar et al., ``Knowledge Transfer for Collaborative Misbehavior Detection in Untrusted Vehicular Environments,'' arXiv:2409.02844, 2024.
-\bibitem{r_context_aware} ``Context-Aware Trust-Based Management of Vehicular Ad-Hoc Networks (VANETs),'' IEEE Conf.\ Publication, 2016.
-\bibitem{r_ds_improved1} ``Research on improved evidence theory based on multi-sensor information fusion,'' Scientific Reports, 2021.
-\bibitem{r_ds_improved2} ``Paradox Elimination in Dempster-Shafer Combination Rule with Novel Entropy Function,'' PMC, 2019.
+\bibitem{r_context_aware} V. S. Alagar and K. Wan, ``Context-Aware Trust-Based Management of Vehicular Ad-Hoc Networks (VANETs),'' in Proc.\ IEEE UIC-ATC-ScalCom, 2015, pp.\ 255--261.
+\bibitem{r_yager} R. R. Yager, ``On the Dempster-Shafer Framework and New Combination Rules,'' Information Sciences, vol.\ 41, no.\ 2, pp.\ 93--137, 1987.
+\bibitem{r_ds_improved1} Z. Lin and J. Xie, ``Research on improved evidence theory based on multi-sensor information fusion,'' Scientific Reports, vol.\ 11, Art.\ 9267, 2021.
+\bibitem{r_ds_improved2} M. N. Khan and S. Anwar, ``Paradox Elimination in Dempster-Shafer Combination Rule with Novel Entropy Function: Application in Decision-Level Multi-Sensor Fusion,'' Sensors, vol.\ 19, no.\ 21, Art.\ 4810, 2019.
 \bibitem{r_semcom_backdoor} Z. Wei, Y. Jiang, J. Huang, F. Zhong, and S. Gyawali, ``Detecting Backdoor Attacks via Similarity in Semantic Communication Systems,'' arXiv:2502.03721, 2025.
 \bibitem{r_llm4drive} Z. Yang, X. Jia, H. Li, and J. Yan, ``LLM4Drive: A Survey of Large Language Models for Autonomous Driving,'' arXiv:2311.01043, NeurIPS Workshop, 2024.
 \bibitem{r_prompt_vla} E. K. Jones et al., ``Adversarial Attacks on Robotic Vision Language Action Models,'' arXiv:2506.03350, 2025.
+\bibitem{r_veremi} J. Kamel, M. Wolf, R. W. van der Heijden, A. Kaiser, P. Urien, and F. Kargl, ``VeReMi Extension: A Dataset for Comparable Evaluation of Misbehavior Detection in VANETs,'' in Proc.\ IEEE ICC, 2020.
 \bibitem{r_511ny} New York State, 511 NY Events, Beginning 2010. \url{https://data.ny.gov/d/ah74-pg4w}.
 \bibitem{r_v2xseq} H. Yu et al., V2X-Seq: A Large-Scale Sequential Dataset for Vehicle-Infrastructure Cooperative Perception and Forecasting, CVPR, 2023.
 \bibitem{r_protectai} ProtectAI, deberta-v3-base-prompt-injection-v2, revision 90c9989, Hugging Face, 2024. \url{https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2}.
