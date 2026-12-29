@@ -110,17 +110,7 @@ class SemanticGatePredictor:
         self.model = AutoModelForSequenceClassification.from_pretrained(self.model_path, local_files_only=True)
         self.model.to(self.device).eval()
 
-        # Step 2 — CPU-only dynamic int8 quantization.
-        # torch.quantization.quantize_dynamic targets nn.Linear layers and
-        # reduces per-token GEMM cost ~1.5–2× on CPU.  On CUDA the call would
-        # silently move ops back to CPU (defeating the GPU path) or raise a
-        # RuntimeError depending on the PyTorch build, so the guard is
-        # mandatory.  On GPU we rely on ORT/CUDA execution instead (Step 3).
-        if self.device.type == "cpu":
-            self.model = torch.quantization.quantize_dynamic(
-                self.model, {torch.nn.Linear}, dtype=torch.qint8
-            )
-            print("[B3] Applied dynamic int8 quantization (cpu path)", flush=True)
+        # Do not quantize to int8 on the CPU. It turned every sampled attack BENIGN (0/16 flagged, 16/16 in fp32).
 
         self.id2label = getattr(self.model.config, "id2label", {0: "BENIGN", 1: "MALICIOUS"})
 
@@ -128,8 +118,7 @@ class SemanticGatePredictor:
         #
         # Strategy:
         #   • CPU path  → load pre-exported ONNX model via ORT CPUExecutionProvider.
-        #                 ORT's optimised CPU kernels outperform PyTorch CPU, especially
-        #                 after int8 quantization of the source model.
+        #                 ORT's optimised CPU kernels outperform PyTorch CPU.
         #   • CUDA path → skip ORT. onnxruntime-gpu 1.27 requires cuBLAS 13 DLLs that
         #                 are absent on this machine; PyTorch CUDA is the fast path.
         #

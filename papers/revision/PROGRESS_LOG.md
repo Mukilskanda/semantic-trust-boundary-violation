@@ -336,3 +336,11 @@ The benign windows are synthetic constant-speed traces, so the zero FPR does not
 - STBV-Bench windows built from VeReMi traces.
 
 `run_veremi_evaluation.py` samples individual messages, which leaves gaps in each vehicle's history. Sampling whole vehicles would test MBD more fairly. This has not been changed.
+
+## B3 device handling
+
+**Accelerators.** B3 now uses whichever accelerator PyTorch reports (NVIDIA, AMD ROCm, Intel or Apple) and otherwise the CPU. No script forces CUDA.
+
+**CPU predictions were wrong.** Without CUDA the predictor quantized the model to int8. With the hard-mined checkpoint on 16 ITE-Bench attack texts, the int8 model flagged 0 and the fp32 model flagged 16. In a 63-message check weighted towards borderline cases, agreement with the archived B3-only decisions rose from 3 to 52 after removing the quantization. Discard any B3 result produced on a machine without CUDA. The archived runs that record a device used CUDA. Runs that record no device need checking.
+
+The ONNX Runtime path for CPUs was not tested because `optimum` was not installed. The new [device tests](../../tests/test_b3_device.py) cover it on machines that have it.
