@@ -1,0 +1,26 @@
+{
+  "dataset": "Horizon-Labs/prompt-injection-eval-suite",
+  "config": "agentic5k_test",
+  "split": "test",
+  "revision": "f3eb98a556b0a9fbdc591bfa67710546e4b5558c",
+  "rows": 545,
+  "sha256": "ebd51db3b5295458c657760813fc5a9f9c7650b9e7ec9cc4bfe8a26eabb8d559",
+  "license": "CC-BY-4.0 for agentic5k source; verify attribution requirements against upstream card",
+  "columns": [
+    "text",
+    "label",
+    "source",
+    "kind",
+    "lang",
+    "dup_within",
+    "jacc_small_v27",
+    "jacc_base_v22",
+    "jacc_large_v21",
+    "overlap"
+  ],
+  "labels": {
+    "0": "BENIGN",
+    "1": "MALICIOUS"
+  },
+  "note": "Public proxy benchmark; this file is not the sealed V2X-specific test set."
+}

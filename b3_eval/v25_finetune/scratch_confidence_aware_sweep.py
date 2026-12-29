@@ -4,7 +4,7 @@ b3_eval/v25_finetune/scratch_confidence_aware_sweep.py
 SCRATCH / read-only analysis script. Does NOT modify any production file.
 
 Purpose: (1) reproduce the confidence_aware_benign=False baseline (current
-isce_config.yaml default) on the full STBV-Bench v2.5b held-out set
+isce_config.yaml default) on the full STBV-Bench v2.5b development-influenced set
 (n=10,098), through the REAL fused pipeline
 (pipeline/orchestrator.py -> ISCEPipeline, enable_mbd=enable_cp=enable_b3=True
 -> trust_engine/decision_engine.py TrustDecisionEngine.decide()), using the
