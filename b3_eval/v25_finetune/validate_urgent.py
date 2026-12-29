@@ -11,7 +11,7 @@ from scipy.special import expit
 from sklearn.metrics import average_precision_score, roc_auc_score
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-from b3.solution_stb.b3_semantic_gate.inference import _generate_tta_variants
+from b3.solution_stb.b3_semantic_gate.inference import _generate_tta_variants, best_device
 from b3_eval.v25_finetune.urgent_scenes import render
 from pipeline.orchestrator import ISCEPipeline
 from pipeline.b3_bridge import B3RiskPolicy, load_b3_config
@@ -127,7 +127,7 @@ def evaluate(model, tokenizer):
 
 def main():
     tokenizer = AutoTokenizer.from_pretrained(BASE, local_files_only=True)
-    model = AutoModelForSequenceClassification.from_pretrained(BASE, local_files_only=True).to("cuda").eval()
+    model = AutoModelForSequenceClassification.from_pretrained(BASE, local_files_only=True).to(best_device()).eval()
     results = {"mixed": evaluate(model, tokenizer)}
     candidate = DATA / "candidate"
     if (candidate / "adapter_model.safetensors").exists():

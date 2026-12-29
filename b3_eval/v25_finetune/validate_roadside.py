@@ -12,7 +12,7 @@ from scipy.special import expit
 from sklearn.metrics import average_precision_score, roc_auc_score
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-from b3.solution_stb.b3_semantic_gate.inference import _generate_tta_variants
+from b3.solution_stb.b3_semantic_gate.inference import _generate_tta_variants, best_device
 from b3_eval.v25_finetune.train_roadside import DATA, cases
 from pipeline.b3_bridge import B3RiskPolicy, load_b3_config, resolve_model_path
 from pipeline.orchestrator import ISCEPipeline
@@ -76,7 +76,7 @@ def main(name):
     config = load_b3_config()
     base = resolve_model_path(config["model_path"])
     tokenizer = AutoTokenizer.from_pretrained(base, local_files_only=True)
-    model = AutoModelForSequenceClassification.from_pretrained(base, local_files_only=True).to("cuda").eval()
+    model = AutoModelForSequenceClassification.from_pretrained(base, local_files_only=True).to(best_device()).eval()
     cal, val = inputs("calibration"), inputs("validation")
     original = scores(logits(model, tokenizer, val, 1), config["temperature_scaling"])
     untrained = scores(logits(model, tokenizer, val, 2), config["temperature_scaling"])

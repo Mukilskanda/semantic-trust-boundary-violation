@@ -43,7 +43,7 @@ V25B_PATH = ROOT / "data" / "stbv_bench" / "v25b" / "stbv_bench_v25b.jsonl"
 OUT_PATH = HERE / "results" / "v25b_final_checkpoint_eval.json"
 
 
-def load_dense(path, device="cuda"):
+def load_dense(path, device):
     tok = AutoTokenizer.from_pretrained(str(path), local_files_only=True)
     model = AutoModelForSequenceClassification.from_pretrained(str(path), local_files_only=True)
     model.to(device)

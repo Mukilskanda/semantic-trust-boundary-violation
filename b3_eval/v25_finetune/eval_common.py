@@ -60,14 +60,14 @@ class LoadedModel:
         return out
 
 
-def load_original(device="cuda", temperature=1.0):
+def load_original(device, temperature=1.0):
     tok = AutoTokenizer.from_pretrained(str(ORIGINAL_DIR), local_files_only=True)
     model = AutoModelForSequenceClassification.from_pretrained(str(ORIGINAL_DIR), local_files_only=True)
     model.to(device)
     return LoadedModel("original_B3_semantic_gate_v3", model, tok, device, temperature)
 
 
-def load_finetuned(device="cuda", temperature=1.0):
+def load_finetuned(device, temperature=1.0):
     from peft import PeftModel
     assert LORA_DIR.exists(), f"LoRA checkpoint missing: {LORA_DIR} -- run train_lora.py first"
     tok = AutoTokenizer.from_pretrained(str(LORA_DIR), local_files_only=True)

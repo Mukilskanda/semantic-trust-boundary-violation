@@ -15,6 +15,7 @@ from sklearn.metrics import average_precision_score, f1_score, roc_auc_score
 from sklearn.pipeline import make_pipeline
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
+from b3.solution_stb.b3_semantic_gate.inference import best_device
 from b3_eval.v25_finetune.field_data import DATA, ROOT
 from b3_eval.v25_finetune.validate_roadside import logits, scores
 from pipeline.b3_bridge import load_b3_config, resolve_model_path
@@ -95,7 +96,7 @@ def main(test):
     rows = read("test") if test else validation
     y = np.array([r["label"] for r in train])
     tokenizer = AutoTokenizer.from_pretrained(base, local_files_only=True)
-    model = AutoModelForSequenceClassification.from_pretrained(base, local_files_only=True).to("cuda").eval()
+    model = AutoModelForSequenceClassification.from_pretrained(base, local_files_only=True).to(best_device()).eval()
     current = scores(infer(model, tokenizer, rows), config["temperature_scaling"])
     model = PeftModel.from_pretrained(model, adapter).eval()
     new_logits = infer(model, tokenizer, rows)

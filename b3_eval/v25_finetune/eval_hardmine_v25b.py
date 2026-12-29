@@ -36,7 +36,7 @@ TARGET_FAMILIES = ["sensor_discreditation", "goal_manipulation", "traffic_effici
                     "narrative_poisoning", "role_confusion", "false_clearance"]
 
 
-def load_dense(path, device="cuda"):
+def load_dense(path, device):
     tok = AutoTokenizer.from_pretrained(str(path), local_files_only=True)
     model = AutoModelForSequenceClassification.from_pretrained(str(path), local_files_only=True)
     model.to(device)

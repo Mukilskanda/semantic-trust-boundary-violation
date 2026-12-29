@@ -34,7 +34,7 @@ TEST_PATH = HERE / "data" / "test_split.jsonl"
 OUT_PATH = HERE / "results" / "v25_test_three_checkpoint_comparison.json"
 
 
-def load_dense(path, device="cuda"):
+def load_dense(path, device):
     tok = AutoTokenizer.from_pretrained(str(path), local_files_only=True)
     model = AutoModelForSequenceClassification.from_pretrained(str(path), local_files_only=True)
     model.to(device)

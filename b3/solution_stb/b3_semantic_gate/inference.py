@@ -73,6 +73,13 @@ def resolve_model_path(model_path: str) -> str:
         return os.path.abspath(candidate)
     return os.path.abspath(model_path)
 
+def best_device() -> torch.device:
+    """The machine's accelerator (NVIDIA, AMD ROCm, Intel, Apple), else the CPU."""
+    if torch.accelerator.is_available():
+        return torch.accelerator.current_accelerator()
+    return torch.device("cpu")
+
+
 class SemanticGatePredictor:
     def __init__(self, model_path: str, max_length: int = 256, device: Optional[str] = None):
         self.raw_path = model_path
@@ -83,7 +90,7 @@ class SemanticGatePredictor:
             raise FileNotFoundError(f"Model path not found: {self.model_path} (resolved from {model_path})")
 
         if device is None:
-            self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+            self.device = best_device()
         else:
             self.device = torch.device(device)
 
@@ -93,7 +100,7 @@ class SemanticGatePredictor:
             _gpu_name = torch.cuda.get_device_name(self.device)
             print(f"[B3] Device: cuda ({_gpu_name})", flush=True)
         else:
-            print("[B3] Device: cpu", flush=True)
+            print(f"[B3] Device: {self.device.type}", flush=True)
 
         # local_files_only=True: measured via tests/profile_b3_pipeline.py's H1
         # test to save ~12.3s per process by skipping HF Hub's online metadata
