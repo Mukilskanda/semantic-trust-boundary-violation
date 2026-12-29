@@ -1,12 +1,11 @@
 """
 b3_eval/v25_finetune/eval_hardmine_v25b.py
 =============================================
-Verifies whether the hardmine-continued checkpoint
-(semantic_gate_v3_mixed_lora_hardmine_merged) genuinely improves on the
-REAL held-out benchmark (STBV-Bench v2.5b, n=10,098), not just on the
-training-adjacent validation split used for early-stopping during
-training. The validation split includes samples close to the training
-distribution; v2.5b is the actual generalization test.
+Measures the hardmine-continued checkpoint
+(semantic_gate_v3_mixed_lora_hardmine_merged) on STBV-Bench v2.5b
+(n=10,098). The prior checkpoint's errors on v2.5b informed hard-example
+design, so this is a development-influenced comparison, not an untouched
+generalization test.
 
 Also reports per-family recall specifically for the six families the
 hard-mining batch targeted (sensor_discreditation, goal_manipulation,

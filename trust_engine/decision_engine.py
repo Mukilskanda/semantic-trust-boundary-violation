@@ -186,19 +186,19 @@ class TrustDecisionEngine:
 
         crypto_trust_score = crypto_mass.pignistic_trust_score()
         if crypto_trust_score < self.policy.cryptographic_reject_below:
-            crypto_level_alone = TrustLevel.REJECT
+            upstream_level = TrustLevel.REJECT
         elif crypto_trust_score < self.policy.cryptographic_caution_below:
-            crypto_level_alone = TrustLevel.CAUTION
+            upstream_level = TrustLevel.CAUTION
         else:
-            crypto_level_alone = TrustLevel.ACCEPT
+            upstream_level = TrustLevel.ACCEPT
 
         # Floor rule: if any upstream validation failed (excluding pure stale timestamps), the decision must be at least CAUTION
         if not explainability_report.get("validation_valid", True) or not b1_valid:
             reasons = validation_assessment.get("reasons") or []
             is_only_stale_ts = len(reasons) == 1 and any("stale" in r.lower() or "timestamp" in r.lower() for r in reasons)
             if not is_only_stale_ts:
-                if crypto_level_alone == TrustLevel.ACCEPT:
-                    crypto_level_alone = TrustLevel.CAUTION
+                if upstream_level == TrustLevel.ACCEPT:
+                    upstream_level = TrustLevel.CAUTION
 
         if trust_score < self.policy.cryptographic_reject_below:
             fused_level = TrustLevel.REJECT
@@ -207,15 +207,13 @@ class TrustDecisionEngine:
         else:
             fused_level = TrustLevel.ACCEPT
 
-        # Conservative-bias ceiling: B3 (or CP folded into crypto) may make
-        # the decision MORE cautious than crypto alone, never less. Absence
-        # of semantic risk (B3 "NONE") must not inflate trust past what
-        # crypto/structural evidence already earned -- this preserves the
-        # system's conservative-bias design property while still using
-        # real DS fusion (not a hand-picked constant) to determine how
-        # much worse things get when semantic evidence IS unfavorable.
+        # Preserve the explicit upstream decision (B1 with MBD/CP folded
+        # into B2's validation score) as a severity floor. B3 and fusion
+        # may escalate it, but cannot make it less severe.
         _RANK = {TrustLevel.ACCEPT: 0, TrustLevel.CAUTION: 1, TrustLevel.REJECT: 2}
-        trust_level = crypto_level_alone if _RANK[crypto_level_alone] >= _RANK[fused_level] else fused_level
+        upstream_rank = _RANK[upstream_level]
+        fused_rank = _RANK[fused_level]
+        trust_level = upstream_level if upstream_rank >= fused_rank else fused_level
 
         # --- Explicit policy floors on top of the fused score ---
         # Yager's rule correctly reports strong disagreement as elevated
@@ -275,6 +273,8 @@ class TrustDecisionEngine:
             contributors=contributors,
             details={
                 "b1_score": b1_score,
+                "upstream_trust_level": upstream_level.value,
+                "fused_trust_level": fused_level.value,
                 "explanation": explainability_report.get("explanation_text"),
                 "b3_label": semantic_result.get("label"),
                 "b3_confidence": semantic_result.get("confidence"),

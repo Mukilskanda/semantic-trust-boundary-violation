@@ -1,17 +1,18 @@
 """
 benchmark/v25b_compositional.py
 ================================
-Compositional realisation engine for STBV-Bench v2.5b -- a held-out,
-template-disjoint evaluation-only sibling of STBV-Bench v2.5
+Compositional realisation engine for STBV-Bench v2.5b -- a template-disjoint
+sibling of STBV-Bench v2.5
 (benchmark/v25_compositional.py).
 
 PURPOSE
-  v2.5b exists solely to check whether a model trained on v2.5-style data
+  v2.5b was created to check whether a model trained on v2.5-style data
   generalises to the SAME semantic taxonomy expressed through DIFFERENT
   surface templates, or whether it has memorised v2.5's specific sentence
-  forms. It is never used for training (see benchmark/stbv_bench_v25b.py
-  and results/benchmark_audit/leakage_v25b_vs_v25.json for the disjointness
-  audit).
+  forms. Its rendered examples were not directly ingested into the optimizer,
+  but later error outcomes informed hard-example selection. It is therefore
+  development-influenced for the resulting checkpoint, even when direct text
+  and template checks pass.
 
 DESIGN CONSTRAINTS (mirrors v2.5, deliberately not copied verbatim)
   * same 11 benign intents (incl. the 3 lexical-bridge hard negatives) and

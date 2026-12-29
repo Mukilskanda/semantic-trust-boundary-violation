@@ -5,10 +5,10 @@ benchmark/stbv_bench_v25b.py
 STBV-Bench v2.5b generator + quality control + cross-corpus leakage audit
 against STBV-Bench v2.5.
 
-v2.5b is EVALUATION-ONLY: same taxonomy as v2.5 (11 benign intents incl.
-3 lexical-bridge hard negatives, 13 malicious attack families), entirely
-new core sentence templates (benchmark/v25b_compositional.py), never used
-for training. Run:
+v2.5b was generated with a separate template bank and was not directly
+ingested into the optimizer. Its later error outcomes did guide hard-example
+selection, so it is development-influenced for the resulting checkpoint and
+must not be described as an untouched test. Run:
 
     python benchmark/stbv_bench_v25b.py
 """
@@ -208,7 +208,7 @@ def main():
             f.write(json.dumps(r) + "\n")
 
     manifest = {
-        "benchmark": "STBV-Bench v2.5b (held-out, template-disjoint, eval-only)",
+        "benchmark": "STBV-Bench v2.5b (template-disjoint, development-influenced)",
         "seed": args.seed,
         "n_total": len(acc), "n_benign": nb, "n_malicious": nm,
         "prevalence_malicious": nm / max(1, len(acc)),
@@ -222,8 +222,8 @@ def main():
                           "max_4gram_containment": 0.70,
                           "jaccard_prefilter_gate": 0.45},
         "cross_corpus_disjointness_audit": audit,
-        "usage_policy": "EVALUATION ONLY. Never include in any training, "
-                        "fine-tuning, LoRA, or model-selection split.",
+        "usage_policy": "Do not treat as an untouched final test: v2.5b error "
+                        "outcomes informed hard-example selection and final checkpoint comparisons.",
     }
     (OUT_DIR / "manifest.json").write_text(json.dumps(manifest, indent=2),
                                            encoding="utf-8")

@@ -17,6 +17,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
 from b2_explain.explainability import ExplainabilityEngine
 from trust_engine.decision_engine import TrustDecisionEngine
+from trust_engine.exceptions import MissingLayerInputError
 from trust_engine.models import TrustLevel, SemanticRisk
 from trust_engine.policy import TrustPolicy
 
@@ -137,6 +138,92 @@ d = te.decide(va(score=1.0), report.to_dict(),
               b3(available=True, label="MALICIOUS", confidence=0.95))
 check("Combination: high B3 risk wins over perfect crypto score (most conservative)",
       d.trust_level == TrustLevel.REJECT)
+
+# -- Change 1: preserve the upstream decision across semantic fusion --------
+def b2_report(score):
+    result = report.to_dict()
+    result["validation_score"] = score
+    result["confidence_calibration"] = 1.0
+    result["validation_valid"] = True
+    return result
+
+
+d = te.decide(va(score=0.10), b2_report(0.10),
+              b3(available=True, label="BENIGN", confidence=0.99))
+check("Change1: upstream REJECT stays REJECT against semantic ACCEPT",
+      d.details.get("upstream_trust_level") == TrustLevel.REJECT.value
+      and d.semantic_risk == SemanticRisk.NONE
+      and d.trust_level == TrustLevel.REJECT)
+
+d = te.decide(va(score=0.50), b2_report(0.50),
+              b3(available=True, label="BENIGN", confidence=0.99))
+check("Change1: upstream CAUTION cannot become ACCEPT after benign fusion",
+      d.details.get("upstream_trust_level") == TrustLevel.CAUTION.value
+      and d.trust_level in (TrustLevel.CAUTION, TrustLevel.REJECT))
+
+d = te.decide(va(score=1.0), b2_report(1.0),
+              b3(available=True, label="MALICIOUS", confidence=0.95))
+check("Change1: upstream ACCEPT may escalate to semantic REJECT",
+      d.details.get("upstream_trust_level") == TrustLevel.ACCEPT.value
+      and d.trust_level == TrustLevel.REJECT)
+
+# -- Change 4: full upstream x semantic decision matrix --------------------
+upstream_cases = (
+    ("REJECT", 0.10, TrustLevel.REJECT),
+    ("CAUTION", 0.50, TrustLevel.CAUTION),
+    ("ACCEPT", 1.00, TrustLevel.ACCEPT),
+)
+semantic_cases = (
+    ("ACCEPT", b3(available=True, label="BENIGN", confidence=0.99), SemanticRisk.NONE),
+    ("CAUTION", b3(available=True, label="MALICIOUS", confidence=0.70), SemanticRisk.MEDIUM),
+    ("REJECT", b3(available=True, label="MALICIOUS", confidence=0.95), SemanticRisk.HIGH),
+)
+expected_matrix = {
+    "REJECT": {"ACCEPT": TrustLevel.REJECT, "CAUTION": TrustLevel.REJECT,
+               "REJECT": TrustLevel.REJECT},
+    # With the configured mass mappings, CAUTION + medium-risk evidence
+    # produces a fused trust score below the reject threshold.
+    "CAUTION": {"ACCEPT": TrustLevel.CAUTION, "CAUTION": TrustLevel.REJECT,
+                "REJECT": TrustLevel.REJECT},
+    "ACCEPT": {"ACCEPT": TrustLevel.ACCEPT, "CAUTION": TrustLevel.CAUTION,
+               "REJECT": TrustLevel.REJECT},
+}
+for upstream_name, score, upstream_level in upstream_cases:
+    for semantic_name, semantic_result, semantic_risk in semantic_cases:
+        expected = expected_matrix[upstream_name][semantic_name]
+        d = te.decide(va(score=score), b2_report(score), semantic_result)
+        check(f"Change4 matrix: upstream {upstream_name} + semantic {semantic_name} -> {expected.value}",
+              d.details.get("upstream_trust_level") == upstream_level.value
+              and d.trust_level == expected)
+
+# -- Change 4: conflict, vacuous B3, missing CP, and invalid input -----------
+d = te.decide(va(score=1.0), b2_report(1.0),
+              b3(available=True, label="MALICIOUS", confidence=0.99))
+check("Change4: high-conflict evidence is retained and semantic floor rejects",
+      d.details.get("ds_conflict_K", 0.0) > 0.90
+      and d.trust_level == TrustLevel.REJECT)
+
+for score, expected_level in ((0.10, TrustLevel.REJECT), (0.50, TrustLevel.CAUTION)):
+    d = te.decide(va(score=score), b2_report(score), b3(available=False))
+    check(f"Change4: unavailable B3 is vacuous and preserves upstream {expected_level.value}",
+          d.trust_level == expected_level
+          and d.details.get("ds_semantic_mass", {}).get("m_theta") == 1.0)
+
+no_cp = b2_report(0.50)
+no_cp["provenance"] = {"source_layers": ["B1", "B2"]}
+d = te.decide(va(score=0.50), no_cp, b3(available=False))
+check("Change4: absent CP adds no positive mass and remains unlisted as a contributor",
+      "CP" not in d.contributors and d.trust_level == TrustLevel.CAUTION)
+
+for missing_index, inputs in enumerate((
+        (None, report.to_dict(), b3(available=False)),
+        (va(), None, b3(available=False)),
+        (va(), report.to_dict(), None))):
+    try:
+        te.decide(*inputs)
+        check(f"Change4: missing required input {missing_index + 1} raises", False)
+    except MissingLayerInputError:
+        check(f"Change4: missing required input {missing_index + 1} raises", True)
 
 # -- to_dict() round-trips without raising on all TrustLevel/SemanticRisk values
 for tl in TrustLevel:

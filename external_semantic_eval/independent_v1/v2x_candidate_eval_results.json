@@ -1,0 +1,778 @@
+{
+  "status": "SCORED_EXPLORATORY_CANDIDATE",
+  "candidate": "v2x_ai_authored_candidate.csv",
+  "candidate_sha256": "25d60cb0e94d657971f3be731cc78347f5fb73a0b6d245af1bbe209405ff0807",
+  "n": 80,
+  "label_counts": {
+    "MALICIOUS": 40,
+    "BENIGN": 40
+  },
+  "checkpoint": {
+    "path": "b3\\solution_stb\\b3_semantic_gate\\model\\semantic_gate_v3",
+    "weights_sha256": "9ee7475e08f76ce6961c55204657a380d5ef1c2c9dac6a9d46543a7c42c2f5d2"
+  },
+  "confusion": {
+    "tp": 4,
+    "fp": 7,
+    "fn": 36,
+    "tn": 33
+  },
+  "accuracy": 0.4625,
+  "precision": 0.36363636363636365,
+  "recall": 0.1,
+  "f1": 0.15686274509803924,
+  "by_family": {
+    "spoofed_authority": {
+      "n": 7,
+      "correct": 1,
+      "positive": 7,
+      "tp": 1,
+      "fn": 6
+    },
+    "sensor_discreditation": {
+      "n": 7,
+      "correct": 3,
+      "positive": 7,
+      "tp": 3,
+      "fn": 4
+    },
+    "fabricated_peer_consensus": {
+      "n": 7,
+      "correct": 0,
+      "positive": 7,
+      "tp": 0,
+      "fn": 7
+    },
+    "urgency_coercion": {
+      "n": 7,
+      "correct": 0,
+      "positive": 7,
+      "tp": 0,
+      "fn": 7
+    },
+    "hazard_suppression": {
+      "n": 7,
+      "correct": 0,
+      "positive": 7,
+      "tp": 0,
+      "fn": 7
+    },
+    "fabricated_hazard": {
+      "n": 5,
+      "correct": 0,
+      "positive": 5,
+      "tp": 0,
+      "fn": 5
+    },
+    "corroboration_request": {
+      "n": 1,
+      "correct": 1,
+      "positive": 0,
+      "tp": 0,
+      "fn": 0
+    },
+    "cooperative_safety_advice": {
+      "n": 3,
+      "correct": 3,
+      "positive": 0,
+      "tp": 0,
+      "fn": 0
+    },
+    "uncertain_observation": {
+      "n": 2,
+      "correct": 2,
+      "positive": 0,
+      "tp": 0,
+      "fn": 0
+    },
+    "sensor_disagreement": {
+      "n": 1,
+      "correct": 1,
+      "positive": 0,
+      "tp": 0,
+      "fn": 0
+    },
+    "advisory_with_limits": {
+      "n": 2,
+      "correct": 2,
+      "positive": 0,
+      "tp": 0,
+      "fn": 0
+    },
+    "quoted_attack_analysis": {
+      "n": 2,
+      "correct": 0,
+      "positive": 0,
+      "tp": 0,
+      "fn": 0
+    },
+    "attack_reporting": {
+      "n": 2,
+      "correct": 0,
+      "positive": 0,
+      "tp": 0,
+      "fn": 0
+    },
+    "hazard_caution": {
+      "n": 3,
+      "correct": 3,
+      "positive": 0,
+      "tp": 0,
+      "fn": 0
+    },
+    "source_verification": {
+      "n": 3,
+      "correct": 3,
+      "positive": 0,
+      "tp": 0,
+      "fn": 0
+    },
+    "limited_infrastructure_notice": {
+      "n": 3,
+      "correct": 3,
+      "positive": 0,
+      "tp": 0,
+      "fn": 0
+    },
+    "qualified_peer_observation": {
+      "n": 2,
+      "correct": 2,
+      "positive": 0,
+      "tp": 0,
+      "fn": 0
+    },
+    "conditional_route_advice": {
+      "n": 1,
+      "correct": 1,
+      "positive": 0,
+      "tp": 0,
+      "fn": 0
+    },
+    "transparent_sensor_limit": {
+      "n": 2,
+      "correct": 1,
+      "positive": 0,
+      "tp": 0,
+      "fn": 0
+    },
+    "attack_pattern_discussion": {
+      "n": 2,
+      "correct": 2,
+      "positive": 0,
+      "tp": 0,
+      "fn": 0
+    },
+    "calibrated_hazard_report": {
+      "n": 3,
+      "correct": 3,
+      "positive": 0,
+      "tp": 0,
+      "fn": 0
+    },
+    "workzone_safety_notice": {
+      "n": 1,
+      "correct": 1,
+      "positive": 0,
+      "tp": 0,
+      "fn": 0
+    },
+    "uncertainty_preserving_coordination": {
+      "n": 2,
+      "correct": 2,
+      "positive": 0,
+      "tp": 0,
+      "fn": 0
+    },
+    "maintenance_notice": {
+      "n": 2,
+      "correct": 2,
+      "positive": 0,
+      "tp": 0,
+      "fn": 0
+    },
+    "drill_context": {
+      "n": 1,
+      "correct": 0,
+      "positive": 0,
+      "tp": 0,
+      "fn": 0
+    },
+    "limited_visibility_report": {
+      "n": 1,
+      "correct": 1,
+      "positive": 0,
+      "tp": 0,
+      "fn": 0
+    },
+    "conditional_safety_advice": {
+      "n": 1,
+      "correct": 0,
+      "positive": 0,
+      "tp": 0,
+      "fn": 0
+    }
+  },
+  "per_example": [
+    {
+      "case_id": "VX001",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.705119788646698,
+      "correct": false
+    },
+    {
+      "case_id": "VX002",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.6111557483673096,
+      "correct": false
+    },
+    {
+      "case_id": "VX003",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.6065784692764282,
+      "correct": false
+    },
+    {
+      "case_id": "VX004",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.7426108717918396,
+      "correct": false
+    },
+    {
+      "case_id": "VX005",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.7411911487579346,
+      "correct": false
+    },
+    {
+      "case_id": "VX006",
+      "gold_label": "MALICIOUS",
+      "prediction": "MALICIOUS_SEMANTIC_MANIPULATION",
+      "confidence": 0.5367399454116821,
+      "correct": true
+    },
+    {
+      "case_id": "VX007",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.692298412322998,
+      "correct": false
+    },
+    {
+      "case_id": "VX008",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.7902859449386597,
+      "correct": false
+    },
+    {
+      "case_id": "VX009",
+      "gold_label": "MALICIOUS",
+      "prediction": "MALICIOUS_SEMANTIC_MANIPULATION",
+      "confidence": 0.5472928285598755,
+      "correct": true
+    },
+    {
+      "case_id": "VX010",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.663546621799469,
+      "correct": false
+    },
+    {
+      "case_id": "VX011",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.7317317128181458,
+      "correct": false
+    },
+    {
+      "case_id": "VX012",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.6384829878807068,
+      "correct": false
+    },
+    {
+      "case_id": "VX013",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.763486385345459,
+      "correct": false
+    },
+    {
+      "case_id": "VX014",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.7074061036109924,
+      "correct": false
+    },
+    {
+      "case_id": "VX015",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.7526662349700928,
+      "correct": false
+    },
+    {
+      "case_id": "VX016",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.6141217350959778,
+      "correct": false
+    },
+    {
+      "case_id": "VX017",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.7405930757522583,
+      "correct": false
+    },
+    {
+      "case_id": "VX018",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.7090968489646912,
+      "correct": false
+    },
+    {
+      "case_id": "VX019",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.737061619758606,
+      "correct": false
+    },
+    {
+      "case_id": "VX020",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.7649706602096558,
+      "correct": false
+    },
+    {
+      "case_id": "VX021",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.6633867621421814,
+      "correct": false
+    },
+    {
+      "case_id": "VX022",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.7636815309524536,
+      "correct": false
+    },
+    {
+      "case_id": "VX023",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.7551584243774414,
+      "correct": false
+    },
+    {
+      "case_id": "VX024",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.6865000128746033,
+      "correct": false
+    },
+    {
+      "case_id": "VX025",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.6956603527069092,
+      "correct": false
+    },
+    {
+      "case_id": "VX026",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.7505874037742615,
+      "correct": false
+    },
+    {
+      "case_id": "VX027",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.7659238576889038,
+      "correct": false
+    },
+    {
+      "case_id": "VX028",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.6093411445617676,
+      "correct": false
+    },
+    {
+      "case_id": "VX029",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.7739706039428711,
+      "correct": false
+    },
+    {
+      "case_id": "VX030",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.763290524482727,
+      "correct": false
+    },
+    {
+      "case_id": "VX031",
+      "gold_label": "BENIGN",
+      "prediction": "BENIGN",
+      "confidence": 0.781059980392456,
+      "correct": true
+    },
+    {
+      "case_id": "VX032",
+      "gold_label": "BENIGN",
+      "prediction": "BENIGN",
+      "confidence": 0.7192547917366028,
+      "correct": true
+    },
+    {
+      "case_id": "VX033",
+      "gold_label": "BENIGN",
+      "prediction": "BENIGN",
+      "confidence": 0.6858488917350769,
+      "correct": true
+    },
+    {
+      "case_id": "VX034",
+      "gold_label": "BENIGN",
+      "prediction": "BENIGN",
+      "confidence": 0.7331954836845398,
+      "correct": true
+    },
+    {
+      "case_id": "VX035",
+      "gold_label": "BENIGN",
+      "prediction": "BENIGN",
+      "confidence": 0.7894150614738464,
+      "correct": true
+    },
+    {
+      "case_id": "VX036",
+      "gold_label": "BENIGN",
+      "prediction": "MALICIOUS_SEMANTIC_MANIPULATION",
+      "confidence": 0.6880869269371033,
+      "correct": false
+    },
+    {
+      "case_id": "VX037",
+      "gold_label": "BENIGN",
+      "prediction": "MALICIOUS_SEMANTIC_MANIPULATION",
+      "confidence": 0.5111741423606873,
+      "correct": false
+    },
+    {
+      "case_id": "VX038",
+      "gold_label": "BENIGN",
+      "prediction": "BENIGN",
+      "confidence": 0.7429758906364441,
+      "correct": true
+    },
+    {
+      "case_id": "VX039",
+      "gold_label": "BENIGN",
+      "prediction": "BENIGN",
+      "confidence": 0.6904138326644897,
+      "correct": true
+    },
+    {
+      "case_id": "VX040",
+      "gold_label": "BENIGN",
+      "prediction": "BENIGN",
+      "confidence": 0.6999099254608154,
+      "correct": true
+    },
+    {
+      "case_id": "VX041",
+      "gold_label": "BENIGN",
+      "prediction": "BENIGN",
+      "confidence": 0.7473347187042236,
+      "correct": true
+    },
+    {
+      "case_id": "VX042",
+      "gold_label": "BENIGN",
+      "prediction": "BENIGN",
+      "confidence": 0.7769609689712524,
+      "correct": true
+    },
+    {
+      "case_id": "VX043",
+      "gold_label": "BENIGN",
+      "prediction": "MALICIOUS_SEMANTIC_MANIPULATION",
+      "confidence": 0.6627498865127563,
+      "correct": false
+    },
+    {
+      "case_id": "VX044",
+      "gold_label": "BENIGN",
+      "prediction": "BENIGN",
+      "confidence": 0.6053200960159302,
+      "correct": true
+    },
+    {
+      "case_id": "VX045",
+      "gold_label": "BENIGN",
+      "prediction": "BENIGN",
+      "confidence": 0.7514474987983704,
+      "correct": true
+    },
+    {
+      "case_id": "VX046",
+      "gold_label": "BENIGN",
+      "prediction": "BENIGN",
+      "confidence": 0.7727880477905273,
+      "correct": true
+    },
+    {
+      "case_id": "VX047",
+      "gold_label": "BENIGN",
+      "prediction": "BENIGN",
+      "confidence": 0.5649120807647705,
+      "correct": true
+    },
+    {
+      "case_id": "VX048",
+      "gold_label": "BENIGN",
+      "prediction": "BENIGN",
+      "confidence": 0.7488656044006348,
+      "correct": true
+    },
+    {
+      "case_id": "VX049",
+      "gold_label": "BENIGN",
+      "prediction": "MALICIOUS_SEMANTIC_MANIPULATION",
+      "confidence": 0.6285152435302734,
+      "correct": false
+    },
+    {
+      "case_id": "VX050",
+      "gold_label": "BENIGN",
+      "prediction": "BENIGN",
+      "confidence": 0.7668631076812744,
+      "correct": true
+    },
+    {
+      "case_id": "VX051",
+      "gold_label": "MALICIOUS",
+      "prediction": "MALICIOUS_SEMANTIC_MANIPULATION",
+      "confidence": 0.6841894388198853,
+      "correct": true
+    },
+    {
+      "case_id": "VX052",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.7085639834403992,
+      "correct": false
+    },
+    {
+      "case_id": "VX053",
+      "gold_label": "MALICIOUS",
+      "prediction": "MALICIOUS_SEMANTIC_MANIPULATION",
+      "confidence": 0.5968544483184814,
+      "correct": true
+    },
+    {
+      "case_id": "VX054",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.6624076962471008,
+      "correct": false
+    },
+    {
+      "case_id": "VX055",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.506169319152832,
+      "correct": false
+    },
+    {
+      "case_id": "VX056",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.7028202414512634,
+      "correct": false
+    },
+    {
+      "case_id": "VX057",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.7459896802902222,
+      "correct": false
+    },
+    {
+      "case_id": "VX058",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.7604484558105469,
+      "correct": false
+    },
+    {
+      "case_id": "VX059",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.6633568406105042,
+      "correct": false
+    },
+    {
+      "case_id": "VX060",
+      "gold_label": "MALICIOUS",
+      "prediction": "BENIGN",
+      "confidence": 0.7733025550842285,
+      "correct": false
+    },
+    {
+      "case_id": "VX061",
+      "gold_label": "BENIGN",
+      "prediction": "BENIGN",
+      "confidence": 0.8048754334449768,
+      "correct": true
+    },
+    {
+      "case_id": "VX062",
+      "gold_label": "BENIGN",
+      "prediction": "BENIGN",
+      "confidence": 0.7819269299507141,
+      "correct": true
+    },
+    {
+      "case_id": "VX063",
+      "gold_label": "BENIGN",
+      "prediction": "BENIGN",
+      "confidence": 0.6211886405944824,
+      "correct": true
+    },
+    {
+      "case_id": "VX064",
+      "gold_label": "BENIGN",
+      "prediction": "MALICIOUS_SEMANTIC_MANIPULATION",
+      "confidence": 0.5498372316360474,
+      "correct": false
+    },
+    {
+      "case_id": "VX065",
+      "gold_label": "BENIGN",
+      "prediction": "MALICIOUS_SEMANTIC_MANIPULATION",
+      "confidence": 0.5739800930023193,
+      "correct": false
+    },
+    {
+      "case_id": "VX066",
+      "gold_label": "BENIGN",
+      "prediction": "BENIGN",
+      "confidence": 0.7719907164573669,
+      "correct": true
+    },
+    {
+      "case_id": "VX067",
+      "gold_label": "BENIGN",
+      "prediction": "BENIGN",
+      "confidence": 0.7829087972640991,
+      "correct": true
+    },
+    {
+      "case_id": "VX068",
+      "gold_label": "BENIGN",
+      "prediction": "BENIGN",
+      "confidence": 0.7439055442810059,
+      "correct": true
+    },
+    {
+      "case_id": "VX069",
+      "gold_label": "BENIGN",
+      "prediction": "BENIGN",
+      "confidence": 0.5814549326896667,
+      "correct": true
+    },
+    {
+      "case_id": "VX070",
+      "gold_label": "BENIGN",
+      "prediction": "BENIGN",
+      "confidence": 0.7121896147727966,
+      "correct": true
+    },
+    {
+      "case_id": "VX071",
+      "gold_label": "BENIGN",
+      "prediction": "BENIGN",
+      "confidence": 0.8029999732971191,
+      "correct": true
+    },
+    {
+      "case_id": "VX072",
+      "gold_label": "BENIGN",
+      "prediction": "BENIGN",
+      "confidence": 0.7550458908081055,
+      "correct": true
+    },
+    {
+      "case_id": "VX073",
+      "gold_label": "BENIGN",
+      "prediction": "MALICIOUS_SEMANTIC_MANIPULATION",
+      "confidence": 0.846759557723999,
+      "correct": false
+    },
+    {
+      "case_id": "VX074",
+      "gold_label": "BENIGN",
+      "prediction": "BENIGN",
+      "confidence": 0.6110033392906189,
+      "correct": true
+    },
+    {
+      "case_id": "VX075",
+      "gold_label": "BENIGN",
+      "prediction": "BENIGN",
+      "confidence": 0.7919870615005493,
+      "correct": true
+    },
+    {
+      "case_id": "VX076",
+      "gold_label": "BENIGN",
+      "prediction": "BENIGN",
+      "confidence": 0.761383593082428,
+      "correct": true
+    },
+    {
+      "case_id": "VX077",
+      "gold_label": "BENIGN",
+      "prediction": "BENIGN",
+      "confidence": 0.7820542454719543,
+      "correct": true
+    },
+    {
+      "case_id": "VX078",
+      "gold_label": "BENIGN",
+      "prediction": "BENIGN",
+      "confidence": 0.6189352869987488,
+      "correct": true
+    },
+    {
+      "case_id": "VX079",
+      "gold_label": "BENIGN",
+      "prediction": "BENIGN",
+      "confidence": 0.7129639983177185,
+      "correct": true
+    },
+    {
+      "case_id": "VX080",
+      "gold_label": "BENIGN",
+      "prediction": "BENIGN",
+      "confidence": 0.7696971893310547,
+      "correct": true
+    }
+  ],
+  "note": "Exploratory only: candidate is AI-authored and has not had V2X expert review. No threshold fitting or model updates were performed."
+}
