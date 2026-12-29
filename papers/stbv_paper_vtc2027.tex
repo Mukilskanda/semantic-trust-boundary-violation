@@ -485,10 +485,10 @@ The v2.5b scores reflect development on a known template distribution. The reser
 
 \subsection{Limitations}
 \label{sec:limitations}
-The adaptive study detected no significant difference between the hard-mined and mixed checkpoints, and hard mining did not improve robustness. The ITE-Bench event field is empty, so CP was tested separately on 142 constructed multi-vehicle messages. Enabling CP raised attack alerts from 17 to 21 of 21, but honest alerts also rose from 73 to 97 of 121. MBD's collusion score contributes, because it treats agreement between nearby vehicles as suspicious. The separate field replay tests motion evidence with controlled claims and synthetic transport. Its two recurring motion phrases limit linguistic generalization. The agency record supplies the reference for 511NY. Sensor authentication and association remain infrastructure assumptions. The historical calibration and latency results apply to their respective checkpoints and workloads.
+The adaptive study detected no significant difference between the hard-mined and mixed checkpoints, and hard mining did not improve robustness. The ITE-Bench event field is empty, so CP was tested separately on 142 constructed multi-vehicle messages. Enabling CP raised attack alerts from 17 to 21 of 21, but honest alerts also rose from 73 to 97 of 121. MBD's collusion score contributes. It counts other senders that report the same event nearby within five seconds, so honest vehicles that agree about a real event can look suspicious. We keep this rule and report its cost. The separate field replay tests motion evidence with controlled claims and synthetic transport. Its two recurring motion phrases limit linguistic generalization. The agency record supplies the reference for 511NY. Sensor authentication and association remain infrastructure assumptions. The historical calibration and latency results apply to their respective checkpoints and workloads.
 
 \subsection{Future Work}
-Independent labeling is needed for broader semantic coverage. Further testing should quantify sensor association errors, corroboration delays and adaptive attacks against the revised policy.
+Independent labeling is needed for broader semantic coverage. Context-aware collusion detection should separate honest agreement from coordinated false reports. Further testing should quantify sensor association errors, corroboration delays and adaptive attacks against the revised policy.
 
 \section{Conclusion}
 \label{sec:conclusion}

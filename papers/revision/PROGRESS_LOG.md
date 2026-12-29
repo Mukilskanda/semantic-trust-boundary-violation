@@ -566,3 +566,7 @@ The [master plan](../../STBV_Master_Plan.docx) specifies "a five-second deadline
 - Changing the rule now would mean choosing it after seeing that it adds 19 releases.
 
 New tests cover 4,999, 5,000 and 5,001 ms for replies and for expiry.
+
+## Collusion rule kept
+
+The MBD collusion rule is unchanged for this submission. A change would affect the CP, CARLA and SUMO results. The paper states the limitation and names context-aware collusion detection as future work. Its measured cost is in the cooperative perception study above.
