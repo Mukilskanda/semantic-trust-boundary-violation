@@ -39,7 +39,7 @@ def measure(rows, rate, batch_templates=False):
                 arrival_to_decision_samples=end_to_end)
 
 
-def main(batch_templates=False):
+def main(output, batch_templates=False):
     folder = Path(__file__).parent / "results/carla_paired/1798482113312408000"
     rows = json.loads((folder / "seed_101.json").read_text())["rows"]
     reports = []
@@ -47,13 +47,20 @@ def main(batch_templates=False):
         result = measure(rows, rate, batch_templates)
         reports.append(result)
         print({k: v for k, v in result.items() if not k.endswith("samples")}, flush=True)
-    name = "load_replay_batched.json" if batch_templates else "load_replay.json"
-    with (folder / name).open("x", encoding="utf8") as output:
-        json.dump(reports, output, indent=2)
+    predictor = b3_bridge._CLASSIFIER_INSTANCE.predictor
+    hardware = str(predictor.device)
+    if predictor.device.type == "cuda":
+        import torch
+        hardware = torch.cuda.get_device_name(predictor.device)
+    with output.open("x", encoding="utf8") as stream:
+        json.dump({"checkpoint": Path(predictor.model_path).name, "hardware": hardware, "reports": reports},
+                  stream, indent=2)
 
 
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser()
+    parser.add_argument("output", type=Path)
     parser.add_argument("--batch-templates", action="store_true")
-    main(parser.parse_args().batch_templates)
+    args = parser.parse_args()
+    main(args.output, args.batch_templates)

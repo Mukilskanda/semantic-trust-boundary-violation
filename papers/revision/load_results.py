@@ -6,11 +6,10 @@ import numpy as np
 
 
 HERE = Path(__file__).resolve().parent
-DATA = HERE.parents[1] / "deployment_eval/results/carla_paired/1798482113312408000"
 
 
 def load(filename):
-    reports = json.loads((DATA / filename).read_text())
+    reports = json.loads((HERE / "results" / filename).read_text())["reports"]
     for report in reports:
         times = report["arrival_to_decision_samples"]
         if len(times) != 400 or report["completed"] != 400:
@@ -23,7 +22,7 @@ def load(filename):
 
 
 def main():
-    serial, batched = load("load_replay.json"), load("load_replay_batched.json")
+    serial, batched = load("load_replay_serial.json"), load("load_replay_batched.json")
     if serial.keys() != batched.keys():
         raise ValueError("Different loads")
     table = [r"\begin{table}[!t]", r"\centering\scriptsize",

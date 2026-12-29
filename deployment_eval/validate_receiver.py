@@ -49,7 +49,11 @@ def run_profile(net, seed, profile):
             survey = observe_signal(location, ms) if location.red_light else None
             reply = receiver.respond(request.request_id, location, peers, tracks, now_ms=ms, survey=survey)
             row["trace"].append(["response", ms, reply["decision"]])
-            if reply["decision"] != "HOLD":
+            if reply.get("reason") == "EXPIRED":  # a reply at the deadline is already too late
+                row["outcome"] = "TIMEOUT"
+                row["trace"].append(["timeout", ms])
+                issued.remove(request)
+            elif reply["decision"] != "HOLD":
                 row["outcome"] = reply["decision"]
                 row["corroboration"] = reply.get("corroboration")
                 row["trace"].append(["dispatch", ms, reply["decision"]])

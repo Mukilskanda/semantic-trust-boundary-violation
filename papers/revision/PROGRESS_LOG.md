@@ -367,7 +367,7 @@ The project owner chose the hard-mined checkpoint (SHA-256 `d126cc3c…`) with t
 
 **Roadside layer.** Refitted on the hard-mined scores with the same 96 training and 24 calibration windows. As a control, refitting on the mixed checkpoint reproduced the committed weights to within 0.000001. Validation was unchanged: 0 of 16 honest claims alerted and 0 of 16 false claims missed.
 
-**Still based on the mixed checkpoint.** The field study, the SUMO claim and receiver studies, the motion replay and the load replay.
+**Still based on the mixed checkpoint.** The field study and the motion replay. The SUMO claim and receiver studies and the load replay were rerun later (see below).
 
 ## ITE-Bench rerun
 
@@ -488,3 +488,59 @@ The [rerun](results/adaptive_hardmined.json) on the hard-mined checkpoint reprod
 | Mixed | 81 | 20 (24.7%) | 28 (31.5%) |
 
 Nine attacks evade only the hard-mined checkpoint and five only the mixed one (exact McNemar p = 0.42). The upstream inputs are clean by design, so no other layer catches an evasion.
+
+## SUMO claim and receiver studies with the hard-mined checkpoint
+
+[sumo_claims.py](sumo_claims.py) repeated both studies with SUMO 1.27.0, the same seeds and the same scenarios. These are inspected cases, so this is not a new frozen test. The mixed checkpoint was run as a control.
+
+**Receiver.** [Summary](results/sumo_receiver.json) · [Cases](results/sumo_receiver.jsonl). Both checkpoints gave identical outcomes for all 450 reports. Compared with the archive, 431 match. The other 19 are honest blockage reports whose reply arrived exactly at the five-second deadline. The archive released them. The current [receiver](../../simulation/receiver.py) treats a reply at the deadline as expired.
+
+| Held honest reports (151) | Released | Timed out |
+|---|---:|---:|
+| Archive | 80 | 71 |
+| Current receiver, either checkpoint | 61 | 90 |
+
+No attack was forwarded. The [validator](../../deployment_eval/validate_receiver.py) did not recognise an expired reply and stopped with an assertion error. It now records a timeout. Observations arrive once per second, so the result is sensitive to how the exact deadline is handled.
+
+**Claim check.** [Summary](results/sumo_claims.json) · [Cases](results/sumo_claims.jsonl). With the mixed checkpoint all 900 archived cases were reproduced. The claim verdicts do not depend on B3 and did not change. The table shows the decisions after the claim floor.
+
+| Seeds | Checkpoint | Honest accept/caution/reject | False claims accept/caution/reject |
+|---|---|---|---|
+| 1001–1030 | Mixed | 140/20/170 | 20/20/80 |
+| 1001–1030 | Hard-mined | 190/70/70 | 20/60/40 |
+| 2001–2030 | Mixed | 150/40/140 | 20/40/60 |
+| 2001–2030 | Hard-mined | 220/0/110 | 20/60/40 |
+
+Hard-mined rejects fewer honest reports but still rejects 110 of 330 in the second set. The same 20 false claims are accepted. The paper does not use this table.
+
+## Load replay and start-up time
+
+[measure_load.py](../../deployment_eval/measure_load.py) replayed the 400 windows of CARLA seed 101 in real time on an RTX 3050 Laptop GPU with no other job running. Every decision and receiver action matched the recorded run. [Serial](results/load_replay_serial.json) · [Batched](results/load_replay_batched.json).
+
+| Offered/s | Serial handled/s | Serial p99 (ms) | Serial over 100 ms | Batched handled/s | Batched p99 (ms) | Batched over 100 ms |
+|---:|---:|---:|---:|---:|---:|---:|
+| 5 | 5.0 | 143 | 60 | 5.0 | 139 | 41 |
+| 10 | 9.6 | 1,721 | 83 | 9.6 | 1,411 | 40 |
+| 20 | 10.9 | 16,232 | 399 | 12.5 | 11,611 | 399 |
+| 100 | 10.8 | 32,412 | 399 | 12.3 | 27,867 | 399 |
+| 460 | 10.8 | 35,707 | 399 | 12.2 | 31,227 | 399 |
+
+The archived run was faster (13.2 and 17.2 messages/s at the highest rate). It used the mixed checkpoint and was recorded on another machine. The two checkpoints have the same architecture, so the machine is the likely reason, but this was not tested.
+
+**Start-up.** [startup_time.py](startup_time.py) started five new processes. [Results](results/startup.json). The first was ready after 10.9 s and the others after 6.8 to 6.9 s, almost all of it model loading. The first decision took 111 to 122 ms and later ones about 90 ms. The machine was not rebooted, so files may have been cached.
+
+## STBV-Bench v2 windows
+
+[stbv_v2_windows.py](stbv_v2_windows.py) replayed the 150 archived multi-vehicle windows (5,062 messages) unchanged. [Summary](results/stbv_v2_hardmined.json) · [Decisions](results/stbv_v2_hardmined.csv).
+
+| Sender | Messages | Archived alerts | Current alerts |
+|---|---:|---:|---:|
+| Injected text | 1,387 | 1,226 | 1,387 |
+| VeReMi constant-position attacker | 200 | 176 | 166 |
+| Honest | 3,475 | 1,953 (56.2%) | 29 (0.8%) |
+
+- The archive was made with older code and an older checkpoint, so the change has several causes. The unit corrections in MBD are one of them. All 29 remaining honest alerts come from the upstream layers and none from B3.
+- The perfect recall is not independent evidence. The injected texts come from the [rules](../../stbv_bench/transformations.py) that also produced STBV-Bench v1, and 8,505 v1 records are in the training corpus.
+- The mixed-threat and kinematic companion benchmarks could not be rerun. Their VeReMi source folder (`data/veremi_processed`) is not in the repository. The kinematic study is superseded by the per-receiver VeReMi rerun above.
+
+The paper does not use these windows.
