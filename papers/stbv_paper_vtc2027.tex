@@ -267,7 +267,7 @@ with $\tau_H{=}0.70$, $\tau_L{=}0.40$. Let $U$ be the decision with vacuous B3 e
 
 \textbf{Proposition 1 (Non-relaxation).} Order Accept, Caution and Reject by increasing severity. For fixed upstream evidence the final decision is $D=\max(U,F,S)$, so $D\geq U$ by construction. The fused score can increase. The guarantee applies to the final label. Yager combination is commutative for two inputs and generally non-associative. Its vacuous mass is an identity and full conflict yields ignorance.
 
-\textbf{Receiver policy.} Caution initiates a corroboration request before forwarding or actuation. The receiver expires unanswered requests. For a bounded standalone motion claim, the raw B3 output is retained for audit and the semantic mass is vacuous. The default requires two agreeing sensor records for the same vehicle and interval. We also test an optional trajectory check for positive movement.
+\textbf{Receiver policy.} Caution initiates a corroboration request before forwarding or actuation. A request expires five seconds after it is sent, and a reply at exactly five seconds is late. For a bounded standalone motion claim, the raw B3 output is retained for audit and the semantic mass is vacuous. The default requires two agreeing sensor records for the same vehicle and interval. We also test an optional trajectory check for positive movement.
 
 \begin{algorithm}[t]
 \caption{Trust Decision Engine: Fusion with Escalation-Only Floors}
@@ -454,7 +454,7 @@ goal manipulation & attack & 397 & 3 & 0 & 0--3 \\
 
 \input{revision/load_results.tex}
 
-\textbf{SUMO receiver test.} In a separate test of 450 controlled reports, the receiver held 151 of 330 honest reports for corroboration. The roadside survey released 61 and the other 90 timed out. No attack was forwarded. Replies at exactly the five-second deadline count as late. Accepting them would release 19 more. The hard-mined and mixed checkpoints gave identical outcomes.
+\textbf{SUMO receiver test.} In a separate test of 450 controlled reports, the receiver held 151 of 330 honest reports for corroboration. The roadside survey released 61 and the other 90 timed out. No attack was forwarded. Accepting replies at exactly the five-second deadline would release 19 more. We keep the specified rule, which was not chosen from this result. The hard-mined and mixed checkpoints gave identical outcomes.
 
 \textbf{Adaptive attack.}\label{sec:adaptive} We apply nine mutation strategies iteratively, for up to 10 rounds, to the attacks each checkpoint first detects. The conditional Attack Success Rate (ASR) is $28.7\%$ for the hard-mined checkpoint and $24.7\%$ for the mixed one. Counting attacks missed from the start, 32 and 28 of the same 89 attacks end up accepted (exact McNemar $p{=}0.42$, Table~\ref{tab:fusion_asr}). Fusion does not help here: every attack that evades B3 also evades the full decision, because the upstream evidence is clean. Under identical perturbations, the hard-mined predictions move less ($|\Delta p|{=}0.081$ vs.\ $0.154$), so a sharper boundary does not explain its evasions. \textbf{RQ4: honest CARLA traffic is rarely alerted, but the pipeline is too slow for the SUMO load, misses event-tag attacks and is evaded by about a third of adaptive attacks.}
 

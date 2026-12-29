@@ -57,6 +57,21 @@ def test_expiry_and_unknown_requests():
     assert not receiver.pending
 
 
+@pytest.mark.parametrize("waited_ms, released", [(4999, True), (5000, False), (5001, False)])
+def test_five_second_deadline_expires_at_the_boundary(waited_ms, released):
+    def request():
+        receiver = Receiver(lambda request: None, lambda *args: decision(TrustLevel.ACCEPT))
+        result = receiver.receive(decision(TrustLevel.CAUTION), {"event": "SPAT"}, site=(), now_ms=100)
+        return receiver, result["request_id"]
+
+    receiver, key = request()
+    reply = receiver.respond(key, None, now_ms=100 + waited_ms)
+    assert reply["decision"] == ("FORWARD_TO_LLM" if released else "IGNORE")
+    assert released or reply["reason"] == "EXPIRED"
+    receiver, key = request()
+    assert receiver.expire(100 + waited_ms) == ([] if released else [key])
+
+
 def test_transport_failure_cannot_release():
     def fail(request):
         raise OSError("offline")

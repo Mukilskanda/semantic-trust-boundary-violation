@@ -65,7 +65,7 @@ class Receiver:
         request, scene, speed = pending
         if not isfinite(now_ms) or now_ms <= request.issued_ms:
             return {"decision": "HOLD", "reason": "INVALID_RESPONSE_TIME"}
-        if now_ms >= request.deadline_ms:
+        if now_ms >= request.deadline_ms:  # the plan specifies expiry at the boundary
             del self.pending[request_id]
             return {"decision": "IGNORE", "reason": "EXPIRED"}
         verified = self.verify(request, observation, now_ms)

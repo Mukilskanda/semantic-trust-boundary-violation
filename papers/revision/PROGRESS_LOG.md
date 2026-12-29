@@ -556,3 +556,13 @@ The paper does not use these windows.
 - The evidence used by the engine is unaffected. Contradiction commits all 0.46 to disbelief and none to belief, and the decision is Reject.
 
 The 0.40 bar is unchanged and now applies with MBD off, where it was meant to (0.619). Two new checks cover MBD on: all committed evidence is disbelief, and the exported value reaches its maximum. Two deliberately broken versions of the CP fold failed the old and new checks. No production code changed, so no result has to be rerun. The test now runs in CI.
+
+## Five-second deadline kept
+
+The [master plan](../../STBV_Master_Plan.docx) specifies "a five-second deadline with expiry at the boundary". The [receiver](../../simulation/receiver.py) and two earlier tests follow it, so a reply at exactly 5,000 ms stays late. No result changes.
+
+- The 19 affected reports in the archived run are honest. Each was supported by three stopped vehicles seen from the roadside. Their evidence became sufficient only at the fifth one-second sample.
+- The archived run accepted replies at the boundary and forwarded no attack. Forty held attacks also reached the boundary, all without sufficient evidence. This is too little to show that a later deadline is safe.
+- Changing the rule now would mean choosing it after seeing that it adds 19 releases.
+
+New tests cover 4,999, 5,000 and 5,001 ms for replies and for expiry.
