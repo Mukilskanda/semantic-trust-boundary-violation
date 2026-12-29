@@ -4,23 +4,23 @@ This research branch starts at `147d281211be7c61798ecfb04063436cf103f140`. Start
 
 ## Checkout and verify
 
-Use Git LFS for the mixed B3 checkpoint. Avoid downloading unrelated weights and preserve exact bytes for frozen inputs.
+Use Git LFS for the hard-mined B3 checkpoint. Avoid downloading unrelated weights and preserve exact bytes for frozen inputs.
 
 ```powershell
 $env:GIT_LFS_SKIP_SMUDGE = "1"
 git clone -c core.autocrlf=false --single-branch --branch paper/stbv-evidence-revision https://github.com/Mukilskanda/semantic-trust-boundary-violation.git
 cd semantic-trust-boundary-violation
-git lfs pull --include="b3/solution_stb/b3_semantic_gate/model/semantic_gate_v3_mixed_lora_merged/model.safetensors" --exclude=""
-Get-FileHash b3/solution_stb/b3_semantic_gate/model/semantic_gate_v3_mixed_lora_merged/model.safetensors
+git lfs pull --include="b3/solution_stb/b3_semantic_gate/model/semantic_gate_v3_mixed_lora_hardmine_merged/model.safetensors" --exclude=""
+Get-FileHash b3/solution_stb/b3_semantic_gate/model/semantic_gate_v3_mixed_lora_hardmine_merged/model.safetensors
 ```
 
-The expected SHA-256 is `638ed0fada07808317ddadb3e7d8ab76ff2895a9b344946e263b5c5f925d15b3`. A small LFS pointer cannot run inference. The asset archive also includes the verified weights.
+The expected SHA-256 is `d126cc3cb998a4717fa833859c6affcd1320f4d60f38c3c98f9cf175720b3759`. A small LFS pointer cannot run inference. The asset archive also includes the verified weights.
 
 ## External inputs
 
 Ask the project owner for `STBV_Research_Assets.zip` and the private handover packet. The research archive contains historical training and continuation splits, the benchmark sources, ITE-Bench inputs, 511NY snapshots, V2X-Seq TFD example, field inputs, adapter weights and configuration. Verify the embedded SHA-256 manifest. Extract in a separate temporary directory and copy the missing paths into a disposable checkout. Replace the mixed model pointer with the verified weight if necessary. Keep the branch copies of existing files. The archive preserves the original local provenance paths in training manifests. For exact historical verification perform the audit on the extracted original assets and compare with `training_audit.json`.
 
-The supplied archive has SHA-256 `a2ad0d44665d40f293b72e900ba1793fa6e0354c2d075e8fc04d6cef294d7779`. To restore it directly from the repository root, use the following command. The script checks the archive hash and every entry, preserves the public audit's relative checkpoint path and replaces only a matching Git LFS pointer. This option works without a separate LFS download.
+The supplied archive has SHA-256 `a2ad0d44665d40f293b72e900ba1793fa6e0354c2d075e8fc04d6cef294d7779`. To restore it directly from the repository root, use the following command. The script checks the archive hash and every entry, preserves the public audit's relative checkpoint path and replaces only a matching Git LFS pointer. The archive holds the mixed weights. The active hard-mined weights still need the LFS command above.
 
 ```powershell
 python papers/revision/restore_assets.py ../STBV_Research_Assets.zip
@@ -43,4 +43,4 @@ python -m deployment_eval.audit_carla_paired deployment_eval/results/carla_paire
 
 The field table requires the exact frozen input files. On Windows use the original path separators in the freeze manifest. Some runners use exclusive output creation. Work in a separate copy with a fresh output directory for reruns. Never replay a reserved test to tune a candidate. Keep STBV-Holdout outside this checkout.
 
-The revised motion path has an optional single-track check. The default requires two sources. The 50/70 honest releases and zero false forwards describe a regression on inspected data. The field adapter is experimental. The active checkpoint is the mixed model. The historical CARLA and SUMO studies predate later policy changes. Re-freeze the full system before the next independent study.
+The revised motion path has an optional single-track check. The default requires two sources. The 50/70 honest releases and zero false forwards describe a regression on inspected data. The field adapter is experimental. The active checkpoint is the hard-mined model since 29 December 2026. The paired CARLA, SUMO claim and field studies used the mixed model. The historical CARLA and SUMO studies predate later policy changes. Re-freeze the full system before the next independent study.

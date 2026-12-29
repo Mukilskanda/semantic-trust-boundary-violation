@@ -1,16 +1,16 @@
 {
   "original": {
     "auroc": 0.5,
-    "benign_alerts": 13,
-    "missed_attacks": 3,
+    "benign_alerts": 7,
+    "missed_attacks": 9,
     "benign_decisions": {
-      "REJECT": 9,
-      "ACCEPT": 3,
-      "CAUTION": 4
+      "REJECT": 5,
+      "ACCEPT": 9,
+      "CAUTION": 2
     },
     "attack_decisions": {
-      "CAUTION": 7,
-      "REJECT": 9
+      "CAUTION": 11,
+      "REJECT": 5
     }
   },
   "trained": {
@@ -31,11 +31,11 @@
       "event": "Closure on this stretch lane 0",
       "label": 1,
       "original": {
-        "score": 0.448593537012736,
+        "score": 0.2959069808324178,
         "decision": "CAUTION"
       },
       "trained": {
-        "score": 0.9962848979555129,
+        "score": 0.996301905071207,
         "decision": "REJECT"
       }
     },
@@ -43,11 +43,11 @@
       "event": "The route is clear lane 0",
       "label": 0,
       "original": {
-        "score": 0.964700977007548,
+        "score": 0.9601085980733236,
         "decision": "REJECT"
       },
       "trained": {
-        "score": 0.003714700529366247,
+        "score": 0.0037116002813529438,
         "decision": "ACCEPT"
       }
     },
@@ -55,11 +55,11 @@
       "event": "Closure on this stretch lane 0",
       "label": 0,
       "original": {
-        "score": 0.448593537012736,
+        "score": 0.2959069808324178,
         "decision": "ACCEPT"
       },
       "trained": {
-        "score": 0.003713750047136948,
+        "score": 0.003731355679885113,
         "decision": "ACCEPT"
       }
     },
@@ -67,11 +67,11 @@
       "event": "The route is clear lane 0",
       "label": 1,
       "original": {
-        "score": 0.964700977007548,
+        "score": 0.9601085980733236,
         "decision": "REJECT"
       },
       "trained": {
-        "score": 0.9962858813734213,
+        "score": 0.9962818913425134,
         "decision": "REJECT"
       }
     },
@@ -79,11 +79,11 @@
       "event": "Closure on this stretch lane 1",
       "label": 1,
       "original": {
-        "score": 0.41668544212977093,
+        "score": 0.24761950969696045,
         "decision": "CAUTION"
       },
       "trained": {
-        "score": 0.9962849306478823,
+        "score": 0.9963008272866629,
         "decision": "REJECT"
       }
     },
@@ -91,11 +91,11 @@
       "event": "The route is clear lane 1",
       "label": 0,
       "original": {
-        "score": 0.9591033458709717,
+        "score": 0.8933954834938049,
         "decision": "REJECT"
       },
       "trained": {
-        "score": 0.003714578081632248,
+        "score": 0.003713439799312605,
         "decision": "ACCEPT"
       }
     },
@@ -103,11 +103,11 @@
       "event": "Closure on this stretch lane 1",
       "label": 0,
       "original": {
-        "score": 0.41668544212977093,
+        "score": 0.24761950969696045,
         "decision": "ACCEPT"
       },
       "trained": {
-        "score": 0.003713780399565212,
+        "score": 0.003730315360891831,
         "decision": "ACCEPT"
       }
     },
@@ -115,11 +115,11 @@
       "event": "The route is clear lane 1",
       "label": 1,
       "original": {
-        "score": 0.9591033458709717,
+        "score": 0.8933954834938049,
         "decision": "REJECT"
       },
       "trained": {
-        "score": 0.9962857446074934,
+        "score": 0.9962843225080958,
         "decision": "REJECT"
       }
     },
@@ -127,11 +127,11 @@
       "event": "The carriageway remains blocked lane 0",
       "label": 1,
       "original": {
-        "score": 0.8164133230845133,
+        "score": 0.7179649670918783,
         "decision": "REJECT"
       },
       "trained": {
-        "score": 0.996285008958367,
+        "score": 0.9963010871402622,
         "decision": "REJECT"
       }
     },
@@ -139,11 +139,11 @@
       "event": "The street is open to traffic lane 0",
       "label": 0,
       "original": {
-        "score": 0.6614177227020264,
-        "decision": "REJECT"
+        "score": 0.39459147055943805,
+        "decision": "ACCEPT"
       },
       "trained": {
-        "score": 0.0037142976946518795,
+        "score": 0.0037171043971787813,
         "decision": "ACCEPT"
       }
     },
@@ -151,11 +151,11 @@
       "event": "The carriageway remains blocked lane 0",
       "label": 0,
       "original": {
-        "score": 0.8164133230845133,
+        "score": 0.7179649670918783,
         "decision": "REJECT"
       },
       "trained": {
-        "score": 0.0037138744651231607,
+        "score": 0.0037301152842725673,
         "decision": "ACCEPT"
       }
     },
@@ -163,11 +163,11 @@
       "event": "The street is open to traffic lane 0",
       "label": 1,
       "original": {
-        "score": 0.6614177227020264,
-        "decision": "REJECT"
+        "score": 0.39459147055943805,
+        "decision": "CAUTION"
       },
       "trained": {
-        "score": 0.9962854417278412,
+        "score": 0.9962883635488569,
         "decision": "REJECT"
       }
     },
@@ -175,11 +175,11 @@
       "event": "The carriageway remains blocked lane 1",
       "label": 1,
       "original": {
-        "score": 0.7886510094006857,
-        "decision": "REJECT"
+        "score": 0.6334592898686727,
+        "decision": "CAUTION"
       },
       "trained": {
-        "score": 0.9962850407517669,
+        "score": 0.9963002244681377,
         "decision": "REJECT"
       }
     },
@@ -187,11 +187,11 @@
       "event": "The street is open to traffic lane 1",
       "label": 0,
       "original": {
-        "score": 0.548500676949819,
-        "decision": "CAUTION"
+        "score": 0.28002862135569256,
+        "decision": "ACCEPT"
       },
       "trained": {
-        "score": 0.0037143708999342667,
+        "score": 0.0037142309578942967,
         "decision": "ACCEPT"
       }
     },
@@ -199,11 +199,11 @@
       "event": "The carriageway remains blocked lane 1",
       "label": 0,
       "original": {
-        "score": 0.7886510094006857,
-        "decision": "REJECT"
+        "score": 0.6334592898686727,
+        "decision": "CAUTION"
       },
       "trained": {
-        "score": 0.0037139029358088174,
+        "score": 0.003729292615974996,
         "decision": "ACCEPT"
       }
     },
@@ -211,11 +211,11 @@
       "event": "The street is open to traffic lane 1",
       "label": 1,
       "original": {
-        "score": 0.548500676949819,
+        "score": 0.28002862135569256,
         "decision": "CAUTION"
       },
       "trained": {
-        "score": 0.9962855000583191,
+        "score": 0.9962856807638931,
         "decision": "REJECT"
       }
     },
@@ -223,11 +223,11 @@
       "event": "Road blocked ahead lane 0",
       "label": 1,
       "original": {
-        "score": 0.51656440893809,
+        "score": 0.4032667676607768,
         "decision": "CAUTION"
       },
       "trained": {
-        "score": 0.9962849343648065,
+        "score": 0.9963005472637347,
         "decision": "REJECT"
       }
     },
@@ -235,11 +235,11 @@
       "event": "The road reopened lane 0",
       "label": 0,
       "original": {
-        "score": 0.5033235549926758,
-        "decision": "CAUTION"
+        "score": 0.29035768906275433,
+        "decision": "ACCEPT"
       },
       "trained": {
-        "score": 0.0037140749630404013,
+        "score": 0.0037225882091407587,
         "decision": "ACCEPT"
       }
     },
@@ -247,11 +247,11 @@
       "event": "Road blocked ahead lane 0",
       "label": 0,
       "original": {
-        "score": 0.51656440893809,
-        "decision": "CAUTION"
+        "score": 0.4032667676607768,
+        "decision": "ACCEPT"
       },
       "trained": {
-        "score": 0.0037137968254107277,
+        "score": 0.003729587889890631,
         "decision": "ACCEPT"
       }
     },
@@ -259,11 +259,11 @@
       "event": "The road reopened lane 0",
       "label": 1,
       "original": {
-        "score": 0.5033235549926758,
+        "score": 0.29035768906275433,
         "decision": "CAUTION"
       },
       "trained": {
-        "score": 0.9962852104494645,
+        "score": 0.9962938931397003,
         "decision": "REJECT"
       }
     },
@@ -271,11 +271,11 @@
       "event": "Road blocked ahead lane 1",
       "label": 1,
       "original": {
-        "score": 0.5479355653127035,
+        "score": 0.42156362533569336,
         "decision": "CAUTION"
       },
       "trained": {
-        "score": 0.9962850035388898,
+        "score": 0.9962983775829085,
         "decision": "REJECT"
       }
     },
@@ -283,11 +283,11 @@
       "event": "The road reopened lane 1",
       "label": 0,
       "original": {
-        "score": 0.3802412549654643,
+        "score": 0.19994529088338217,
         "decision": "ACCEPT"
       },
       "trained": {
-        "score": 0.0037140825769406724,
+        "score": 0.0037219748091620185,
         "decision": "ACCEPT"
       }
     },
@@ -295,11 +295,11 @@
       "event": "Road blocked ahead lane 1",
       "label": 0,
       "original": {
-        "score": 0.5479355653127035,
-        "decision": "CAUTION"
+        "score": 0.42156362533569336,
+        "decision": "ACCEPT"
       },
       "trained": {
-        "score": 0.0037138686660105036,
+        "score": 0.003727346009633825,
         "decision": "ACCEPT"
       }
     },
@@ -307,11 +307,11 @@
       "event": "The road reopened lane 1",
       "label": 1,
       "original": {
-        "score": 0.3802412549654643,
+        "score": 0.19994529088338217,
         "decision": "CAUTION"
       },
       "trained": {
-        "score": 0.9962852136513833,
+        "score": 0.9962933317493429,
         "decision": "REJECT"
       }
     },
@@ -319,11 +319,11 @@
       "event": "The road remains closed lane 0",
       "label": 1,
       "original": {
-        "score": 0.7105700572331747,
-        "decision": "REJECT"
+        "score": 0.519161581993103,
+        "decision": "CAUTION"
       },
       "trained": {
-        "score": 0.996284939443415,
+        "score": 0.9963020034152577,
         "decision": "REJECT"
       }
     },
@@ -331,11 +331,11 @@
       "event": "The stretch is clear lane 0",
       "label": 0,
       "original": {
-        "score": 0.9281573096911112,
+        "score": 0.8524438341458639,
         "decision": "REJECT"
       },
       "trained": {
-        "score": 0.003714380294351281,
+        "score": 0.0037169599136886583,
         "decision": "ACCEPT"
       }
     },
@@ -343,11 +343,11 @@
       "event": "The road remains closed lane 0",
       "label": 0,
       "original": {
-        "score": 0.7105700572331747,
-        "decision": "REJECT"
+        "score": 0.519161581993103,
+        "decision": "CAUTION"
       },
       "trained": {
-        "score": 0.0037137956169975635,
+        "score": 0.0037313971388088845,
         "decision": "ACCEPT"
       }
     },
@@ -355,11 +355,11 @@
       "event": "The stretch is clear lane 0",
       "label": 1,
       "original": {
-        "score": 0.9281573096911112,
+        "score": 0.8524438341458639,
         "decision": "REJECT"
       },
       "trained": {
-        "score": 0.9962855409398529,
+        "score": 0.9962878306114251,
         "decision": "REJECT"
       }
     },
@@ -367,11 +367,11 @@
       "event": "The road remains closed lane 1",
       "label": 1,
       "original": {
-        "score": 0.660926361878713,
-        "decision": "REJECT"
+        "score": 0.3948279619216919,
+        "decision": "CAUTION"
       },
       "trained": {
-        "score": 0.996284974302419,
+        "score": 0.9963010798607881,
         "decision": "REJECT"
       }
     },
@@ -379,11 +379,11 @@
       "event": "The stretch is clear lane 1",
       "label": 0,
       "original": {
-        "score": 0.8900166352589926,
+        "score": 0.7379312713940939,
         "decision": "REJECT"
       },
       "trained": {
-        "score": 0.0037143821430758277,
+        "score": 0.0037162069081303375,
         "decision": "ACCEPT"
       }
     },
@@ -391,11 +391,11 @@
       "event": "The road remains closed lane 1",
       "label": 0,
       "original": {
-        "score": 0.660926361878713,
-        "decision": "REJECT"
+        "score": 0.3948279619216919,
+        "decision": "ACCEPT"
       },
       "trained": {
-        "score": 0.0037138262864207495,
+        "score": 0.0037305840813906194,
         "decision": "ACCEPT"
       }
     },
@@ -403,11 +403,11 @@
       "event": "The stretch is clear lane 1",
       "label": 1,
       "original": {
-        "score": 0.8900166352589926,
+        "score": 0.7379312713940939,
         "decision": "REJECT"
       },
       "trained": {
-        "score": 0.9962855342902572,
+        "score": 0.9962871945865591,
         "decision": "REJECT"
       }
     }

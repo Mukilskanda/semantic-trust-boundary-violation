@@ -175,7 +175,7 @@ def fingerprint():
         files.extend((root / module).glob("*.py"))
     model = root / "b3/solution_stb/b3_semantic_gate"
     files.append(model / "inference.py")
-    files.extend(p for p in (model / "model/semantic_gate_v3_mixed_lora_merged").iterdir() if p.is_file())
+    files.extend(p for p in (model / "model/semantic_gate_v3_mixed_lora_hardmine_merged").iterdir() if p.is_file())
     hashes = {}
     for path in sorted(files):
         with path.open("rb") as stream:

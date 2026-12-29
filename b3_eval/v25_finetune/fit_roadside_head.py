@@ -1,6 +1,7 @@
 """Train the contextual output layer on matched windows and calibrate separately."""
 
 import json
+from pathlib import Path
 
 import numpy as np
 from scipy.optimize import minimize_scalar
@@ -39,7 +40,8 @@ def main():
 
     fit = minimize_scalar(lambda t: loss(t) + 0.02 * np.log(t)**2,
                           bounds=(0.1, 20), method="bounded")
-    model = {"weights": head.coef_[0].tolist(), "intercept": float(head.intercept_[0]),
+    checkpoint = Path(b3_bridge.load_b3_config()["model_path"]).name
+    model = {"b3_checkpoint": checkpoint, "weights": head.coef_[0].tolist(), "intercept": float(head.intercept_[0]),
              "temperature": float(fit.x), "calibration_nll": loss(fit.x),
              "unscaled_nll": loss(1), "train_windows": len(x), "calibration_windows": len(cal)}
     (DATA / "head.json").write_text(json.dumps(model, indent=2))
