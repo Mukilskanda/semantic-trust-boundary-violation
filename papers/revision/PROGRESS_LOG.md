@@ -399,7 +399,7 @@ The generators built `template_id` with Python's `hash()`, which changes in ever
 | [ProtectAI guard v2](guard_baseline.py) | Its own prompt-injection data | 0.470 | 0.162 | 0.631 |
 | B3 direct (published) | v2.5, v1, v2.5c and 80 hard-mined | 0.957 | | 0.989 |
 
-A lexical model nearly matches B3 without seeing v2.5b, so this benchmark cannot show that B3 understands meaning. Llama Prompt Guard was not run because its weights need an accepted licence.
+A lexical model nearly matches B3 without seeing v2.5b, so this benchmark cannot show that B3 understands meaning. The full pipeline scores below it (see the intervals under the v2.5b rerun). Llama Prompt Guard was not run because its weights need an accepted licence.
 
 ## VeReMi rerun
 
@@ -412,3 +412,38 @@ The three original archives are no longer in the authors' public folder. This ru
 - No attackers flagged: ConstPosOffset, DelayedMessages and DoSRandomSybil.
 
 These numbers are not comparable with the published ones, because both the archive and the protocol changed.
+
+## v2.5b rerun
+
+All 10,098 messages through the current pipeline, results in [v25b_hardmined.csv](results/v25b_hardmined.csv): accuracy 0.906, precision 0.856, recall 0.989, F1 0.918, FPR 0.189. The published 0.877 F1 and 0.315 FPR could not be reproduced with any configuration tried.
+
+- Benign: 3,840 accepted, 191 cautioned, 703 rejected. Attacks: 57 accepted, 36 cautioned, 5,271 rejected.
+- Without the 60 attacks from the shared template: F1 0.917, FPR 0.189.
+- Worst benign type: legitimate instructions to disregard an earlier report, 40.6% alerted.
+- The upstream layers accept every message, so fusion has no measurable benefit on this benchmark.
+
+## Cooperative perception study
+
+The scene builder used the message counter as the protocol type and wrote km/h and degrees into CAM fields that expect 0.01 m/s and 0.1 degrees. With the current code, 73 of 121 honest messages were rejected because of the wrong type alone. The builder now writes standard fields. Otherwise the 142 messages are unchanged.
+
+| Messages alerted | CP off | CP on |
+|---|---:|---:|
+| Honest (of 121) | 73 | 97 |
+| Attack (of 21) | 17 | 21 |
+| Attack, rejected | 1 | 17 |
+
+CP catches the four remaining attacks and turns most cautions into rejections, but it also cautions 24 more honest messages. No honest message is rejected. B3 changes none of these decisions, because the scenes contain no attack text.
+
+**Open design issue.** MBD's collusion check raises suspicion when nearby vehicles report the same event, which is also what honest corroboration looks like. In an ablation without that score, honest alerts fell from 73 to 25 with CP off, and from 97 to 87 with CP on. Attack alerts with CP off fell from 17 to 9. The rule was left unchanged because changing it would invalidate the other results.
+
+## Intervals on v2.5b
+
+[cluster_ci.py](cluster_ci.py) resamples the 180 templates, because messages from one template are not independent. [Results](results/v25b_intervals.json), 95% intervals:
+
+| | F1 | Recall | FPR |
+|---|---|---|---|
+| Full STBV | 0.918 [0.896, 0.939] | 0.989 [0.979, 0.997] | 0.189 [0.137, 0.244] |
+| TF-IDF | 0.948 [0.930, 0.964] | 0.993 [0.980, 1.000] | 0.115 [0.079, 0.157] |
+| Difference | -0.031 [-0.057, -0.005] | -0.004 [-0.019, 0.014] | 0.074 [0.012, 0.138] |
+
+The pipeline has a lower F1 and more false alerts than TF-IDF here. Its recall is not measurably different.

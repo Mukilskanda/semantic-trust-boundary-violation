@@ -28,7 +28,8 @@ def read(path, expected):
     return rows
 
 
-def main():
+def scores():
+    """The v2.5b rows, their labels and the attack probability of each."""
     train = (read(BENCH / "v25/stbv_bench_v25.jsonl", 12244)
              + read(BENCH / "v25c/stbv_bench_v25c.jsonl", 6097))
     test = read(BENCH / "v25b/stbv_bench_v25b.jsonl", 10098)
@@ -39,12 +40,16 @@ def main():
                           LogisticRegression(max_iter=3000, class_weight="balanced"))
     model.fit([row["text"] for row in train], [int(row["label"]) for row in train])
     truth = np.array([int(row["label"]) for row in test])
-    scores = model.predict_proba(texts)[:, 1]
-    flagged = scores >= 0.5
+    return test, truth, model.predict_proba(texts)[:, 1]
+
+
+def main():
+    test, truth, probability = scores()
+    flagged = probability >= 0.5
     tn, fp, fn, tp = confusion_matrix(truth, flagged).ravel().tolist()
-    print(json.dumps({"train": len(train), "test": len(test), "accuracy": (tp + tn) / len(test),
+    print(json.dumps({"test": len(test), "accuracy": (tp + tn) / len(test),
                       "precision": tp / (tp + fp), "recall": tp / (tp + fn), "f1": f1_score(truth, flagged),
-                      "fpr": fp / (fp + tn), "auc": roc_auc_score(truth, scores)}, indent=2))
+                      "fpr": fp / (fp + tn), "auc": roc_auc_score(truth, probability)}, indent=2))
 
 
 if __name__ == "__main__":
