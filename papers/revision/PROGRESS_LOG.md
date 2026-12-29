@@ -344,3 +344,19 @@ The benign windows are synthetic constant-speed traces, so the zero FPR does not
 **CPU predictions were wrong.** Without CUDA the predictor quantized the model to int8. With the hard-mined checkpoint on 16 ITE-Bench attack texts, the int8 model flagged 0 and the fp32 model flagged 16. In a 63-message check weighted towards borderline cases, agreement with the archived B3-only decisions rose from 3 to 52 after removing the quantization. Discard any B3 result produced on a machine without CUDA. The archived runs that record a device used CUDA. Runs that record no device need checking.
 
 The ONNX Runtime path for CPUs was not tested because `optimum` was not installed. The new [device tests](../../tests/test_b3_device.py) cover it on machines that have it.
+
+## Effect of the corrections on recorded deployments
+
+**Live CARLA.** Re-decided all 4,000 windows of the ten-seed paired study (`1798482113312408000`) with the corrected code and the recorded B3 outputs. Every decision matched the recorded baseline.
+
+The audit script's "legacy header" arm does change. That arm recreates the old protocol-identifier error, which B1 blocks by policy, and such a block now stays Reject. The saved `audit.json` and the 643 rejections quoted in the paper describe the engine at `74ed4695`. Regenerate them only from that commit.
+
+**SUMO replay.** Replayed the archived 2,000 honest messages without B3. The code at `74ed4695` gives 235 Accept and 1,765 Caution, the same counts as the archived full-stack run. The corrected code gives 1,997 Accept and 3 Caution, all from heading rates of 91 to 96 degrees per second against a limit of 90. The archived SUMO decisions came from the time-unit error. The latency measurements need a rerun on the final code.
+
+## Configuration drift since the published runs
+
+Commit `ec3a7e53` changed the active checkpoint from hard-mined to mixed and `confidence_aware_benign` from true to false. It kept temperature 3.18, which was fitted for the hard-mined checkpoint. The current configuration therefore does not reproduce the paper's v2.5b and ITE-Bench tables.
+
+**FPR 0.329 and 0.315.** Recounted from the archived v2.5b decisions. The full stack gives 0.315. The 0.329 figure is configuration 6, which omits CP. Quote 0.315 for the full stack.
+
+**Regenerating v2.5b.** `python benchmark/stbv_bench_v25b.py --benign 5000 --malicious 6200` reproduces all 10,098 archived sample IDs and families in order. The default arguments give 9,120 messages.
