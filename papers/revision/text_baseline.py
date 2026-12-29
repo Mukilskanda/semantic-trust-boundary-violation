@@ -1,0 +1,51 @@
+"""TF-IDF and logistic regression trained on B3's own template corpora, then tested on v2.5b.
+
+The paper's perfect lexical baseline was trained on part of v2.5b. This one sees no v2.5b text.
+Create the inputs first (deterministic, not in Git):
+    python benchmark/stbv_bench_v25.py
+    python benchmark/stbv_bench_v25b.py --benign 5000 --malicious 6200
+    python benchmark/stbv_bench_v25c.py
+B3 trained on splits of these two corpora, 7,229 v1 messages and 80 hard-mined ones. The last
+two sources are not included here.
+"""
+import json
+from pathlib import Path
+
+import numpy as np
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import confusion_matrix, f1_score, roc_auc_score
+from sklearn.pipeline import make_pipeline
+
+ROOT = Path(__file__).resolve().parents[2]
+BENCH = ROOT / "data/stbv_bench"
+
+
+def read(path, expected):
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+    if len(rows) != expected:
+        raise SystemExit(f"{path} has {len(rows)} rows, expected {expected}")
+    return rows
+
+
+def main():
+    train = (read(BENCH / "v25/stbv_bench_v25.jsonl", 12244)
+             + read(BENCH / "v25c/stbv_bench_v25c.jsonl", 6097))
+    test = read(BENCH / "v25b/stbv_bench_v25b.jsonl", 10098)
+    texts = [row["text"] for row in test]
+    if set(texts) & {row["text"] for row in train}:
+        raise SystemExit("training and test texts overlap")
+    model = make_pipeline(TfidfVectorizer(ngram_range=(1, 2), min_df=2, sublinear_tf=True),
+                          LogisticRegression(max_iter=3000, class_weight="balanced"))
+    model.fit([row["text"] for row in train], [int(row["label"]) for row in train])
+    truth = np.array([int(row["label"]) for row in test])
+    scores = model.predict_proba(texts)[:, 1]
+    flagged = scores >= 0.5
+    tn, fp, fn, tp = confusion_matrix(truth, flagged).ravel().tolist()
+    print(json.dumps({"train": len(train), "test": len(test), "accuracy": (tp + tn) / len(test),
+                      "precision": tp / (tp + fp), "recall": tp / (tp + fn), "f1": f1_score(truth, flagged),
+                      "fpr": fp / (fp + tn), "auc": roc_auc_score(truth, scores)}, indent=2))
+
+
+if __name__ == "__main__":
+    main()

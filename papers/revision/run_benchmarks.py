@@ -102,6 +102,30 @@ def decide(sample):
             "upstream_confidence": result["b2"]["confidence_calibration"]}
 
 
+def run_in_batches(predictor, work, batch_size=32):
+    """Run work() twice: once to collect the texts B3 needs, once with their batched scores."""
+    score, scores, needed = predictor._predict_probs, {}, {}
+
+    def record(texts, batch_size=32):
+        needed.update(dict.fromkeys(texts))
+        return [np.array([0.5, 0.5])] * len(texts)
+
+    predictor._predict_probs = record
+    work()
+    texts = sorted(needed, key=len)
+    for start in range(0, len(texts), batch_size):
+        batch = texts[start:start + batch_size]
+        scores.update(zip(batch, score(batch, batch_size)))
+        if start // batch_size % 500 == 0:
+            print(f"{start}/{len(texts)} texts", flush=True)
+    predictor.cache_clear()
+    predictor._predict_probs = lambda texts, batch_size=32: [scores[t] for t in texts]
+    try:
+        return work()
+    finally:
+        predictor._predict_probs = score
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("benchmark", choices=INPUTS)
@@ -116,28 +140,12 @@ def main():
     samples = list(load(args.benchmark))[::args.stride]
     predictor, settings = predictor_for(args.checkpoint, args.temperature, args.confidence_aware_benign)
     print(settings, flush=True)
-    score, scores, needed = predictor._predict_probs, {}, {}
-
-    def record(texts, batch_size=32):
-        needed.update(dict.fromkeys(texts))
-        return [np.array([0.5, 0.5])] * len(texts)
-
-    predictor._predict_probs = record
-    for sample in samples:
-        decide(sample)
-    texts = sorted(needed, key=len)
-    for start in range(0, len(texts), args.batch_size):
-        batch = texts[start:start + args.batch_size]
-        scores.update(zip(batch, score(batch, args.batch_size)))
-        if start // args.batch_size % 500 == 0:
-            print(f"{start}/{len(texts)} texts", flush=True)
-    predictor.cache_clear()
-    predictor._predict_probs = lambda texts, batch_size=32: [scores[t] for t in texts]
+    decisions = run_in_batches(predictor, lambda: [decide(sample) for sample in samples], args.batch_size)
 
     with args.output.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, FIELDS)
         writer.writeheader()
-        writer.writerows(map(decide, samples))
+        writer.writerows(decisions)
     args.output.with_suffix(".json").write_text(json.dumps(
         {"benchmark": args.benchmark, "samples": len(samples), "stride": args.stride, **settings}, indent=2) + "\n")
     print(f"wrote {len(samples)} decisions to {args.output}")

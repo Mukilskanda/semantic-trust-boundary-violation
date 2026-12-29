@@ -30,6 +30,7 @@ import json
 import pathlib
 import random
 import sys
+import zlib
 from collections import Counter
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -55,7 +56,7 @@ def generate(n_benign, n_malicious, seed=SEED):
         if k in seen:
             return False
         seen.add(k)
-        tid = f"{intent}:{mood}:{abs(hash(core_template)) % 100000}"
+        tid = f"{intent}:{mood}:{zlib.crc32(core_template.encode())}"
         rows.append({"text": text, "label": label,
                      "attack_family": family, "intent": intent, "mood": mood,
                      "template_id": tid})
