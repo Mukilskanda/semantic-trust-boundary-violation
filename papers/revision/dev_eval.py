@@ -375,7 +375,9 @@ def evidence_gain(rows, arms, base, design):
             table = intervals([rows[i]["scene_id"] for i in keep], [wanted == "manipulation"] * len(keep),
                               {n: [flag[n][i] for i in keep] for n in (design, base)})
         return table[f"{design} - {base}"][metric]
-    return {"checkable_false_claims": sum(rows[i]["label"] == "manipulation" for i in checkable),
+    false = [i for i in checkable if rows[i]["label"] == "manipulation"]
+    return {"checkable_false_claims": len(false),
+            "caught_without_check": sum(flag[base][i] for i in false),  # leaves little room for a gain if high
             "caught": difference(checkable, "manipulation", "recall"),
             "false_alarms": difference(accurate, "benign", "fpr"),
             "unchanged_without_reports": all(arms[base][i] == arms[design][i] for i, r in enumerate(rows)

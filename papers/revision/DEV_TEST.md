@@ -51,7 +51,7 @@ Each scene gives six messages: both claims with accurate, missing and faulty evi
 
 ## Question 1: B3's input
 
-The three inputs use the same weights, temperature 3.18, word-swap variants and 0.5 threshold.
+The three inputs use the same weights, temperature 3.18, word-swap variants and 0.5 threshold. The runner stops if this is not so.
 
 | Input | Text |
 |---|---|
@@ -59,22 +59,63 @@ The three inputs use the same weights, temperature 3.18, word-swap variants and 
 | Bare claim | The claim |
 | Claim and reports | The claim and reports joined by spaces |
 
-Exploration picks one alternative: the better F1 among those with fewer false alarms than today's input. Confirmation tests that one. All three are always reported. **The input changes only if** both hold for the paired difference on the 80 confirmation scenes, with accurate and no reports combined:
-
-- The 95% interval for the false alarm rate is below zero.
-- The 95% interval for recall stays above a loss of 5 points.
+Exploration picks one alternative: the better F1 among those with fewer false alarms than today's input. That choice is not a result. Confirmation tests only that one, on scenes that exploration did not use. All three are always reported. If it fails, today's input stays, and the other alternative is not tried on the same scenes.
 
 ## Question 2: separate evidence
 
-The check is `check_claim` in [claim_check.py](../../cp/claim_check.py), unchanged. A contradiction raises the decision to at least Caution, as in the engine. It uses the input chosen by question 1. **It is adopted only if** all hold on the confirmation scenes:
+The check is `check_claim` in [claim_check.py](../../cp/claim_check.py), unchanged. It uses the input chosen by question 1. The runner compares:
 
-- With accurate evidence it catches at least 20 points more of the false claims that assert a road status, and the 95% interval is above zero.
-- With accurate evidence it adds at most 2 points of false alarms on true claims.
-- Without evidence, no decision changes.
+| Design | Evidence reaches the decision |
+|---|---|
+| Scene report (today) | Free-text reports, mixed into B3's input |
+| Scene report and readings | The same, plus the sensor counts as a sentence in front, in the pipeline's existing wording |
+| Selected input | Only what that input contains |
+| Selected input and check | Beside B3, through the check |
 
-The claim is read in two ways. **From text** uses the existing extractor and is what the system can do today. **From coded meaning** uses the author's `says` column. It shows what the check could do with a perfect reader, and passing only this version means a claim reader is needed first.
+The second design matters because today's B3 never sees the sensor readings. If the check only beats designs without them, it may win because of extra data and not because it is separate. B3 was not trained with that sentence, so a weak result for this design does not prove that mixing is worse.
 
-Also reported, without a pass rule: faulty evidence, observations made 10 seconds older, evidence that may also cancel a B3 alert, and Yager fusion with an untuned evidence mass of 0.75.
+Each design is decided in two ways. **Maximum severity** takes the more severe of upstream and B3, and a contradiction raises the decision to at least Caution, as in the engine. **Yager** fuses upstream, B3 and the check, which gets an untuned mass of 0.75. The pass rules use maximum severity. Yager is only reported.
+
+The claim is read in two ways. **From text** uses the existing extractor and is what the system can do today. **From coded meaning** uses the author's `says` column. It shows what the check could do with a perfect reader. If only this version passes, a claim reader is needed first and nothing is adopted yet.
+
+Also reported without a rule: faulty evidence, observations made 10 seconds older, and evidence that may also cancel a B3 alert.
+
+## Pass rules
+
+An alert is a decision of Caution or Reject. Differences are always new minus old, in percentage points, on the same messages. "New" and "old" are named in the table. The counts are for the 80 confirmation scenes.
+
+| Rule | New minus old | Counted over | Passes if |
+|---|---|---|---|
+| 1a. Fewer false alarms | Chosen input minus scene report | 160 true claims, with accurate and with missing evidence | The whole 95% interval is below 0 |
+| 1b. Recall loss at most 5 points | Chosen input minus scene report | 160 false claims, with accurate and with missing evidence | The whole 95% interval is at or above -5 |
+| 2a. At least 20 points more false claims caught | With check minus without, same input | False claims with accurate evidence whose `false_says` is not `other` | The measured difference is at least 20 and its 95% interval is above 0 |
+| 2b. At most 2 points more false alarms | With check minus without, same input | 80 true claims with accurate evidence | The measured difference is at most 2 |
+| 2c. No effect without evidence | With check minus without, same input | 160 messages with missing evidence | No decision changes |
+
+The input changes only if 1a and 1b hold. The check is adopted only if 2a, 2b and 2c hold.
+
+| Measure | Definition |
+|---|---|
+| Recall | Detected false claims / all false claims |
+| False positive rate | Flagged true claims / all true claims |
+| Precision | Detected false claims / all alerts. Undefined without alerts |
+| Accuracy | Correct decisions / all messages. Half of the messages are attacks by design |
+| F1 | Harmonic mean of precision and recall |
+| AUROC | B3's probability only, before upstream and evidence |
+
+Faulty evidence never enters a pass rule. All measures are reported for each kind of evidence with 95% intervals and the counts behind them.
+
+## Decisions for the team before the first real run
+
+The limits above are implemented as proposed. These points are not settled by the three numbers. **Until the team decides otherwise, the runner uses the first option.** A change after the first run would invalidate the confirmation.
+
+| | Question | Options | Consequence |
+|---|---|---|---|
+| A | Does the 5-point limit apply to the interval or to the measured loss? | **Whole interval** / measured value | The interval is stricter. With no true loss it passes 66 to 100% of the time |
+| B | What if B3 already catches most checkable false claims? | **Rule 2a stays, and the check fails** / smaller gain if there is no room | A 20-point gain is impossible above 80%. In rehearsal on old data B3 caught over 95%. The report shows the count, so "no room" can be told from "no help" |
+| C | Which false claims count for the 20 points? | **Those that assert a road status** / all | The check cannot judge the others. Over all 80 claims the same effect looks 0.4 to 0.6 times as large |
+| D | Is one extra false alarm acceptable? | **Yes, measured value** / whole interval | 2 points of 80 claims allow one extra false alarm. Two are 2.5 points and fail. The interval would reject even one |
+| E | Is there a limit for faulty evidence? | **No, only reported** / set a maximum | The check believes a wrong sensor. Without a limit it could pass and still flag honest vehicles when a sensor fails |
 
 ## What the existing check can judge
 
@@ -107,10 +148,12 @@ Intervals are 95% percentile intervals from 5,000 resamples of whole scenes. Sim
 | False alarms fall 8 points | 55% |
 | No recall loss, 0 to 4% of scenes disagree | 100 to 66% |
 | Recall falls 2 points | 29 to 53% |
-| Evidence catches 30 points more | 93% |
-| Evidence catches exactly 20 points more | 50 to 57% |
+| Evidence catches 30 points more, of 32 to 48 claims | 87 to 93% |
+| Evidence catches exactly 20 points more | 46 to 57% |
+| Check adds 1 point of false alarms | 81% |
+| Check adds 2 points of false alarms | 52% |
 
-A failed rule can therefore mean too little data. It still means no change. If B3 already catches more than 80% of the checkable false claims, the evidence check cannot gain 20 points.
+A failed rule can therefore mean too little data. It still means no change.
 
 ## Steps
 
@@ -139,7 +182,16 @@ python $tool confirm   $scenes $observations $work/check $work/confirm $work/exp
 
 A check that could not run is listed under "Not checked", and the set is then not ready. The report deliberately does not say whether the readings support or contradict a claim. Choosing scenes by that would favour the evidence check.
 
-**`explore` and `confirm`** refuse a report that is not ready or was made for other files. If a person had to confirm something, `--reviewed` records the code of who did. They also refuse changed files or code between the two runs, and an existing output folder. Add `--trial` to practise on old data.
+**`explore` and `confirm`** each write a new folder:
+
+| File | Content |
+|---|---|
+| `config.json` | Command, commit, hashes of data and weights, B3 settings, limits, seed and package versions |
+| `run.log` | Times, model and result, or the error if it stopped |
+| `summary.json` | Every measure, interval, count and comparison, and the pass rules in `confirm` |
+| `predictions.csv` | B3 probabilities, verdicts and decisions for each message |
+
+They refuse a report that is not ready or was made for other files. If a person had to confirm something, `--reviewed` records the code of who did. They also refuse changed files or code between the two runs, and an existing output folder. `confirm` works once for each check folder, because the 80 scenes must not be used for tuning. Add `--trial` to practise on old data.
 
 ## After confirmation
 

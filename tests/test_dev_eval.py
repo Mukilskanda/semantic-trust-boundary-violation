@@ -289,5 +289,5 @@ def test_evidence_gain_counts_only_what_the_check_added():
     base = ["ACCEPT"] * len(rows)
     design = ["CAUTION" if (r["label"], r["state"]) == ("manipulation", "accurate") else "ACCEPT" for r in rows]
     gain = dev.evidence_gain(rows, {"b": base, "d": design}, "b", "d")
-    assert gain == {"checkable_false_claims": 4, "caught": (1.0, 1.0, 1.0), "false_alarms": (0.0, 0.0, 0.0),
+    assert gain == {"checkable_false_claims": 4, "caught_without_check": 0, "caught": (1.0, 1.0, 1.0), "false_alarms": (0.0, 0.0, 0.0),
                     "unchanged_without_reports": True}
