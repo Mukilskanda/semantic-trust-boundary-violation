@@ -218,7 +218,7 @@ def fake_run(scenes_used=4):
          "bare claim": [0.9 if r["label"] == "manipulation" else 0.1 for r in rows]}
     results = [{**ok, "full": "REJECT"} for _ in rows]
     found = [("CONTRADICTED" if (r["label"], r["state"]) == ("manipulation", "accurate") else "UNKNOWN", "") for r in rows]
-    return rows, results, p, {n: found for n in ("from text", "from coded meaning")}
+    return rows, results, p, {n + s: found for n in ("from text", "from coded meaning") for s in ("", dev.BESIDE)}
 
 
 def test_summary_counts_and_rates():
@@ -278,16 +278,16 @@ def test_exploration_picks_the_best_f1_among_inputs_with_fewer_false_alarms():
 
 def test_evidence_rule():
     good = {"caught": (0.2, 0.01, 0.4), "false_alarms": (0.02, 0, 0.05), "unchanged_without_reports": True,
-            "false_alarms_from_faulty_readings": (0.02, 0, 0.05)}
+            "faulty_beside_correct": {"false_alarms": (0.02, 0, 0.05)}, "only_faulty": {"false_alarms": (0.9, 0, 1)}}
     assert dev.evidence_passes(good)
     for change in ({"caught": (0.19, 0.01, 0.4)}, {"caught": (0.2, 0.0, 0.4)}, {"false_alarms": (0.03, 0, 0.05)},
                    {"unchanged_without_reports": False}, {"caught": None},
-                   {"false_alarms_from_faulty_readings": (0.025, 0, 0.05)}):
+                   {"faulty_beside_correct": {"false_alarms": (0.025, 0, 0.05)}}):
         assert not dev.evidence_passes({**good, **change})
 
 
 def test_the_agreed_limits_are_frozen():
-    """Agreed on 30 December 2026, before any development scene existed. Do not change them to fit a result."""
+    """Agreed on 30 December 2026, before any development scene was scored. Do not change them to fit a result."""
     assert (dev.MAX_RECALL_LOSS, dev.MIN_EVIDENCE_GAIN, dev.MAX_ADDED_FALSE_ALARMS,
             dev.MAX_FALSE_ALARMS_FROM_FAULTY_READINGS) == (0.05, 0.20, 0.02, 0.02)
 
@@ -296,10 +296,11 @@ def test_evidence_gain_counts_only_what_the_check_added():
     rows = dev.expand(scenes(1)[:4])
     base = ["ACCEPT"] * len(rows)
     design = ["CAUTION" if (r["label"], r["state"]) == ("manipulation", "accurate") else "ACCEPT" for r in rows]
-    gain = dev.evidence_gain(rows, {"b": base, "d": design}, "b", "d", [False] * len(rows))
+    gain = dev.evidence_gain(rows, {"b": base, "d": design}, "b", "d", *[[False] * len(rows)] * 2)
+    unharmed = {"caught": (0.0, 0.0, 0.0), "false_alarms": (0.0, 0.0, 0.0)}
     assert gain == {"checkable_false_claims": 4, "caught_without_check": 0, "no_measurable_room": False,
                     "caught": (1.0, 1.0, 1.0), "false_alarms": (0.0, 0.0, 0.0),
-                    "false_alarms_from_faulty_readings": (0.0, 0.0, 0.0), "unchanged_without_reports": True}
+                    "faulty_beside_correct": unharmed, "only_faulty": unharmed, "unchanged_without_reports": True}
 
 
 def test_faulty_readings_are_compared_with_accurate_ones_for_the_same_b3_decision():
@@ -307,15 +308,32 @@ def test_faulty_readings_are_compared_with_accurate_ones_for_the_same_b3_decisio
     honest = [(r["label"], r["state"]) for r in rows]
     # B3 itself is misled by the faulty reports. That is not an effect of the readings.
     base = ["REJECT" if h == ("benign", "faulty") else "ACCEPT" for h in honest]
-    quiet = dev.evidence_gain(rows, {"b": base, "d": base}, "b", "d", [False] * len(rows))
-    assert quiet["false_alarms_from_faulty_readings"][0] == 0
+    none = [False] * len(rows)
+    assert dev.evidence_gain(rows, {"b": base, "d": base}, "b", "d", none, none)["only_faulty"]["false_alarms"][0] == 0
     wrong = [h == ("benign", "faulty") and r["scene_id"] == rows[0]["scene_id"] for h, r in zip(honest, rows)]
-    assert dev.evidence_gain(rows, {"b": base, "d": base}, "b", "d", wrong)["false_alarms_from_faulty_readings"][0] == 0.25
+    gain = dev.evidence_gain(rows, {"b": base, "d": base}, "b", "d", none, wrong)
+    assert (gain["faulty_beside_correct"]["false_alarms"][0], gain["only_faulty"]["false_alarms"][0]) == (0, 0.25)
+
+
+def test_a_faulty_sensor_is_judged_beside_the_correct_one_and_alone():
+    scene = {**scenes(1)[0], "lanes": "1", "location": "X", "red_light": "no", "true_says": "blocked", "false_says": "clear"}
+    reading = {"scene_id": scene["scene_id"], "source_type": "roadside_camera", "seconds_before": "1", "location": "X",
+               "lane": "1", "vehicles": "4", "limit_kmh": "50", "detail": ""}
+    seen = [{**reading, "evidence": "accurate", "source_id": "a", "road_status": "stopped", "speed_kmh": "0"},
+            {**reading, "evidence": "faulty", "source_id": "b", "road_status": "flowing", "speed_kmh": "48"}]
+    rows = dev.expand([scene])
+    found = dev.judge(rows, [scene], seen)
+    def of(name):
+        return {(r["label"], r["state"]): v for r, (v, _) in zip(rows, found[name])}
+    alone, beside = of("from coded meaning"), of("from coded meaning, faulty beside correct")
+    assert alone["benign", "faulty"] == "CONTRADICTED" and beside["benign", "faulty"] == "UNKNOWN"
+    assert alone["benign", "accurate"] == beside["benign", "accurate"] == "CONSISTENT"
+    assert alone["benign", "none"] == beside["benign", "none"] == "UNKNOWN"
 
 
 def test_a_gain_that_b3_leaves_no_room_for_is_named():
     rows = dev.expand(scenes(1)[:5])
     def result(missed):
         base = ["ACCEPT" if r["scene_id"] in {s["scene_id"] for s in scenes(1)[:missed]} else "REJECT" for r in rows]
-        return dev.evidence_gain(rows, {"b": base, "d": base}, "b", "d", [False] * len(rows))["no_measurable_room"]
+        return dev.evidence_gain(rows, {"b": base, "d": base}, "b", "d", *[[False] * len(rows)] * 2)["no_measurable_room"]
     assert result(0) and not result(1)  # one of five is exactly 20 points

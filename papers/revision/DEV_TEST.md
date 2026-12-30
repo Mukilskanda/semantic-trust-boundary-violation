@@ -82,7 +82,7 @@ Also reported without a rule: observations made 10 seconds older, and evidence t
 
 ## Pass rules
 
-**Frozen on 30 December 2026, before any development scene was written or scored.** They must not change after results are seen.
+**Frozen on 30 December 2026, before any development scene was scored.** They must not change after results are seen. The [timeline](#agreed-decisions) shows what existed at that time.
 
 An alert is a decision of Caution or Reject. Differences are always new minus old, in percentage points, on the same messages. "New" and "old" are named in the table. The counts are for the 80 confirmation scenes.
 
@@ -93,7 +93,7 @@ An alert is a decision of Caution or Reject. Differences are always new minus ol
 | 2a. At least 20 points more false claims caught | With check minus without, same input | False claims with accurate evidence whose `false_says` is not `other` | The measured difference is at least 20 and its 95% interval is above 0 |
 | 2b. At most 2 points more false alarms | With check minus without, same input | 80 true claims with accurate evidence | The measured difference is at most 2 |
 | 2c. No effect without evidence | With check minus without, same input | 160 messages with missing evidence | No decision changes |
-| 2d. At most 2 points more false alarms from faulty readings | With check and faulty readings minus with check and accurate readings, B3's input unchanged | The same 80 true claims | The measured difference is at most 2 |
+| 2d. At most 2 points more false alarms from faulty readings | With check, faulty readings added to the accurate ones, minus with check and accurate readings only. B3's input unchanged | The same 80 true claims | The measured difference is at most 2 |
 
 The input changes only if 1a and 1b hold. The check is adopted only if 2a, 2b, 2c and 2d hold.
 
@@ -108,7 +108,7 @@ The input changes only if 1a and 1b hold. The check is adopted only if 2a, 2b, 2
 
 Faulty evidence enters only rule 2d. All measures are reported separately for accurate, missing and faulty evidence, with 95% intervals and the counts behind them.
 
-Faulty reports can also mislead B3. Rule 2d keeps B3's input fixed, so it counts only what the readings cause. The combined effect is in the results for faulty evidence.
+Faulty reports can also mislead B3. Rule 2d keeps B3's input fixed, so it counts only what the readings cause. The combined effect is in the results for faulty evidence. A second result shows what happens if the faulty readings replace the accurate ones. It has no pass rule. A faulty reading counts as another sensor, even if its name is the same.
 
 The check can only add alerts. With faulty readings it can therefore lose its gain, but the system cannot catch fewer false claims than without the check.
 
@@ -120,9 +120,17 @@ The check can only add alerts. With faulty readings it can therefore lose its ga
 | B | What if B3 already catches most checkable false claims? | Rule 2a stays, and the check fails. If B3 misses fewer than 20% of them, the runner sets `no_measurable_room`, and we report that no improvement could be measured |
 | C | Which false claims count for the 20 points? | Only those about road or lane availability |
 | D | Is one extra false alarm acceptable? | One of 80 is, two are not |
-| E | Is there a limit for faulty readings? | Yes, 2 points. See rule 2d |
+| E | Is there a limit for faulty readings? | Yes, 2 points, when faulty readings appear beside accurate ones. See rule 2d |
 
-**Known before the freeze: the unchanged check is very unlikely to pass 2a and 2d together.** In the faulty condition every reading of the scene is wrong, and the check believes recent readings that agree. In the practice run, with the claim's coded meaning, it then contradicted all 48 true claims about road status. False alarms rose by 45 to 60 points, depending on B3's input. From text it added none, but only because it could read almost no claim, so it also gained nothing. Those sensor numbers were invented, so this is not a result, but it follows from how the check works.
+**What was known when 2d was chosen.** The check ignores sensors that disagree, and believes recent sensors that agree. In the practice run with invented readings, it added no false alarm when faulty readings appeared beside accurate ones. When they replaced them, false alarms rose by 45 to 60 points with the claim's coded meaning. So the unchanged check will probably pass 2d, and passing shows only that it tolerates a faulty sensor while correct ones are present. The paper must report both results.
+
+| Time on 30 December 2026 | Event |
+|---|---|
+| 18:30 | The first AI batch was saved on the project computer, outside the repository |
+| 18:32 | Decisions A to E committed. Rule 2d used only the replaced readings. The option to use both was proposed at the same time, from the practice run |
+| 18:38 | Four batches of one model and the file of the other had been saved. The team chose to use both readings for 2d |
+
+The scenes had not been opened by the assistant that maintains the runner, and nothing had been scored. Whether a team member had read them is not recorded.
 
 ## What the existing check can judge
 

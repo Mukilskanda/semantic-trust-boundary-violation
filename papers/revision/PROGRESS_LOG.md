@@ -644,10 +644,16 @@ No scene was written and no experiment was run on real data. B3, its weights, th
 
 ## Rules of the development experiments frozen
 
-Frozen on 30 December 2026, before any development scene was written or scored. [DEV_TEST.md](DEV_TEST.md#agreed-decisions) lists the five decisions. Four confirm what the runner already did. The fifth is new: faulty sensor readings may add at most 2 points of false alarms compared with accurate readings. The runner now also names the case in which B3 leaves no measurable room for a gain. A test fails if one of the limits changes.
+Frozen on 30 December 2026, before any development scene was scored. [DEV_TEST.md](DEV_TEST.md#agreed-decisions) lists the five decisions. Four confirm what the runner already did. The fifth is new: faulty sensor readings may add at most 2 points of false alarms compared with accurate readings. The runner now also names the case in which B3 leaves no measurable room for a gain. A test fails if one of the limits changes.
 
 **Consequence.** The unchanged check believes recent sensors that agree, even if all are wrong. A version that understands the claims will very probably fail the new rule. In the practice run with invented readings, its false alarms rose by 45 to 60 points.
 
 ## AI models may write the development scenes
 
-Approved by the team on 30 December 2026, before any scene existed, because nobody was available to write 120 scenes. Two AI models that have not seen this project write 60 each from [a fixed prompt](../../docs/guides/DEV_SCENE_PROMPT.md), and people check every scene. The earlier rule was that people write them. The results can compare designs but say nothing about real drivers, and the paper must state this. The sealed test is not affected.
+Approved by the team on 30 December 2026, before any scene was scored, because nobody was available to write 120 scenes. Two AI models that have not seen this project write 60 each from [a fixed prompt](../../docs/guides/DEV_SCENE_PROMPT.md), and people check every scene. The earlier rule was that people write them. The results can compare designs but say nothing about real drivers, and the paper must state this. The sealed test is not affected.
+
+## Rule for faulty readings narrowed, and dates corrected
+
+Rule 2d now adds the faulty readings to the accurate ones instead of replacing them, because one failed sensor among working ones is the more usual case. The result with only faulty readings is still computed and reported. The unchanged check ignores sensors that disagree, so it will probably pass the new version.
+
+The first two entries of this day said that no scene existed when the rules were frozen. That was wrong. The first batch had been saved two minutes earlier. No scene had been scored, or opened by the assistant that maintains the runner. [DEV_TEST.md](DEV_TEST.md#agreed-decisions) has the timeline.

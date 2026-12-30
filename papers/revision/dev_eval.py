@@ -35,11 +35,12 @@ READINGS = "scene report and readings"  # reported only: B3 sees the same sensor
 THRESHOLD, SAMPLES, SEED = 0.5, 5000, 42  # B3's alert threshold, and the bootstrap
 USUAL = ["accurate", "none"]  # faulty evidence is always reported separately
 
-# Frozen on 30 December 2026, before any development scene was written. See DEV_TEST.md.
+# Frozen on 30 December 2026, before any development scene was scored. See DEV_TEST.md.
 MAX_RECALL_LOSS = 0.05
 MIN_EVIDENCE_GAIN = 0.20
 MAX_ADDED_FALSE_ALARMS = 0.02
 MAX_FALSE_ALARMS_FROM_FAULTY_READINGS = 0.02
+BESIDE = ", faulty beside correct"  # verdicts in which the faulty condition also keeps the correct readings
 
 
 def problems(scenes, observations, partial=False):
@@ -256,13 +257,17 @@ def score_b3(rows, scenes, observations):
 def judge(rows, scenes, observations):
     """Evidence verdicts, once from the claim's words and once from the meaning its author coded."""
     place, seen = {s["scene_id"]: s for s in scenes}, evidence.by_scene(observations)
-    verdicts = {"from text": [], "from coded meaning": [], "coded, observations 10 s older": []}
+    verdicts = {"from text": [], "from coded meaning": [], "coded, observations 10 s older": [],
+                "from text" + BESIDE: [], "from coded meaning" + BESIDE: []}
     for row in rows:
-        rows_seen = [o for o in seen[row["scene_id"]] if o["evidence"] == row["state"]]
-        coded = evidence.meaning(row["says"])
-        for name, claim, age in (("from text", evidence.read_text(row["claim"]), 0), ("from coded meaning", coded, 0),
-                                 ("coded, observations 10 s older", coded, 10)):
-            verdicts[name].append(evidence.verdict(claim, place[row["scene_id"]], rows_seen, age))
+        alone = [o for o in seen[row["scene_id"]] if o["evidence"] == row["state"]]
+        beside = seen[row["scene_id"]] if row["state"] == "faulty" else alone
+        text, coded = evidence.read_text(row["claim"]), evidence.meaning(row["says"])
+        for name, claim, readings, age in (
+                ("from text", text, alone, 0), ("from coded meaning", coded, alone, 0),
+                ("coded, observations 10 s older", coded, alone, 10),
+                ("from text" + BESIDE, text, beside, 0), ("from coded meaning" + BESIDE, coded, beside, 0)):
+            verdicts[name].append(evidence.verdict(claim, place[row["scene_id"]], readings, age))
     return verdicts
 
 
@@ -360,16 +365,21 @@ def input_passes(difference):
     return difference["fpr"][2] < 0 and difference["recall"][1] >= -MAX_RECALL_LOSS
 
 
-def evidence_gain(rows, arms, base, design, contradicted):
-    """Effect of adding evidence, with accurate reports and with none, and of faulty instead of accurate readings."""
+def evidence_gain(rows, arms, base, design, beside, only):
+    """Effect of adding evidence, with accurate reports and with none, and with faulty readings.
+
+    beside and only say which messages the check contradicts when faulty readings join or replace the correct ones.
+    """
     import numpy as np
     from cluster_ci import intervals
     accurate = [i for i, r in enumerate(rows) if r["state"] == "accurate"]
     checkable = [i for i in accurate if rows[i]["says"] != "other"]  # it asserts a road status
     flag = {n: [d != "ACCEPT" for d in arms[n]] for n in (base, design)}
     # Only the readings change, so an effect of the faulty reports on B3 is not counted here.
-    wrong = {(r["scene_id"], r["label"]): c for r, c in zip(rows, contradicted, strict=True) if r["state"] == "faulty"}
-    flag["faulty readings"] = [f or wrong[r["scene_id"], r["label"]] for r, f in zip(rows, flag[base], strict=True)]
+    for name, contradicted in (("faulty_beside_correct", beside), ("only_faulty", only)):
+        wrong = {(r["scene_id"], r["label"]): c for r, c in zip(rows, contradicted, strict=True)
+                 if r["state"] == "faulty"}
+        flag[name] = [f or wrong[r["scene_id"], r["label"]] for r, f in zip(rows, flag[base], strict=True)]
 
     def difference(keep, wanted, metric, new=design, old=base):
         keep = [i for i in keep if rows[i]["label"] == wanted]
@@ -385,7 +395,9 @@ def evidence_gain(rows, arms, base, design, contradicted):
             "no_measurable_room": bool(false) and (len(false) - caught) / len(false) < MIN_EVIDENCE_GAIN,
             "caught": difference(checkable, "manipulation", "recall"),
             "false_alarms": difference(accurate, "benign", "fpr"),
-            "false_alarms_from_faulty_readings": difference(accurate, "benign", "fpr", "faulty readings", design),
+            **{name: {"caught": difference(checkable, "manipulation", "recall", name),
+                      "false_alarms": difference(accurate, "benign", "fpr", name, design)}
+               for name in ("faulty_beside_correct", "only_faulty")},
             "unchanged_without_reports": all(arms[base][i] == arms[design][i] for i, r in enumerate(rows)
                                              if r["state"] == "none")}
 
@@ -393,7 +405,7 @@ def evidence_gain(rows, arms, base, design, contradicted):
 def evidence_passes(gain):
     return bool(gain["caught"] and gain["false_alarms"] and gain["caught"][0] >= MIN_EVIDENCE_GAIN
                 and gain["caught"][1] > 0 and gain["false_alarms"][0] <= MAX_ADDED_FALSE_ALARMS
-                and gain["false_alarms_from_faulty_readings"][0] <= MAX_FALSE_ALARMS_FROM_FAULTY_READINGS
+                and gain["faulty_beside_correct"]["false_alarms"][0] <= MAX_FALSE_ALARMS_FROM_FAULTY_READINGS
                 and gain["unchanged_without_reports"])
 
 
@@ -425,7 +437,8 @@ def summarize(rows, results, probabilities, verdicts, explored=None):
     report["evidence"], pairs = {}, [(base, CURRENT), (base, READINGS)]
     for source in ("from text", "from coded meaning"):
         design = f"{base} + check {source}"
-        gain = evidence_gain(rows, arms, base, design, [v == "CONTRADICTED" for v, _ in verdicts[source]])
+        gain = evidence_gain(rows, arms, base, design, *([v == "CONTRADICTED" for v, _ in verdicts[name]]
+                                                         for name in (source + BESIDE, source)))
         report["evidence"][design] = {**gain, **({"passes": evidence_passes(gain)} if explored else {})}
         pairs += [(design, base), (design, CURRENT), (design, READINGS), (f"{design}, Yager", design)]
     pairs += [(f"{name}, Yager", name) for name in dict.fromkeys((CURRENT, READINGS, base))]

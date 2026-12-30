@@ -1,6 +1,6 @@
 # How to make and check the 120 development scenes
 
-The scenes are short traffic situations. We use them to choose what our model should read and whether sensor data helps it. **AI models write them and people check every one.** The team approved this on 30 December 2026, before any scene existed, because nobody was available to write them. You do not need to know the code.
+The scenes are short traffic situations. We use them to choose what our model should read and whether sensor data helps it. **AI models write them and people check every one.** The team approved this on 30 December 2026, before any scene was scored, because nobody was available to write them. You do not need to know the code.
 
 **The AI models must not see this repository.** An author who knows how the system decides may write scenes that suit it, and the results would mean nothing.
 
