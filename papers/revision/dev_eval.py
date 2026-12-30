@@ -129,6 +129,8 @@ def overlap_problems(scenes, texts, report, encode):
 def check(args):
     """Run every check and write a report. Nothing in the two files is changed."""
     import check_overlap
+    if args.output.exists():
+        raise SystemExit(f"{args.output} already exists. Use a new folder for every check.")
     args.output.mkdir()
     wrong, review, skipped, overlap, scenes = [], [], [], None, []
     try:
@@ -448,7 +450,9 @@ def run(args):
             raise SystemExit("Not the same as the exploration run: " + ", ".join(changed or ["part"]))
         if used.exists():
             raise SystemExit(f"These scenes were already used for a confirmation: {used.read_text()}")
-    args.output.mkdir()  # fails if it exists, so a finished run is never overwritten
+    if args.output.exists():
+        raise SystemExit(f"{args.output} already exists. A finished run is never overwritten.")
+    args.output.mkdir()
     from pipeline.b3_bridge import load_b3_config
     config = {**record, "command": sys.argv, "started": datetime.now().isoformat(timespec="seconds"),
               "python": platform.python_version(), "system_name": platform.platform(),
