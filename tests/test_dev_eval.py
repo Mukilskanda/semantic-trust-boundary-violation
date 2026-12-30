@@ -79,6 +79,110 @@ def test_the_checker_labels_blind_and_disagreements_are_listed(tmp_path):
         dev.compare_labels(rows, sheet)
 
 
+def full_set():
+    """120 made-up scenes with the right shape and meaningless words. Two authors write in every family."""
+    readings, rows = dev.evidence.read_csv(TEMPLATES[1], dev.OBSERVATION_COLUMNS)[:4], []
+    made = scenes()
+    for i, s in enumerate(made):
+        s.update(scene_id=f"s{i}", author_id=f"a{i % 2}", checked_by=f"a{1 - i % 2}",
+                 **{c: f"{c} {i}" for c in ("true_claim", "false_claim", "reference_facts", "accurate_reports",
+                                            "faulty_reports")})
+        rows += [{**r, "scene_id": f"s{i}"} for r in readings]
+    return made, rows
+
+
+def changed(scene=None, reading=None):
+    made, rows = full_set()
+    made[0].update(scene or {})
+    rows[0].update(reading or {})
+    return dev.problems(made, rows)
+
+
+def test_a_complete_set_has_no_problems():
+    assert dev.problems(*full_set()) == ([], [])
+
+
+@pytest.mark.parametrize("scene, reading, message", [
+    ({"scene_id": "s1"}, {}, "s1: this scene_id is used by 2 rows"),
+    ({"scene_id": "example-9"}, {}, "example-9: this is an example"),
+    ({"true_claim": "TRUE_claim  5"}, {}, "s0, s5: the same claim is used in several scenes"),
+    ({"reference_facts": "reference_facts 7"}, {}, "s0, s7: the same reference facts"),
+    ({"faulty_reports": "accurate_reports 0"}, {}, "accurate and faulty reports are the same"),
+    ({"family": "accident"}, {}, "closure: 23 scenes, expected 24"),
+    ({"accurate_reports": "The road surface is wet and visibility is poor. " * 20}, {}, "cannot see every report"),
+    ({}, {"lane": "3"}, "measured lane 3, but the road has 2"),
+    ({}, {"lane": "2"}, "measured lane 2 more than once at the same moment"),
+    ({}, {"source_type": "vehicle"}, "camera-7 has more than one source_type"),
+    ({}, {"scene_id": "s1"}, "measured lane 1 more than once"),
+    ({}, {"seconds_before": "-3"}, "observations row 2: seconds_before is '-3'")])
+def test_each_mistake_must_be_fixed(monkeypatch, scene, reading, message):
+    if "see every report" not in message:
+        monkeypatch.setattr(dev, "visibility", lambda rows: [])  # slow, and tested above
+    if scene.get("family"):
+        scene = {**scene, "family": next(f for f in dev.FAMILIES if f != scenes()[0]["family"])}
+        message = f"{scenes()[0]['family']}: 23 scenes, expected 24"
+    wrong, _ = changed(scene, reading)
+    assert any(message in w for w in wrong), wrong
+
+
+@pytest.mark.parametrize("scene, reading, message", [
+    ({"accurate_reports": "accurate_reports 9"}, {}, "s0, s9: the same report"),
+    ({}, {"location": "Rver bridge"}, "but the scene is at 'River bridge'"),
+    ({}, {"seconds_before": "900"}, "Is the unit right?"),
+    ({}, {"road_status": "flowing", "speed_kmh": "300", "lane": "2"}, "300 km/h. Is that right?")])
+def test_unusual_entries_are_left_for_a_person(monkeypatch, scene, reading, message):
+    monkeypatch.setattr(dev, "visibility", lambda rows: [])
+    _, review = changed(scene, reading)
+    assert any(message in r for r in review), review
+
+
+def test_missing_observations_and_one_author_per_family(monkeypatch):
+    monkeypatch.setattr(dev, "visibility", lambda rows: [])
+    made, rows = full_set()
+    for s in made:
+        s["author_id"], s["checked_by"] = ("a0", "a1") if s["family"] == made[0]["family"] else (s["author_id"], "c")
+    wrong, review = dev.problems(made, rows[2:])
+    assert "s0: no accurate observations" in wrong
+    assert [r.split(":")[0] for r in review] == [made[0]["family"]]
+
+
+def test_copies_and_look_alikes_in_the_other_part_are_reported():
+    np, _ = pytest.importorskip("numpy"), pytest.importorskip("scipy")
+    made, _ = full_set()
+    inside, outside = (next(s for s in dev.split(made, part)) for part in ("explore", "confirm"))
+    inside["true_claim"] = "The van has been towed away from lane two on Mill Road."
+    outside["true_claim"] = "The van has been towed away from lane two on Mill Road now."
+    texts = {f"{s['scene_id']}/true_claim/1": s["true_claim"].casefold() for s in (inside, outside)}
+    row = {"message_id": "s9/true_claim/1", "jaccard": 1.0, "jaccard_id": "train.jsonl:4", "cosine": 1.0,
+           "cosine_id": "train.jsonl:4", "exact": True, "review": True}
+    wrong, review = dev.overlap_problems(made, texts, {"rows": [row, {**row, "exact": False}]},
+                                         lambda t: np.zeros((len(t), 2)))
+    assert wrong == ["s9/true_claim/1: the same text is already in train.jsonl:4. Write a new one."]
+    assert len(review) == 2 and "which is in the other part" in review[1]
+
+
+def test_the_report_names_checks_that_did_not_run(tmp_path, monkeypatch):
+    import argparse
+    import check_overlap
+
+    def missing():
+        raise ImportError("No module named 'sentence_transformers'")
+    monkeypatch.setattr(check_overlap, "load_encoder", missing)
+    args = argparse.Namespace(scenes=TEMPLATES[0], observations=TEMPLATES[1], output=tmp_path / "a", trial=True)
+    dev.check(args)
+    text = (tmp_path / "a/validation.md").read_text(encoding="utf-8")
+    assert "**Practice only**" in text and "Overlap and similarity between the two parts: No module" in text
+    args.trial, args.output = False, tmp_path / "b"
+    dev.check(args)
+    report = dev.json.loads((tmp_path / "b/validation.json").read_text())
+    assert not report["ready"] and "closure: 1 scenes, expected 24" in report["must_fix"]
+    args.scenes, args.output = tmp_path / "semicolons.csv", tmp_path / "c"
+    args.scenes.write_text("scene_id;family\nx;closure\n", encoding="utf-8")
+    dev.check(args)
+    report = dev.json.loads((tmp_path / "c/validation.json").read_text())
+    assert not report["ready"] and "the columns must be" in report["must_fix"][0] and report["not_checked"]
+
+
 def test_split_is_40_and_80_whole_scenes_balanced_by_family():
     explore, confirm = (dev.split(scenes(), part) for part in ("explore", "confirm"))
     assert (len(explore), len(confirm)) == (40, 80)

@@ -130,8 +130,14 @@ def check_observations(path, rows):
     problems = scene_evidence.observation_problems(observations)
     problems += [f"{s}: no observations" for s in sorted(scenes - seen)]
     problems += [f"observations: unknown scene {s}" for s in sorted(seen - scenes)]
+    places, review = {r["scene_id"]: r for r in rows}, []
+    for name, found in scene_evidence.by_scene(observations).items() if not problems else ():
+        wrong, unusual = scene_evidence.reading_problems(places[name], found, name)
+        problems, review = problems + wrong, review + unusual
     if problems:
         raise SystemExit("\n".join(problems))
+    if review:
+        print("Confirm these with the author:", *review, sep="\n")
 
 
 def projection(rows):

@@ -1,22 +1,20 @@
 """Development experiments on B3's input and a separate evidence check. Rules are in DEV_TEST.md.
 
     python papers/revision/dev_eval.py coverage
-    python papers/revision/dev_eval.py references V1_BENCH.jsonl OUTPUT.jsonl
     python papers/revision/dev_eval.py blind     SCENES.csv CHECKER.csv
     python papers/revision/dev_eval.py agreement SCENES.csv CHECKER.csv
-    python papers/revision/dev_eval.py check   SCENES.csv OBSERVATIONS.csv PROJECTION.jsonl
-    python papers/revision/dev_eval.py explore SCENES.csv OBSERVATIONS.csv OVERLAP.json OUTPUT_FOLDER
-    python papers/revision/dev_eval.py confirm SCENES.csv OBSERVATIONS.csv OVERLAP.json OUTPUT_FOLDER EXPLORE_FOLDER
+    python papers/revision/dev_eval.py check     SCENES.csv OBSERVATIONS.csv CHECK_FOLDER
+    python papers/revision/dev_eval.py explore   SCENES.csv OBSERVATIONS.csv CHECK_FOLDER EXPLORE_FOLDER
+    python papers/revision/dev_eval.py confirm   SCENES.csv OBSERVATIONS.csv CHECK_FOLDER CONFIRM_FOLDER EXPLORE_FOLDER
 
 Nothing here changes B3 or the pipeline. The scene files stay outside the repository until both runs are done.
 """
 import argparse
 import csv
-import hashlib
 import json
 import random
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -36,36 +34,131 @@ MIN_EVIDENCE_GAIN = 0.20
 MAX_ADDED_FALSE_ALARMS = 0.02
 
 
-def load(scenes_path, observations_path, partial=False):
+def problems(scenes, observations, partial=False):
+    """Everything that must be fixed, and everything a person must confirm. Nothing is removed or corrected here."""
     from check_overlap import normalize
-    scenes = evidence.read_csv(scenes_path, COLUMNS)
-    observations = evidence.read_csv(observations_path, OBSERVATION_COLUMNS)
-    problems = evidence.observation_problems(observations)
+    wrong, review = evidence.observation_problems(observations), []
     names = Counter(s["scene_id"] for s in scenes)
-    problems += [f"{name}: used by {count} rows" for name, count in names.items() if count > 1]
-    for index, row in enumerate(observations, 2):
-        if row["scene_id"] not in names:
-            problems.append(f"observations line {index}: unknown scene {row['scene_id']}")
-    found = {(row["scene_id"], row["evidence"]) for row in observations}
+    wrong += [f"{name}: this scene_id is used by {count} rows" for name, count in names.items() if count > 1]
+    wrong += [f"observations row {index}: unknown scene {row['scene_id']}" for index, row in enumerate(observations, 2)
+              if row["scene_id"] not in names]
+    seen, used = evidence.by_scene(observations), {c: defaultdict(set) for c in ("claim", "reference_facts", "report")}
     for scene in scenes:
         where = scene["scene_id"]
-        problems += evidence.rule_problems(scene, evidence.SCENE, where) + evidence.scene_problems(scene, where)
+        wrong += dict.fromkeys(evidence.rule_problems(scene, evidence.SCENE, where) + evidence.scene_problems(scene, where))
         if scene["author_id"] == scene["checked_by"]:
-            problems.append(f"{where}: the author cannot verify their own scene")
+            wrong.append(f"{where}: the author cannot verify their own scene")
         if normalize(scene["true_claim"]) == normalize(scene["false_claim"]):
-            problems.append(f"{where}: both claims are the same")
-        problems += [f"{where}: no {kind} observations" for kind in ("accurate", "faulty") if (where, kind) not in found]
+            wrong.append(f"{where}: both claims are the same")
+        if normalize(scene["accurate_reports"]) == normalize(scene["faulty_reports"]):
+            wrong.append(f"{where}: accurate and faulty reports are the same")
+        if where.startswith("example") and not partial:
+            wrong.append(f"{where}: this is an example from the template. Delete it.")
+        readings = {}
+        for kind in ("accurate", "faulty"):
+            rows = [row for row in seen[where] if row["evidence"] == kind]
+            readings[kind] = sorted([row[c] for c in evidence.COLUMNS[1:]] for row in rows)
+            if not rows:
+                wrong.append(f"{where}: no {kind} observations")
+            elif not evidence.observation_problems(rows):  # they must be valid numbers first
+                found = evidence.reading_problems(scene, rows, f"{where}, {kind}")
+                wrong += found[0]
+                review += found[1]
+        if readings["accurate"] and readings["accurate"] == readings["faulty"]:
+            wrong.append(f"{where}: accurate and faulty observations are the same")
+        for column, texts in (("claim", [scene["true_claim"], scene["false_claim"]]),
+                              ("reference_facts", [scene["reference_facts"]]),
+                              ("report", (scene["accurate_reports"] + "|" + scene["faulty_reports"]).split("|"))):
+            for text in filter(None, map(normalize, texts)):
+                used[column][text].add(where)
+    for column, texts in used.items():
+        for shared in sorted(sorted(ids) for ids in texts.values() if len(ids) > 1):
+            (review if column == "report" else wrong).append(
+                f"{', '.join(shared)}: the same {column.replace('_', ' ')} is used in several scenes")
     if not partial:
         count = Counter(s["family"] for s in scenes)
-        problems += [f"{f}: {count[f]} scenes, expected {SCENES_PER_FAMILY}" for f in FAMILIES
-                     if count[f] != SCENES_PER_FAMILY]
+        wrong += [f"{f}: {count[f]} scenes, expected {SCENES_PER_FAMILY}" for f in FAMILIES
+                  if count[f] != SCENES_PER_FAMILY]
         if len({s["author_id"] for s in scenes}) < 2:
-            problems.append("At least two authors are required")
-    if not problems:
-        problems = visibility(expand(scenes))
-    if problems:
-        raise SystemExit("\n".join(dict.fromkeys(problems)))
+            wrong.append("At least two authors are required")
+        review += [f"{f}: only one author wrote this family. Its results cannot be told apart from that author's style."
+                   for f in FAMILIES if len({s["author_id"] for s in scenes if s["family"] == f}) == 1]
+    readable = [s for s in scenes if s["channel"] in ("peer", "rsu") and s["true_claim"] and s["false_claim"]]
+    return wrong + (visibility(expand(readable)) if readable else []), review
+
+
+def load(scenes_path, observations_path, partial=False):
+    scenes = evidence.read_csv(scenes_path, COLUMNS)
+    observations = evidence.read_csv(observations_path, OBSERVATION_COLUMNS)
+    wrong, _ = problems(scenes, observations, partial)
+    if wrong:
+        raise SystemExit("\n".join(wrong))
     return scenes, observations
+
+
+def overlap_problems(scenes, texts, report, encode):
+    """Texts that exist elsewhere, and texts that look alike across the exploration and confirmation scenes."""
+    from check_overlap import compare
+    wrong, review = [], []
+
+    def near(row, other):
+        return (f"{row['message_id']}: similar to {other} (letters {row['jaccard']:.2f}, meaning {row['cosine']:.2f}). "
+                "Keep it only if it was written independently.")
+    for row in report["rows"]:
+        if row["exact"]:
+            wrong.append(f"{row['message_id']}: the same text is already in {row['jaccard_id']}. Write a new one.")
+        elif row["review"]:
+            review.append(near(row, " and ".join(dict.fromkeys((row["jaccard_id"], row["cosine_id"])))))
+    explored = {s["scene_id"] for s in split(scenes, "explore")}
+    parts = [{k: t for k, t in texts.items() if (k.split("/")[0] in explored) == part} for part in (True, False)]
+    if all(parts):
+        review += [near(row, " and ".join(dict.fromkeys((row["jaccard_id"], row["cosine_id"])))
+                        + ", which is in the other part") for row in compare(*parts, encode) if row["review"]]
+    return wrong, review
+
+
+def check(args):
+    """Run every check and write a report. Nothing in the two files is changed."""
+    import check_overlap
+    args.output.mkdir()
+    wrong, review, skipped, overlap, scenes = [], [], [], None, []
+    try:
+        scenes = evidence.read_csv(args.scenes, COLUMNS)
+        observations = evidence.read_csv(args.observations, OBSERVATION_COLUMNS)
+        wrong, review = problems(scenes, observations, args.trial)
+        projected = args.output / "projection.jsonl"
+        projected.write_bytes(projection(scenes))
+        encode = check_overlap.load_encoder()
+        overlap = check_overlap.screen(projected, [], encode, development=True)
+        (args.output / "overlap.json").write_text(json.dumps(overlap, indent=2) + "\n")
+        found = overlap_problems(scenes, check_overlap.read_records(projected, sealed=True), overlap, encode)
+        wrong, review = wrong + found[0], review + found[1]
+        skipped += [f"Overlap with {name}: the file is missing" for name in overlap["missing_known_files"]]
+    except (SystemExit, UnicodeDecodeError) as problem:  # the files cannot be read as tables
+        wrong += str(problem).splitlines()
+        skipped.append("All other checks: fix the file format first")
+    except (ImportError, OSError, ValueError) as problem:
+        skipped.append(f"Overlap and similarity between the two parts: {problem}")
+    ready = not (wrong or skipped or args.trial)
+    result = {"ready": ready, "trial": args.trial, "scenes_sha256": digest(args.scenes),
+              "observations_sha256": digest(args.observations), "scenes": len(scenes),
+              "families": Counter(s["family"] for s in scenes), "authors": Counter(s["author_id"] for s in scenes),
+              "must_fix": wrong, "to_confirm": review, "not_checked": skipped,
+              "references": overlap["references"] if overlap else {},
+              "split": {part: [s["scene_id"] for s in split(scenes, part)] for part in ("explore", "confirm")}}
+    (args.output / "validation.json").write_text(json.dumps(result, indent=2) + "\n")
+    lines = ["# Validation report", "", "**" + ("Ready" if ready else "Practice only" if args.trial and not wrong
+                                                else "Not ready") + "**", "",
+             f"- Scenes: {len(scenes)}, by topic {dict(result['families'])}, by author {dict(result['authors'])}",
+             f"- Scenes file SHA-256: `{result['scenes_sha256']}`",
+             f"- Observations file SHA-256: `{result['observations_sha256']}`",
+             f"- Compared with {sum(r['rows'] for r in result['references'].values())} texts in "
+             f"{len(result['references'])} files"]
+    for title, items in (("Must be fixed", wrong), ("A person must confirm", review), ("Not checked", skipped)):
+        lines += ["", f"## {title}: {len(items)}", "", *(f"- {item}" for item in items or ["Nothing"])]
+    (args.output / "validation.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"{'Ready' if ready else 'Not ready'}: {len(wrong)} to fix, {len(review)} to confirm, "
+          f"{len(skipped)} not checked. See {args.output / 'validation.md'}")
 
 
 def expand(scenes):
@@ -255,18 +348,19 @@ def summarize(rows, results, probabilities, verdicts, explored=None):
 
 
 def run(args):
-    for path in (args.scenes, args.observations, args.overlap, args.output):
+    for path in (args.scenes, args.observations, args.checked, args.output):
         outside(path)
+    checked = json.loads((args.checked / "validation.json").read_text())
+    if [checked["scenes_sha256"], checked["observations_sha256"]] != [digest(args.scenes), digest(args.observations)]:
+        raise SystemExit("The validation report was made for different files. Run check again.")
+    if not checked["ready"] and not args.trial:
+        raise SystemExit("The validation report is not ready. Fix what it lists and run check again.")
+    if checked["to_confirm"] and not args.reviewed and not args.trial:
+        raise SystemExit(f"{len(checked['to_confirm'])} items need a person's decision. Add --reviewed CODE afterwards.")
     scenes, observations = load(args.scenes, args.observations, args.trial)
-    overlap = json.loads(args.overlap.read_text())
-    if overlap["query_sha256"] != hashlib.sha256(projection(scenes)).hexdigest():
-        raise SystemExit("The overlap report was made for different texts")
-    if overlap["development"] and not args.trial:
-        raise SystemExit("The overlap report does not cover every training file")
-    if overlap["counts"]["exact"] and not args.trial:
-        raise SystemExit("Some texts already exist in the training or development data")
     record = {"part": args.command, "trial": args.trial, "scenes_sha256": digest(args.scenes),
-              "observations_sha256": digest(args.observations), "system": fingerprint(),
+              "observations_sha256": digest(args.observations), "confirmed_by": args.reviewed,
+              "to_confirm": len(checked["to_confirm"]), "system": fingerprint(),
               "limits": [MAX_RECALL_LOSS, MIN_EVIDENCE_GAIN, MAX_ADDED_FALSE_ALARMS]}
     explored = None
     if args.command == "confirm":
@@ -303,23 +397,6 @@ def projection(scenes):
     return "".join(json.dumps({"message_id": key, "text": text}) + "\n" for text, key in texts.items()).encode()
 
 
-def references(source, output):
-    """Bare v1 texts, which are stored inside messages, and the outside texts already used for evaluation."""
-    texts = dict.fromkeys([t for group in outside_texts() for t in group], "outside")
-    before = len(texts)
-    with open(source, encoding="utf-8") as handle:
-        for line in handle:
-            row = json.loads(line)
-            scene = row["transformed_message"].get("scene_context") or {}
-            for text in [*scene.get("peer_reports", []), *scene.get("rsu_messages", [])]:
-                if isinstance(text, str) and text.strip():
-                    texts.setdefault(text.strip(), row["sample_id"])
-    with output.open("x", encoding="utf-8") as handle:
-        for index, (text, key) in enumerate(texts.items()):
-            handle.write(json.dumps({"sample_id": f"{key}/{index}", "text": text}) + "\n")
-    print(f"{len(texts) - before} distinct v1 texts and {before} outside texts")
-
-
 def outside_texts():
     probe = (ROOT / "b3_eval/v25_finetune/nontemplated_probe_v1.jsonl").read_text(encoding="utf-8").splitlines()
     external = json.loads((ROOT / "external_semantic_eval/external_corpus.json").read_text(encoding="utf-8"))
@@ -341,21 +418,20 @@ def coverage():
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name, paths in (("coverage", []), ("references", ["source", "output"]),
-                        ("blind", ["scenes", "output"]), ("agreement", ["scenes", "second"]), ("check", ["scenes", "observations", "output"]),
-                        ("explore", ["scenes", "observations", "overlap", "output"]),
-                        ("confirm", ["scenes", "observations", "overlap", "output", "explored"])):
+    for name, paths in (("coverage", []), ("blind", ["scenes", "output"]), ("agreement", ["scenes", "second"]),
+                        ("check", ["scenes", "observations", "output"]),
+                        ("explore", ["scenes", "observations", "checked", "output"]),
+                        ("confirm", ["scenes", "observations", "checked", "output", "explored"])):
         command = commands.add_parser(name)
         for path in paths:
             command.add_argument(path, type=Path)
         if name in ("check", "explore", "confirm"):
             command.add_argument("--trial", action="store_true", help="allow an incomplete set, for practice only")
+        if name in ("explore", "confirm"):
+            command.add_argument("--reviewed", metavar="CODE", help="who decided the items in the validation report")
     args = parser.parse_args()
     if args.command == "coverage":
         return coverage()
-    if args.command == "references":
-        outside(args.output)
-        return references(args.source, args.output)
     if args.command in ("blind", "agreement"):
         outside(args.scenes)
         scenes = evidence.read_csv(args.scenes, COLUMNS)
@@ -368,11 +444,7 @@ def main():
         return run(args)
     for path in (args.scenes, args.observations, args.output):
         outside(path)
-    scenes, _ = load(args.scenes, args.observations, args.trial)
-    with args.output.open("xb") as handle:
-        handle.write(projection(scenes))
-    print(f"{len(scenes)} scenes are ready for the overlap check\nscenes sha256 {digest(args.scenes)}\n"
-          f"observations sha256 {digest(args.observations)}")
+    check(args)
 
 
 if __name__ == "__main__":

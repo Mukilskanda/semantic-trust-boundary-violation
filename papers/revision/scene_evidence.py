@@ -2,7 +2,7 @@
 import csv
 import json
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import fields
 from datetime import datetime
 from pathlib import Path
@@ -43,7 +43,7 @@ def motion(speed, limit):
 def observation_problems(rows):
     problems = []
     for index, row in enumerate(rows, 2):
-        where = f"observations line {index}"
+        where = f"observations row {index}"
         broken = rule_problems(row, {c: OBSERVATION[c] for c in row}, where)
         traffic = [row[c] for c in ("lane", "vehicles", "speed_kmh", "limit_kmh")]
         if row["road_status"] == "other":
@@ -60,6 +60,37 @@ def observation_problems(rows):
                               f"not '{row['road_status']}'")
         problems += broken
     return problems
+
+
+def reading_problems(scene, rows, where):
+    """Readings of one scene that contradict each other or the scene, and unusual ones that a person must confirm.
+
+    It never says whether the readings support a claim. Selecting scenes by that would favour the evidence check.
+    """
+    problems, review = [], []
+    sources, moments, motions = defaultdict(set), Counter(), defaultdict(set)
+    for row in rows:
+        sources[row["source_id"]].add(row["source_type"])
+        if row["location"].casefold() != scene["location"].casefold():
+            review.append(f"{where}: {row['source_id']} measured {row['location']!r}, but the scene is at "
+                          f"{scene['location']!r}. Is that intended?")
+        if float(row["seconds_before"]) > 60:
+            review.append(f"{where}: {row['source_id']} measured {row['seconds_before']} seconds before the claim. "
+                          "Is the unit right?")
+        if row["road_status"] == "other":
+            continue
+        moments[row["source_id"], float(row["seconds_before"]), row["location"].casefold(), row["lane"]] += 1
+        motions[row["location"].casefold(), row["lane"]].add(row["road_status"])
+        if scene["lanes"].isdecimal() and int(row["lane"]) > int(scene["lanes"]):
+            problems.append(f"{where}: {row['source_id']} measured lane {row['lane']}, but the road has {scene['lanes']}")
+        if float(row["speed_kmh"]) > 250:
+            review.append(f"{where}: {row['source_id']} measured {row['speed_kmh']} km/h. Is that right?")
+    problems += [f"{where}: {name} has more than one source_type" for name, kinds in sources.items() if len(kinds) > 1]
+    problems += [f"{where}: {name} measured lane {lane} more than once at the same moment"
+                 for (name, _, _, lane), count in moments.items() if count > 1]
+    review += [f"{where}: the readings of lane {lane} show both stopped and flowing traffic. Is that intended?"
+               for (_, lane), seen in motions.items() if {"stopped", "flowing"} <= seen]
+    return problems, review
 
 
 def scene_problems(row, where):

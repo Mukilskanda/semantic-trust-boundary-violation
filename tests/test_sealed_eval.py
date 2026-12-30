@@ -53,7 +53,10 @@ def test_invalid_pairs_are_reported(tmp_path):
 
 def test_observations_must_cover_every_scene(tmp_path):
     template = ROOT / "papers/revision/sealed_observations_template.csv"
-    sealed.check_observations(template, [{"scene_id": "example-1"}])
+    row = sealed.load(ROOT / "papers/revision/sealed_template.csv", partial=True)[0]
+    sealed.check_observations(template, [row])
+    with pytest.raises(SystemExit, match="measured lane 2, but the road has 1"):
+        sealed.check_observations(template, [{**row, "lanes": "1"}])
     with pytest.raises(SystemExit, match="s2: no observations\nobservations: unknown scene example-1"):
         sealed.check_observations(template, [{"scene_id": "s2"}])
 

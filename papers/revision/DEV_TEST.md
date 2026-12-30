@@ -114,19 +114,32 @@ A failed rule can therefore mean too little data. It still means no change. If B
 
 ## Steps
 
+The computer needs `scikit-learn`, `scipy` and `sentence-transformers` besides `requirements.txt`, the hard-mined B3 weights, the cached MiniLM model, and the training files from `STBV_Research_Assets`. The tool finds that folder in the repository root, or the files restored to their usual places. Commit all changes first. `$work` is a folder outside the repository.
+
 ```powershell
 $tool = "papers/revision/dev_eval.py"
-$data = "STBV_Research_Assets/b3_eval/v25_finetune/data"
-python $tool references STBV_Research_Assets/data/stbv_bench/v1/stbv_bench.jsonl $v1AndOutsideTexts
-python $tool check $scenes $observations $projection
-$splits = "mixed_train_split", "mixed_val_split", "hardmine_v1_raw", "hardmine_train_split", "hardmine_val_split" | % { "$data/$_.jsonl" }
-$benches = "v25", "v25b", "v25c" | % { "data/stbv_bench/$_/stbv_bench_$_.jsonl" }
-python papers/revision/check_overlap.py $projection $overlap @splits @benches $v1AndOutsideTexts
-python $tool explore $scenes $observations $overlap $exploreFolder
-python $tool confirm $scenes $observations $overlap $confirmFolder $exploreFolder
+python $tool blind     $scenes $work/checker.csv          # before the scenes are verified
+python $tool agreement $scenes $work/checker.csv
+python $tool check     $scenes $observations $work/check
+python $tool explore   $scenes $observations $work/check $work/explore --reviewed CODE
+python $tool confirm   $scenes $observations $work/check $work/confirm $work/explore --reviewed CODE
 ```
 
-The tool refuses reused texts, an incomplete overlap check, changed files or code between the two runs, and a second run into the same folder. Review the messages flagged as similar before exploring. Add `--trial` to practise on old data.
+**`check`** runs every check and writes `validation.md` and `validation.json`. It never changes or removes a scene.
+
+| Must be fixed | A person must confirm |
+|---|---|
+| Missing, extra or invalid cells, wrong dates | Text similar to known data: character 5-gram Jaccard at least 0.80 or MiniLM cosine at least 0.95 |
+| Repeated scene IDs, claims or facts | Text similar to a scene in the other part, with the same limits |
+| Scenes without readings, readings without a scene | The same report in several scenes |
+| Speed that does not match the road status, a lane that does not exist, two readings by one sensor at one moment | Stopped and flowing readings of one lane, a reading from another place, more than 60 seconds old, or above 250 km/h |
+| Text that B3 would cut off | A family written by one author only |
+| Exact text from the 36 known training and evaluation files | |
+| Not 24 scenes in each family, fewer than two authors, self-checked scenes, template examples | |
+
+A check that could not run is listed under "Not checked", and the set is then not ready. The report deliberately does not say whether the readings support or contradict a claim. Choosing scenes by that would favour the evidence check.
+
+**`explore` and `confirm`** refuse a report that is not ready or was made for other files. If a person had to confirm something, `--reviewed` records the code of who did. They also refuse changed files or code between the two runs, and an existing output folder. Add `--trial` to practise on old data.
 
 ## After confirmation
 
