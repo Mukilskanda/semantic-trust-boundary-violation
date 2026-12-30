@@ -600,3 +600,17 @@ Two rehearsals used 800 old v2.5b messages. These are not results.
 - The bare-claim alerts matched separately computed B3 outputs on 799 of 800 messages. Those outputs did not use word-swap variants.
 - Upstream accepted all 800 messages in both runs, so the combined method equals TF-IDF. The sealed test cannot show a benefit from B1, MBD or CP.
 - In run B the added reports raised false alerts in the full pipeline. The reports were random and unrelated to the claims, so real scenes may differ.
+
+## Development experiments prepared
+
+The team approved development experiments on B3's input and on separate evidence. [DEV_TEST.md](DEV_TEST.md) holds the data format, rules and steps. No development scene exists yet, so there are no results. B3, its settings and the pipeline are unchanged.
+
+**Training format confirmed.** The recovered training split has 7,229 messages written as scene reports, and 6,886 of them (95.3%) are attacks. The 8,535 bare messages in the same split are 53.7% attacks. This supports the explanation that B3 learned to distrust the scene report format, but only retraining could prove it. The 100,000 v1 messages contain only 534 distinct report texts.
+
+**Claim coverage.** The existing road-status extractor reads 4.8% of v2.5b, 4.4% of the ITE-Bench semantic messages, 1 of 117 external texts and 0 of 55 probe texts. A separate evidence check therefore needs a better claim reader before it can help on free text.
+
+**Rehearsal.** 120 scenes were assembled from old v2.5b texts with invented sensor numbers. These are not results. Exploration used 40 scenes and confirmation 80. A separate recount matched every rate. The tool refused reused texts, changed observations and a second run. The complete overlap check ran against all training files and found all 290 reused texts.
+
+**Rule corrected during rehearsal.** Exploration first rejected any input that lost more than 5 points of recall. On 40 scenes chance alone can cause that, and both alternatives were dropped. Exploration now only picks the input to confirm, and confirmation enforces the limit. This was changed before any development scene existed.
+
+The sealed sheet now also has sensor readings, the location, the lanes, the red light and what each claim asserts. The earlier template is no longer accepted.

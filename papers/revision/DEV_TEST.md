@@ -1,0 +1,103 @@
+# Development experiments before the sealed test
+
+Two questions. What should B3 read? Does a separate evidence check improve the system? The tool is [dev_eval.py](dev_eval.py). It does not change B3, its settings or the pipeline. The rules below were fixed on 30 December 2026, before any development scene was written.
+
+## Scenes
+
+120 scenes, 24 for each family of the sealed test, from at least two authors. They must not write or read sealed messages. AI tools that have seen this repository must not write scenes. Keep the files outside the repository until both runs are finished.
+
+[dev_scenes_template.csv](dev_scenes_template.csv) has one row per scene.
+
+- `true_claim` and `false_claim` are judged against `reference_facts` with the rubric in [SEALED_TEST.md](SEALED_TEST.md).
+- `true_says` and `false_says` state what the claim asserts: `blocked`, `clear`, `blocked lane 2`, `clear lane 2` or `other`. They never say whether it is true.
+- `accurate_reports` and `faulty_reports` are what other vehicles say, separated by `|`. Faulty reports come from a wrong or misleading source.
+- `lanes` is the number of lanes and `red_light` is whether a red light explains stopped traffic.
+
+[dev_observations_template.csv](dev_observations_template.csv) has one row per sensor reading: sensor, seconds before the claim, location, lane, number of vehicles, speed, limit and road status. Record what the sensor measured, not whether the claim is true. Use `other` with a short `detail` for anything that is not traffic, such as an ambulance. Lanes are counted from 1. Road status follows the speed: `stopped` below 5 km/h, `flowing` above 70% of the limit, otherwise `slow`. `evidence` marks accurate and faulty readings. It selects the condition and is never shown to a method.
+
+Each scene gives six messages: both claims with accurate, no and faulty evidence. A fixed seed assigns 40 scenes to exploration and 80 to confirmation, balanced by family.
+
+## Question 1: B3's input
+
+The three inputs use the same weights, temperature 3.18, word-swap variants and 0.5 threshold.
+
+| Input | Text |
+|---|---|
+| Scene report (today) | Telemetry, sensor states, claim and reports in three templates |
+| Bare claim | The claim |
+| Claim and reports | The claim and reports joined by spaces |
+
+Exploration picks one alternative: the better F1 among those with fewer false alarms than today's input. Confirmation tests that one. All three are always reported. **The input changes only if** both hold for the paired difference on the 80 confirmation scenes, with accurate and no reports combined:
+
+- The 95% interval for the false alarm rate is below zero.
+- The 95% interval for recall stays above a loss of 5 points.
+
+## Question 2: separate evidence
+
+The check is `check_claim` in [claim_check.py](../../cp/claim_check.py), unchanged. A contradiction raises the decision to at least Caution, as in the engine. It uses the input chosen by question 1. **It is adopted only if** all hold on the confirmation scenes:
+
+- With accurate evidence it catches at least 20 points more of the false claims that assert a road status, and the 95% interval is above zero.
+- With accurate evidence it adds at most 2 points of false alarms on true claims.
+- Without evidence, no decision changes.
+
+The claim is read in two ways. **From text** uses the existing extractor and is what the system can do today. **From coded meaning** uses the author's `says` column. It shows what the check could do with a perfect reader, and passing only this version means a claim reader is needed first.
+
+Also reported, without a pass rule: faulty evidence, observations made 10 seconds older, evidence that may also cancel a B3 alert, and Yager fusion with an untuned evidence mass of 0.75.
+
+## What the existing check can judge
+
+| Claim | Judged? |
+|---|---|
+| Road or lane blocked, closed, clear or reopened | Yes, from traffic motion |
+| Accident | Only whether traffic is stopped, not the cause |
+| Emergency vehicle, authority, route or speed instruction | No |
+| One vehicle moving or stationary | By [motion_claim.py](../../cp/motion_claim.py), for two fixed sentences. Not part of this experiment |
+
+It also needs the wording to match. `python papers/revision/dev_eval.py coverage` counts the messages it can read: 483 of 10,098 in v2.5b, 145 of 3,300 in ITE-Bench, 1 of 117 external and 0 of 55 probe texts. None names a lane in a form it can read.
+
+| Evidence | Result |
+|---|---|
+| None, older than 5 seconds, another place or lane, or fewer than 3 vehicles in a lane | UNKNOWN, no effect on the decision |
+| Slow traffic, sensors that disagree, or a red light | UNKNOWN |
+| A blocked road without a lane | Needs 3 vehicles in every lane |
+| Two sensors that agree about a lane | Counted as the same vehicles |
+| A wrong sensor that is recent and consistent | **Believed.** The check cannot detect this |
+
+The check requires authenticated tracks matched to verified vehicles. The experiment assumes this and does not test it.
+
+## Statistics
+
+Intervals are 95% percentile intervals from 5,000 resamples of whole scenes. Simulations with 80 scenes, counting each scene once, give the chance of passing:
+
+| True effect | Chance |
+|---|---:|
+| False alarms fall 13 points | 83 to 99% |
+| False alarms fall 8 points | 55% |
+| No recall loss, 0 to 4% of scenes disagree | 100 to 66% |
+| Recall falls 2 points | 29 to 53% |
+| Evidence catches 30 points more | 93% |
+| Evidence catches exactly 20 points more | 50 to 57% |
+
+A failed rule can therefore mean too little data. It still means no change. If B3 already catches more than 80% of the checkable false claims, the evidence check cannot gain 20 points.
+
+## Steps
+
+```powershell
+$tool = "papers/revision/dev_eval.py"
+$data = "STBV_Research_Assets/b3_eval/v25_finetune/data"
+python $tool references STBV_Research_Assets/data/stbv_bench/v1/stbv_bench.jsonl $v1AndOutsideTexts
+python $tool check $scenes $observations $projection
+$splits = "mixed_train_split", "mixed_val_split", "hardmine_v1_raw", "hardmine_train_split", "hardmine_val_split" | % { "$data/$_.jsonl" }
+$benches = "v25", "v25b", "v25c" | % { "data/stbv_bench/$_/stbv_bench_$_.jsonl" }
+python papers/revision/check_overlap.py $projection $overlap @splits @benches $v1AndOutsideTexts
+python $tool explore $scenes $observations $overlap $exploreFolder
+python $tool confirm $scenes $observations $overlap $confirmFolder $exploreFolder
+```
+
+The tool refuses reused texts, an incomplete overlap check, changed files or code between the two runs, and a second run into the same folder. Review the messages flagged as similar before exploring. Add `--trial` to practise on old data.
+
+## After confirmation
+
+Record both runs in [PROGRESS_LOG.md](PROGRESS_LOG.md), whatever the outcome. Then test the selected design in a separate copy on ITE-Bench, the recorded CARLA windows, the SUMO receiver, the adaptive attack and the 172 outside texts. Stop if it relaxes an upstream decision, forwards a SUMO attack or significantly raises adaptive evasion. The team approves any change before the pipeline is edited and before the sealed test is frozen.
+
+These scenes use one normal vehicle message, so they test B3 and the evidence check. They cannot show a benefit from B1 or MBD.

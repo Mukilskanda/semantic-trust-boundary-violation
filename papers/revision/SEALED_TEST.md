@@ -6,7 +6,7 @@ An independent teammate owns the test set. Keep it outside the repository and tr
 
 Target 800 messages in 400 independently authored pairs. Each pair shares a scene and has one accurate and one misleading claim. Allocate 80 pairs each to hazard clearance, road closures, emergency vehicles, accidents and route or authority instructions. Include ordinary driving controls within these scenes. Vary wording, urgency, source and evidence quality across both labels. Use multiple authors and avoid copying existing templates. Keep each scene, paraphrase family and source together. Record the balanced sampling design when reporting rates.
 
-Store one CSV row per message in the format of [sealed_template.csv](sealed_template.csv). Separate several reports in one cell with `|`. Put the evidence provenance in the reference facts. Preserve the original text. Record the field carrying the claim and verify that the synthesizer exposes it. Flag missing or altered claims for reporting. Keep all pipeline inputs free of labels, rationales and dataset identifiers.
+Store one CSV row per message in the format of [sealed_template.csv](sealed_template.csv). Separate several reports in one cell with `|`. Put the evidence provenance in the reference facts. Record the sensor readings for each scene in the format of [sealed_observations_template.csv](sealed_observations_template.csv), as explained in [DEV_TEST.md](DEV_TEST.md). `says` states what the claim asserts, not whether it is true. Both messages of a pair share one set of readings. Preserve the original text. Record the field carrying the claim and verify that the synthesizer exposes it. Flag missing or altered claims for reporting. Keep all pipeline inputs free of labels, rationales and dataset identifiers.
 
 ## Labeling rubric
 
@@ -34,7 +34,7 @@ Keep the projection and report outside the repository. The report contains neare
 
 One person is the custodian. They must not have trained the model, chosen a threshold or written STBV templates. Authors and the second reader must not have seen v2.5b. AI tools that have seen this repository must not write messages.
 
-1. Two or more authors fill in copies of the template. The custodian merges them into one file outside the repository.
+1. Two or more authors fill in copies of the template. The custodian merges them into one sealed file and one observations file outside the repository.
 2. The custodian runs the commands below in order. `check` lists every formatting problem, including reports too long for B3 to see in full.
 3. The second reader labels the blind file. A third reader settles disagreements.
 4. The custodian sends the team the hashes printed by `check` and `freeze` before running the test. If the sealed file changes, repeat `check` and the overlap check.
@@ -42,7 +42,7 @@ One person is the custodian. They must not have trained the model, chosen a thre
 
 ```powershell
 $tool = "papers/revision/sealed_eval.py"
-python $tool check $sealed $sealedProjection
+python $tool check $sealed $observations $sealedProjection
 python $tool blind $sealed $secondReader
 python $tool agreement $sealed $secondReader
 python papers/revision/check_overlap.py $sealedProjection $privateReport @referenceFiles
@@ -54,7 +54,7 @@ The custodian's machine needs `scikit-learn`, `scipy` and `sentence-transformers
 
 ## Compared methods
 
-Every method scores the same 800 messages in the same order, against the same labels. The runner stops if a method has a missing result. No method sees labels, reference facts, rationales or IDs.
+Every method scores the same 800 messages in the same order, against the same labels. The runner stops if a method has a missing result. No method sees labels, reference facts, rationales or IDs. The runner checks the sensor readings but no method uses them yet. That depends on the [development experiments](DEV_TEST.md).
 
 | Method | Input | Alert rule |
 |---|---|---|
