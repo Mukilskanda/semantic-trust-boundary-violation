@@ -16,7 +16,7 @@ Nobody here may write, read or check messages for the sealed test, now or later.
 
 **No AI tools for checking.** A person reads every scene and decides every label. The AI assistant that works on this project must not write scenes either, because it knows the system.
 
-**What this limits.** The scenes can compare designs with each other. They cannot show how well the system understands real drivers. The paper must say that AI models wrote them and name the models.
+**What this limits.** The scenes can compare designs with each other. They cannot show how well the system understands real drivers. If the paper uses them, it must say that AI models wrote them.
 
 The [sealed test](SEALED_TEST_AUTHORS.md) keeps its rule: people write it, without AI tools.
 
