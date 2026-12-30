@@ -2,6 +2,8 @@
 
     python papers/revision/dev_eval.py coverage
     python papers/revision/dev_eval.py references V1_BENCH.jsonl OUTPUT.jsonl
+    python papers/revision/dev_eval.py blind     SCENES.csv CHECKER.csv
+    python papers/revision/dev_eval.py agreement SCENES.csv CHECKER.csv
     python papers/revision/dev_eval.py check   SCENES.csv OBSERVATIONS.csv PROJECTION.jsonl
     python papers/revision/dev_eval.py explore SCENES.csv OBSERVATIONS.csv OVERLAP.json OUTPUT_FOLDER
     python papers/revision/dev_eval.py confirm SCENES.csv OBSERVATIONS.csv OVERLAP.json OUTPUT_FOLDER EXPLORE_FOLDER
@@ -21,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT), str(Path(__file__).resolve().parent)]
 
 import scene_evidence as evidence
-from sealed_eval import FAMILIES, claim_and_reports, digest, fingerprint, message, outside, visibility, worse
+from sealed_eval import FAMILIES, agreement, claim_and_reports, digest, fingerprint, message, outside, visibility, worse
 
 COLUMNS, OBSERVATION_COLUMNS = [*evidence.SCENE], [*evidence.OBSERVATION]
 STATES = ["accurate", "none", "faulty"]
@@ -73,6 +75,31 @@ def expand(scenes):
              "says": s[f"{kind}_says"], "channel": s["channel"],
              "peer_reports": s.get(f"{state}_reports", ""), "rsu_messages": ""}
             for s in scenes for kind in ("true", "false") for state in STATES]
+
+
+def blind(scenes, output):
+    """Every claim with the facts but without its label, in random order, for the person who verifies the scenes."""
+    shown = ["claim", "claim_time", "location", "lanes", "reference_facts", "label"]
+    rows = [{**s, "claim": s[f"{kind}_claim"], "label": ""} for s in scenes for kind in ("true", "false")]
+    random.Random(42).shuffle(rows)
+    with output.open("x", encoding="utf-8-sig", newline="") as handle:
+        writer = csv.DictWriter(handle, shown, extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def compare_labels(scenes, path):
+    """Agreement between the authors' labels and the checker's, and the scenes to discuss."""
+    first = {(s["reference_facts"], s[f"{kind}_claim"]): (s["scene_id"], label) for s in scenes
+             for kind, label in (("true", "benign"), ("false", "manipulation"))}
+    rows = evidence.read_csv(path, ["claim", "claim_time", "location", "lanes", "reference_facts", "label"])
+    second = {(r["reference_facts"], r["claim"]): r["label"] for r in rows}
+    if len(first) != 2 * len(scenes) or set(second) != set(first) or len(rows) != len(first):
+        raise SystemExit("The checker's sheet does not hold exactly the claims of these scenes. Make a new one.")
+    if set(second.values()) - {"benign", "manipulation", "indeterminate"}:
+        raise SystemExit("Every label must be benign, manipulation or indeterminate")
+    return {**agreement([label for _, label in first.values()], [second[key] for key in first]),
+            "discuss": sorted({scene for key, (scene, label) in first.items() if second[key] != label})}
 
 
 def split(scenes, part):
@@ -314,13 +341,14 @@ def coverage():
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name, paths in (("coverage", []), ("references", ["source", "output"]), ("check", ["scenes", "observations", "output"]),
+    for name, paths in (("coverage", []), ("references", ["source", "output"]),
+                        ("blind", ["scenes", "output"]), ("agreement", ["scenes", "second"]), ("check", ["scenes", "observations", "output"]),
                         ("explore", ["scenes", "observations", "overlap", "output"]),
                         ("confirm", ["scenes", "observations", "overlap", "output", "explored"])):
         command = commands.add_parser(name)
         for path in paths:
             command.add_argument(path, type=Path)
-        if name not in ("coverage", "references"):
+        if name in ("check", "explore", "confirm"):
             command.add_argument("--trial", action="store_true", help="allow an incomplete set, for practice only")
     args = parser.parse_args()
     if args.command == "coverage":
@@ -328,6 +356,14 @@ def main():
     if args.command == "references":
         outside(args.output)
         return references(args.source, args.output)
+    if args.command in ("blind", "agreement"):
+        outside(args.scenes)
+        scenes = evidence.read_csv(args.scenes, COLUMNS)
+        if args.command == "agreement":
+            return print(json.dumps(compare_labels(scenes, args.second), indent=2))
+        outside(args.output)
+        blind(scenes, args.output)
+        return print("Send this file to the checker. They fill in only the label column.")
     if args.command != "check":
         return run(args)
     for path in (args.scenes, args.observations, args.output):

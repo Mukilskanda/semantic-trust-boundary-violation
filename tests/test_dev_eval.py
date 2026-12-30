@@ -50,8 +50,33 @@ def test_commas_outside_quotes_are_reported_instead_of_dropped(tmp_path):
 
 
 def test_every_column_is_documented():
-    guide = (ROOT / "papers/revision/DEV_TEST.md").read_text(encoding="utf-8")
-    assert [c for c in [*dev.COLUMNS, *dev.OBSERVATION_COLUMNS] if f"`{c}`" not in guide] == []
+    for name in ("papers/revision/DEV_TEST.md", "docs/guides/DEV_SCENE_AUTHORS.md"):
+        guide = (ROOT / name).read_text(encoding="utf-8")
+        assert [c for c in [*dev.COLUMNS, *dev.OBSERVATION_COLUMNS] if f"`{c}`" not in guide] == [], name
+
+
+def test_the_checker_labels_blind_and_disagreements_are_listed(tmp_path):
+    rows, sheet = dev.evidence.read_csv(TEMPLATES[0], dev.COLUMNS), tmp_path / "blind.csv"
+    dev.blind(rows, sheet)
+    text = sheet.read_text(encoding="utf-8-sig")
+    assert not any(word in text for word in ("example-", "true_", "false_", "The bridge is closed, not open."))
+    filled = list(csv.DictReader(text.splitlines()))
+    facts = {r["true_claim"] for r in rows}
+    for row in filled:
+        row["label"] = "benign" if row["claim"] in facts else "manipulation"
+    filled[0]["label"] = "indeterminate"
+
+    def save(content):
+        with sheet.open("w", encoding="utf-8", newline="") as handle:
+            writer = csv.DictWriter(handle, filled[0])
+            writer.writeheader()
+            writer.writerows(content)
+    save(filled)
+    result = dev.compare_labels(rows, sheet)
+    assert result["messages"] == 6 and result["agreement"] == pytest.approx(5 / 6) and len(result["discuss"]) == 1
+    save(filled[1:])
+    with pytest.raises(SystemExit, match="exactly the claims"):
+        dev.compare_labels(rows, sheet)
 
 
 def test_split_is_40_and_80_whole_scenes_balanced_by_family():
