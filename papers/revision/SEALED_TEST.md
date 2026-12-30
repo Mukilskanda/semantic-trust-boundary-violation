@@ -52,6 +52,28 @@ python $tool run $sealed $freeze $privateReport $outputFolder
 
 The custodian's machine needs `scikit-learn`, `scipy` and `sentence-transformers` besides `requirements.txt`, and the v2.5 and v2.5c files listed in [text_baseline.py](text_baseline.py). It also needs the five historical split files, which are in `STBV_Research_Assets.zip`. Add `--trial` (`--development` for the overlap check) to practise on old data.
 
+## Compared methods
+
+Every method scores the same 800 messages in the same order, against the same labels. The runner stops if a method has a missing result. No method sees labels, reference facts, rationales or IDs.
+
+| Method | Input | Alert rule |
+|---|---|---|
+| Full STBV | Whole message through the pipeline. B3 reads the scene report: telemetry, sensor states, claim and other reports, in three templates with word-swap variants | Decision is Caution or Reject |
+| Upstream only | Same message, B1, MBD and CP evidence | Caution or Reject |
+| B3 only | B3's output from the same pipeline run | Attack probability at least 0.5 |
+| **B3 bare claim** | `claim` text only. Same weights, temperature 3.18 and word-swap variants, no scene report | Attack probability at least 0.5 |
+| Maximum severity, average score, Dempster, Yager | Upstream and B3 evidence from the same run | Caution or Reject |
+| TF-IDF | `claim` text only | Attack probability at least 0.5 |
+| **TF-IDF claim and reports** | `claim`, `peer_reports` and `rsu_messages` joined by spaces in the order B3 sees them. No telemetry or template text | Attack probability at least 0.5 |
+| **Upstream and TF-IDF** | The Upstream only and TF-IDF decisions | The more severe of the two is Caution or Reject |
+| ProtectAI guard | `claim` text only | Injection probability at least 0.5 |
+
+Methods in bold were added on 30 December 2026, before any sealed message existed. Both TF-IDF inputs use one model trained on v2.5 and v2.5c. It was trained on single claims, so joined reports are longer than its training text. B3 also trained on v1 and hard-mined messages, which TF-IDF did not see.
+
+The positive class is `manipulation`. The runner reports F1, recall and FPR with 95% intervals from resampling scenes, the paired difference from Full STBV, and the number of pairs with both messages correct. Methods with a probability also get AUROC, average precision and the number of pairs ranked correctly.
+
+**What this test cannot show.** Every sealed claim travels in the same valid, plausible message, so the upstream layers have nothing to detect. In rehearsal they accepted all 800 messages, and Upstream and TF-IDF gave the same decisions as TF-IDF. The sealed test measures the semantic part only. Evidence for the other layers must come from ITE-Bench, VeReMi and the cooperative perception study.
+
 ## Reporting
 
 Use identical scenes for all comparisons. Reset state between independent scenes. Report B3, TF-IDF with logistic regression, both prompt guards, upstream alone, maximum rank, majority, weighted sum, Dempster and Yager. Record the training split and model revision for each learned method. Report AUROC, AUPRC, F1 and FPR at default and validation-selected thresholds. Separate benign Accept, Caution and Reject, including urgent cases. Report paired uncertainty by resampling scenes. Publish the denominator and any unavailable predictions.

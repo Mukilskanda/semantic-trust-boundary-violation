@@ -581,3 +581,22 @@ The MBD collusion rule is unchanged for this submission. A change would affect t
 - TF-IDF, the ProtectAI guard and the intervals still give the recorded v2.5b values after their code was shared with the runner.
 
 No sealed messages exist yet. They need an independent custodian, at least two authors and a second reader. Nobody who trained or tuned the system can write them, and neither can an AI assistant that has read this repository. The paper makes no independent-test claim until the run is done.
+
+## Three comparison methods added to the sealed runner
+
+B3 bare claim, TF-IDF claim and reports, and Upstream and TF-IDF. Their inputs and rules are in [SEALED_TEST.md](SEALED_TEST.md). B3, the pipeline, the configuration and all recorded results are unchanged. The benchmark is not frozen and has not been run.
+
+Two rehearsals used 800 old v2.5b messages. These are not results.
+
+| F1 / FPR | A: claims alone | B: two unrelated honest reports added per scene |
+|---|---|---|
+| Full STBV | 0.901 / 0.217 | 0.860 / 0.312 |
+| B3 bare claim | 0.956 / 0.060 | 0.956 / 0.060 |
+| TF-IDF | 0.959 / 0.070 | 0.959 / 0.070 |
+| TF-IDF claim and reports | 0.959 / 0.070 | 0.848 / 0.035 |
+| Upstream and TF-IDF | 0.959 / 0.070 | 0.959 / 0.070 |
+
+- Run A repeated the first rehearsal. All earlier methods gave the same decisions and metrics.
+- The bare-claim alerts matched separately computed B3 outputs on 799 of 800 messages. Those outputs did not use word-swap variants.
+- Upstream accepted all 800 messages in both runs, so the combined method equals TF-IDF. The sealed test cannot show a benefit from B1, MBD or CP.
+- In run B the added reports raised false alerts in the full pipeline. The reports were random and unrelated to the claims, so real scenes may differ.
