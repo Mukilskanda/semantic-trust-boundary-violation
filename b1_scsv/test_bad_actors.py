@@ -19,7 +19,7 @@ of the firewall are evaluated.
 
 Input
 -----
-Loads  ../b1_bad_actors.json  (relative to this file).
+Loads  fixtures/b1_bad_actors.json  (relative to this file).
 Each entry is a CAM message dict that also carries a ``_comment`` field
 describing the type of invalid data it contains.
 
@@ -63,7 +63,7 @@ from b1_scsv.scsv import SCSV, SCORE_BLOCK  # noqa: E402
 # Paths
 # ---------------------------------------------------------------------------
 _CONFIG_PATH     = _PROJECT_ROOT / "isce_config.yaml"
-_BAD_ACTORS_PATH = _PROJECT_ROOT / "b1_bad_actors.json"
+_BAD_ACTORS_PATH = _PROJECT_ROOT / "b1_scsv/fixtures/b1_bad_actors.json"
 
 # ---------------------------------------------------------------------------
 # ANSI helpers (colour only on a real TTY)

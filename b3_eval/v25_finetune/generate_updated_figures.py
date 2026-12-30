@@ -14,8 +14,8 @@ computed directly from this session's rerun artifacts:
   - results/stbv_bench_v2{,_finetuned}/...
   - b3_eval/v25_finetune/ablation_results/deployment_eval{,_finetuned}.json
 
-Writes PNG+PDF pairs to UPDATED_FIGURES/ (repo root). This is a NEW,
-consolidated script -- it does not reuse the legacy figures_v2/generate_figures.py
+Writes PNG+PDF pairs to figures/updated/. This is a NEW,
+consolidated script -- it does not reuse the legacy figures/v2/generate_figures.py
 pipeline (which reads from a different, older set of intermediate result
 files not reproduced verbatim by this session's rerun harnesses); it
 computes the same statistics from the new, verified-checkpoint-swapped
@@ -30,7 +30,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
-OUT = ROOT / "UPDATED_FIGURES"
+OUT = ROOT / "figures/updated"
 OUT.mkdir(exist_ok=True)
 AB = ROOT / "b3_eval" / "v25_finetune" / "ablation_results"
 

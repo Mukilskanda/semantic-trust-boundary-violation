@@ -11,8 +11,8 @@ files that the eval scripts in files__6_.zip expect:
   results/trust_traces.json        -> plot_trust_evolution.py
 
 Run:
-  python3 generate_eval_inputs.py
-  python3 generate_eval_inputs.py --outdir /path/to/eval/folder/results
+  python3 scripts/generate_eval_inputs.py
+  python3 scripts/generate_eval_inputs.py --outdir /path/to/eval/folder/results
 """
 
 import argparse
@@ -21,11 +21,11 @@ import pathlib
 import sys
 import time
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
 from pipeline.orchestrator import ISCEPipeline
 
-ROOT    = pathlib.Path(__file__).resolve().parent
+ROOT    = pathlib.Path(__file__).resolve().parents[1]
 OUTDIR  = ROOT / "results"
 
 # ── scenario layout ──────────────────────────────────────────────────────────

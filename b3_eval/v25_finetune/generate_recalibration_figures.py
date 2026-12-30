@@ -3,7 +3,7 @@ b3_eval/v25_finetune/generate_recalibration_figures.py
 ==========================================================
 Regenerates reliability diagram (pre/post temperature scaling) and
 ROC/PR curves with old vs new operating points marked, for the
-recalibration pass, into UPDATED_FIGURES/ with a "recalibrated_" prefix
+recalibration pass, into figures/updated/ with a "recalibrated_" prefix
 (distinct from the prior task's un-recalibrated figure set).
 """
 from __future__ import annotations
@@ -13,7 +13,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
-OUT = ROOT / "UPDATED_FIGURES"
+OUT = ROOT / "figures/updated"
 OUT.mkdir(exist_ok=True)
 HERE = pathlib.Path(__file__).resolve().parent
 

@@ -178,7 +178,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", default=None, help="dir with layer_summary.json")
     ap.add_argument("--sample", action="store_true", help="render labelled synthetic demo")
-    ap.add_argument("--figdir", default="figures")
+    ap.add_argument("--figdir", default="figures/original")
     args = ap.parse_args()
 
     figdir = pathlib.Path(args.figdir); figdir.mkdir(parents=True, exist_ok=True)

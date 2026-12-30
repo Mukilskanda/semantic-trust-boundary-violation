@@ -12,8 +12,8 @@ the model comparison meaningless (verified: 4 different architectures all
 scored an identical 93.33). --balance is ON by default for this reason.
 
 Run:
-    python3 export_semantic_split.py --seed 20260713 --test-frac 0.2            # balanced (default)
-    python3 export_semantic_split.py --no-balance                               # native imbalance
+    python3 scripts/export_semantic_split.py --seed 20260713 --test-frac 0.2            # balanced (default)
+    python3 scripts/export_semantic_split.py --no-balance                               # native imbalance
     python3 b3_eval/run_model_benchmark.py
 """
 from __future__ import annotations
@@ -35,7 +35,7 @@ def main() -> int:
     ap.add_argument("--balance", dest="balance", action="store_true", default=True,
                     help="downsample majority class (default ON)")
     ap.add_argument("--no-balance", dest="balance", action="store_false")
-    ap.add_argument("--repo-root", default=str(pathlib.Path(__file__).resolve().parent))
+    ap.add_argument("--repo-root", default=str(pathlib.Path(__file__).resolve().parents[1]))
     args = ap.parse_args()
 
     repo = pathlib.Path(args.repo_root).resolve()

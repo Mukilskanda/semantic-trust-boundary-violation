@@ -8,6 +8,7 @@ and summarizes the metrics.
 
 from __future__ import annotations
 import subprocess
+import pathlib
 import sys
 import re
 
@@ -31,7 +32,7 @@ def main() -> int:
         print("-" * 80)
         
         # Execute capped test
-        cmd = [sys.executable, "run_capped_veremi_test.py", "--input", path, "--cap", "200"]
+        cmd = [sys.executable, str(pathlib.Path(__file__).with_name("run_capped_veremi_test.py")), "--input", path, "--cap", "200"]
         stdout = run_cmd(cmd)
         
         # Parse metrics from stdout

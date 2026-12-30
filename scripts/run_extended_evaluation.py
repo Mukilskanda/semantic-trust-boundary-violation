@@ -15,15 +15,15 @@ Honest by construction:
     from hiding either failure mode.
 
 Usage (repo root):
-    python3 run_extended_evaluation.py --seeds 1 2 3 4 5
-    python3 run_extended_evaluation.py --extended-only --seeds 1 2 3 4 5
+    python3 scripts/run_extended_evaluation.py --seeds 1 2 3 4 5
+    python3 scripts/run_extended_evaluation.py --extended-only --seeds 1 2 3 4 5
 """
 from __future__ import annotations
 import argparse, json, pathlib, statistics, sys
 from collections import defaultdict
 from typing import Any, Dict, List
 
-ROOT = pathlib.Path(__file__).resolve().parent
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 

@@ -10,7 +10,7 @@ rerun artifacts:
   - b3_eval/v25_finetune/results/paper_reruns/external_eval_results__mixed.json
   - b3_eval/v25_finetune/results/paper_reruns/adaptive_attack_results__mixed.json
 
-Writes PNG+PDF pairs to FINAL_FIGURES/ (repo root). Single-model only (no
+Writes PNG+PDF pairs to figures/final/. Single-model only (no
 checkpoint-vs-checkpoint comparison plots) per the paper's final, one-model
 presentation.
 """
@@ -22,7 +22,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
-OUT = ROOT / "FINAL_FIGURES"
+OUT = ROOT / "figures/final"
 OUT.mkdir(exist_ok=True)
 AB = ROOT / "b3_eval" / "v25_finetune" / "ablation_results" / "mixed"
 PR = ROOT / "b3_eval" / "v25_finetune" / "results" / "paper_reruns"

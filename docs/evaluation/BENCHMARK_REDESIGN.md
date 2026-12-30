@@ -33,14 +33,14 @@ never from vocabulary, length, register, or grammatical mood. Concretely:
 
 ## What generates the corpus
 
-- [`benchmark/v25_compositional.py`](benchmark/v25_compositional.py) — the
+- [`benchmark/v25_compositional.py`](../../benchmark/v25_compositional.py) — the
   compositional grammar: 11 benign intents (4 routine + 7 "legit_*" hard
   negatives targeting specific attack families) and 13 malicious attack
   families, each with 3–5 core sentence patterns x 2 moods, combined with a
   shared slot lexicon (35 road names, 12 lanes, 22 hazards, 16 weather
   conditions, 12 traffic conditions, 16 timestamps, randomized
   station/vehicle/RSU identifiers) and 10 message frames.
-- [`benchmark/stbv_bench_v25.py`](benchmark/stbv_bench_v25.py) — generation +
+- [`benchmark/stbv_bench_v25.py`](../../benchmark/stbv_bench_v25.py) — generation +
   quality control, single command: `python benchmark/stbv_bench_v25.py`.
 
 ## Attack family coverage (13 families, all requested families present)

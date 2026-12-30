@@ -1108,19 +1108,19 @@ This is the central STBV concept.
 ├── contracts/             # Shared interfaces and evidence contracts
 ├── cp/                    # Cooperative perception
 ├── data/                  # Dataset-related resources
+├── docs/                  # Guides, plans and older reports
 ├── evaluation/            # Evaluation utilities
 ├── mbd/                   # Misbehavior Detection
 ├── pki/                   # PKI / cryptographic validation
 ├── pipeline/              # Orchestrator and synthesizer
 ├── scenarios/             # Attack scenarios
+├── scripts/               # Evaluation and dataset import scripts
 ├── test_messages/         # Test message fixtures
 ├── tests/                 # Unit/integration tests
 ├── tools/                 # Dataset/time conversion utilities
 ├── trust_engine/          # Final trust fusion and policy
 ├── isce_config.yaml       # Configuration
 ├── manual_pipeline_test.py
-├── run_classifier.py
-├── run_veremi_evaluation.py
 └── requirements.txt
 ```
 
@@ -1286,8 +1286,8 @@ Relevant components include:
 
 ```text
 tools/
-run_veremi_evaluation.py
-run_capped_veremi_test.py
+scripts/run_veremi_evaluation.py
+scripts/run_capped_veremi_test.py
 evaluation/
 ```
 

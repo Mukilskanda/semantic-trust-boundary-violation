@@ -32,7 +32,7 @@ Exercise CP with populated event labels, consistent and contradictory reports, s
 ### Additional real-world dataset
 
 - [ ] Shortlist a new field dataset with synchronized observations of the same vehicle from separate sensors, verifiable track associations and a separate reference for scoring. Check coverage of stationary vehicles, moving vehicles, occlusion and sensor disagreements.
-- [ ] Reserve sites and time intervals before development. Use the [sealed evaluation protocol](papers/revision/SEALED_TEST.md) for independent labeling and overlap checks. Keep the reference measurements outside the receiver inputs.
+- [ ] Reserve sites and time intervals before development. Use the [sealed evaluation protocol](../../papers/revision/SEALED_TEST.md) for independent labeling and overlap checks. Keep the reference measurements outside the receiver inputs.
 - [ ] Compare the default two-sensor receiver and optional trajectory check on identical reports. Include missing, stale and conflicting observations. Report honest releases, timeouts, false forwards and delay by scene. Test whether the reduction in timeouts transfers beyond the inspected V2X-Seq cases.
 
 ## 4. Recheck deployment and revise claims

@@ -84,6 +84,7 @@ def main():
     args = ap.parse_args()
 
     try:
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
         from semantic_evaluation.semantic_attack_generator import generate_corpus
         from pipeline.orchestrator import ISCEPipeline
     except Exception as e:

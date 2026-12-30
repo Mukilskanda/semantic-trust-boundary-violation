@@ -7,7 +7,7 @@ Design
 ------
 * Walk every .json file under ./json/Mobile  -> reservoir-sample 500 CAM items.
 * Walk every .json file under ./json/Stationary -> reservoir-sample 500 CAM items.
-* Combine, shuffle, write to ./b1_stress_test_batch.json.
+* Combine, shuffle, write to b1_scsv/fixtures/b1_stress_test_batch.json.
 
 Memory strategy
 ---------------
@@ -22,7 +22,7 @@ at any time, regardless of how large the file or dataset is.
 
 Usage
 -----
-    python extract_stress_batch.py [--seed SEED]
+    python scripts/extract_stress_batch.py [--seed SEED]
 
 Dependencies: ijson  (pip install ijson)
 """
@@ -52,11 +52,11 @@ except ImportError:
 # ---------------------------------------------------------------------------
 # Paths
 # ---------------------------------------------------------------------------
-_PROJECT_ROOT    = Path(__file__).resolve().parent
+_PROJECT_ROOT    = Path(__file__).resolve().parents[1]
 _JSON_ROOT       = _PROJECT_ROOT / "json"
 _MOBILE_ROOT     = _JSON_ROOT / "Mobile"
 _STATIONARY_ROOT = _JSON_ROOT / "Stationary"
-_OUTPUT_PATH     = _PROJECT_ROOT / "b1_stress_test_batch.json"
+_OUTPUT_PATH     = _PROJECT_ROOT / "b1_scsv/fixtures/b1_stress_test_batch.json"
 
 # Number of samples to draw from each tree
 _SAMPLES_PER_TREE = 500

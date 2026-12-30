@@ -33,7 +33,7 @@ SCORING:
 Multi-seed: subsamples messages per seed for CIs (the full set is huge).
 
 Usage:
-  python3 run_veremi_evaluation.py \
+  python3 scripts/run_veremi_evaluation.py \
      --input datasets/veremi_processed \
      --attacks ConstPos_1416 RandomPos_1416 RandomSpeedOffset_1416 \
                DataReplay_1416 DataReplaySybil_1416 GridSybil_1416 DoS_1416 \
@@ -45,7 +45,7 @@ import argparse, json, math, pathlib, random, statistics, sys
 from collections import defaultdict
 from typing import Any, Dict, List, Tuple
 
-ROOT = pathlib.Path(__file__).resolve().parent
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from bridges.message_adapter import ProjectionOrigin, to_flat_report

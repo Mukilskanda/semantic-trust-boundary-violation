@@ -5,7 +5,7 @@ import pytest
 from bridges.message_adapter import ProjectionOrigin, to_flat_report
 from deployment_eval.carla_bridge import VehicleSnapshot, build_cam_message
 from pipeline.orchestrator import ISCEPipeline
-from run_veremi_evaluation import run_mbd_stream
+from scripts.run_veremi_evaluation import run_mbd_stream
 
 SOURCES = ["carla_live", "carla_live_replay", "sumo_replay", None]
 

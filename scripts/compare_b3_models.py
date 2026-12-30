@@ -13,7 +13,7 @@ USAGE:
     directly inside solution_stb/b3_semantic_gate/ -- it auto-detects
     both locations).
 
-    python3 compare_b3_models.py
+    python3 scripts/compare_b3_models.py
 
     This produces b3_comparison_<hostname>_<timestamp>.json.
     Each person runs it independently, then compare the two JSON files
@@ -42,6 +42,7 @@ from pathlib import Path
 _here = Path(__file__).resolve().parent
 _candidates = [
     _here,
+    _here.parent,
     _here / "solution_stb" / "b3_semantic_gate",
     _here.parent / "solution_stb" / "b3_semantic_gate",
 ]

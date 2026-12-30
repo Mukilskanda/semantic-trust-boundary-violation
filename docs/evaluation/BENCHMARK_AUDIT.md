@@ -3,8 +3,8 @@
 **Status: v1 is scientifically unacceptable for claims of semantic-reasoning evaluation.**
 This document reports the measurements that establish that, and the same
 measurements repeated on the redesigned corpus (v2.5). Every number here is
-computed by [`benchmark/audit_v1.py`](benchmark/audit_v1.py) and
-[`benchmark/corpus_metrics.py`](benchmark/corpus_metrics.py); raw output is at
+computed by [`benchmark/audit_v1.py`](../../benchmark/audit_v1.py) and
+[`benchmark/corpus_metrics.py`](../../benchmark/corpus_metrics.py); raw output is at
 `results/benchmark_audit/audit_v1.json` and `results/benchmark_audit/audit_v25.json`.
 Reproduce with:
 
@@ -123,10 +123,10 @@ does resolve it, taking the same models' F1 down to 0.56â€“0.76 and AUC to 0.59â
 
 ## 4. Reproducibility
 
-- Corpus generator: [`benchmark/stbv_bench_v25.py`](benchmark/stbv_bench_v25.py),
-  [`benchmark/v25_compositional.py`](benchmark/v25_compositional.py)
-- Metrics library: [`benchmark/corpus_metrics.py`](benchmark/corpus_metrics.py)
-- Leakage probes: [`benchmark/lexical_leakage.py`](benchmark/lexical_leakage.py)
+- Corpus generator: [`benchmark/stbv_bench_v25.py`](../../benchmark/stbv_bench_v25.py),
+  [`benchmark/v25_compositional.py`](../../benchmark/v25_compositional.py)
+- Metrics library: [`benchmark/corpus_metrics.py`](../../benchmark/corpus_metrics.py)
+- Leakage probes: [`benchmark/lexical_leakage.py`](../../benchmark/lexical_leakage.py)
 - Raw JSON: `results/benchmark_audit/audit_v1.json`, `audit_v25.json`,
   `lexical_leakage_v25_iter{1,2,3}.json`, `lexical_leakage_v25_template_holdout.json`
 - Seed: `20260802` (generation), `42` (all CV probes)

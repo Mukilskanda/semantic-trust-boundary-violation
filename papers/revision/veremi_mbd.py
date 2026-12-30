@@ -19,8 +19,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from bridges.message_adapter import ProjectionOrigin, to_flat_report
-from import_veremi import _extract
 from mbd import VehicleHistoryStore, mbd_layer
+from scripts.import_veremi import _extract
 
 NAMES = {1: "ConstPos", 2: "ConstPosOffset", 3: "RandomPos", 4: "RandomPosOffset", 5: "ConstSpeed",
          6: "ConstSpeedOffset", 7: "RandomSpeed", 8: "RandomSpeedOffset", 9: "EventualStop", 10: "Disruptive",

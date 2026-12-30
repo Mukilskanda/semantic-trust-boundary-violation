@@ -1,6 +1,6 @@
 # Continue the STBV revision
 
-This research branch starts at `147d281211be7c61798ecfb04063436cf103f140`. Start with the [master plan](../../STBV_Master_Plan.docx), [progress log](PROGRESS_LOG.md), [draft](vtc_revision.pdf) and [independent test protocol](SEALED_TEST.md). Keep historical outputs and candidate models distinct. The reserved-site field study and all inspected cases are development evidence. The new independent test requires separate custody.
+This research branch starts at `147d281211be7c61798ecfb04063436cf103f140`. Start with the [master plan](../../docs/plans/STBV_Master_Plan.docx), [progress log](PROGRESS_LOG.md), [draft](vtc_revision.pdf) and [independent test protocol](SEALED_TEST.md). Keep historical outputs and candidate models distinct. The reserved-site field study and all inspected cases are development evidence. The new independent test requires separate custody.
 
 ## Checkout and verify
 

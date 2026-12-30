@@ -14,7 +14,7 @@ Running the tests
 -----------------
 From the workspace root::
 
-    python -m pytest test_system.py -v
+    python -m pytest tests/test_system.py -v
 
 Dependencies: standard library + PyYAML + numpy + pytest.
 """
@@ -27,7 +27,7 @@ import threading
 import time
 import unittest
 
-_PROJECT_ROOT = pathlib.Path(__file__).resolve().parent
+_PROJECT_ROOT = pathlib.Path(__file__).resolve().parents[1]
 if str(_PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(_PROJECT_ROOT))
 

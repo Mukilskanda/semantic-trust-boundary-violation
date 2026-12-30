@@ -17,15 +17,15 @@ CA object the evaluation harness supplies — if absent, PKI is reported as
 not-enabled rather than invented).
 
 Usage:
-    python3 generate_decision_traces.py --format json --out decision_traces.json
-    python3 generate_decision_traces.py --out decision_traces.md
-    python3 generate_decision_traces.py --full-stack --out decision_traces.md
+    python3 scripts/generate_decision_traces.py --format json --out decision_traces.json
+    python3 scripts/generate_decision_traces.py --out decision_traces.md
+    python3 scripts/generate_decision_traces.py --full-stack --out decision_traces.md
 """
 from __future__ import annotations
 import argparse, json, pathlib, sys
 from typing import Any, Dict, List, Optional
 
-ROOT = pathlib.Path(__file__).resolve().parent
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 

@@ -8,7 +8,7 @@ This record covers the repository review, changes, tests and development experim
 
 | Work | Result | Evidence |
 |---|---|---|
-| Repository and review audit | Mapped the runtime, research scripts, tests and paper artifacts. Read all three reviews and recorded the issues in the [initial revision notes](../../VTC_REVISION_PLAN.md). | [Runtime](../../pipeline/orchestrator.py), [reproducibility map](../../REPRODUCIBILITY_MAP.md) |
+| Repository and review audit | Mapped the runtime, research scripts, tests and paper artifacts. Read all three reviews and recorded the issues in the [initial revision notes](../../docs/plans/VTC_REVISION_PLAN.md). | [Runtime](../../pipeline/orchestrator.py), [reproducibility map](../../docs/evaluation/REPRODUCIBILITY_MAP.md) |
 | B1 evidence audit | Confirmed that B2 averages B1 and MBD scores and confidences. CP can adjust the aggregate. The engine uses one upstream mass and one semantic mass. B1 also controls fatal rejection and a validation floor. | [B2](../../b2_explain/explainability.py), [engine](../../trust_engine/decision_engine.py) |
 | Decision rule and fusion order | Made the severity maximum explicit, recorded upstream and fused levels, corrected the trace to identify Yager’s rule, and added regression checks to CI. | [Tests](../../tests/test_decision_non_relaxation.py), [CI](../../.github/workflows/ci.yml) |
 | Independent evaluation design | Wrote the test protocol and labeling rubric. Proposed 400 matched pairs, 100 blind second labels, grouped scenes, overlap screening and a locked evaluation. | [Protocol](SEALED_TEST.md) |
@@ -155,7 +155,7 @@ The generated data, adapter and logs live under `b3_eval/v25_finetune/data/urgen
 
 **Matched development audit.** [Script](../../b3_eval/v25_finetune/audit_matched_claims.py) · [Mixed](../../b3_eval/v25_finetune/data/urgent/audit_semantic_gate_v3_mixed_lora_merged.json) · [Hard-mined](../../b3_eval/v25_finetune/data/urgent/audit_b3_hardmine_audit.json). Both checkpoints scored AUROC 0.516 on 16 previously inspected windows at T=3.18 with both ensembles. Mixed ranked the misleading claim above its matching benign version in 4/8 pairs and hard-mined in 5/8. Both flagged 7/8 benign examples. Mixed missed one attack and hard-mined missed two. Disabling text variants increased hard-mined misses to three and left mixed counts unchanged. These are B3-only results. Earlier calibrated results used a different temperature.
 
-**Review implications.** The [hard-mining script](../../b3_eval/v25_finetune/train_lora_hardmine.py) documents 91 examples informed by v2.5b errors. Duplicate checks cannot undo benchmark feedback. Treat 0.957 F1 as development evidence. The TF-IDF result and 55-item probe cannot establish that B3 avoids lexical shortcuts. The separate [hard-OOD evaluation](../../FINAL_EVALUATION_REPORT.md) reported F1 0.345 for the mixed model. The adaptive comparison had p=0.60 and does not establish a regression. The [ablation report](../../FINAL_ABLATION_REPORT.md) assigns FPR 0.329 to direct fusion without floors and 0.315 to the full stack. Correct the manuscript's operating-point attribution.
+**Review implications.** The [hard-mining script](../../b3_eval/v25_finetune/train_lora_hardmine.py) documents 91 examples informed by v2.5b errors. Duplicate checks cannot undo benchmark feedback. Treat 0.957 F1 as development evidence. The TF-IDF result and 55-item probe cannot establish that B3 avoids lexical shortcuts. The separate [hard-OOD evaluation](../../docs/evaluation/FINAL_EVALUATION_REPORT.md) reported F1 0.345 for the mixed model. The adaptive comparison had p=0.60 and does not establish a regression. The [ablation report](../../docs/evaluation/FINAL_ABLATION_REPORT.md) assigns FPR 0.329 to direct fusion without floors and 0.315 to the full stack. Correct the manuscript's operating-point attribution.
 
 ## Roadside-aware B3 training
 
@@ -296,7 +296,7 @@ Audited the 29 recorded scenes. The infrastructure endpoints agreed with 66 of 7
 
 **Integration.** A plain numeric CAM without any semantic claim triggered low-confidence B3 Caution in the disabled-MBD/CP integration test. Preserved the raw B3 output for audit and used vacuous semantic evidence only for the strict numeric CAM schema. Mixed or extra content cannot use that exception. The PKI/MBD/CP integration checks, dependency checks and 464 focused tests passed. Updated the field section and compiled the seven-page draft without unresolved references or overfull boxes.
 
-**Pending field evaluation.** Added a [new real-world dataset task](../../VTC_REVISION_PLAN.md#additional-real-world-dataset) for independent sensor corroboration and separate scoring references. The current 50/70 honest releases and 0/70 false forwards are regression results on previously inspected cases. The independent evaluation must measure whether those gains transfer to new scenes.
+**Pending field evaluation.** Added a [new real-world dataset task](../../docs/plans/VTC_REVISION_PLAN.md#additional-real-world-dataset) for independent sensor corroboration and separate scoring references. The current 50/70 honest releases and 0/70 false forwards are regression results on previously inspected cases. The independent evaluation must measure whether those gains transfer to new scenes.
 
 ## Upstream decision review (Change 1)
 
@@ -559,7 +559,7 @@ The 0.40 bar is unchanged and now applies with MBD off, where it was meant to (0
 
 ## Five-second deadline kept
 
-The [master plan](../../STBV_Master_Plan.docx) specifies "a five-second deadline with expiry at the boundary". The [receiver](../../simulation/receiver.py) and two earlier tests follow it, so a reply at exactly 5,000 ms stays late. No result changes.
+The [master plan](../../docs/plans/STBV_Master_Plan.docx) specifies "a five-second deadline with expiry at the boundary". The [receiver](../../simulation/receiver.py) and two earlier tests follow it, so a reply at exactly 5,000 ms stays late. No result changes.
 
 - The 19 affected reports in the archived run are honest. Each was supported by three stopped vehicles seen from the roadside. Their evidence became sufficient only at the fifth one-second sample.
 - The archived run accepted replies at the boundary and forwarded no attack. Forty held attacks also reached the boundary, all without sufficient evidence. This is too little to show that a later deadline is safe.
@@ -614,3 +614,7 @@ The team approved development experiments on B3's input and on separate evidence
 **Rule corrected during rehearsal.** Exploration first rejected any input that lost more than 5 points of recall. On 40 scenes chance alone can cause that, and both alternatives were dropped. Exploration now only picks the input to confirm, and confirmation enforces the limit. This was changed before any development scene existed.
 
 The sealed sheet now also has sensor readings, the location, the lanes, the red light and what each claim asserts. The earlier template is no longer accepted.
+
+## Repository reorganised
+
+Loose files in the root moved into `docs/`, `scripts/`, `tests/`, `figures/` and `archive/`. Nothing was deleted, and B3, the pipeline, the configuration and the recorded results did not change. [docs/README.md](../../docs/README.md) lists the old and new paths. Earlier entries in this log use the old ones. The commit before the move is `826679f1`.

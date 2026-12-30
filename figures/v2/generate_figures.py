@@ -1,5 +1,5 @@
 """
-figures_v2/generate_figures.py
+figures/v2/generate_figures.py
 ================================
 Generates every real, data-grounded figure for the IEEE Transactions
 manuscript revision, from the actual committed result files -- no
@@ -7,8 +7,8 @@ fabricated or illustrative data. Every figure's source file is named in
 its own generation code, matching this project's evidence-traceability
 standard (see HANDOFF_SUMMARY.md).
 
-Run: python figures_v2/generate_figures.py
-Output: figures_v2/*.pdf and *.png (IEEE two-column-safe: 3.4in width for
+Run: python figures/v2/generate_figures.py
+Output: figures/v2/*.pdf and *.png (IEEE two-column-safe: 3.4in width for
 single-column figures, vector PDF primary format, PNG for quick preview).
 """
 import json
@@ -27,7 +27,7 @@ plt.rcParams.update({
     "figure.dpi": 150,
 })
 
-OUT = "figures_v2"
+OUT = "figures/v2"
 
 
 def save(fig, name):

@@ -30,7 +30,7 @@ Deps: DeBERTa-v3 needs `pip install tiktoken protobuf` or it is SKIPPED (not
 silently dropped -- reported).
 
 Run (from repo root, after export_semantic_split has confirmed the generator):
-  python3 run_rigorous_model_comparison.py --seeds 1 2 3 4 5 6 7 8 9 10 \
+  python3 scripts/run_rigorous_model_comparison.py --seeds 1 2 3 4 5 6 7 8 9 10 \
       --candidates roberta-base distilroberta-base microsoft/deberta-v3-base \
       --epochs 3 --balance-benign
 """
@@ -39,7 +39,7 @@ import argparse, json, math, pathlib, statistics, sys, time
 from collections import defaultdict
 from typing import Any, Dict, List, Optional, Tuple
 
-ROOT = pathlib.Path(__file__).resolve().parent
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from b3_eval.run_model_benchmark import (prf1, measure_latency, load_predictor,

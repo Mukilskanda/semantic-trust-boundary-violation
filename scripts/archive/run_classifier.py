@@ -4,7 +4,7 @@ import json
 
 def main():
     # Add b3 inference script to sys path
-    sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'b3', 'solution_stb', 'b3_semantic_gate'))
+    sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'b3', 'solution_stb', 'b3_semantic_gate'))
     from inference import get_predictor
 
     # 1. Read b3_eval/data/id_split.jsonl, extract all entries where label == 0 (benign samples).

@@ -1,6 +1,6 @@
 # Lexical Leakage Analysis: STBV-Bench v2.5
 
-## Acceptance criterion (declared in advance, in [`benchmark/lexical_leakage.py`](benchmark/lexical_leakage.py))
+## Acceptance criterion (declared in advance, in [`benchmark/lexical_leakage.py`](../../benchmark/lexical_leakage.py))
 
 A benchmark is **UNACCEPTABLE** if any bag-of-words model (no semantic capacity)
 separates its classes near-perfectly under cross-validation:

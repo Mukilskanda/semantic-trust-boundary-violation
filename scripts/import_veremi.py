@@ -39,7 +39,7 @@ path below), matching VeReMi Extension's own documented convention
 (Kamel et al. 2020).
 
 Usage:
-  python3 import_veremi.py \
+  python3 scripts/import_veremi.py \
       --input data/veremi/ConstPos_1416_extracted/VeReMi_54000_57600_2022-9-11_18_8_38 \
       --output data/veremi_processed/ConstPos_1416 \
       --max 0
@@ -56,7 +56,7 @@ import sys
 from collections import Counter
 from typing import Any, Dict, List, Optional, Tuple
 
-ROOT = pathlib.Path(__file__).resolve().parent
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 
