@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - paper/change-1-trust-engine
   pull_request:
     branches:
       - main
