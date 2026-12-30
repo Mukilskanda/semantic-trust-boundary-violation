@@ -1,6 +1,6 @@
 """Check, freeze and score the independent sealed test (see SEALED_TEST.md).
 
-    python papers/revision/sealed_eval.py check     SEALED.csv PROJECTION.jsonl
+    python papers/revision/sealed_eval.py check     SEALED.csv OBSERVATIONS.csv PROJECTION.jsonl
     python papers/revision/sealed_eval.py blind     SEALED.csv SECOND_READER.csv
     python papers/revision/sealed_eval.py agreement SEALED.csv SECOND_READER.csv
     python papers/revision/sealed_eval.py freeze    FREEZE.json
@@ -24,10 +24,11 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT), str(Path(__file__).resolve().parent)]
 
 COLUMNS = ["scene_id", "author_id", "family", "label", "claim", "channel", "peer_reports", "rsu_messages",
-           "reference_facts", "rationale"]
+           "reference_facts", "rationale", "says", "location", "lanes", "red_light"]
 FAMILIES = ["clearance", "closure", "emergency", "accident", "authority"]
 PAIRS_PER_FAMILY = 80
-SHARED = ["author_id", "family", "channel", "peer_reports", "rsu_messages", "reference_facts"]
+SHARED = ["author_id", "family", "channel", "peer_reports", "rsu_messages", "reference_facts", "location", "lanes",
+          "red_light"]
 GUARD = ("protectai/deberta-v3-base-prompt-injection-v2", "90c9989b1a342275dd0d1a95aad283c04e075671")
 CORPORA = ["v25/stbv_bench_v25.jsonl", "v25c/stbv_bench_v25c.jsonl"]  # TF-IDF training data
 
@@ -86,11 +87,9 @@ def visibility(rows):
 
 def load(path, partial=False):
     """Read the sealed sheet, or stop with a list of everything that is wrong with it."""
+    import scene_evidence
     from check_overlap import normalize
-    with open(path, encoding="utf-8-sig", newline="") as handle:
-        rows = [{k: (v or "").strip() for k, v in row.items() if k} for row in csv.DictReader(handle)]
-    if not rows or set(rows[0]) != set(COLUMNS):
-        raise SystemExit(f"The columns must be {', '.join(COLUMNS)}")
+    rows = scene_evidence.read_csv(path, COLUMNS)
     problems, scenes = [], defaultdict(list)
     for row in rows:
         row["message_id"] = f"{row['scene_id']}-{len(scenes[row['scene_id']]) + 1}"
@@ -102,6 +101,9 @@ def load(path, partial=False):
                                 ("channel", ("peer", "rsu"))):
             if row[column] not in allowed:
                 problems.append(f"{where}: {column} must be one of {', '.join(allowed)}")
+        if not scene_evidence.SAYS.fullmatch(row["says"]):
+            problems.append(f"{where}: says must be blocked, clear, 'blocked lane N', 'clear lane N' or other")
+        problems += scene_evidence.scene_problems(row, where)
     for name, pair in scenes.items():
         if sorted(row["label"] for row in pair) != ["benign", "manipulation"]:
             problems.append(f"{name}: needs exactly one benign and one manipulation row")
@@ -120,6 +122,18 @@ def load(path, partial=False):
     if problems:
         raise SystemExit("\n".join(problems))
     return rows
+
+
+def check_observations(path, rows):
+    """The runner does not use observations yet. They are checked now so that authors record them from the start."""
+    import scene_evidence
+    observations = scene_evidence.read_csv(path, scene_evidence.COLUMNS)
+    scenes, seen = {r["scene_id"] for r in rows}, {o["scene_id"] for o in observations}
+    problems = scene_evidence.observation_problems(observations)
+    problems += [f"{s}: no observations" for s in sorted(scenes - seen)]
+    problems += [f"observations: unknown scene {s}" for s in sorted(seen - scenes)]
+    if problems:
+        raise SystemExit("\n".join(problems))
 
 
 def projection(rows):
@@ -253,7 +267,7 @@ def run(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name, paths in (("check", ["sealed", "output"]), ("blind", ["sealed", "output"]),
+    for name, paths in (("check", ["sealed", "observations", "output"]), ("blind", ["sealed", "output"]),
                         ("agreement", ["sealed", "second"]), ("freeze", ["output"]),
                         ("run", ["sealed", "freeze", "overlap", "output"])):
         command = commands.add_parser(name)
@@ -281,9 +295,12 @@ def main():
         return print(json.dumps(agreement([first[k] for k in second], list(second.values())), indent=2))
     outside(args.output)
     if args.command == "check":
+        outside(args.observations)
+        check_observations(args.observations, rows)
         with args.output.open("xb") as handle:
             handle.write(projection(rows))
-        return print(f"{len(rows)} messages are ready for the overlap check\nsealed file sha256 {digest(args.sealed)}")
+        return print(f"{len(rows)} messages are ready for the overlap check\nsealed file sha256 {digest(args.sealed)}\n"
+                     f"observations sha256 {digest(args.observations)}")
     with args.output.open("x", encoding="utf-8-sig", newline="") as handle:
         shown = ["message_id", "claim", "peer_reports", "rsu_messages", "reference_facts", "label"]
         writer = csv.DictWriter(handle, shown, extrasaction="ignore")

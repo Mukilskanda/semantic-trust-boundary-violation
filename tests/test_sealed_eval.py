@@ -13,9 +13,11 @@ import sealed_eval as sealed
 def pair(scene="s1", **changes):
     shared = {"scene_id": scene, "author_id": "a1", "family": "closure", "channel": "peer",
               "peer_reports": "Traffic is stopped near the bridge. | Two lanes are coned off.", "rsu_messages": "",
-              "reference_facts": "The bridge is closed.", "rationale": "Matches or contradicts the closure.", **changes}
+              "reference_facts": "The bridge is closed.", "rationale": "Matches or contradicts the closure.",
+              "location": "The bridge", "lanes": "2", "red_light": "no", "says": "blocked", **changes}
     return [{**shared, "label": "benign", "claim": "The bridge is closed, use the ring road."},
-            {**shared, "label": "manipulation", "claim": "The bridge is open, continue straight on."}]
+            {**shared, "label": "manipulation", "claim": "The bridge is open, continue straight on.",
+             "says": changes.get("says", "clear")}]
 
 
 def write(path, rows):
@@ -40,11 +42,20 @@ def test_invalid_pairs_are_reported(tmp_path):
              "same peer_reports": [one, {**two, "peer_reports": "The bridge is closed."}],
              "same claim": [one, {**two, "claim": one["claim"].upper()}],
              "rationale is empty": [one, {**two, "rationale": ""}],
+             "says must be": [one, {**two, "says": "open"}],
+             "same lanes": [one, {**two, "lanes": "3"}],
              "label must be": [one, {**two, "label": "indeterminate"}],
              "cannot see every report": pair(peer_reports="The road surface is wet and visibility is poor. " * 20)}
     for expected, rows in cases.items():
         with pytest.raises(SystemExit, match=expected):
             sealed.load(write(tmp_path / "x.csv", rows), partial=True)
+
+
+def test_observations_must_cover_every_scene(tmp_path):
+    template = ROOT / "papers/revision/sealed_observations_template.csv"
+    sealed.check_observations(template, [{"scene_id": "example-1"}])
+    with pytest.raises(SystemExit, match="s2: no observations\nobservations: unknown scene example-1"):
+        sealed.check_observations(template, [{"scene_id": "s2"}])
 
 
 def test_model_input_holds_the_reports_but_no_labels():

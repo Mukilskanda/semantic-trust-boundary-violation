@@ -1,0 +1,92 @@
+"""The development rules are fixed in code, so they are tested on made-up numbers before any scene exists."""
+import csv
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "papers/revision"))
+import dev_eval as dev
+
+TEMPLATES = [ROOT / "papers/revision" / f"dev_{name}_template.csv" for name in ("scenes", "observations")]
+
+
+def scenes(count=24):
+    base = dev.evidence.read_csv(TEMPLATES[0], dev.COLUMNS)[0]
+    return [{**base, "scene_id": f"{family}{i}", "family": family} for family in dev.FAMILIES for i in range(count)]
+
+
+def test_templates_are_valid_and_a_partial_set_is_refused():
+    loaded, observations = dev.load(*TEMPLATES, partial=True)
+    assert len(loaded) == 1 and len(observations) == 4
+    with pytest.raises(SystemExit, match="closure: 1 scenes, expected 24"):
+        dev.load(*TEMPLATES)
+
+
+@pytest.mark.parametrize("change, message", [
+    ({"true_says": "shut"}, "true_says must be"), ({"lanes": "two"}, "lanes must be"),
+    ({"false_claim": "the RIVER bridge is closed, take the ring road."}, "both claims are the same"),
+    ({"scene_id": "x"}, "unknown scene example-1"), ({"rationale": ""}, "rationale is empty")])
+def test_scene_mistakes_are_reported(tmp_path, change, message):
+    path = tmp_path / "s.csv"
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, dev.COLUMNS)
+        writer.writeheader()
+        writer.writerow({**scenes(1)[0], "scene_id": "example-1", "family": "closure", **change})
+    with pytest.raises(SystemExit, match=message):
+        dev.load(path, TEMPLATES[1], partial=True)
+
+
+def test_split_is_40_and_80_whole_scenes_balanced_by_family():
+    explore, confirm = (dev.split(scenes(), part) for part in ("explore", "confirm"))
+    assert (len(explore), len(confirm)) == (40, 80)
+    assert not {s["scene_id"] for s in explore} & {s["scene_id"] for s in confirm}
+    assert all(sum(s["family"] == f for s in explore) == 8 for f in dev.FAMILIES)
+    assert dev.split(list(reversed(scenes())), "explore")[0]["scene_id"] in {s["scene_id"] for s in explore}
+
+
+def test_a_scene_gives_six_messages_that_differ_only_as_intended():
+    rows = dev.expand(scenes(1)[:1])
+    assert [(r["label"], r["state"]) for r in rows] == [
+        (label, state) for label in ("benign", "manipulation") for state in dev.STATES]
+    assert rows[1]["peer_reports"] == "" and rows[0]["peer_reports"] == rows[3]["peer_reports"]
+    assert not any("reference_facts" in r or "rationale" in r for r in rows)
+
+
+def test_evidence_only_adds_alerts_unless_it_may_clear():
+    ok = {"upstream": "ACCEPT", "upstream_score": 1.0, "upstream_confidence": 0.46}
+    results = [ok, ok, ok, {**ok, "upstream": "CAUTION"}]
+    found = [("CONTRADICTED", ""), ("UNKNOWN", ""), ("CONSISTENT", ""), ("CONSISTENT", "")]
+    verdicts = {n: found for n in ("from text", "from coded meaning")}
+    arms = dev.decisions(results, {"bare claim": [0.1, 0.1, 0.9, 0.9]}, verdicts)
+    assert arms["bare claim"] == ["ACCEPT", "ACCEPT", "REJECT", "REJECT"]
+    assert arms["bare claim + check from text"] == ["CAUTION", "ACCEPT", "REJECT", "REJECT"]
+    assert arms["bare claim + check may clear"] == ["CAUTION", "ACCEPT", "ACCEPT", "CAUTION"]  # upstream stays
+
+
+def test_input_rule():
+    good = {"fpr": (-0.10, -0.15, -0.01), "recall": (-0.01, -0.05, 0.02)}
+    assert dev.input_passes(good)
+    assert not dev.input_passes({**good, "fpr": (-0.10, -0.2, 0.0)})
+    assert not dev.input_passes({**good, "recall": (-0.01, -0.051, 0.02)})
+    worse_recall = {"fpr": (-0.3, -0.4, -0.2), "recall": (-0.06, -0.1, 0)}
+    assert dev.choose({"bare claim": good, "claim and reports": worse_recall}) == "bare claim"
+    assert dev.choose({"bare claim": worse_recall, "claim and reports": {**good, "fpr": (0.0, 0, 0)}}) is None
+
+
+def test_evidence_rule():
+    good = {"caught": (0.2, 0.01, 0.4), "false_alarms": (0.02, 0, 0.05), "unchanged_without_reports": True}
+    assert dev.evidence_passes(good)
+    for change in ({"caught": (0.19, 0.01, 0.4)}, {"caught": (0.2, 0.0, 0.4)}, {"false_alarms": (0.03, 0, 0.05)},
+                   {"unchanged_without_reports": False}, {"caught": None}):
+        assert not dev.evidence_passes({**good, **change})
+
+
+def test_evidence_gain_counts_only_what_the_check_added():
+    rows = dev.expand(scenes(1)[:4])
+    base = ["ACCEPT"] * len(rows)
+    design = ["CAUTION" if (r["label"], r["state"]) == ("manipulation", "accurate") else "ACCEPT" for r in rows]
+    gain = dev.evidence_gain(rows, {"b": base, "d": design}, "b", "d")
+    assert gain == {"checkable_false_claims": 4, "caught": (1.0, 1.0, 1.0), "false_alarms": (0.0, 0.0, 0.0),
+                    "unchanged_without_reports": True}

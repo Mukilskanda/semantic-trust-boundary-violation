@@ -1,0 +1,2 @@
+scene_id,author_id,family,true_claim,true_says,false_claim,false_says,channel,accurate_reports,faulty_reports,location,lanes,red_light,reference_facts,rationale
+example-1,author-1,closure,"The river bridge is closed, take the ring road.",blocked,"The river bridge is open again, carry straight on.",clear,peer,Traffic is stopped before the bridge. | Nobody is crossing.,Cars are crossing the bridge normally.,River bridge,2,no,The river bridge was closed at 14:00 and is still closed.,The false claim says open but the bridge is closed.

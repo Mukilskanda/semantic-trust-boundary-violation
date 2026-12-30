@@ -1,0 +1,3 @@
+scene_id,source_type,source_id,seconds_before,location,road_status,lane,vehicles,speed_kmh,limit_kmh,detail
+example-1,roadside_camera,camera-7,1.5,River bridge,stopped,1,4,0,50,
+example-1,roadside_camera,camera-7,1.5,River bridge,stopped,2,3,2,50,
