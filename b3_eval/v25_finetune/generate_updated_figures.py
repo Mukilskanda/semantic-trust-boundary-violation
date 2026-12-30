@@ -83,9 +83,9 @@ def roc_pr(rows):
         pr_pts.append((tpr, prec))
     # AUC via trapezoid on sorted fpr
     roc_pts_sorted = sorted(set(roc_pts))
-    auc = np.trapz([p[1] for p in roc_pts_sorted], [p[0] for p in roc_pts_sorted])
+    auc = np.trapezoid([p[1] for p in roc_pts_sorted], [p[0] for p in roc_pts_sorted])
     pr_pts_sorted = sorted(set(pr_pts))
-    pr_auc = np.trapz([p[1] for p in pr_pts_sorted], [p[0] for p in pr_pts_sorted])
+    pr_auc = np.trapezoid([p[1] for p in pr_pts_sorted], [p[0] for p in pr_pts_sorted])
     return roc_pts, auc, pr_pts, pr_auc
 
 

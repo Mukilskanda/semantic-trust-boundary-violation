@@ -41,7 +41,7 @@ ns = [len(d) for d in data]
 below_tau = [sum(1 for v in d if v < 0.70) for d in data]
 
 fig, ax = plt.subplots(figsize=(6.4, 3.8))
-bp = ax.boxplot(data, vert=False, labels=[f"{c}\n($n$={n})" for c, n in zip(cats, ns)],
+bp = ax.boxplot(data, vert=False, tick_labels=[f"{c}\n($n$={n})" for c, n in zip(cats, ns)],
                  patch_artist=True, widths=0.55,
                  flierprops=dict(marker="o", markersize=3, markerfacecolor=ps.FAIL_C,
                                   markeredgecolor=ps.FAIL_C, alpha=0.6))

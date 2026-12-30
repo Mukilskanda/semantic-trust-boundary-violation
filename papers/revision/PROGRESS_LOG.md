@@ -618,3 +618,26 @@ The sealed sheet now also has sensor readings, the location, the lanes, the red 
 ## Repository reorganised
 
 Loose files in the root moved into `docs/`, `scripts/`, `tests/`, `figures/` and `archive/`. Nothing was deleted, and B3, the pipeline, the configuration and the recorded results did not change. [docs/README.md](../../docs/README.md) lists the old and new paths. Earlier entries in this log use the old ones. The commit before the move is `826679f1`.
+
+## Preparation for the development and sealed scenes finished
+
+No scene was written and no experiment was run on real data. B3, its weights, the pipeline, the settings and the recorded results did not change.
+
+| Part | Change |
+|---|---|
+| Format | [dev_schema.json](dev_schema.json) fixes every column, and the code reads it. Added `claim_time` and `checked_by`. Sealed messages also have `claim_time` |
+| Guides | [Development scenes](../../docs/guides/DEV_SCENE_AUTHORS.md) and [sealed messages](../../docs/guides/SEALED_TEST_AUTHORS.md), written for people who do not know the code |
+| Labels | `dev_eval.py blind` and `agreement` let the checker label without seeing the author's labels |
+| Validation | `dev_eval.py check` runs every check and writes a report. The overlap check now always uses 36 training and evaluation files instead of a typed list |
+| Runner | Adds accuracy, precision, counts, AUROC intervals, a direct comparison of evidence inside, without and beside B3, Yager for every design, configuration and log files. Stops if the B3 inputs are not scored alike. Allows one confirmation per check |
+| Criteria | [DEV_TEST.md](DEV_TEST.md#pass-rules) defines baseline, direction and denominator of each rule. The limits did not change. Five open points need a team decision |
+
+**Mistakes found.** Commas outside quotes were dropped without a message, so a claim could lose its end. This is now an error. The sealed check did not notice claims or facts reused across pairs, and its overlap check did not read the reports.
+
+**A possible confusion in the evidence experiment.** The separate check reads sensor data that today's B3 never sees. A better result could come from the extra data alone. The runner now also reports B3 with the same sensor counts in its input.
+
+**Limit that may be out of reach.** The check must catch 20 points more false claims. In the practice run on old data B3 alone already caught 47 of 48 checkable false claims, so a gain of 20 points was impossible. If the new scenes are as easy for B3, the rule fails for lack of room. The runner reports the count.
+
+**Practice run.** 120 scenes were assembled from old v2.5b texts with invented sensor numbers. These are not results. A separate program recomputed 568 values with scikit-learn and found no mismatch. B3 loaded without our code gave the same probabilities within 0.000002. The decisions equal the first practice run. The sealed runner gave the same 800 decisions as before.
+
+**Figure scripts.** 45 scripts ran in a copy of the repository before and after the reorganisation. All 54 images were identical. Four scripts used functions that the pinned NumPy and matplotlib no longer have, and were fixed. Six cannot run because their input files were never committed: `recalibrated_thresholds.json`, `full_evaluation.json`, `deployment_eval_results.json` and `external_eval_results__*.json`. Seven file names are written by two scripts. The older one can put outdated numbers into a paper figure, so [docs/README.md](../../docs/README.md#figures-in-the-paper) names the right script. The figures in the paper are correct. `fig_v25b_confusion_single.png`, which the paper does not use, still shows old numbers.

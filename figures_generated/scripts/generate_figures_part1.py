@@ -61,8 +61,8 @@ fpr = fps / N
 precision = tps / (tps + fps)
 recall = tpr
 
-roc_auc = np.trapz(tpr, fpr)
-pr_auc = -np.trapz(precision, recall)
+roc_auc = np.trapezoid(tpr, fpr)
+pr_auc = -np.trapezoid(precision, recall)
 
 fig, axes = plt.subplots(1, 2, figsize=(6.4, 2.8))
 axes[0].plot(fpr, tpr, color="black", lw=1.3)
