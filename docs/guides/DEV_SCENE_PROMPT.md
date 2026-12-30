@@ -4,7 +4,7 @@ Two AI models that have not seen this project write 60 scenes each. The first ge
 
 - Use a new chat outside any project, without memory. Do not mention this project, its results or how it decides.
 - Say "next" after each batch. Save every reply unchanged, outside this repository.
-- Record the name and version of each model and the date.
+- Record the name and version of each model and the date. On 30 December 2026, Claude Opus 5.6 wrote `a1` and gemini-4-neon wrote `a2`, as reported by the team. The assistant that maintains the test tools is also Claude Opus 5.6, in a separate session.
 - Do not change the prompt after the first batch is accepted. If the first batch shows a problem with the format, change it here first and start again.
 
 ```text

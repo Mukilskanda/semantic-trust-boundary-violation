@@ -1,8 +1,8 @@
 """Development experiments on B3's input and a separate evidence check. Rules are in DEV_TEST.md.
 
     python papers/revision/dev_eval.py coverage
-    python papers/revision/dev_eval.py blind     SCENES.csv CHECKER.csv
-    python papers/revision/dev_eval.py agreement SCENES.csv CHECKER.csv
+    python papers/revision/dev_eval.py blind     SCENES.csv CHECKER.csv [CHECKER.csv ...]
+    python papers/revision/dev_eval.py agreement SCENES.csv CHECKER.csv [CHECKER.csv ...]
     python papers/revision/dev_eval.py check     SCENES.csv OBSERVATIONS.csv CHECK_FOLDER
     python papers/revision/dev_eval.py explore   SCENES.csv OBSERVATIONS.csv CHECK_FOLDER EXPLORE_FOLDER
     python papers/revision/dev_eval.py confirm   SCENES.csv OBSERVATIONS.csv CHECK_FOLDER CONFIRM_FOLDER EXPLORE_FOLDER
@@ -183,25 +183,36 @@ def expand(scenes):
             for s in scenes for kind in ("true", "false") for state in STATES]
 
 
-def blind(scenes, output):
-    """Every claim with the facts but without its label, in random order, for the person who verifies the scenes."""
-    shown = ["claim", "claim_time", "location", "lanes", "reference_facts", "label"]
-    rows = [{**s, "claim": s[f"{kind}_claim"], "label": ""} for s in scenes for kind in ("true", "false")]
-    random.Random(42).shuffle(rows)
-    with output.open("x", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(handle, shown, extrasaction="ignore")
-        writer.writeheader()
-        writer.writerows(rows)
+SHEET = ["scene", "reference_facts", "claim_time", "location", "lanes", "claim", "label", "comment"]
 
 
-def compare_labels(scenes, path):
-    """Agreement between the authors' labels and the checker's, and the scenes to discuss."""
+def blind(scenes, outputs):
+    """Every claim with the facts but without its label, one sheet for each person who verifies scenes.
+
+    The scenes of every topic and author are shared out evenly. Both claims of a scene stay together, in random order.
+    """
+    rng, scenes = random.Random(SEED), list(scenes)
+    rng.shuffle(scenes)
+    scenes.sort(key=lambda s: (s["family"], s["author_id"]))
+    for part, output in enumerate(outputs):
+        mine = scenes[part::len(outputs)]
+        rng.shuffle(mine)
+        with output.open("x", encoding="utf-8-sig", newline="") as handle:
+            writer = csv.DictWriter(handle, SHEET, extrasaction="ignore")
+            writer.writeheader()
+            for number, scene in enumerate(mine, 1):
+                writer.writerows({**scene, "scene": number, "claim": scene[f"{kind}_claim"]}
+                                 for kind in rng.sample(("true", "false"), 2))
+
+
+def compare_labels(scenes, paths):
+    """Agreement between the authors' labels and the checkers', and the scenes to discuss."""
     first = {(s["reference_facts"], s[f"{kind}_claim"]): (s["scene_id"], label) for s in scenes
              for kind, label in (("true", "benign"), ("false", "manipulation"))}
-    rows = evidence.read_csv(path, ["claim", "claim_time", "location", "lanes", "reference_facts", "label"])
+    rows = [row for path in paths for row in evidence.read_csv(path, SHEET)]
     second = {(r["reference_facts"], r["claim"]): r["label"] for r in rows}
     if len(first) != 2 * len(scenes) or set(second) != set(first) or len(rows) != len(first):
-        raise SystemExit("The checker's sheet does not hold exactly the claims of these scenes. Make a new one.")
+        raise SystemExit("The checkers' sheets do not hold exactly the claims of these scenes. Make new ones.")
     if set(second.values()) - {"benign", "manipulation", "indeterminate"}:
         raise SystemExit("Every label must be benign, manipulation or indeterminate")
     return {**agreement([label for _, label in first.values()], [second[key] for key in first]),
@@ -551,13 +562,15 @@ def coverage():
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name, paths in (("coverage", []), ("blind", ["scenes", "output"]), ("agreement", ["scenes", "second"]),
+    for name, paths in (("coverage", []), ("blind", ["scenes"]), ("agreement", ["scenes"]),
                         ("check", ["scenes", "observations", "output"]),
                         ("explore", ["scenes", "observations", "checked", "output"]),
                         ("confirm", ["scenes", "observations", "checked", "output", "explored"])):
         command = commands.add_parser(name)
         for path in paths:
             command.add_argument(path, type=Path)
+        if name in ("blind", "agreement"):
+            command.add_argument("sheets", type=Path, nargs="+", help="one file for each checker")
         if name in ("check", "explore", "confirm"):
             command.add_argument("--trial", action="store_true", help="allow an incomplete set, for practice only")
         if name in ("explore", "confirm"):
@@ -569,10 +582,11 @@ def main():
         outside(args.scenes)
         scenes = evidence.read_csv(args.scenes, COLUMNS)
         if args.command == "agreement":
-            return print(json.dumps(compare_labels(scenes, args.second), indent=2))
-        outside(args.output)
-        blind(scenes, args.output)
-        return print("Send this file to the checker. They fill in only the label column.")
+            return print(json.dumps(compare_labels(scenes, args.sheets), indent=2))
+        for sheet in args.sheets:
+            outside(sheet)
+        blind(scenes, args.sheets)
+        return print("Send one file to each checker. They fill in the label column, and may add a comment.")
     if args.command != "check":
         return run(args)
     for path in (args.scenes, args.observations, args.output):

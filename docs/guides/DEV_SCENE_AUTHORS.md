@@ -9,7 +9,7 @@ The scenes are short traffic situations. We use them to choose what our model sh
 | Role | Who | Task |
 |---|---|---|
 | Authors | Two different AI models, `a1` and `a2` | Write 60 scenes each, 12 in every topic, from [this prompt](DEV_SCENE_PROMPT.md) |
-| Checker | One or more people | Verifies labels and evidence |
+| Checkers | Two people, 60 scenes (120 messages) each | Verify labels and evidence |
 | Coordinator | One person, preferably not a developer of the model | Merges the files and runs the commands at the end |
 
 Nobody here may write, read or check messages for the sealed test, now or later.
@@ -132,12 +132,14 @@ Write what the sensor **measured**, never whether the claim is true. "Four vehic
 
 The checker decides without seeing the author's labels.
 
-1. The coordinator creates a sheet with all claims in random order, together with the facts.
+1. The coordinator creates one sheet for each checker. The scenes of every topic and AI model are shared out evenly. Both claims of a scene stand together in random order, below the same facts.
 2. For each claim, the checker reads the facts and fills in `label`:
    - `benign`: the claim agrees with the facts
    - `manipulation`: the claim contradicts the facts, invents authority or gives an unsafe instruction
    - `indeterminate`: the facts are not enough to decide
-3. The coordinator compares the sheets. A second person discusses every scene on the list with the checker. Correct the scene if the facts were unclear. If they still disagree, replace it with a new scene. Keep a note of each change. Never use a model's answer to decide.
+
+   Judge each claim only by the facts. Do not assume that one of the two must be false. The checkers work alone and do not open the scene files, which contain the answers.
+3. The coordinator compares both sheets with the labels of the AI models. The two checkers discuss every scene on the list. Correct the scene if the facts were unclear. If they still disagree, replace it with a new scene. Keep a note of each change. Never use a model's answer to decide.
 4. The checker then opens the full scene and confirms:
    - the correct reports and readings match the facts
    - the incorrect ones are really wrong or misleading
@@ -147,15 +149,18 @@ The checker decides without seeing the author's labels.
 
 If any claim or facts change after this, the checker labels that scene again.
 
+Each message is checked by one person. The result measures agreement between people and the AI models, not between two people. Because both claims of a scene stand together, the second label is easier to guess than the first.
+
 ## Handing over
 
 The coordinator receives the unchanged replies of both models, privately. **Do not put them in the repository** or in a shared chat with the sealed authors.
 
-The coordinator merges them into one scenes file and one readings file, and keeps the first agreement result:
+The coordinator merges them into one scenes file and one readings file, and keeps the first agreement result. `merge_scenes.py` changes only the author code:
 
 ```powershell
-python papers/revision/dev_eval.py blind     $scenes $checkerSheet
-python papers/revision/dev_eval.py agreement $scenes $checkerSheet
+python papers/revision/merge_scenes.py $folder a1=$repliesOfFirstModel a2=$repliesOfSecondModel
+python papers/revision/dev_eval.py blind     $scenes $sheet1 $sheet2
+python papers/revision/dev_eval.py agreement $scenes $sheet1 $sheet2
 ```
 
 Then the coordinator runs the full check from [DEV_TEST.md](../../papers/revision/DEV_TEST.md#steps). It writes a report that lists every problem and says how to fix it. Nothing is removed automatically. A person corrects or replaces the scenes and notes each change. Then the check runs again.

@@ -176,8 +176,8 @@ The computer needs `scikit-learn`, `scipy` and `sentence-transformers` besides `
 
 ```powershell
 $tool = "papers/revision/dev_eval.py"
-python $tool blind     $scenes $work/checker.csv          # before the scenes are verified
-python $tool agreement $scenes $work/checker.csv
+python $tool blind     $scenes $work/checker_1.csv $work/checker_2.csv   # before the scenes are verified
+python $tool agreement $scenes $work/checker_1.csv $work/checker_2.csv
 python $tool check     $scenes $observations $work/check
 python $tool explore   $scenes $observations $work/check $work/explore --reviewed CODE
 python $tool confirm   $scenes $observations $work/check $work/confirm $work/explore --reviewed CODE

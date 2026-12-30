@@ -657,3 +657,9 @@ Approved by the team on 30 December 2026, before any scene was scored, because n
 Rule 2d now adds the faulty readings to the accurate ones instead of replacing them, because one failed sensor among working ones is the more usual case. The result with only faulty readings is still computed and reported. The unchanged check ignores sensors that disagree, so it will probably pass the new version.
 
 The first two entries of this day said that no scene existed when the rules were frozen. That was wrong. The first batch had been saved two minutes earlier. No scene had been scored, or opened by the assistant that maintains the runner. [DEV_TEST.md](DEV_TEST.md#agreed-decisions) has the timeline.
+
+## 120 development scenes received, checking prepared
+
+Two AI models wrote 60 scenes each, 12 in every topic. `merge_scenes.py` joined the unchanged replies. The second model had used the code `a1`, which became `a2`. The format check found nothing to fix, and one scene whose readings a person must confirm. The overlap check has not run, and no scene has been scored.
+
+Two people each check 60 scenes (120 messages) without seeing the labels. Both claims of a scene stand together. `dev_eval.py blind` and `agreement` now accept several sheets. The checkers take no part in the sealed test.

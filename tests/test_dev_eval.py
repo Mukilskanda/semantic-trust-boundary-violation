@@ -1,6 +1,7 @@
 """The development rules are fixed in code, so they are tested on made-up numbers before any scene exists."""
 import csv
 import sys
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -57,7 +58,7 @@ def test_every_column_is_documented():
 
 def test_the_checker_labels_blind_and_disagreements_are_listed(tmp_path):
     rows, sheet = dev.evidence.read_csv(TEMPLATES[0], dev.COLUMNS), tmp_path / "blind.csv"
-    dev.blind(rows, sheet)
+    dev.blind(rows, [sheet])
     text = sheet.read_text(encoding="utf-8-sig")
     assert not any(word in text for word in ("example-", "true_", "false_", "The bridge is closed, not open."))
     filled = list(csv.DictReader(text.splitlines()))
@@ -72,11 +73,27 @@ def test_the_checker_labels_blind_and_disagreements_are_listed(tmp_path):
             writer.writeheader()
             writer.writerows(content)
     save(filled)
-    result = dev.compare_labels(rows, sheet)
+    result = dev.compare_labels(rows, [sheet])
     assert result["messages"] == 6 and result["agreement"] == pytest.approx(5 / 6) and len(result["discuss"]) == 1
     save(filled[1:])
     with pytest.raises(SystemExit, match="exactly the claims"):
-        dev.compare_labels(rows, sheet)
+        dev.compare_labels(rows, [sheet])
+
+
+def test_two_checkers_get_half_of_every_topic_and_author_with_both_claims_of_a_scene_together(tmp_path):
+    rows = full_set()[0]
+    sheets = [tmp_path / "c1.csv", tmp_path / "c2.csv"]
+    dev.blind(rows, sheets)
+    scene_of = {r[c]: r for r in rows for c in ("true_claim", "false_claim")}
+    parts = [list(csv.DictReader(s.read_text(encoding="utf-8-sig").splitlines())) for s in sheets]
+    for part in parts:
+        assert len(part) == 120 and [r["scene"] for r in part] == [str(i // 2 + 1) for i in range(120)]
+        found = [scene_of[r["claim"]] for r in part]
+        assert all(a is b for a, b in zip(found[::2], found[1::2]))
+        assert set(Counter((r["family"], r["author_id"]) for r in found[::2]).values()) == {6}
+        first = sum(r["claim"] == s["true_claim"] for r, s in zip(part[::2], found[::2]))
+        assert 15 < first < 45  # the true claim is not always on top
+    assert not {r["claim"] for r in parts[0]} & {r["claim"] for r in parts[1]}
 
 
 def full_set():
