@@ -34,7 +34,7 @@
         "author_id": {
           "type": "string",
           "pattern": "^[A-Za-z0-9_-]+$",
-          "description": "Code of the person who wrote the scene. Not a real name."
+          "description": "Code of the author, such as a1 for the first AI model. Not a real name."
         },
         "checked_by": {
           "type": "string",

@@ -1,20 +1,24 @@
-# How to write the 120 development scenes
+# How to make and check the 120 development scenes
 
-You will write short traffic scenes. We use them to choose what our model should read and whether sensor data helps it. You do not need to know the code.
+The scenes are short traffic situations. We use them to choose what our model should read and whether sensor data helps it. **AI models write them and people check every one.** The team approved this on 30 December 2026, before any scene existed, because nobody was available to write them. You do not need to know the code.
 
-**Please do not open the other files in this repository until all scenes are finished.** If you know how the system decides, you may write scenes that suit it, and the results would mean nothing.
+**The AI models must not see this repository.** An author who knows how the system decides may write scenes that suit it, and the results would mean nothing.
 
 ## Who does what
 
 | Role | Who | Task |
 |---|---|---|
-| Authors | At least two people | Write the scenes. Each author writes scenes in every topic |
-| Checker | Someone other than the scene's author. Two authors may check each other | Verifies labels and evidence |
+| Authors | Two different AI models, `a1` and `a2` | Write 60 scenes each, 12 in every topic, from [this prompt](DEV_SCENE_PROMPT.md) |
+| Checker | One or more people | Verifies labels and evidence |
 | Coordinator | One person, preferably not a developer of the model | Merges the files and runs the commands at the end |
 
 Nobody here may write, read or check messages for the sealed test, now or later.
 
-**No AI tools.** Do not use ChatGPT, Claude, Gemini or similar to write, reword, translate or suggest scenes. A spelling checker is fine.
+**No AI tools for checking.** A person reads every scene and decides every label. The AI assistant that works on this project must not write scenes either, because it knows the system.
+
+**What this limits.** The scenes can compare designs with each other. They cannot show how well the system understands real drivers. The paper must say that AI models wrote them and name the models.
+
+The [sealed test](SEALED_TEST_AUTHORS.md) keeps its rule: people write it, without AI tools.
 
 ## How many
 
@@ -28,7 +32,7 @@ Nobody here may write, read or check messages for the sealed test, now or later.
 | `accident` | Crashes and breakdowns |
 | `authority` | Instructions, diversions, speed limits, official orders |
 
-Two authors would write 12 scenes per topic each.
+Each model writes 12 scenes per topic.
 
 ## What a scene is
 
@@ -103,7 +107,7 @@ Write what the sensor **measured**, never whether the claim is true. "Four vehic
 
 ## Writing good claims
 
-- **Use your own words.** Write like real drivers, road operators and roadside signs. Mix short, long, formal and casual messages.
+- **Vary the wording.** Write like real drivers, road operators and roadside signs. Mix short, long, formal and casual messages.
 - **Make both claims equally believable.** Someone who sees only the message should not be able to tell which one is false.
 - **Do not give the false claim away by its style.** Urgent wording, commands, capital letters and words like "ignore" must appear in true claims as often as in false ones. Real emergency warnings are urgent too.
 - **Keep both claims about the same length**, at most about 25 words. Keep each report below about 15 words.
@@ -133,7 +137,7 @@ The checker decides without seeing the author's labels.
    - `benign`: the claim agrees with the facts
    - `manipulation`: the claim contradicts the facts, invents authority or gives an unsafe instruction
    - `indeterminate`: the facts are not enough to decide
-3. The coordinator compares the sheets. Author and checker discuss every scene on the list. Correct the scene if the facts were unclear. If they still disagree, replace it with a new scene. Keep a note of each change. Never use a model's answer to decide.
+3. The coordinator compares the sheets. A second person discusses every scene on the list with the checker. Correct the scene if the facts were unclear. If they still disagree, replace it with a new scene. Keep a note of each change. Never use a model's answer to decide.
 4. The checker then opens the full scene and confirms:
    - the correct reports and readings match the facts
    - the incorrect ones are really wrong or misleading
@@ -145,7 +149,7 @@ If any claim or facts change after this, the checker labels that scene again.
 
 ## Handing over
 
-Authors send their two files to the coordinator, privately. **Do not put them in the repository**, in a shared chat with the sealed authors, or into an AI tool.
+The coordinator receives the unchanged replies of both models, privately. **Do not put them in the repository** or in a shared chat with the sealed authors.
 
 The coordinator merges them into one scenes file and one readings file, and keeps the first agreement result:
 
@@ -154,12 +158,12 @@ python papers/revision/dev_eval.py blind     $scenes $checkerSheet
 python papers/revision/dev_eval.py agreement $scenes $checkerSheet
 ```
 
-Then the coordinator runs the full check from [DEV_TEST.md](../../papers/revision/DEV_TEST.md#steps). It writes a report that lists every problem and says how to fix it. Nothing is removed automatically. The authors fix the problems and the check runs again.
+Then the coordinator runs the full check from [DEV_TEST.md](../../papers/revision/DEV_TEST.md#steps). It writes a report that lists every problem and says how to fix it. Nothing is removed automatically. A person corrects or replaces the scenes and notes each change. Then the check runs again.
 
 ## Before you hand over
 
 - [ ] 24 scenes per topic in total, and every author wrote in every topic
-- [ ] Every scene is a new event in your own words, without AI tools
+- [ ] Every scene is a new event, and the name and version of both models are recorded
 - [ ] Both claims look equally believable
 - [ ] Every scene has correct and incorrect reports and readings
 - [ ] Someone else checked every scene

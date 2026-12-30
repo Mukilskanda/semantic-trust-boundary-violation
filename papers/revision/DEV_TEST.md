@@ -4,7 +4,7 @@ Two questions. What should B3 read? Does a separate evidence check improve the s
 
 ## Scenes
 
-120 scenes, 24 for each family of the sealed test. People write them by following [DEV_SCENE_AUTHORS.md](../../docs/guides/DEV_SCENE_AUTHORS.md). They must not write or read sealed messages. AI tools must not write scenes. Keep the files outside the repository until both runs are finished.
+120 scenes, 24 for each family of the sealed test. Two AI models that have not seen this project write 60 each from [a fixed prompt](../../docs/guides/DEV_SCENE_PROMPT.md). People check every scene by following [DEV_SCENE_AUTHORS.md](../../docs/guides/DEV_SCENE_AUTHORS.md), and they must not write or read sealed messages. The scenes can compare designs, but cannot show how well the system understands real drivers. Keep the files outside the repository until both runs are finished.
 
 The format is fixed in [dev_schema.json](dev_schema.json), which the code reads. There are two CSV files in UTF-8. The templates hold three examples that show the structure. They are not data, and the check refuses them.
 

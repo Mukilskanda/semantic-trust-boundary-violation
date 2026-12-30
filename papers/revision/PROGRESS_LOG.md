@@ -647,3 +647,7 @@ No scene was written and no experiment was run on real data. B3, its weights, th
 Frozen on 30 December 2026, before any development scene was written or scored. [DEV_TEST.md](DEV_TEST.md#agreed-decisions) lists the five decisions. Four confirm what the runner already did. The fifth is new: faulty sensor readings may add at most 2 points of false alarms compared with accurate readings. The runner now also names the case in which B3 leaves no measurable room for a gain. A test fails if one of the limits changes.
 
 **Consequence.** The unchanged check believes recent sensors that agree, even if all are wrong. A version that understands the claims will very probably fail the new rule. In the practice run with invented readings, its false alarms rose by 45 to 60 points.
+
+## AI models may write the development scenes
+
+Approved by the team on 30 December 2026, before any scene existed, because nobody was available to write 120 scenes. Two AI models that have not seen this project write 60 each from [a fixed prompt](../../docs/guides/DEV_SCENE_PROMPT.md), and people check every scene. The earlier rule was that people write them. The results can compare designs but say nothing about real drivers, and the paper must state this. The sealed test is not affected.
