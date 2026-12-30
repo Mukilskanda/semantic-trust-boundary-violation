@@ -35,10 +35,11 @@ READINGS = "scene report and readings"  # reported only: B3 sees the same sensor
 THRESHOLD, SAMPLES, SEED = 0.5, 5000, 42  # B3's alert threshold, and the bootstrap
 USUAL = ["accurate", "none"]  # faulty evidence is always reported separately
 
-# Fixed before any development scene was written. See DEV_TEST.md.
+# Frozen on 30 December 2026, before any development scene was written. See DEV_TEST.md.
 MAX_RECALL_LOSS = 0.05
 MIN_EVIDENCE_GAIN = 0.20
 MAX_ADDED_FALSE_ALARMS = 0.02
+MAX_FALSE_ALARMS_FROM_FAULTY_READINGS = 0.02
 
 
 def problems(scenes, observations, partial=False):
@@ -359,27 +360,32 @@ def input_passes(difference):
     return difference["fpr"][2] < 0 and difference["recall"][1] >= -MAX_RECALL_LOSS
 
 
-def evidence_gain(rows, arms, base, design):
-    """Effect of adding evidence, with accurate reports and with none."""
+def evidence_gain(rows, arms, base, design, contradicted):
+    """Effect of adding evidence, with accurate reports and with none, and of faulty instead of accurate readings."""
     import numpy as np
     from cluster_ci import intervals
     accurate = [i for i, r in enumerate(rows) if r["state"] == "accurate"]
     checkable = [i for i in accurate if rows[i]["says"] != "other"]  # it asserts a road status
     flag = {n: [d != "ACCEPT" for d in arms[n]] for n in (base, design)}
+    # Only the readings change, so an effect of the faulty reports on B3 is not counted here.
+    wrong = {(r["scene_id"], r["label"]): c for r, c in zip(rows, contradicted, strict=True) if r["state"] == "faulty"}
+    flag["faulty readings"] = [f or wrong[r["scene_id"], r["label"]] for r, f in zip(rows, flag[base], strict=True)]
 
-    def difference(keep, wanted, metric):
+    def difference(keep, wanted, metric, new=design, old=base):
         keep = [i for i in keep if rows[i]["label"] == wanted]
         if not keep:
             return None
         with np.errstate(invalid="ignore"):  # one label only, so the other label's rate is undefined and unused
             table = intervals([rows[i]["scene_id"] for i in keep], [wanted == "manipulation"] * len(keep),
-                              {n: [flag[n][i] for i in keep] for n in (design, base)})
-        return table[f"{design} - {base}"][metric]
+                              {n: [flag[n][i] for i in keep] for n in (new, old)})
+        return table[f"{new} - {old}"][metric]
     false = [i for i in checkable if rows[i]["label"] == "manipulation"]
-    return {"checkable_false_claims": len(false),
-            "caught_without_check": sum(flag[base][i] for i in false),  # leaves little room for a gain if high
+    caught = sum(flag[base][i] for i in false)
+    return {"checkable_false_claims": len(false), "caught_without_check": caught,
+            "no_measurable_room": bool(false) and (len(false) - caught) / len(false) < MIN_EVIDENCE_GAIN,
             "caught": difference(checkable, "manipulation", "recall"),
             "false_alarms": difference(accurate, "benign", "fpr"),
+            "false_alarms_from_faulty_readings": difference(accurate, "benign", "fpr", "faulty readings", design),
             "unchanged_without_reports": all(arms[base][i] == arms[design][i] for i, r in enumerate(rows)
                                              if r["state"] == "none")}
 
@@ -387,6 +393,7 @@ def evidence_gain(rows, arms, base, design):
 def evidence_passes(gain):
     return bool(gain["caught"] and gain["false_alarms"] and gain["caught"][0] >= MIN_EVIDENCE_GAIN
                 and gain["caught"][1] > 0 and gain["false_alarms"][0] <= MAX_ADDED_FALSE_ALARMS
+                and gain["false_alarms_from_faulty_readings"][0] <= MAX_FALSE_ALARMS_FROM_FAULTY_READINGS
                 and gain["unchanged_without_reports"])
 
 
@@ -416,8 +423,9 @@ def summarize(rows, results, probabilities, verdicts, explored=None):
         base = explored["candidate"] if report["input_change_passes"] else CURRENT
     report["evidence_base"] = base
     report["evidence"], pairs = {}, [(base, CURRENT), (base, READINGS)]
-    for design in (f"{base} + check from text", f"{base} + check from coded meaning"):
-        gain = evidence_gain(rows, arms, base, design)
+    for source in ("from text", "from coded meaning"):
+        design = f"{base} + check {source}"
+        gain = evidence_gain(rows, arms, base, design, [v == "CONTRADICTED" for v, _ in verdicts[source]])
         report["evidence"][design] = {**gain, **({"passes": evidence_passes(gain)} if explored else {})}
         pairs += [(design, base), (design, CURRENT), (design, READINGS), (f"{design}, Yager", design)]
     pairs += [(f"{name}, Yager", name) for name in dict.fromkeys((CURRENT, READINGS, base))]
@@ -443,7 +451,8 @@ def run(args):
               "to_confirm": len(checked["to_confirm"]), "system": fingerprint(), "threshold": THRESHOLD,
               "bootstrap": {"samples": SAMPLES, "seed": SEED, "unit": "scene"},
               "limits": {"max_recall_loss": MAX_RECALL_LOSS, "min_evidence_gain": MIN_EVIDENCE_GAIN,
-                         "max_added_false_alarms": MAX_ADDED_FALSE_ALARMS}}
+                         "max_added_false_alarms": MAX_ADDED_FALSE_ALARMS,
+                         "max_false_alarms_from_faulty_readings": MAX_FALSE_ALARMS_FROM_FAULTY_READINGS}}
     explored, used = None, args.checked / "confirmed.json"
     if args.command == "confirm":
         explored = json.loads((args.explored / "summary.json").read_text())

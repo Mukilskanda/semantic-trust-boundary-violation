@@ -641,3 +641,9 @@ No scene was written and no experiment was run on real data. B3, its weights, th
 **Practice run.** 120 scenes were assembled from old v2.5b texts with invented sensor numbers. These are not results. A separate program recomputed 568 values with scikit-learn and found no mismatch. B3 loaded without our code gave the same probabilities within 0.000002. The decisions equal the first practice run. The sealed runner gave the same 800 decisions as before.
 
 **Figure scripts.** 45 scripts ran in a copy of the repository before and after the reorganisation. All 54 images were identical. Four scripts used functions that the pinned NumPy and matplotlib no longer have, and were fixed. Six cannot run because their input files were never committed: `recalibrated_thresholds.json`, `full_evaluation.json`, `deployment_eval_results.json` and `external_eval_results__*.json`. Seven file names are written by two scripts. The older one can put outdated numbers into a paper figure, so [docs/README.md](../../docs/README.md#figures-in-the-paper) names the right script. The figures in the paper are correct. `fig_v25b_confusion_single.png`, which the paper does not use, still shows old numbers.
+
+## Rules of the development experiments frozen
+
+Frozen on 30 December 2026, before any development scene was written or scored. [DEV_TEST.md](DEV_TEST.md#agreed-decisions) lists the five decisions. Four confirm what the runner already did. The fifth is new: faulty sensor readings may add at most 2 points of false alarms compared with accurate readings. The runner now also names the case in which B3 leaves no measurable room for a gain. A test fails if one of the limits changes.
+
+**Consequence.** The unchanged check believes recent sensors that agree, even if all are wrong. A version that understands the claims will very probably fail the new rule. In the practice run with invented readings, its false alarms rose by 45 to 60 points.

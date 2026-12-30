@@ -78,9 +78,11 @@ Each design is decided in two ways. **Maximum severity** takes the more severe o
 
 The claim is read in two ways. **From text** uses the existing extractor and is what the system can do today. **From coded meaning** uses the author's `says` column. It shows what the check could do with a perfect reader. If only this version passes, a claim reader is needed first and nothing is adopted yet.
 
-Also reported without a rule: faulty evidence, observations made 10 seconds older, and evidence that may also cancel a B3 alert.
+Also reported without a rule: observations made 10 seconds older, and evidence that may also cancel a B3 alert.
 
 ## Pass rules
+
+**Frozen on 30 December 2026, before any development scene was written or scored.** They must not change after results are seen.
 
 An alert is a decision of Caution or Reject. Differences are always new minus old, in percentage points, on the same messages. "New" and "old" are named in the table. The counts are for the 80 confirmation scenes.
 
@@ -91,8 +93,9 @@ An alert is a decision of Caution or Reject. Differences are always new minus ol
 | 2a. At least 20 points more false claims caught | With check minus without, same input | False claims with accurate evidence whose `false_says` is not `other` | The measured difference is at least 20 and its 95% interval is above 0 |
 | 2b. At most 2 points more false alarms | With check minus without, same input | 80 true claims with accurate evidence | The measured difference is at most 2 |
 | 2c. No effect without evidence | With check minus without, same input | 160 messages with missing evidence | No decision changes |
+| 2d. At most 2 points more false alarms from faulty readings | With check and faulty readings minus with check and accurate readings, B3's input unchanged | The same 80 true claims | The measured difference is at most 2 |
 
-The input changes only if 1a and 1b hold. The check is adopted only if 2a, 2b and 2c hold.
+The input changes only if 1a and 1b hold. The check is adopted only if 2a, 2b, 2c and 2d hold.
 
 | Measure | Definition |
 |---|---|
@@ -103,19 +106,23 @@ The input changes only if 1a and 1b hold. The check is adopted only if 2a, 2b an
 | F1 | Harmonic mean of precision and recall |
 | AUROC | B3's probability only, before upstream and evidence |
 
-Faulty evidence never enters a pass rule. All measures are reported for each kind of evidence with 95% intervals and the counts behind them.
+Faulty evidence enters only rule 2d. All measures are reported separately for accurate, missing and faulty evidence, with 95% intervals and the counts behind them.
 
-## Decisions for the team before the first real run
+Faulty reports can also mislead B3. Rule 2d keeps B3's input fixed, so it counts only what the readings cause. The combined effect is in the results for faulty evidence.
 
-The limits above are implemented as proposed. These points are not settled by the three numbers. **Until the team decides otherwise, the runner uses the first option.** A change after the first run would invalidate the confirmation.
+The check can only add alerts. With faulty readings it can therefore lose its gain, but the system cannot catch fewer false claims than without the check.
 
-| | Question | Options | Consequence |
-|---|---|---|---|
-| A | Does the 5-point limit apply to the interval or to the measured loss? | **Whole interval** / measured value | The interval is stricter. With no true loss it passes 66 to 100% of the time |
-| B | What if B3 already catches most checkable false claims? | **Rule 2a stays, and the check fails** / smaller gain if there is no room | A 20-point gain is impossible above 80%. In rehearsal on old data B3 caught over 95%. The report shows the count, so "no room" can be told from "no help" |
-| C | Which false claims count for the 20 points? | **Those that assert a road status** / all | The check cannot judge the others. Over all 80 claims the same effect looks 0.4 to 0.6 times as large |
-| D | Is one extra false alarm acceptable? | **Yes, measured value** / whole interval | 2 points of 80 claims allow one extra false alarm. Two are 2.5 points and fail. The interval would reject even one |
-| E | Is there a limit for faulty evidence? | **No, only reported** / set a maximum | The check believes a wrong sensor. Without a limit it could pass and still flag honest vehicles when a sensor fails |
+## Agreed decisions
+
+| | Question | Decision |
+|---|---|---|
+| A | Does the 5-point recall limit apply to the interval or to the measured loss? | The whole 95% interval |
+| B | What if B3 already catches most checkable false claims? | Rule 2a stays, and the check fails. If B3 misses fewer than 20% of them, the runner sets `no_measurable_room`, and we report that no improvement could be measured |
+| C | Which false claims count for the 20 points? | Only those about road or lane availability |
+| D | Is one extra false alarm acceptable? | One of 80 is, two are not |
+| E | Is there a limit for faulty readings? | Yes, 2 points. See rule 2d |
+
+**Known before the freeze: the unchanged check is very unlikely to pass 2a and 2d together.** In the faulty condition every reading of the scene is wrong, and the check believes recent readings that agree. In the practice run, with the claim's coded meaning, it then contradicted all 48 true claims about road status. False alarms rose by 45 to 60 points, depending on B3's input. From text it added none, but only because it could read almost no claim, so it also gained nothing. Those sensor numbers were invented, so this is not a result, but it follows from how the check works.
 
 ## What the existing check can judge
 
