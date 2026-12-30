@@ -613,7 +613,7 @@ The team approved development experiments on B3's input and on separate evidence
 
 **Rule corrected during rehearsal.** Exploration first rejected any input that lost more than 5 points of recall. On 40 scenes chance alone can cause that, and both alternatives were dropped. Exploration now only picks the input to confirm, and confirmation enforces the limit. This was changed before any development scene existed.
 
-The sealed sheet now also has sensor readings, the location, the lanes, the red light and what each claim asserts. The earlier template is no longer accepted.
+The sealed sheet now also has sensor readings, the location, the lanes, the red light and what each claim asserts. The earlier template is no longer accepted. A practice run of 800 old messages in the new format gave the same decisions as before for every method.
 
 ## Repository reorganised
 
