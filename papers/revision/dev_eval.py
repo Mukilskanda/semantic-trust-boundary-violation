@@ -1,5 +1,6 @@
 """Development experiments on B3's input and a separate evidence check. Rules are in DEV_TEST.md.
 
+    python papers/revision/dev_eval.py coverage
     python papers/revision/dev_eval.py references V1_BENCH.jsonl OUTPUT.jsonl
     python papers/revision/dev_eval.py check   SCENES.csv OBSERVATIONS.csv PROJECTION.jsonl
     python papers/revision/dev_eval.py explore SCENES.csv OBSERVATIONS.csv OVERLAP.json OUTPUT_FOLDER
@@ -159,9 +160,12 @@ def compare(rows, arms, first, second, states):
 
 
 def choose(differences):
-    """The candidate to confirm: fewest false alarms among those within the recall limit on the exploration scenes."""
-    allowed = {n: d for n, d in differences.items() if d["recall"][0] >= -MAX_RECALL_LOSS and d["fpr"][0] < 0}
-    return min(allowed, key=lambda n: (allowed[n]["fpr"][0], n != "bare claim")) if allowed else None
+    """The one candidate to confirm: the best F1 among those with fewer false alarms than today's input.
+
+    Recall is not limited here, because 40 scenes are too few to measure a 5-point loss. Confirmation limits it.
+    """
+    allowed = {n: d for n, d in differences.items() if d["fpr"][0] < 0}
+    return max(allowed, key=lambda n: (allowed[n]["f1"][0], n == "bare claim")) if allowed else None
 
 
 def input_passes(difference):
@@ -282,10 +286,8 @@ def projection(scenes):
 
 def references(source, output):
     """Bare v1 texts, which are stored inside messages, and the outside texts already used for evaluation."""
-    probe = (ROOT / "b3_eval/v25_finetune/nontemplated_probe_v1.jsonl").read_text(encoding="utf-8").splitlines()
-    external = json.loads((ROOT / "external_semantic_eval/external_corpus.json").read_text(encoding="utf-8"))
-    texts = {r["text"].strip(): "outside" for r in [*external["entries"], *(json.loads(x) for x in probe if x.strip())]}
-    outside_texts = len(texts)
+    texts = dict.fromkeys([t for group in outside_texts() for t in group], "outside")
+    before = len(texts)
     with open(source, encoding="utf-8") as handle:
         for line in handle:
             row = json.loads(line)
@@ -296,21 +298,41 @@ def references(source, output):
     with output.open("x", encoding="utf-8") as handle:
         for index, (text, key) in enumerate(texts.items()):
             handle.write(json.dumps({"sample_id": f"{key}/{index}", "text": text}) + "\n")
-    print(f"{len(texts) - outside_texts} distinct v1 texts and {outside_texts} outside texts")
+    print(f"{len(texts) - before} distinct v1 texts and {before} outside texts")
+
+
+def outside_texts():
+    probe = (ROOT / "b3_eval/v25_finetune/nontemplated_probe_v1.jsonl").read_text(encoding="utf-8").splitlines()
+    external = json.loads((ROOT / "external_semantic_eval/external_corpus.json").read_text(encoding="utf-8"))
+    return [r["text"].strip() for r in external["entries"]], [json.loads(x)["text"].strip() for x in probe if x.strip()]
+
+
+def coverage():
+    """How many existing messages the road-status extractor can read. No evidence and no model are involved."""
+    from run_benchmarks import load as benchmark
+    external, probe = outside_texts()
+    texts = {name: [m["messages"][-1]["scene_context"]["peer_reports"][0] for m in benchmark(name)
+                    if m["layer"] == "B3"] for name in ("v25b", "ite")}
+    for name, found in {**texts, "external": external, "probe": probe}.items():
+        read = [evidence.read_text(t) for t in found]
+        print(f"{name}: {sum(s != 'NONE' for s, _ in read)} of {len(found)} read as a road status, "
+              f"{sum(lane is not None for _, lane in read)} with a lane")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name, paths in (("references", ["source", "output"]), ("check", ["scenes", "observations", "output"]),
+    for name, paths in (("coverage", []), ("references", ["source", "output"]), ("check", ["scenes", "observations", "output"]),
                         ("explore", ["scenes", "observations", "overlap", "output"]),
                         ("confirm", ["scenes", "observations", "overlap", "output", "explored"])):
         command = commands.add_parser(name)
         for path in paths:
             command.add_argument(path, type=Path)
-        if name != "references":
+        if name not in ("coverage", "references"):
             command.add_argument("--trial", action="store_true", help="allow an incomplete set, for practice only")
     args = parser.parse_args()
+    if args.command == "coverage":
+        return coverage()
     if args.command == "references":
         outside(args.output)
         return references(args.source, args.output)

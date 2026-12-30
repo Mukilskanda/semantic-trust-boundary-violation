@@ -70,9 +70,13 @@ def test_input_rule():
     assert dev.input_passes(good)
     assert not dev.input_passes({**good, "fpr": (-0.10, -0.2, 0.0)})
     assert not dev.input_passes({**good, "recall": (-0.01, -0.051, 0.02)})
-    worse_recall = {"fpr": (-0.3, -0.4, -0.2), "recall": (-0.06, -0.1, 0)}
-    assert dev.choose({"bare claim": good, "claim and reports": worse_recall}) == "bare claim"
-    assert dev.choose({"bare claim": worse_recall, "claim and reports": {**good, "fpr": (0.0, 0, 0)}}) is None
+
+
+def test_exploration_picks_the_best_f1_among_inputs_with_fewer_false_alarms():
+    a, b = {"fpr": (-0.1, 0, 0), "f1": (0.05, 0, 0)}, {"fpr": (-0.2, 0, 0), "f1": (0.04, 0, 0)}
+    assert dev.choose({"bare claim": a, "claim and reports": b}) == "bare claim"
+    assert dev.choose({"bare claim": {**a, "fpr": (0.0, 0, 0)}, "claim and reports": b}) == "claim and reports"
+    assert dev.choose({"bare claim": {**a, "fpr": (0.0, 0, 0)}}) is None
 
 
 def test_evidence_rule():
