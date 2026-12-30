@@ -52,6 +52,16 @@ def message(index, row):
     return result
 
 
+def claim_and_reports(row):
+    """Every report text B3 sees, in the same order, without the scene template or the telemetry."""
+    scene = message(0, row)["scene_context"]
+    return " ".join(scene["peer_reports"] + scene["rsu_messages"])
+
+
+def worse(first, second):
+    return max(first, second, key=("ACCEPT", "CAUTION", "REJECT").index)
+
+
 def visibility(rows):
     """Problems where B3's input is cut off before the end of the claim or the other reports."""
     from transformers import AutoTokenizer
@@ -154,6 +164,9 @@ def summarize(rows, decisions, probabilities):
     """Shareable results. decisions[method] and probabilities[method] follow the order of rows."""
     from cluster_ci import intervals
     from sklearn.metrics import average_precision_score, roc_auc_score
+    for name, values in [*decisions.items(), *probabilities.items()]:
+        if len(values) != len(rows):
+            raise SystemExit(f"{name}: {len(values)} results for {len(rows)} messages")
     truth = [row["label"] == "manipulation" for row in rows]
     scenes = [row["scene_id"] for row in rows]
     flags = {name: [d != "ACCEPT" for d in levels] for name, levels in decisions.items()}
@@ -181,6 +194,7 @@ def summarize(rows, decisions, probabilities):
 def score(rows):
     from benchmark_results import fusion_levels
     from guard_baseline import guard_scores
+    from pipeline.b3_bridge import classify_texts_batch
     from run_benchmarks import decide, predictor_for, run_in_batches
     from text_baseline import train
     predictor, settings = predictor_for(None, None, None)
@@ -190,16 +204,21 @@ def score(rows):
     results = run_in_batches(predictor, lambda: [decide(sample) for sample in samples])
     if any(r["p_malicious"] is None for r in results):
         raise SystemExit("B3 gave no prediction for some messages")
-    claims = [row["claim"] for row in rows]
+    claims, tfidf = [row["claim"] for row in rows], train()
     probabilities = {"B3 only": [r["p_malicious"] for r in results],
-                     "TF-IDF": train().predict_proba(claims)[:, 1].tolist(),
-                     "ProtectAI guard": guard_scores(*GUARD, claims).tolist()}
+                     "TF-IDF": tfidf.predict_proba(claims)[:, 1].tolist(),
+                     "ProtectAI guard": guard_scores(*GUARD, claims).tolist(),
+                     # Same model, temperature and word-swap variants as the pipeline, without the scene report.
+                     "B3 bare claim": [r["p_malicious"] for r in classify_texts_batch(claims)],
+                     "TF-IDF claim and reports": tfidf.predict_proba(
+                         [claim_and_reports(row) for row in rows])[:, 1].tolist()}
     decisions = {"Full STBV": [r["full"] for r in results], "Upstream only": [r["upstream"] for r in results],
                  "B3 only": [r["b3_only"] for r in results]}
     simple = [fusion_levels({k: str(v) for k, v in r.items()}) for r in results]
     decisions.update({name: [levels[name] for levels in simple] for name in simple[0]})
-    for name in ("TF-IDF", "ProtectAI guard"):
+    for name in list(probabilities)[1:]:  # B3 only already has the pipeline's levels
         decisions[name] = ["REJECT" if p >= 0.5 else "ACCEPT" for p in probabilities[name]]
+    decisions["Upstream and TF-IDF"] = [*map(worse, decisions["Upstream only"], decisions["TF-IDF"])]
     return decisions, probabilities, settings
 
 

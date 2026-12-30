@@ -55,6 +55,25 @@ def test_model_input_holds_the_reports_but_no_labels():
     assert result == sealed.message(0, two)  # only the claim may differ between the two rows
 
 
+def test_reports_baseline_reads_exactly_the_reports_b3_sees():
+    row = {**pair()[0], "claim": "Bridge shut.", "channel": "rsu", "peer_reports": "One. | Two.", "rsu_messages": "Three."}
+    assert sealed.claim_and_reports(row) == "One. Two. Bridge shut. Three."
+    assert sealed.claim_and_reports({**row, "label": "manipulation", "rationale": "x", "reference_facts": "y"}) == \
+        sealed.claim_and_reports(row)
+
+
+def test_combined_baseline_takes_the_more_severe_decision():
+    levels = ["ACCEPT", "CAUTION", "REJECT"]
+    assert [[sealed.worse(a, b) for b in levels] for a in levels] == [
+        levels, ["CAUTION", "CAUTION", "REJECT"], ["REJECT"] * 3]
+
+
+def test_every_method_must_cover_every_message():
+    pytest.importorskip("sklearn")
+    with pytest.raises(SystemExit, match="TF-IDF: 1 results for 2 messages"):
+        sealed.summarize(pair(), {"Full STBV": ["ACCEPT", "REJECT"], "TF-IDF": ["REJECT"]}, {})
+
+
 def test_blind_sample_is_balanced_and_agreement_matches_a_known_kappa():
     rows = [{**row, "message_id": f"{f}{i}{row['label']}", "family": f}
             for f in sealed.FAMILIES for i in range(80) for row in pair()]
