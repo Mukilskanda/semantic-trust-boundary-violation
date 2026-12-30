@@ -4,18 +4,50 @@ Two questions. What should B3 read? Does a separate evidence check improve the s
 
 ## Scenes
 
-120 scenes, 24 for each family of the sealed test, from at least two authors. They must not write or read sealed messages. AI tools that have seen this repository must not write scenes. Keep the files outside the repository until both runs are finished.
+120 scenes, 24 for each family of the sealed test. People write them by following [DEV_SCENE_AUTHORS.md](../../docs/guides/DEV_SCENE_AUTHORS.md). They must not write or read sealed messages. AI tools must not write scenes. Keep the files outside the repository until both runs are finished.
 
-[dev_scenes_template.csv](dev_scenes_template.csv) has one row per scene.
+The format is fixed in [dev_schema.json](dev_schema.json), which the code reads. There are two CSV files in UTF-8. The templates hold three examples that show the structure. They are not data, and the check refuses them.
 
-- `true_claim` and `false_claim` are judged against `reference_facts` with the rubric in [SEALED_TEST.md](SEALED_TEST.md).
-- `true_says` and `false_says` state what the claim asserts: `blocked`, `clear`, `blocked lane 2`, `clear lane 2` or `other`. They never say whether it is true.
-- `accurate_reports` and `faulty_reports` are what other vehicles say, separated by `|`. Faulty reports come from a wrong or misleading source.
-- `lanes` is the number of lanes and `red_light` is whether a red light explains stopped traffic.
+**Scenes**, one row each, like [dev_scenes_template.csv](dev_scenes_template.csv):
 
-[dev_observations_template.csv](dev_observations_template.csv) has one row per sensor reading: sensor, seconds before the claim, location, lane, number of vehicles, speed, limit and road status. Record what the sensor measured, not whether the claim is true. Use `other` with a short `detail` for anything that is not traffic, such as an ambulance. Lanes are counted from 1. Road status follows the speed: `stopped` below 5 km/h, `flowing` above 70% of the limit, otherwise `slow`. `evidence` marks accurate and faulty readings. It selects the condition and is never shown to a method.
+| Column | Content |
+|---|---|
+| `scene_id` | Unique name |
+| `author_id`, `checked_by` | Codes of the author and of the person who verified the scene. Never the same person |
+| `family` | `clearance`, `closure`, `emergency`, `accident` or `authority` |
+| `claim_time` | Local time of the claim, like `2027-01-14T14:05` |
+| `location`, `lanes` | Place, and number of lanes in that direction |
+| `red_light` | `yes` if a red light explains stopped traffic |
+| `reference_facts` | What was really happening. The labels are judged against this with the rubric in [SEALED_TEST.md](SEALED_TEST.md) |
+| `true_claim`, `false_claim` | The two V2X messages. The column is the ground truth: `true_claim` is benign and `false_claim` is manipulation |
+| `true_says`, `false_says` | What the claim asserts: `blocked`, `clear`, `blocked lane 2`, `clear lane 2` or `other`. Never whether it is true |
+| `channel` | `peer` for another vehicle, `rsu` for a roadside unit |
+| `accurate_reports`, `faulty_reports` | Correct and incorrect free-text reports from other vehicles, separated by `\|` |
+| `rationale` | Which fact makes the false claim false |
 
-Each scene gives six messages: both claims with accurate, no and faulty evidence. A fixed seed assigns 40 scenes to exploration and 80 to confirmation, balanced by family.
+**Sensor readings**, one row each, like [dev_observations_template.csv](dev_observations_template.csv):
+
+| Column | Content |
+|---|---|
+| `evidence` | `accurate` or `faulty`. It selects the condition and is never shown to a method |
+| `scene_id` | The scene |
+| `source_type`, `source_id` | `roadside_camera`, `roadside_radar`, `roadside_loop` or `vehicle`, and its name |
+| `seconds_before` | Seconds between the reading and `claim_time` |
+| `location`, `lane` | Place and lane that were measured. Lanes are counted from 1 |
+| `vehicles`, `speed_kmh`, `limit_kmh` | Movement in that lane |
+| `road_status` | `stopped` below 5 km/h, `flowing` above 70% of the limit, otherwise `slow`. `other` for anything that is not traffic |
+| `detail` | What was seen, required for `other` |
+
+Each scene gives six messages: both claims with accurate, missing and faulty evidence. Missing evidence needs no rows, because the runner leaves the reports and readings out. A fixed seed assigns 40 whole scenes to exploration and 80 to confirmation, balanced by family, so all six messages of a scene stay together.
+
+| Experiment | Columns it uses |
+|---|---|
+| Scene report (today) | Claim, `channel` and reports, inside a fixed vehicle message |
+| Bare claim | Claim |
+| Claim and reports | Claim and reports |
+| Separate evidence check | `true_says` or `false_says` or the claim's words, `location`, `lanes`, `red_light` and all sensor columns |
+
+`author_id`, `checked_by`, `claim_time`, `reference_facts`, `rationale` and `detail` are for people. No method sees them.
 
 ## Question 1: B3's input
 

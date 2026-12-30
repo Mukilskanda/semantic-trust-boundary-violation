@@ -3,3 +3,7 @@ accurate,example-1,roadside_camera,camera-7,1.5,River bridge,stopped,1,4,0,50,
 accurate,example-1,roadside_camera,camera-7,1.5,River bridge,stopped,2,3,2,50,
 faulty,example-1,roadside_radar,radar-2,1,River bridge,flowing,1,3,47,50,
 faulty,example-1,roadside_radar,radar-2,1,River bridge,flowing,2,4,45,50,
+accurate,example-2,roadside_loop,loop-3,2,Mill Road,flowing,2,5,44,50,
+faulty,example-2,vehicle,car-19,3,Mill Road,stopped,2,1,0,50,
+accurate,example-3,roadside_camera,camera-1,1,Station Street,other,,,,,"Ambulance with blue lights, heading north"
+faulty,example-3,roadside_camera,camera-4,1,Station Street,other,,,,,No vehicles in view

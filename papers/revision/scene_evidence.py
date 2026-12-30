@@ -1,32 +1,38 @@
 """Structured scene observations, and the existing road-status check applied to them."""
 import csv
+import json
 import re
 from collections import defaultdict
 from dataclasses import fields
+from datetime import datetime
+from pathlib import Path
 
 from cp.claim_check import Location, PeerState, RoadsideObservation, check_claim, extract_claim
 
-COLUMNS = ["scene_id", "source_type", "source_id", "seconds_before", "location", "road_status", "lane", "vehicles",
-           "speed_kmh", "limit_kmh", "detail"]
-SOURCES = ["roadside_camera", "roadside_radar", "roadside_loop", "vehicle"]
-SAYS = re.compile(r"other|(?:blocked|clear)(?: lane [1-9]\d*)?")
+SCENE, OBSERVATION = (json.loads(Path(__file__).with_name("dev_schema.json").read_text(encoding="utf-8"))
+                      ["$defs"][table]["properties"] for table in ("scene", "observation"))
+COLUMNS = [c for c in OBSERVATION if c != "evidence"]
 SITE_M, NOW_MS = 100.0, 1_000_000.0
 
 
 def read_csv(path, columns):
     with open(path, encoding="utf-8-sig", newline="") as handle:
-        rows = [{k: (v or "").strip() for k, v in row.items() if k} for row in csv.DictReader(handle)]
+        rows = list(csv.DictReader(handle))
+    extra = [str(index) for index, row in enumerate(rows, 2) if None in row]
+    if extra:
+        raise SystemExit(f"{path}: too many cells in row {', '.join(extra)}. Put text that contains commas in quotes.")
+    rows = [{k: (v or "").strip() for k, v in row.items()} for row in rows]
     if not rows or set(rows[0]) != set(columns):
         raise SystemExit(f"{path}: the columns must be {', '.join(columns)}")
     return rows
 
 
-def number(text):
-    try:
-        value = float(text)
-    except ValueError:
-        return None
-    return value if 0 <= value < float("inf") else None
+def rule_problems(row, rules, where):
+    """Cells that break their column's rule in dev_schema.json."""
+    return [f"{where}: {column} is {'empty' if not row[column] else repr(row[column]) + ', which is not valid'}. "
+            f"{rule['description']}" for column, rule in rules.items()
+            if row[column] not in rule.get("enum", [row[column]]) or len(row[column]) < rule.get("minLength", 0)
+            or not re.search(rule.get("pattern", ""), row[column])]
 
 
 def motion(speed, limit):
@@ -38,30 +44,38 @@ def observation_problems(rows):
     problems = []
     for index, row in enumerate(rows, 2):
         where = f"observations line {index}"
-        if row["source_type"] not in SOURCES:
-            problems.append(f"{where}: source_type must be one of {', '.join(SOURCES)}")
-        problems += [f"{where}: {c} is empty" for c in ("scene_id", "source_id", "location") if not row[c]]
-        if number(row["seconds_before"]) is None:
-            problems.append(f"{where}: seconds_before must be a number, 0 or more")
+        broken = rule_problems(row, {c: OBSERVATION[c] for c in row}, where)
+        traffic = [row[c] for c in ("lane", "vehicles", "speed_kmh", "limit_kmh")]
         if row["road_status"] == "other":
             if not row["detail"]:
-                problems.append(f"{where}: say in detail what was observed")
-            continue
-        speed, limit = number(row["speed_kmh"]), number(row["limit_kmh"])
-        if not all(re.fullmatch(r"[1-9]\d*", row[c]) for c in ("lane", "vehicles")) or speed is None or not limit:
-            problems.append(f"{where}: lane, vehicles, speed_kmh and limit_kmh must be numbers")
-        elif row["road_status"] != motion(speed, limit):
-            problems.append(f"{where}: {speed:g} km/h with a {limit:g} limit is '{motion(speed, limit)}', "
-                            f"not '{row['road_status']}'")
+                broken.append(f"{where}: detail is empty. Say what was observed.")
+            if any(traffic):
+                broken.append(f"{where}: lane, vehicles, speed_kmh and limit_kmh must be empty for other")
+        elif not all(traffic):
+            broken.append(f"{where}: lane, vehicles, speed_kmh and limit_kmh are needed for traffic")
+        elif not broken:
+            speed, limit = float(row["speed_kmh"]), float(row["limit_kmh"])
+            if row["road_status"] != motion(speed, limit):
+                broken.append(f"{where}: {speed:g} km/h with a {limit:g} limit is '{motion(speed, limit)}', "
+                              f"not '{row['road_status']}'")
+        problems += broken
     return problems
 
 
 def scene_problems(row, where):
-    problems = [f"{where}: {c} is empty" for c in ("location",) if not row[c]]
-    if not re.fullmatch(r"[1-9]\d*", row["lanes"]):
-        problems.append(f"{where}: lanes must be the number of lanes")
-    if row["red_light"] not in ("yes", "no"):
-        problems.append(f"{where}: red_light must be yes or no")
+    """Problems in the columns that development and sealed scenes share."""
+    problems = rule_problems(row, {c: SCENE[c] for c in ("claim_time", "location", "lanes", "red_light")}, where)
+    if re.search(SCENE["claim_time"]["pattern"], row["claim_time"]):
+        try:
+            datetime.fromisoformat(row["claim_time"])
+        except ValueError:
+            problems.append(f"{where}: claim_time {row['claim_time']} does not exist")
+    for column in ("says", "true_says", "false_says"):
+        if column in row:
+            problems += rule_problems(row, {column: SCENE["true_says"]}, where)
+            lane = meaning(row[column])[1] if re.search(SCENE["true_says"]["pattern"], row[column]) else None
+            if lane and row["lanes"].isdecimal() and lane > int(row["lanes"]):
+                problems.append(f"{where}: {column} names lane {lane}, but the road has {row['lanes']}")
     return problems
 
 

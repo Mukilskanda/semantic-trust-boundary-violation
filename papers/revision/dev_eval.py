@@ -23,9 +23,7 @@ sys.path[:0] = [str(ROOT), str(Path(__file__).resolve().parent)]
 import scene_evidence as evidence
 from sealed_eval import FAMILIES, claim_and_reports, digest, fingerprint, message, outside, visibility, worse
 
-COLUMNS = ["scene_id", "author_id", "family", "true_claim", "true_says", "false_claim", "false_says", "channel",
-           "accurate_reports", "faulty_reports", "location", "lanes", "red_light", "reference_facts", "rationale"]
-OBSERVATION_COLUMNS = ["evidence", *evidence.COLUMNS]
+COLUMNS, OBSERVATION_COLUMNS = [*evidence.SCENE], [*evidence.OBSERVATION]
 STATES = ["accurate", "none", "faulty"]
 SCENES_PER_FAMILY, EXPLORE_PER_FAMILY = 24, 8
 CURRENT, CANDIDATES = "scene report", ("bare claim", "claim and reports")  # B3's input today, and the alternatives
@@ -44,20 +42,14 @@ def load(scenes_path, observations_path, partial=False):
     names = Counter(s["scene_id"] for s in scenes)
     problems += [f"{name}: used by {count} rows" for name, count in names.items() if count > 1]
     for index, row in enumerate(observations, 2):
-        if row["evidence"] not in ("accurate", "faulty"):
-            problems.append(f"observations line {index}: evidence must be accurate or faulty")
         if row["scene_id"] not in names:
             problems.append(f"observations line {index}: unknown scene {row['scene_id']}")
     found = {(row["scene_id"], row["evidence"]) for row in observations}
     for scene in scenes:
         where = scene["scene_id"]
-        problems += [f"{where}: {c} is empty" for c in COLUMNS if not scene[c]]
-        problems += evidence.scene_problems(scene, where)
-        if scene["family"] not in FAMILIES or scene["channel"] not in ("peer", "rsu"):
-            problems.append(f"{where}: check family and channel")
-        for column in ("true_says", "false_says"):
-            if not evidence.SAYS.fullmatch(scene[column]):
-                problems.append(f"{where}: {column} must be blocked, clear, 'blocked lane N', 'clear lane N' or other")
+        problems += evidence.rule_problems(scene, evidence.SCENE, where) + evidence.scene_problems(scene, where)
+        if scene["author_id"] == scene["checked_by"]:
+            problems.append(f"{where}: the author cannot verify their own scene")
         if normalize(scene["true_claim"]) == normalize(scene["false_claim"]):
             problems.append(f"{where}: both claims are the same")
         problems += [f"{where}: no {kind} observations" for kind in ("accurate", "faulty") if (where, kind) not in found]

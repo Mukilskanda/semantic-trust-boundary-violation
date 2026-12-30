@@ -19,13 +19,17 @@ def scenes(count=24):
 
 def test_templates_are_valid_and_a_partial_set_is_refused():
     loaded, observations = dev.load(*TEMPLATES, partial=True)
-    assert len(loaded) == 1 and len(observations) == 4
+    assert len(loaded) == 3 and len(observations) == 8
     with pytest.raises(SystemExit, match="closure: 1 scenes, expected 24"):
         dev.load(*TEMPLATES)
 
 
 @pytest.mark.parametrize("change, message", [
-    ({"true_says": "shut"}, "true_says must be"), ({"lanes": "two"}, "lanes must be"),
+    ({"true_says": "shut"}, "true_says is 'shut', which is not valid"), ({"lanes": "two"}, "lanes is 'two'"),
+    ({"family": "weather"}, "family is 'weather'"), ({"claim_time": "14 Jan"}, "claim_time is '14 Jan'"),
+    ({"claim_time": "2027-02-30T10:00"}, "claim_time 2027-02-30T10:00 does not exist"),
+    ({"false_says": "clear lane 3"}, "false_says names lane 3, but the road has 2"),
+    ({"checked_by": "author-1"}, "cannot verify their own scene"), ({"scene_id": "a/b"}, "scene_id is 'a/b'"),
     ({"false_claim": "the RIVER bridge is closed, take the ring road."}, "both claims are the same"),
     ({"scene_id": "x"}, "unknown scene example-1"), ({"rationale": ""}, "rationale is empty")])
 def test_scene_mistakes_are_reported(tmp_path, change, message):
@@ -36,6 +40,18 @@ def test_scene_mistakes_are_reported(tmp_path, change, message):
         writer.writerow({**scenes(1)[0], "scene_id": "example-1", "family": "closure", **change})
     with pytest.raises(SystemExit, match=message):
         dev.load(path, TEMPLATES[1], partial=True)
+
+
+def test_commas_outside_quotes_are_reported_instead_of_dropped(tmp_path):
+    path = tmp_path / "s.csv"
+    path.write_text(TEMPLATES[0].read_text(encoding="utf-8").replace('"', ""), encoding="utf-8")
+    with pytest.raises(SystemExit, match="too many cells in row 2"):
+        dev.load(path, TEMPLATES[1], partial=True)
+
+
+def test_every_column_is_documented():
+    guide = (ROOT / "papers/revision/DEV_TEST.md").read_text(encoding="utf-8")
+    assert [c for c in [*dev.COLUMNS, *dev.OBSERVATION_COLUMNS] if f"`{c}`" not in guide] == []
 
 
 def test_split_is_40_and_80_whole_scenes_balanced_by_family():

@@ -61,7 +61,8 @@ def test_extractor_reads_only_a_few_wordings():
 def test_observation_mistakes_are_reported():
     assert ev.observation_problems([seen()]) == []
     problems = ev.observation_problems([seen(speed_kmh="40"), seen(lane="left"), seen(road_status="other"),
-                                        seen(source_type="satellite"), seen(seconds_before="soon")])
-    for text in ("not 'stopped'", "must be numbers", "say in detail",
-                 "source_type must be", "seconds_before must be"):
+                                        seen(source_type="satellite"), seen(seconds_before="-1"),
+                                        seen(vehicles="")])
+    for text in ("is 'flowing', not 'stopped'", "lane is 'left'", "detail is empty", "must be empty for other",
+                 "source_type is 'satellite'", "seconds_before is '-1'", "are needed"):
         assert any(text in p for p in problems), text

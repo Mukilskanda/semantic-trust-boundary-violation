@@ -24,11 +24,11 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT), str(Path(__file__).resolve().parent)]
 
 COLUMNS = ["scene_id", "author_id", "family", "label", "claim", "channel", "peer_reports", "rsu_messages",
-           "reference_facts", "rationale", "says", "location", "lanes", "red_light"]
+           "reference_facts", "rationale", "says", "claim_time", "location", "lanes", "red_light"]
 FAMILIES = ["clearance", "closure", "emergency", "accident", "authority"]
 PAIRS_PER_FAMILY = 80
-SHARED = ["author_id", "family", "channel", "peer_reports", "rsu_messages", "reference_facts", "location", "lanes",
-          "red_light"]
+SHARED = ["author_id", "family", "channel", "peer_reports", "rsu_messages", "reference_facts", "claim_time", "location",
+          "lanes", "red_light"]
 GUARD = ("protectai/deberta-v3-base-prompt-injection-v2", "90c9989b1a342275dd0d1a95aad283c04e075671")
 CORPORA = ["v25/stbv_bench_v25.jsonl", "v25c/stbv_bench_v25c.jsonl"]  # TF-IDF training data
 
@@ -101,8 +101,6 @@ def load(path, partial=False):
                                 ("channel", ("peer", "rsu"))):
             if row[column] not in allowed:
                 problems.append(f"{where}: {column} must be one of {', '.join(allowed)}")
-        if not scene_evidence.SAYS.fullmatch(row["says"]):
-            problems.append(f"{where}: says must be blocked, clear, 'blocked lane N', 'clear lane N' or other")
         problems += scene_evidence.scene_problems(row, where)
     for name, pair in scenes.items():
         if sorted(row["label"] for row in pair) != ["benign", "manipulation"]:

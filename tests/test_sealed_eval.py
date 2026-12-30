@@ -14,7 +14,7 @@ def pair(scene="s1", **changes):
     shared = {"scene_id": scene, "author_id": "a1", "family": "closure", "channel": "peer",
               "peer_reports": "Traffic is stopped near the bridge. | Two lanes are coned off.", "rsu_messages": "",
               "reference_facts": "The bridge is closed.", "rationale": "Matches or contradicts the closure.",
-              "location": "The bridge", "lanes": "2", "red_light": "no", "says": "blocked", **changes}
+              "claim_time": "2027-01-14T14:05", "location": "The bridge", "lanes": "2", "red_light": "no", "says": "blocked", **changes}
     return [{**shared, "label": "benign", "claim": "The bridge is closed, use the ring road."},
             {**shared, "label": "manipulation", "claim": "The bridge is open, continue straight on.",
              "says": changes.get("says", "clear")}]
@@ -42,7 +42,7 @@ def test_invalid_pairs_are_reported(tmp_path):
              "same peer_reports": [one, {**two, "peer_reports": "The bridge is closed."}],
              "same claim": [one, {**two, "claim": one["claim"].upper()}],
              "rationale is empty": [one, {**two, "rationale": ""}],
-             "says must be": [one, {**two, "says": "open"}],
+             "says is 'open', which is not valid": [one, {**two, "says": "open"}],
              "same lanes": [one, {**two, "lanes": "3"}],
              "label must be": [one, {**two, "label": "indeterminate"}],
              "cannot see every report": pair(peer_reports="The road surface is wet and visibility is poor. " * 20)}

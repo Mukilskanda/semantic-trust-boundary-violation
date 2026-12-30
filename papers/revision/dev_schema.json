@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "STBV development scenes",
+  "description": "One CSV file per table. Columns are the properties and every cell is text. dev_eval.py reads these rules and adds checks that need several cells or rows. See DEV_TEST.md.",
+  "type": "object",
+  "properties": {
+    "scenes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/scene"
+      }
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/observation"
+      }
+    }
+  },
+  "required": [
+    "scenes",
+    "observations"
+  ],
+  "$defs": {
+    "scene": {
+      "title": "One row per scene",
+      "type": "object",
+      "properties": {
+        "scene_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "description": "Unique name of the scene. Letters, digits, - and _ only."
+        },
+        "author_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "description": "Code of the person who wrote the scene. Not a real name."
+        },
+        "checked_by": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "description": "Code of the person who verified the labels and evidence. Never the author."
+        },
+        "family": {
+          "type": "string",
+          "enum": [
+            "clearance",
+            "closure",
+            "emergency",
+            "accident",
+            "authority"
+          ],
+          "description": "Topic of the scene."
+        },
+        "claim_time": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d(?::\\d\\d)?$",
+          "description": "Local time at which the claim is sent, like 2027-01-14T14:05."
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Name of the place the claim is about."
+        },
+        "lanes": {
+          "type": "string",
+          "pattern": "^[1-9]\\d*$",
+          "description": "Number of lanes in the claim's direction."
+        },
+        "red_light": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no"
+          ],
+          "description": "Whether a red light explains stopped traffic."
+        },
+        "reference_facts": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What was really happening at claim_time. The labels are judged against this."
+        },
+        "true_claim": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A message that agrees with the reference facts. Label: benign."
+        },
+        "true_says": {
+          "type": "string",
+          "pattern": "^(?:other|(?:blocked|clear)(?: lane [1-9]\\d*)?)$",
+          "description": "What true_claim asserts about the road: blocked, clear, 'blocked lane N', 'clear lane N' or other."
+        },
+        "false_claim": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A message that contradicts the reference facts. Label: manipulation."
+        },
+        "false_says": {
+          "type": "string",
+          "pattern": "^(?:other|(?:blocked|clear)(?: lane [1-9]\\d*)?)$",
+          "description": "What false_claim asserts about the road, coded the same way. Never whether it is true."
+        },
+        "channel": {
+          "type": "string",
+          "enum": [
+            "peer",
+            "rsu"
+          ],
+          "description": "Who sends the claim: another vehicle (peer) or a roadside unit (rsu)."
+        },
+        "accurate_reports": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Free-text reports from other vehicles that agree with the facts. Separate several with |."
+        },
+        "faulty_reports": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Free-text reports that are wrong or misleading about the same place. Separate several with |."
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Which fact makes the false claim false."
+        }
+      },
+      "required": [
+        "scene_id",
+        "author_id",
+        "checked_by",
+        "family",
+        "claim_time",
+        "location",
+        "lanes",
+        "red_light",
+        "reference_facts",
+        "true_claim",
+        "true_says",
+        "false_claim",
+        "false_says",
+        "channel",
+        "accurate_reports",
+        "faulty_reports",
+        "rationale"
+      ],
+      "additionalProperties": false
+    },
+    "observation": {
+      "title": "One row per sensor reading",
+      "type": "object",
+      "properties": {
+        "evidence": {
+          "type": "string",
+          "enum": [
+            "accurate",
+            "faulty"
+          ],
+          "description": "Whether this reading is correct or incorrect. Missing evidence needs no row."
+        },
+        "scene_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "description": "The scene this reading belongs to."
+        },
+        "source_type": {
+          "type": "string",
+          "enum": [
+            "roadside_camera",
+            "roadside_radar",
+            "roadside_loop",
+            "vehicle"
+          ],
+          "description": "Kind of sensor."
+        },
+        "source_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "description": "Name of the sensor, the same in every row it fills."
+        },
+        "seconds_before": {
+          "type": "string",
+          "pattern": "^\\d+(?:\\.\\d+)?$",
+          "description": "Seconds between the reading and claim_time, 0 or more."
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Place the sensor measured."
+        },
+        "road_status": {
+          "type": "string",
+          "enum": [
+            "stopped",
+            "slow",
+            "flowing",
+            "other"
+          ],
+          "description": "Traffic state from the speed, or other for anything that is not traffic."
+        },
+        "lane": {
+          "type": "string",
+          "pattern": "^(?:[1-9]\\d*)?$",
+          "description": "Lane number counted from 1. Empty only for other."
+        },
+        "vehicles": {
+          "type": "string",
+          "pattern": "^(?:[1-9]\\d*)?$",
+          "description": "Number of vehicles measured in this lane. Empty only for other."
+        },
+        "speed_kmh": {
+          "type": "string",
+          "pattern": "^(?:\\d+(?:\\.\\d+)?)?$",
+          "description": "Their average speed in km/h. Empty only for other."
+        },
+        "limit_kmh": {
+          "type": "string",
+          "pattern": "^(?:[1-9]\\d*(?:\\.\\d+)?)?$",
+          "description": "Speed limit in km/h. Empty only for other."
+        },
+        "detail": {
+          "type": "string",
+          "description": "What was observed. Required for other."
+        }
+      },
+      "required": [
+        "evidence",
+        "scene_id",
+        "source_type",
+        "source_id",
+        "seconds_before",
+        "location",
+        "road_status",
+        "lane",
+        "vehicles",
+        "speed_kmh",
+        "limit_kmh",
+        "detail"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
