@@ -281,8 +281,11 @@ def projection(scenes):
 
 
 def references(source, output):
-    """v1 is stored inside messages. The overlap check needs its bare texts."""
-    texts = {}
+    """Bare v1 texts, which are stored inside messages, and the outside texts already used for evaluation."""
+    probe = (ROOT / "b3_eval/v25_finetune/nontemplated_probe_v1.jsonl").read_text(encoding="utf-8").splitlines()
+    external = json.loads((ROOT / "external_semantic_eval/external_corpus.json").read_text(encoding="utf-8"))
+    texts = {r["text"].strip(): "outside" for r in [*external["entries"], *(json.loads(x) for x in probe if x.strip())]}
+    outside_texts = len(texts)
     with open(source, encoding="utf-8") as handle:
         for line in handle:
             row = json.loads(line)
@@ -293,7 +296,7 @@ def references(source, output):
     with output.open("x", encoding="utf-8") as handle:
         for index, (text, key) in enumerate(texts.items()):
             handle.write(json.dumps({"sample_id": f"{key}/{index}", "text": text}) + "\n")
-    print(f"{len(texts)} distinct v1 texts")
+    print(f"{len(texts) - outside_texts} distinct v1 texts and {outside_texts} outside texts")
 
 
 def main():
