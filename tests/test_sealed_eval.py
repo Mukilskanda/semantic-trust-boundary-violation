@@ -51,6 +51,21 @@ def test_invalid_pairs_are_reported(tmp_path):
             sealed.load(write(tmp_path / "x.csv", rows), partial=True)
 
 
+def test_reused_claims_facts_and_examples_are_reported(tmp_path):
+    again = [{**row, "claim": row["claim"].upper()} for row in pair("s2")]
+    with pytest.raises(SystemExit, match="s1, s2: the same claim is used .*\n.*\ns1, s2: the same reference_facts"):
+        sealed.load(write(tmp_path / "x.csv", pair() + again), partial=True)
+    with pytest.raises(SystemExit, match="example-1: this is an example"):
+        sealed.load(ROOT / "papers/revision/sealed_template.csv")
+
+
+def test_the_overlap_check_sees_every_claim_and_report():
+    rows = [{**row, "message_id": f"s1-{i}"} for i, row in enumerate(pair(rsu_messages="Barriers are down."), 1)]
+    texts = [sealed.json.loads(line) for line in sealed.projection(rows).splitlines()]
+    assert [t["message_id"] for t in texts] == ["s1-1", "s1/report/1", "s1/report/2", "s1/report/3", "s1-2"]
+    assert texts[3]["text"] == "Barriers are down."
+
+
 def test_observations_must_cover_every_scene(tmp_path):
     template = ROOT / "papers/revision/sealed_observations_template.csv"
     row = sealed.load(ROOT / "papers/revision/sealed_template.csv", partial=True)[0]

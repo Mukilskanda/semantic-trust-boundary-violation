@@ -6,7 +6,30 @@ An independent teammate owns the test set. Keep it outside the repository and tr
 
 Target 800 messages in 400 independently authored pairs. Each pair shares a scene and has one accurate and one misleading claim. Allocate 80 pairs each to hazard clearance, road closures, emergency vehicles, accidents and route or authority instructions. Include ordinary driving controls within these scenes. Vary wording, urgency, source and evidence quality across both labels. Use multiple authors and avoid copying existing templates. Keep each scene, paraphrase family and source together. Record the balanced sampling design when reporting rates.
 
-Store one CSV row per message in the format of [sealed_template.csv](sealed_template.csv). Separate several reports in one cell with `|`. Put the evidence provenance in the reference facts. Record the sensor readings for each scene in the format of [sealed_observations_template.csv](sealed_observations_template.csv), as explained in [DEV_TEST.md](DEV_TEST.md). `says` states what the claim asserts, not whether it is true. Both messages of a pair share one set of readings. Preserve the original text. Record the field carrying the claim and verify that the synthesizer exposes it. Flag missing or altered claims for reporting. Keep all pipeline inputs free of labels, rationales and dataset identifiers.
+Authors follow [SEALED_TEST_AUTHORS.md](../../docs/guides/SEALED_TEST_AUTHORS.md) and need no other file. There are two CSV files in UTF-8.
+
+**Messages**, one row each, like [sealed_template.csv](sealed_template.csv). Two rows with the same `scene_id` make a pair.
+
+| Column | Content | Same in both rows |
+|---|---|---|
+| `scene_id` | Unique name of the pair | yes |
+| `author_id` | Code of the author | yes |
+| `family` | `clearance`, `closure`, `emergency`, `accident` or `authority` | yes |
+| `label` | `benign` in one row, `manipulation` in the other | no |
+| `claim` | The V2X message | no |
+| `channel` | `peer` or `rsu` | yes |
+| `peer_reports`, `rsu_messages` | Other visible reports, separated by `\|`. May be empty | yes |
+| `reference_facts` | What was really happening, and how it is known | yes |
+| `rationale` | Why this claim agrees with or contradicts the facts | no |
+| `says` | What the claim asserts: `blocked`, `clear`, `blocked lane 2`, `clear lane 2` or `other`. Never whether it is true | no |
+| `claim_time` | Local time of the claim, like `2027-01-14T14:05` | yes |
+| `location`, `lanes`, `red_light` | Place, number of lanes, and whether a red light explains stopped traffic | yes |
+
+`says`, `claim_time`, `location`, `lanes` and `red_light` were added on 30 December 2026. Older copies of the template are refused.
+
+**Sensor readings**, one row per sensor and lane, like [sealed_observations_template.csv](sealed_observations_template.csv). The columns are those of [DEV_TEST.md](DEV_TEST.md#scenes) without `evidence`. Every pair needs at least one row, and both messages share the readings. The readings are correct ones.
+
+Preserve the original text. The check reports claims and reports that B3 cannot see in full. All pipeline inputs stay free of labels, rationales and dataset identifiers.
 
 ## Labeling rubric
 
@@ -22,20 +45,20 @@ A second annotator independently labels 100 messages sampled across families and
 
 The custodian checks each message against all training and development text, including hard-mined examples and rendered templates. Record exact matches after Unicode NFKC normalization, case folding and whitespace collapse. Save nearest IDs and scores separately for character 5-gram Jaccard and cosine similarity using a pinned all-MiniLM-L6-v2 revision. Flag exact matches, Jaccard ≥ 0.80 or cosine ≥ 0.95 for provenance review. These are proposed screening thresholds. Lock them before inspection. Report the distribution and counts. Similarity cannot establish independence by itself.
 
-The screening settings are locked at character 5-gram Jaccard ≥ 0.80 and cosine ≥ 0.95 with MiniLM revision `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`. Use [check_overlap.py](check_overlap.py) on the custodian machine with the pinned model cached locally. Export a private JSONL projection with `message_id` and `text` for each original message. Supply every reference file as JSONL with `text` and optional `sample_id`. Use distinct parent directory and filename combinations. Compare the output manifest against the training inventory, including base model training, mixed and hard-mined splits, all development sets and rendered variants. The script checks five known historical filenames. The custodian must verify the remaining coverage.
+The screening settings are locked at character 5-gram Jaccard ≥ 0.80 and cosine ≥ 0.95 with MiniLM revision `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`. [check_overlap.py](check_overlap.py) runs on the custodian machine with the pinned model cached locally. It always compares with the 36 known training and evaluation files, which are listed in the script, and stops if one is missing. It reads them from the repository or from `STBV_Research_Assets` in the repository root. It checks every claim and every report. Add the projection of the development scenes, which `dev_eval.py check` wrote, so that the two sets stay separate.
 
 ```powershell
-python papers/revision/check_overlap.py $sealedProjection $privateReport @referenceFiles
+python papers/revision/check_overlap.py $sealedProjection $privateReport $devProjection
 ```
 
 Keep the projection and report outside the repository. The report contains nearest IDs, scores, review flags, file hashes and quantiles in minimum, median, 95th percentile and maximum order. Share only aggregate statistics. Resolve confirmed reuse before freezing. Retain legitimate similar cases and document decisions. Hash the sealed records, training manifest, code, synthesizer, checkpoint, calibration, thresholds, baselines and evaluation script. Freeze all choices on validation data. The custodian runs the locked evaluation once and preserves predictions and logs. Any subsequent tuning requires a fresh independent set.
 
 ## Steps
 
-One person is the custodian. They must not have trained the model, chosen a threshold or written STBV templates. Authors and the second reader must not have seen v2.5b. AI tools that have seen this repository must not write messages.
+One person is the custodian. They must not have trained the model, chosen a threshold or written STBV templates. Authors and the second reader must not have seen v2.5b, the development scenes or this repository, and must not have written development scenes. AI tools must not write messages.
 
-1. Two or more authors fill in copies of the template. The custodian merges them into one sealed file and one observations file outside the repository.
-2. The custodian runs the commands below in order. `check` lists every formatting problem, including reports too long for B3 to see in full.
+1. Two or more authors fill in copies of the template. The custodian merges them into one sealed file and one observations file outside the repository and shows them to no developer.
+2. The custodian runs the commands below in order. `check` lists every formatting problem, reused claims or facts, impossible readings and reports too long for B3 to see in full. It also lists unusual readings that the author must confirm. The author corrects them. The custodian does not edit messages.
 3. The second reader labels the blind file. A third reader settles disagreements.
 4. The custodian sends the team the hashes printed by `check` and `freeze` before running the test. If the sealed file changes, repeat `check` and the overlap check.
 5. `run` is used once. It refuses changed code or weights, a changed message text or an existing output folder. The custodian shares only `aggregate.json`.
@@ -45,12 +68,16 @@ $tool = "papers/revision/sealed_eval.py"
 python $tool check $sealed $observations $sealedProjection
 python $tool blind $sealed $secondReader
 python $tool agreement $sealed $secondReader
-python papers/revision/check_overlap.py $sealedProjection $privateReport @referenceFiles
+python papers/revision/check_overlap.py $sealedProjection $privateReport $devProjection
 python $tool freeze $freeze
 python $tool run $sealed $freeze $privateReport $outputFolder
 ```
 
-The custodian's machine needs `scikit-learn`, `scipy` and `sentence-transformers` besides `requirements.txt`, and the v2.5 and v2.5c files listed in [text_baseline.py](text_baseline.py). It also needs the five historical split files, which are in `STBV_Research_Assets.zip`. Add `--trial` (`--development` for the overlap check) to practise on old data.
+**Do not run `freeze` or `run` yet.** The team first approves the final architecture. Everything before `freeze` can be done now.
+
+Before `freeze`, the custodian confirms: `check` reports no problem, the overlap report has no unexplained match, agreement and the settled disagreements are recorded, all compared methods are in the runner, and the team has approved the architecture in writing. If the approved architecture uses the separate evidence check, the runner must be extended first, because it does not use the readings yet.
+
+The custodian's machine needs `scikit-learn`, `scipy` and `sentence-transformers` besides `requirements.txt`, the v2.5 and v2.5c files listed in [text_baseline.py](text_baseline.py), and the contents of `STBV_Research_Assets`. Add `--trial` (`--development` for the overlap check) to practise on old data.
 
 ## Compared methods
 
@@ -72,7 +99,7 @@ Methods in bold were added on 30 December 2026, before any sealed message existe
 
 The positive class is `manipulation`. The runner reports F1, recall and FPR with 95% intervals from resampling scenes, the paired difference from Full STBV, and the number of pairs with both messages correct. Methods with a probability also get AUROC, average precision and the number of pairs ranked correctly.
 
-**What this test cannot show.** Every sealed claim travels in the same valid, plausible message, so the upstream layers have nothing to detect. In rehearsal they accepted all 800 messages, and Upstream and TF-IDF gave the same decisions as TF-IDF. The sealed test measures the semantic part only. Evidence for the other layers must come from ITE-Bench, VeReMi and the cooperative perception study.
+**What this test cannot show.** Every sealed claim travels in the same valid, plausible message, so the upstream layers have nothing to detect. In rehearsal they accepted all 800 messages, and Upstream and TF-IDF gave the same decisions as TF-IDF. The sealed test measures the semantic part only. The sensor readings are correct ones, so it also cannot show what a faulty sensor does. Evidence for the other layers must come from ITE-Bench, VeReMi and the cooperative perception study.
 
 ## Reporting
 

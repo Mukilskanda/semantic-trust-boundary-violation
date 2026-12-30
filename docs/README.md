@@ -4,7 +4,7 @@ Current work is in [papers/revision](../papers/revision/CONTINUE.md). The report
 
 | Folder | Contents |
 |---|---|
-| [guides](guides) | Onboarding, architecture decisions, interfaces, datasets, and [how to write the development scenes](guides/DEV_SCENE_AUTHORS.md) |
+| [guides](guides) | Onboarding, architecture decisions, interfaces, datasets, and how to write the [development scenes](guides/DEV_SCENE_AUTHORS.md) and the [sealed test](guides/SEALED_TEST_AUTHORS.md) |
 | [plans](plans) | Revision plan, master plan and handoff |
 | [evaluation](evaluation) | Benchmark, ablation, deployment and audit reports |
 | [figures](figures) | Figure and table design reports |

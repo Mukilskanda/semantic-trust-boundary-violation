@@ -109,7 +109,15 @@ def load(path, partial=False):
         problems += [f"{name}: both rows must have the same {c}" for c in SHARED if pair[0][c] != pair[1][c]]
         if normalize(pair[0]["claim"]) == normalize(pair[1]["claim"]):
             problems.append(f"{name}: both rows make the same claim")
+    for column in ("claim", "reference_facts"):
+        used = defaultdict(dict)
+        for row in rows:
+            used[normalize(row[column])][row["scene_id"]] = None
+        problems += [f"{', '.join(names)}: the same {column} is used in several scenes"
+                     for text, names in used.items() if text and len(names) > 1]
     if not partial:
+        problems += [f"{name}: this is an example from the template. Delete it." for name in scenes
+                     if name.startswith("example")]
         found = Counter(pair[0]["family"] for pair in scenes.values())
         problems += [f"{f}: {found[f]} pairs, expected {PAIRS_PER_FAMILY}" for f in FAMILIES
                      if found[f] != PAIRS_PER_FAMILY]
@@ -141,7 +149,13 @@ def check_observations(path, rows):
 
 
 def projection(rows):
-    return "".join(json.dumps({"message_id": r["message_id"], "text": r["claim"]}) + "\n" for r in rows).encode()
+    """Every claim, and the reports of every pair once, for check_overlap.py."""
+    texts = {}
+    for row in rows:
+        texts[row["message_id"]] = row["claim"]
+        reports = [t.strip() for t in (row["peer_reports"] + "|" + row["rsu_messages"]).split("|") if t.strip()]
+        texts.update({f"{row['scene_id']}/report/{n}": text for n, text in enumerate(reports, 1)})
+    return "".join(json.dumps({"message_id": key, "text": text}) + "\n" for key, text in texts.items()).encode()
 
 
 def blind_sample(rows, count=100, seed=42):
@@ -306,7 +320,8 @@ def main():
         return print(f"{len(rows)} messages are ready for the overlap check\nsealed file sha256 {digest(args.sealed)}\n"
                      f"observations sha256 {digest(args.observations)}")
     with args.output.open("x", encoding="utf-8-sig", newline="") as handle:
-        shown = ["message_id", "claim", "peer_reports", "rsu_messages", "reference_facts", "label"]
+        shown = ["message_id", "claim_time", "location", "claim", "peer_reports", "rsu_messages", "reference_facts",
+                 "label"]
         writer = csv.DictWriter(handle, shown, extrasaction="ignore")
         writer.writeheader()
         writer.writerows({**row, "label": ""} for row in blind_sample(rows))
