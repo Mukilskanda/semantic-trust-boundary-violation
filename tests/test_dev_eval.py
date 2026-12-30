@@ -117,7 +117,7 @@ def test_a_complete_set_has_no_problems():
     ({}, {"seconds_before": "-3"}, "observations row 2: seconds_before is '-3'")])
 def test_each_mistake_must_be_fixed(monkeypatch, scene, reading, message):
     if "see every report" not in message:
-        monkeypatch.setattr(dev, "visibility", lambda rows: [])  # slow, and tested above
+        monkeypatch.setattr(dev, "visibility", lambda *args: [])  # slow, and tested above
     if scene.get("family"):
         scene = {**scene, "family": next(f for f in dev.FAMILIES if f != scenes()[0]["family"])}
         message = f"{scenes()[0]['family']}: 23 scenes, expected 24"
@@ -131,13 +131,13 @@ def test_each_mistake_must_be_fixed(monkeypatch, scene, reading, message):
     ({}, {"seconds_before": "900"}, "Is the unit right?"),
     ({}, {"road_status": "flowing", "speed_kmh": "300", "lane": "2"}, "300 km/h. Is that right?")])
 def test_unusual_entries_are_left_for_a_person(monkeypatch, scene, reading, message):
-    monkeypatch.setattr(dev, "visibility", lambda rows: [])
+    monkeypatch.setattr(dev, "visibility", lambda *args: [])
     _, review = changed(scene, reading)
     assert any(message in r for r in review), review
 
 
 def test_missing_observations_and_one_author_per_family(monkeypatch):
-    monkeypatch.setattr(dev, "visibility", lambda rows: [])
+    monkeypatch.setattr(dev, "visibility", lambda *args: [])
     made, rows = full_set()
     for s in made:
         s["author_id"], s["checked_by"] = ("a0", "a1") if s["family"] == made[0]["family"] else (s["author_id"], "c")
@@ -208,6 +208,58 @@ def test_evidence_only_adds_alerts_unless_it_may_clear():
     assert arms["bare claim"] == ["ACCEPT", "ACCEPT", "REJECT", "REJECT"]
     assert arms["bare claim + check from text"] == ["CAUTION", "ACCEPT", "REJECT", "REJECT"]
     assert arms["bare claim + check may clear"] == ["CAUTION", "ACCEPT", "ACCEPT", "CAUTION"]  # upstream stays
+
+
+def fake_run(scenes_used=4):
+    """Messages, upstream results, probabilities and verdicts of a run in which B3 is right on attacks only."""
+    rows = dev.expand(scenes(1)[:scenes_used])
+    ok = {"upstream": "ACCEPT", "upstream_score": 1.0, "upstream_confidence": 0.46}
+    p = {dev.CURRENT: [0.9 for _ in rows], dev.READINGS: [0.9 for _ in rows], "claim and reports": [0.4 for _ in rows],
+         "bare claim": [0.9 if r["label"] == "manipulation" else 0.1 for r in rows]}
+    results = [{**ok, "full": "REJECT"} for _ in rows]
+    found = [("CONTRADICTED" if (r["label"], r["state"]) == ("manipulation", "accurate") else "UNKNOWN", "") for r in rows]
+    return rows, results, p, {n: found for n in ("from text", "from coded meaning")}
+
+
+def test_summary_counts_and_rates():
+    arms, report = dev.summarize(*fake_run())
+    assert report["alerts_that_differ_from_the_pipeline"] == 0 and report["candidate"] == "bare claim"
+    today, bare = (report["designs"][n]["accurate and none"] for n in (dev.CURRENT, "bare claim"))
+    assert {k: today[k] for k in ("attacks", "attacks_detected", "honest", "honest_flagged")} == {
+        "attacks": 8, "attacks_detected": 8, "honest": 8, "honest_flagged": 8}
+    assert [today[m][0] for m in ("accuracy", "precision", "recall", "f1", "fpr")] == [0.5, 0.5, 1.0, 0.6667, 1.0]
+    assert [bare[m][0] for m in ("accuracy", "precision", "recall", "f1", "fpr")] == [1.0, 1.0, 1.0, 1.0, 0.0]
+    silent = report["designs"]["claim and reports"]["none"]
+    assert silent["attacks_detected"] == 0 and silent["precision"] == (None, None, None)  # it never alerts
+    assert report["auroc"]["none"]["bare claim"] == [1.0, 1.0, 1.0] and report["auroc"]["none"][dev.CURRENT][0] == 0.5
+    dev.json.dumps(report, allow_nan=False)
+
+
+def test_summary_compares_evidence_inside_without_and_beside_b3():
+    _, report = dev.summarize(*fake_run())
+    wanted = {"bare claim - scene report", "bare claim - scene report and readings",
+              *(f"bare claim + check {s} - {b}" for s in ("from text", "from coded meaning")
+                for b in ("bare claim", "scene report", "scene report and readings")),
+              *(f"{n}, Yager - {n}" for n in ("scene report", "scene report and readings", "bare claim",
+                                              "bare claim + check from text", "bare claim + check from coded meaning"))}
+    assert set(report["comparisons"]) == wanted
+
+
+def test_confirmation_judges_only_the_candidate_from_exploration():
+    _, report = dev.summarize(*fake_run(), explored={"candidate": "claim and reports"})
+    assert report["candidate"] == "claim and reports" and not report["input_change_passes"]  # it misses every attack
+    assert report["evidence_base"] == dev.CURRENT
+    _, report = dev.summarize(*fake_run(), explored={"candidate": "bare claim"})
+    assert report["input_change_passes"] and report["evidence_base"] == "bare claim"
+
+
+def test_auroc_matches_scikit_learn():
+    metrics, np = pytest.importorskip("sklearn.metrics"), pytest.importorskip("numpy")
+    rows = dev.expand(scenes(2))
+    p = np.round(np.random.default_rng(1).random(len(rows)), 1).tolist()  # rounded, so there are ties
+    value, low, high = dev.auroc(rows, {dev.CURRENT: p}, dev.STATES)[dev.CURRENT]
+    assert value == pytest.approx(metrics.roc_auc_score([r["label"] == "manipulation" for r in rows], p), abs=1e-4)
+    assert low < value < high
 
 
 def test_input_rule():

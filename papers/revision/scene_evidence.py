@@ -7,7 +7,8 @@ from dataclasses import fields
 from datetime import datetime
 from pathlib import Path
 
-from cp.claim_check import Location, PeerState, RoadsideObservation, check_claim, extract_claim
+from cp.claim_check import (Location, PeerState, RoadsideObservation, check_claim, extract_claim,
+                            roadside_context)
 
 SCENE, OBSERVATION = (json.loads(Path(__file__).with_name("dev_schema.json").read_text(encoding="utf-8"))
                       ["$defs"][table]["properties"] for table in ("scene", "observation"))
@@ -118,8 +119,8 @@ def meaning(says):
     return status.upper(), int(lane) if lane else None
 
 
-def verdict(claim, scene, observations, extra_age_s=0.0):
-    """CONSISTENT, CONTRADICTED or UNKNOWN from cp/claim_check.py, and its reason.
+def judge(claim, scene, observations, extra_age_s=0.0):
+    """CONSISTENT, CONTRADICTED or UNKNOWN from cp/claim_check.py, and its details.
 
     claim is (status, lane) with lanes counted from 1. The check counts from 0. Each row becomes that many
     tracks. Sources that agree about a lane are taken to see the same vehicles, so they do not add up.
@@ -140,9 +141,18 @@ def verdict(claim, scene, observations, extra_age_s=0.0):
     roadside = [RoadsideObservation(**{n: getattr(s, n) for n in names}) for t, s in states if t != "vehicle"]
     place = Location(scene["location"].casefold(), SITE_M, 0.0, int(scene["lanes"]), scene["red_light"] == "yes")
     status, lane = claim
-    result, details = check_claim((status, place, None if lane is None else lane - 1), [s for _, s in states],
-                                  sender_id="claimant", timestamp_ms=NOW_MS, roadside=roadside or None)
+    return check_claim((status, place, None if lane is None else lane - 1), [s for _, s in states],
+                       sender_id="claimant", timestamp_ms=NOW_MS, roadside=roadside or None)
+
+
+def verdict(claim, scene, observations, extra_age_s=0.0):
+    result, details = judge(claim, scene, observations, extra_age_s)
     return result, details["reason"]
+
+
+def readings_text(claim, scene, observations):
+    """What the check counted, in the sentence the pipeline can already give to B3. Empty if it counted nothing."""
+    return roadside_context({**judge(claim, scene, observations)[1], "source": "roadside"})
 
 
 def read_text(claim):

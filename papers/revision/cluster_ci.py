@@ -18,7 +18,7 @@ def rates(counts):
     return {"f1": 2 * tp / (2 * tp + fp + fn), "recall": tp / (tp + fn), "fpr": fp / (fp + tn)}
 
 
-def intervals(templates, truth, methods, samples=5000, seed=42):
+def intervals(templates, truth, methods, samples=5000, seed=42, rates=rates):
     """{method: {metric: (value, low, high)}}, plus the paired difference of the first two methods."""
     _, index = np.unique(templates, return_inverse=True)
     truth = np.asarray(truth, bool)

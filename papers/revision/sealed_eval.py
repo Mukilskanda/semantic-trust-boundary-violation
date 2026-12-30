@@ -63,8 +63,8 @@ def worse(first, second):
     return max(first, second, key=("ACCEPT", "CAUTION", "REJECT").index)
 
 
-def visibility(rows):
-    """Problems where B3's input is cut off before the end of the claim or the other reports."""
+def visibility(rows, lead=""):
+    """Problems where B3's input, after an optional lead, is cut off before the end of the claim or the other reports."""
     from transformers import AutoTokenizer
     from pipeline.b3_bridge import load_b3_config, resolve_model_path
     from pipeline.synthesizer import TemplateStyle, synthesize_message
@@ -75,7 +75,7 @@ def visibility(rows):
         source = message(index, row)
         reports = source["scene_context"]["peer_reports"] + source["scene_context"]["rsu_messages"]
         for style in TemplateStyle:
-            text = synthesize_message([source], {}, "urban", template=style)["text"]
+            text = lead + synthesize_message([source], {}, "urban", template=style)["text"]
             offsets = tokenizer(text, truncation=True, max_length=config.get("max_length", 256),
                                 return_offsets_mapping=True)["offset_mapping"]
             seen = text[:max(end for _, end in offsets)]

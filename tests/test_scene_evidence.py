@@ -53,6 +53,12 @@ def test_other_claims_and_old_observations_give_no_verdict():
     assert ev.verdict(ev.meaning("clear"), SCENE, BOTH, extra_age_s=10)[0] == "UNKNOWN"
 
 
+def test_b3_can_be_given_the_same_counts_as_the_check():
+    assert ev.readings_text(ev.meaning("clear"), SCENE, BOTH) == (
+        "Roadside observations: 6 vehicles stopped before the site; 0 vehicles crossed at free flow; 0 other movements.")
+    assert ev.readings_text(ev.meaning("other"), SCENE, BOTH) == ev.readings_text(ev.meaning("clear"), SCENE, []) == ""
+
+
 def test_extractor_reads_only_a_few_wordings():
     assert ev.read_text("Road closure lane 2") == ("BLOCKED", 2)
     assert ev.read_text("The river bridge is shut, take the ring road.") == ("NONE", None)

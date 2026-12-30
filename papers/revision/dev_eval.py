@@ -12,9 +12,13 @@ Nothing here changes B3 or the pipeline. The scene files stay outside the reposi
 import argparse
 import csv
 import json
+import logging
+import platform
 import random
 import sys
 from collections import Counter, defaultdict
+from datetime import datetime
+from importlib.metadata import version
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -27,6 +31,9 @@ COLUMNS, OBSERVATION_COLUMNS = [*evidence.SCENE], [*evidence.OBSERVATION]
 STATES = ["accurate", "none", "faulty"]
 SCENES_PER_FAMILY, EXPLORE_PER_FAMILY = 24, 8
 CURRENT, CANDIDATES = "scene report", ("bare claim", "claim and reports")  # B3's input today, and the alternatives
+READINGS = "scene report and readings"  # reported only: B3 sees the same sensor counts as the separate check
+THRESHOLD, SAMPLES, SEED = 0.5, 5000, 42  # B3's alert threshold, and the bootstrap
+USUAL = ["accurate", "none"]  # faulty evidence is always reported separately
 
 # Fixed before any development scene was written. See DEV_TEST.md.
 MAX_RECALL_LOSS = 0.05
@@ -84,7 +91,9 @@ def problems(scenes, observations, partial=False):
         review += [f"{f}: only one author wrote this family. Its results cannot be told apart from that author's style."
                    for f in FAMILIES if len({s["author_id"] for s in scenes if s["family"] == f}) == 1]
     readable = [s for s in scenes if s["channel"] in ("peer", "rsu") and s["true_claim"] and s["false_claim"]]
-    return wrong + (visibility(expand(readable)) if readable else []), review
+    lead = "Roadside observations: 10 vehicles stopped before the site; 10 vehicles crossed at free flow; 10 other " \
+           "movements.\n"
+    return wrong + (visibility(expand(readable), lead) if readable else []), review
 
 
 def load(scenes_path, observations_path, partial=False):
@@ -204,18 +213,40 @@ def split(scenes, part):
     return [s for s in scenes if (s["scene_id"] in chosen) == (part == "explore")]
 
 
-def score_b3(rows):
+def score_b3(rows, scenes, observations):
     """Upstream evidence and B3's attack probability for each input, with one model, temperature and threshold."""
+    import copy
+    from b1_scsv.scsv import SCSV
+    from b3.solution_stb.b3_semantic_gate import inference
     from pipeline.b3_bridge import classify_texts_batch
+    from pipeline.orchestrator import ISCEPipeline
     from run_benchmarks import decide, predictor_for, run_in_batches
     predictor, settings = predictor_for(None, None, None)
     samples = [{"sample_id": r["message_id"], "layer": "dev", "attack_family": r["family"],
                 "is_attacker": r["label"] == "manipulation", "messages": [message(i, r)]} for i, r in enumerate(rows)]
-    results = run_in_batches(predictor, lambda: [decide(sample) for sample in samples])
-    probabilities = {CURRENT: [r["p_malicious"] for r in results]}
-    for name, texts in (("bare claim", [r["claim"] for r in rows]),
-                        ("claim and reports", [claim_and_reports(r) for r in rows])):
-        probabilities[name] = [r["p_malicious"] for r in classify_texts_batch(texts)]
+
+    def rendered(sample):
+        trace = []
+        ISCEPipeline(scsv=SCSV(), enable_mbd=True, enable_cp=True, enable_b3=True).run(
+            copy.deepcopy(sample["messages"]), context="urban", semantic_trace=trace)
+        return [step["input"]["text"] for step in trace]
+    results, reports = zip(*run_in_batches(predictor, lambda: [(decide(s), rendered(s)) for s in samples]))
+
+    def p(texts):
+        return [r["p_malicious"] for r in classify_texts_batch(texts)]
+    place, seen = {s["scene_id"]: s for s in scenes}, evidence.by_scene(observations)
+    readings = [evidence.readings_text(evidence.meaning(r["says"]), place[r["scene_id"]],
+                                       [o for o in seen[r["scene_id"]] if o["evidence"] == r["state"]]) for r in rows]
+    size = len(reports[0])  # B3 averages its probability over the scene templates
+    values = p([f"{lead}\n{text}" if lead else text for lead, texts in zip(readings, reports) for text in texts])
+    probabilities = {CURRENT: [r["p_malicious"] for r in results], "bare claim": p([r["claim"] for r in rows]),
+                     "claim and reports": p([claim_and_reports(r) for r in rows]),
+                     READINGS: [sum(values[i:i + size]) / size for i in range(0, len(values), size)]}
+    # Without readings both inputs are the same text, so the two scoring paths must agree.
+    apart = [abs(a - b) for a, b, lead in zip(probabilities[CURRENT], probabilities[READINGS], readings) if not lead]
+    if max(apart) > 1e-3 or [*inference._PREDICTOR_CACHE.values()] != [predictor] \
+            or predictor.temperature != settings["temperature"]:
+        raise SystemExit("The B3 inputs were not scored with the same model and settings")
     return results, probabilities, settings
 
 
@@ -246,29 +277,70 @@ def yager(result, p, verdict):
 def decisions(results, probabilities, verdicts):
     """Alert decisions of every design, in the order of the messages."""
     arms = {}
-    coded = [v for v, _ in verdicts["from coded meaning"]]
     for name, values in probabilities.items():
-        base = [worse(r["upstream"], "REJECT" if p >= .5 else "ACCEPT") for r, p in zip(results, values, strict=True)]
+        base = [worse(r["upstream"], "REJECT" if p >= THRESHOLD else "ACCEPT")
+                for r, p in zip(results, values, strict=True)]
         arms[name] = base
+        arms[f"{name}, Yager"] = [yager(r, p, "UNKNOWN") for r, p in zip(results, values, strict=True)]
+        if name == READINGS:
+            continue
         for source in ("from text", "from coded meaning"):
             found = [v for v, _ in verdicts[source]]
             arms[f"{name} + check {source}"] = [
                 worse(b, "CAUTION") if v == "CONTRADICTED" else b for b, v in zip(base, found, strict=True)]
+            arms[f"{name} + check {source}, Yager"] = [
+                yager(r, p, v) for r, p, v in zip(results, values, found, strict=True)]
         # Exploratory: matching evidence may also cancel a B3 alert, but never an upstream one.
         arms[f"{name} + check may clear"] = [
             r["upstream"] if v == "CONSISTENT" else a
-            for r, v, a in zip(results, coded, arms[f"{name} + check from coded meaning"], strict=True)]
-        arms[f"{name}, Yager"] = [yager(r, p, "UNKNOWN") for r, p in zip(results, values, strict=True)]
-        arms[f"{name} + check, Yager"] = [yager(r, p, v) for r, p, v in zip(results, values, coded, strict=True)]
+            for r, (v, _), a in zip(results, verdicts["from coded meaning"],
+                                    arms[f"{name} + check from coded meaning"], strict=True)]
     return arms
 
 
+def rates(counts):
+    import cluster_ci
+    import numpy as np
+    tp, fn, fp, tn = np.moveaxis(counts, -1, 0)
+    return {"accuracy": (tp + tn) / (tp + fn + fp + tn), "precision": tp / (tp + fp), **cluster_ci.rates(counts)}
+
+
 def compare(rows, arms, first, second, states):
-    """Rates of two designs and their paired difference, resampling scenes."""
+    """Rates of two designs and their paired difference, resampling scenes. None means undefined."""
+    import numpy as np
     from cluster_ci import intervals
     keep = [i for i, r in enumerate(rows) if r["state"] in states]
-    return intervals([rows[i]["scene_id"] for i in keep], [rows[i]["label"] == "manipulation" for i in keep],
-                     {n: [arms[n][i] != "ACCEPT" for i in keep] for n in (first, second)})
+    with np.errstate(invalid="ignore"):  # precision is undefined if a design never alerts
+        table = intervals([rows[i]["scene_id"] for i in keep], [rows[i]["label"] == "manipulation" for i in keep],
+                          {n: [arms[n][i] != "ACCEPT" for i in keep] for n in (first, second)}, SAMPLES, SEED, rates)
+    return {name: {m: tuple(None if x != x else x for x in values) for m, values in metrics.items()}
+            for name, metrics in table.items()}
+
+
+def counts(rows, flagged, states):
+    """The numbers behind the rates."""
+    keep = [(r["label"] == "manipulation", f) for r, f in zip(rows, flagged, strict=True) if r["state"] in states]
+    return {"attacks": sum(a for a, _ in keep), "attacks_detected": sum(a and f for a, f in keep),
+            "honest": sum(not a for a, _ in keep), "honest_flagged": sum(f and not a for a, f in keep)}
+
+
+def auroc(rows, probabilities, states):
+    """AUROC of B3's probability for each input, and the difference from today's, resampling scenes."""
+    import numpy as np
+    keep = [i for i, r in enumerate(rows) if r["state"] in states]
+    _, scene = np.unique([rows[i]["scene_id"] for i in keep], return_inverse=True)
+    attack = np.array([rows[i]["label"] == "manipulation" for i in keep])
+    size = scene.max() + 1
+    weights = np.vstack([np.ones(size), np.random.default_rng(SEED).multinomial(size, np.full(size, 1 / size), SAMPLES)])
+    pairs = (weights @ np.bincount(scene, attack, size)) * (weights @ np.bincount(scene, ~attack, size))
+    draws = {}
+    for name, p in probabilities.items():
+        p, wins = np.array([p[i] for i in keep]), np.zeros((size, size))
+        gap = p[attack][:, None] - p[~attack]
+        np.add.at(wins, (scene[attack][:, None], scene[~attack]), (gap > 0) + 0.5 * (gap == 0))
+        draws[name] = np.einsum("bi,ij,bj->b", weights, wins, weights) / pairs
+    draws.update({f"{n} - {CURRENT}": draws[n] - draws[CURRENT] for n in probabilities if n != CURRENT})
+    return {name: [round(float(x), 4) for x in (d[0], *np.percentile(d[1:], [2.5, 97.5]))] for name, d in draws.items()}
 
 
 def choose(differences):
@@ -315,22 +387,21 @@ def evidence_passes(gain):
 
 
 def summarize(rows, results, probabilities, verdicts, explored=None):
-    from sklearn.metrics import roc_auc_score
     arms = decisions(results, probabilities, verdicts)
-    usual = ["accurate", "none"]  # faulty reports are reported separately
-    report = {"scenes": len({r["scene_id"] for r in rows}), "messages": len(rows), "designs": {}, "verdicts": {}}
-    for name in arms:
-        report["designs"][name] = {"accurate and none": compare(rows, arms, name, CURRENT, usual)[name],
-                                   **{s: compare(rows, arms, name, CURRENT, [s])[name] for s in STATES}}
-    for name, p in probabilities.items():
-        keep = [i for i, r in enumerate(rows) if r["state"] in usual]
-        report["designs"][name]["auroc"] = float(roc_auc_score([rows[i]["label"] == "manipulation" for i in keep],
-                                                               [p[i] for i in keep]))
+    groups = {"accurate and none": USUAL, **{s: [s] for s in STATES}}
+    flags = {name: [d != "ACCEPT" for d in decided] for name, decided in arms.items()}
+    report = {"scenes": len({r["scene_id"] for r in rows}), "messages": len(rows),
+              "alerts_that_differ_from_the_pipeline": sum(
+                  a != (r["full"] != "ACCEPT") for a, r in zip(flags[CURRENT], results, strict=True)),
+              "auroc": {name: auroc(rows, probabilities, states) for name, states in groups.items()},
+              "designs": {name: {group: {**counts(rows, flags[name], states),
+                                         **compare(rows, arms, name, CURRENT, states)[name]}
+                                 for group, states in groups.items()} for name in arms}, "verdicts": {}}
     for name, found in verdicts.items():
         table = Counter(f"{r['state']} | {r['family']} | {r['label']} | {v} | {why}"
                         for r, (v, why) in zip(rows, found, strict=True) if r["state"] != "none")
         report["verdicts"][name] = dict(sorted(table.items()))
-    report["input_differences"] = {n: compare(rows, arms, n, CURRENT, usual)[f"{n} - {CURRENT}"] for n in CANDIDATES}
+    report["input_differences"] = {n: compare(rows, arms, n, CURRENT, USUAL)[f"{n} - {CURRENT}"] for n in CANDIDATES}
     if explored is None:
         report["candidate"] = choose(report["input_differences"])
         base = report["candidate"] or CURRENT
@@ -340,10 +411,15 @@ def summarize(rows, results, probabilities, verdicts, explored=None):
                                              and input_passes(report["input_differences"][explored["candidate"]]))
         base = explored["candidate"] if report["input_change_passes"] else CURRENT
     report["evidence_base"] = base
-    report["evidence"] = {}
+    report["evidence"], pairs = {}, [(base, CURRENT), (base, READINGS)]
     for design in (f"{base} + check from text", f"{base} + check from coded meaning"):
         gain = evidence_gain(rows, arms, base, design)
         report["evidence"][design] = {**gain, **({"passes": evidence_passes(gain)} if explored else {})}
+        pairs += [(design, base), (design, CURRENT), (design, READINGS), (f"{design}, Yager", design)]
+    pairs += [(f"{name}, Yager", name) for name in dict.fromkeys((CURRENT, READINGS, base))]
+    # Reported without a pass rule: evidence inside B3, without it and beside it, and Yager against maximum severity.
+    report["comparisons"] = {f"{a} - {b}": {group: compare(rows, arms, a, b, states)[f"{a} - {b}"]
+                                            for group, states in groups.items()} for a, b in pairs if a != b}
     return arms, report
 
 
@@ -360,30 +436,59 @@ def run(args):
     scenes, observations = load(args.scenes, args.observations, args.trial)
     record = {"part": args.command, "trial": args.trial, "scenes_sha256": digest(args.scenes),
               "observations_sha256": digest(args.observations), "confirmed_by": args.reviewed,
-              "to_confirm": len(checked["to_confirm"]), "system": fingerprint(),
-              "limits": [MAX_RECALL_LOSS, MIN_EVIDENCE_GAIN, MAX_ADDED_FALSE_ALARMS]}
-    explored = None
+              "to_confirm": len(checked["to_confirm"]), "system": fingerprint(), "threshold": THRESHOLD,
+              "bootstrap": {"samples": SAMPLES, "seed": SEED, "unit": "scene"},
+              "limits": {"max_recall_loss": MAX_RECALL_LOSS, "min_evidence_gain": MIN_EVIDENCE_GAIN,
+                         "max_added_false_alarms": MAX_ADDED_FALSE_ALARMS}}
+    explored, used = None, args.checked / "confirmed.json"
     if args.command == "confirm":
         explored = json.loads((args.explored / "summary.json").read_text())
         changed = [k for k in record if k != "part" and explored[k] != record[k]]
         if changed or explored["part"] != "explore":
             raise SystemExit("Not the same as the exploration run: " + ", ".join(changed or ["part"]))
+        if used.exists():
+            raise SystemExit(f"These scenes were already used for a confirmation: {used.read_text()}")
     args.output.mkdir()  # fails if it exists, so a finished run is never overwritten
-    rows = expand(split(scenes, args.command))
-    results, probabilities, settings = score_b3(rows)
-    verdicts = judge(rows, scenes, observations)
-    arms, report = summarize(rows, results, probabilities, verdicts, explored)
-    with (args.output / "predictions.csv").open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.writer(handle)
-        writer.writerow(["message_id", "family", "label", "state", "upstream", *(f"p {n}" for n in probabilities),
-                         *verdicts, *arms])
-        writer.writerows([r["message_id"], r["family"], r["label"], r["state"], result["upstream"], *values]
-                         for r, result, *values in zip(rows, results, *probabilities.values(),
-                                                       *([v for v, _ in found] for found in verdicts.values()),
-                                                       *arms.values(), strict=True))
-    (args.output / "summary.json").write_text(json.dumps({**record, **settings, **report}, indent=2) + "\n")
-    print(json.dumps({k: report[k] for k in ("input_differences", "candidate", "evidence_base", "evidence",
-                                             "input_change_passes") if k in report}, indent=1))
+    from pipeline.b3_bridge import load_b3_config
+    config = {**record, "command": sys.argv, "started": datetime.now().isoformat(timespec="seconds"),
+              "python": platform.python_version(), "system_name": platform.platform(),
+              "packages": {p: version(p) for p in ("torch", "transformers", "numpy")}, "b3_config": load_b3_config()}
+    (args.output / "config.json").write_text(json.dumps(config, indent=2) + "\n")
+    log = logging.getLogger("dev_eval")
+    log.setLevel(logging.INFO)
+    log.handlers = [logging.StreamHandler(sys.stdout), logging.FileHandler(args.output / "run.log", encoding="utf-8")]
+    for handler in log.handlers:
+        handler.setFormatter(logging.Formatter("%(asctime)s %(message)s"))
+    try:
+        rows = expand(split(scenes, args.command))
+        log.info("%s: %d scenes, %d messages", args.command, len(rows) // 6, len(rows))
+        results, probabilities, settings = score_b3(rows, scenes, observations)
+        log.info("B3 %s, temperature %s, threshold %s, on %s", settings["checkpoint"], settings["temperature"], THRESHOLD,
+                 settings["device"])
+        verdicts = judge(rows, scenes, observations)
+        arms, report = summarize(rows, results, probabilities, verdicts, explored)
+        if explored:
+            with used.open("x") as handle:
+                json.dump({"output": str(args.output), "finished": datetime.now().isoformat(timespec="seconds")}, handle)
+        with (args.output / "predictions.csv").open("w", newline="", encoding="utf-8") as handle:
+            writer = csv.writer(handle)
+            writer.writerow(["message_id", "family", "label", "state", "upstream", *(f"p {n}" for n in probabilities),
+                             *verdicts, *arms])
+            writer.writerows([r["message_id"], r["family"], r["label"], r["state"], result["upstream"], *values]
+                             for r, result, *values in zip(rows, results, *probabilities.values(),
+                                                           *([v for v, _ in found] for found in verdicts.values()),
+                                                           *arms.values(), strict=True))
+        (args.output / "summary.json").write_text(
+            json.dumps({**record, **settings, **report}, indent=2, allow_nan=False) + "\n")
+        log.info("Result: %s", json.dumps({k: report[k] for k in ("candidate", "input_change_passes", "evidence_base",
+                                                                  "evidence") if k in report}))
+        log.info("Finished. See %s", args.output / "summary.json")
+    except BaseException:
+        log.exception("Stopped before the end. This run has no valid result.")
+        raise
+    finally:
+        for handler in log.handlers:
+            handler.close()
 
 
 def projection(scenes):
