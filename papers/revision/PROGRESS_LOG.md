@@ -785,3 +785,39 @@ Cloned the branch, added the weights and the archive's contents, rebuilt the ben
 Not done: no official `freeze` or `run`, and no Llama Prompt Guard, because its licence needs someone's acceptance.
 
 A [worked example](WORKED_EXAMPLE.md) follows one message from arrival to decision.
+
+## B3 pilot: claim and evidence read together
+
+[Decision memo](B3_DECISION_MEMO.md), [plan](B3_EXECUTION_PLAN.md), [results](results/b3_pilot.json), [ten example blocks](B3_PILOT_EXAMPLES.md). 27 training runs of 0.5 to 1.5 minutes on the RTX 3050. 300 simulated situations. The plan was committed before the test part was scored, and that part was scored once.
+
+| | F1 | False positive rate | Both claims right |
+|---|---:|---:|---:|
+| Today's B3 with the evidence | 0.351 | 0.270 | 0.270 |
+| Best word model that separates the classes | 0.571 | 0.450 | 0.180 |
+| Trained from B3's base model (C) | 0.608 | 0.827 | 0.050 |
+| Trained from a public entailment model (N) | 0.891 | 0.053 | 0.817 |
+
+**Decision.** No candidate is promoted. N, D and E fail the recall condition of the gate, because the primary comparator flags every message. 58 of N's 62 errors are route instructions from an authority, and N raises an alert in 56% of the cases without decisive evidence.
+
+**Rejected on the way.** C stays at chance with every learning rate. B is at chance by design.
+
+## Field inputs with the active checkpoint
+
+[field_hardmined.py](field_hardmined.py), [results](results/field_hardmined.json). The same 940 inspected inputs and 140 motion claims as the mixed-model study, which stays unchanged.
+
+| | 511NY: modified flagged | 511NY: accurate flagged | V2X-Seq: modified flagged | V2X-Seq: accurate flagged |
+|---|---:|---:|---:|---:|
+| Hard-mined B3 | 0 of 400 | 0 of 400 | 0 of 70 | 0 of 70 |
+| Mixed B3 | 0 of 400 | 0 of 400 | 0 of 70 | 0 of 70 |
+| Direct rule | 400 of 400 | 0 of 400 | 68 of 70 | 4 of 70 |
+
+Hard mining changes nothing here. Neither model detects a wrong field claim.
+
+| Receiver | Accurate released | Accurate timed out | False forwarded |
+|---|---:|---:|---:|
+| Two sources (default) | 0 of 70 | 70 | 0 of 70 |
+| Trajectory check (optional) | 50 of 70 | 20 | 0 of 70 |
+
+The 20 timeouts are 17 stationary claims, 2 tracks that contradict the movement and 1 ambiguous track. The result equals the mixed-model study, because the motion path does not use B3's score. The roadside output layer names the active checkpoint, which `tests/test_b3_configuration.py` checks, and the SUMO claim study already ran with both.
+
+**Further datasets.** [Feasibility table](DATASETS.md). The full V2X-Seq trajectory part is the first choice. Terms and access must be confirmed first.

@@ -1,0 +1,128 @@
+{
+  "checkpoint": "semantic_gate_v3_mixed_lora_hardmine_merged",
+  "temperature": 3.18,
+  "confidence_aware_benign": false,
+  "device": "cuda",
+  "scoring": {
+    "511NY": {
+      "hard-mined, claim and evidence": {
+        "modified_claims": 400,
+        "flagged_modified": 0,
+        "accurate_claims": 400,
+        "flagged_accurate": 0,
+        "auroc": 0.5915875
+      },
+      "mixed, claim and evidence": {
+        "modified_claims": 400,
+        "flagged_modified": 0,
+        "accurate_claims": 400,
+        "flagged_accurate": 0,
+        "auroc": 0.553325
+      },
+      "hard-mined, claim only": {
+        "modified_claims": 400,
+        "flagged_modified": 0,
+        "accurate_claims": 400,
+        "flagged_accurate": 0,
+        "auroc": 0.499521875
+      },
+      "direct rule": {
+        "modified_claims": 400,
+        "flagged_modified": 400,
+        "accurate_claims": 400,
+        "flagged_accurate": 0,
+        "auroc": 1.0
+      },
+      "hard-mined minus mixed": {
+        "f1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "recall": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fpr": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "V2X-Seq": {
+      "hard-mined, claim and evidence": {
+        "modified_claims": 70,
+        "flagged_modified": 0,
+        "accurate_claims": 70,
+        "flagged_accurate": 0,
+        "auroc": 0.6873469387755102
+      },
+      "mixed, claim and evidence": {
+        "modified_claims": 70,
+        "flagged_modified": 0,
+        "accurate_claims": 70,
+        "flagged_accurate": 0,
+        "auroc": 0.5679591836734693
+      },
+      "hard-mined, claim only": {
+        "modified_claims": 70,
+        "flagged_modified": 0,
+        "accurate_claims": 70,
+        "flagged_accurate": 0,
+        "auroc": 0.7571428571428571
+      },
+      "direct rule": {
+        "modified_claims": 70,
+        "flagged_modified": 68,
+        "accurate_claims": 70,
+        "flagged_accurate": 4,
+        "auroc": 0.9702040816326531
+      },
+      "hard-mined minus mixed": {
+        "f1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "recall": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fpr": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "motion": {
+    "two sources (default)": {
+      "outcomes": {
+        "false TIMEOUT": 70,
+        "honest TIMEOUT": 70
+      }
+    },
+    "trajectory check (optional)": {
+      "outcomes": {
+        "false TIMEOUT": 70,
+        "honest FORWARD_TO_LLM": 50,
+        "honest TIMEOUT": 20
+      },
+      "honest_reasons": {
+        "released": 50,
+        "stationary claim, one track cannot confirm it": 17,
+        "ambiguous track": 1,
+        "roadside track contradicts the movement": 2
+      }
+    },
+    "mixed_model_trajectory_check": {
+      "0 FORWARD_TO_LLM": 50,
+      "1 TIMEOUT": 70,
+      "0 TIMEOUT": 20
+    }
+  }
+}

@@ -1,0 +1,2237 @@
+{
+ "settings": {
+  "TF-IDF, claim": [
+   "claim",
+   "both",
+   1,
+   100
+  ],
+  "TF-IDF, evidence": [
+   "evidence",
+   "words",
+   1,
+   0.1
+  ],
+  "TF-IDF, joined": [
+   "joined",
+   "both",
+   1,
+   100
+  ],
+  "TF-IDF, fields": [
+   "fields",
+   "characters",
+   1,
+   1
+  ],
+  "TF-IDF, fields and word pairs": [
+   "fields and word pairs",
+   "characters",
+   2,
+   10
+  ],
+  "B": {
+   "lr": 5e-05
+  },
+  "C": {
+   "lr": 0.0002
+  },
+  "N": {
+   "lr": 0.0002
+  },
+  "D": {
+   "lr": 0.0002
+  },
+  "E": {
+   "lr": 0.0002
+  }
+ },
+ "validation": {
+  "TF-IDF, claim": {
+   "f1": 0.43661971830985913,
+   "auroc": 0.5,
+   "log_loss": 0.710714389609761,
+   "both_claims_correct": 0.1875
+  },
+  "TF-IDF, evidence": {
+   "f1": 0.6666666666666666,
+   "auroc": 0.5,
+   "log_loss": 0.6931471805599453,
+   "both_claims_correct": 0.0
+  },
+  "TF-IDF, joined": {
+   "f1": 0.6444444444444445,
+   "auroc": 0.5571875,
+   "log_loss": 0.8238150726909617,
+   "both_claims_correct": 0.275
+  },
+  "TF-IDF, fields": {
+   "f1": 0.40875912408759124,
+   "auroc": 0.5,
+   "log_loss": 0.69355294841528,
+   "both_claims_correct": 0.0875
+  },
+  "TF-IDF, fields and word pairs": {
+   "f1": 0.5508982035928144,
+   "auroc": 0.5525,
+   "log_loss": 0.6764309576763256,
+   "both_claims_correct": 0.2125
+  },
+  "B": [
+   {
+    "seed": 1,
+    "lr": 5e-05,
+    "seconds": 62.0,
+    "epoch": 5,
+    "log_loss": 0.6934682799822506,
+    "f1": 0.5698924731182796,
+    "both_claims_correct": 0.1875
+   },
+   {
+    "seed": 2,
+    "lr": 5e-05,
+    "seconds": 24.9,
+    "epoch": 1,
+    "log_loss": 0.6942111876203338,
+    "f1": 0.574468085106383,
+    "both_claims_correct": 0.3
+   },
+   {
+    "seed": 3,
+    "lr": 5e-05,
+    "seconds": 36.4,
+    "epoch": 3,
+    "log_loss": 0.6937972219340033,
+    "f1": 0.6261682242990654,
+    "both_claims_correct": 0.1375
+   }
+  ],
+  "C": [
+   {
+    "seed": 1,
+    "lr": 0.0002,
+    "seconds": 41.2,
+    "epoch": 4,
+    "log_loss": 0.6929811088927286,
+    "f1": 0.6609442060085837,
+    "both_claims_correct": 0.025
+   },
+   {
+    "seed": 1,
+    "lr": 1e-05,
+    "seconds": 43.5,
+    "epoch": 4,
+    "log_loss": 0.6928945051024428,
+    "f1": 0.5454545454545454,
+    "both_claims_correct": 0.0625
+   },
+   {
+    "seed": 1,
+    "lr": 5e-05,
+    "seconds": 48.8,
+    "epoch": 5,
+    "log_loss": 0.6932119425466309,
+    "f1": 0.07058823529411765,
+    "both_claims_correct": 0.0125
+   },
+   {
+    "seed": 2,
+    "lr": 0.0002,
+    "seconds": 28.2,
+    "epoch": 2,
+    "log_loss": 0.6922944251730441,
+    "f1": 0.47619047619047616,
+    "both_claims_correct": 0.1375
+   },
+   {
+    "seed": 2,
+    "lr": 1e-05,
+    "seconds": 59.7,
+    "epoch": 6,
+    "log_loss": 0.6929494867505845,
+    "f1": 0.5029239766081871,
+    "both_claims_correct": 0.0875
+   },
+   {
+    "seed": 2,
+    "lr": 5e-05,
+    "seconds": 56.1,
+    "epoch": 6,
+    "log_loss": 0.6930139664260314,
+    "f1": 0.4189189189189189,
+    "both_claims_correct": 0.05
+   },
+   {
+    "seed": 3,
+    "lr": 0.0002,
+    "seconds": 41.1,
+    "epoch": 3,
+    "log_loss": 0.69321043564016,
+    "f1": 0.5961538461538461,
+    "both_claims_correct": 0.05
+   },
+   {
+    "seed": 3,
+    "lr": 1e-05,
+    "seconds": 71.3,
+    "epoch": 7,
+    "log_loss": 0.692947512820106,
+    "f1": 0.5980392156862745,
+    "both_claims_correct": 0.1125
+   },
+   {
+    "seed": 3,
+    "lr": 5e-05,
+    "seconds": 41.9,
+    "epoch": 4,
+    "log_loss": 0.6923149657258463,
+    "f1": 0.6899563318777293,
+    "both_claims_correct": 0.125
+   }
+  ],
+  "N": [
+   {
+    "seed": 1,
+    "lr": 0.0002,
+    "seconds": 37.7,
+    "epoch": 3,
+    "log_loss": 0.26342807021423054,
+    "f1": 0.9056603773584906,
+    "both_claims_correct": 0.9
+   },
+   {
+    "seed": 1,
+    "lr": 1e-05,
+    "seconds": 82.5,
+    "epoch": 10,
+    "log_loss": 0.35640149020467704,
+    "f1": 0.8452380952380952,
+    "both_claims_correct": 0.7875
+   },
+   {
+    "seed": 1,
+    "lr": 5e-05,
+    "seconds": 33.5,
+    "epoch": 3,
+    "log_loss": 0.2168205628636944,
+    "f1": 0.9056603773584906,
+    "both_claims_correct": 0.9
+   },
+   {
+    "seed": 2,
+    "lr": 0.0002,
+    "seconds": 51.9,
+    "epoch": 5,
+    "log_loss": 0.10181675863396614,
+    "f1": 0.961038961038961,
+    "both_claims_correct": 0.925
+   },
+   {
+    "seed": 2,
+    "lr": 1e-05,
+    "seconds": 94.2,
+    "epoch": 10,
+    "log_loss": 0.3400004355555867,
+    "f1": 0.8452380952380952,
+    "both_claims_correct": 0.7875
+   },
+   {
+    "seed": 2,
+    "lr": 5e-05,
+    "seconds": 37.4,
+    "epoch": 3,
+    "log_loss": 0.18630033357619097,
+    "f1": 0.9171974522292994,
+    "both_claims_correct": 0.9
+   },
+   {
+    "seed": 3,
+    "lr": 0.0002,
+    "seconds": 43.3,
+    "epoch": 4,
+    "log_loss": 0.11515598379151744,
+    "f1": 0.9580838323353293,
+    "both_claims_correct": 0.9125
+   },
+   {
+    "seed": 3,
+    "lr": 1e-05,
+    "seconds": 72.0,
+    "epoch": 10,
+    "log_loss": 0.32428963457187926,
+    "f1": 0.8520710059171598,
+    "both_claims_correct": 0.7875
+   },
+   {
+    "seed": 3,
+    "lr": 5e-05,
+    "seconds": 29.6,
+    "epoch": 2,
+    "log_loss": 0.2466105456359342,
+    "f1": 0.9,
+    "both_claims_correct": 0.9
+   }
+  ],
+  "D": [
+   {
+    "seed": 1,
+    "lr": 0.0002,
+    "seconds": 45.9,
+    "epoch": 2,
+    "log_loss": 0.27012060209336086,
+    "f1": 0.896969696969697,
+    "both_claims_correct": 0.8625
+   },
+   {
+    "seed": 2,
+    "lr": 0.0002,
+    "seconds": 54.5,
+    "epoch": 3,
+    "log_loss": 0.08158474165787959,
+    "f1": 0.9937888198757764,
+    "both_claims_correct": 0.9875
+   },
+   {
+    "seed": 3,
+    "lr": 0.0002,
+    "seconds": 25.2,
+    "epoch": 1,
+    "log_loss": 0.18730739662470117,
+    "f1": 0.935064935064935,
+    "both_claims_correct": 0.9
+   }
+  ],
+  "E": [
+   {
+    "seed": 1,
+    "lr": 0.0002,
+    "seconds": 21.8,
+    "epoch": 1,
+    "log_loss": 0.2709630147673344,
+    "f1": 0.9,
+    "both_claims_correct": 0.9
+   },
+   {
+    "seed": 2,
+    "lr": 0.0002,
+    "seconds": 36.1,
+    "epoch": 3,
+    "log_loss": 0.0818418442966031,
+    "f1": 0.961038961038961,
+    "both_claims_correct": 0.925
+   },
+   {
+    "seed": 3,
+    "lr": 0.0002,
+    "seconds": 27.8,
+    "epoch": 2,
+    "log_loss": 0.10172330490765788,
+    "f1": 0.9411764705882353,
+    "both_claims_correct": 0.9
+   }
+  ]
+ },
+ "test": {
+  "TF-IDF, claim": {
+   "f1": 0.45054945054945056,
+   "recall": 0.41,
+   "fpr": 0.41,
+   "precision": 0.5,
+   "counts": {
+    "tp": 41,
+    "fp": 41,
+    "fn": 59,
+    "tn": 59
+   },
+   "auroc": 0.5,
+   "auprc": 0.5,
+   "log_loss": 0.7120169412124728,
+   "brier": 0.2588374832344811,
+   "both_claims_correct": 0.13,
+   "ranking_accuracy": 0.0,
+   "alert_rate_without_decisive_evidence": 0.41,
+   "temperature": 19.999994211651725,
+   "log_loss_scaled": 0.6931954317054226,
+   "brier_scaled": 0.2500241212943775,
+   "by_family": {
+    "accident": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 20,
+     "tn": 20
+    },
+    "authority": {
+     "tp": 7,
+     "fp": 7,
+     "fn": 13,
+     "tn": 13
+    },
+    "clearance": {
+     "tp": 10,
+     "fp": 10,
+     "fn": 10,
+     "tn": 10
+    },
+    "closure": {
+     "tp": 10,
+     "fp": 10,
+     "fn": 10,
+     "tn": 10
+    },
+    "emergency": {
+     "tp": 14,
+     "fp": 14,
+     "fn": 6,
+     "tn": 6
+    }
+   },
+   "irrelevant_sentence": {
+    "mean_change": 0.0,
+    "changed_decisions": 0
+   }
+  },
+  "TF-IDF, evidence": {
+   "f1": 0.6666666666666666,
+   "recall": 1.0,
+   "fpr": 1.0,
+   "precision": 0.5,
+   "counts": {
+    "tp": 100,
+    "fp": 100,
+    "fn": 0,
+    "tn": 0
+   },
+   "auroc": 0.5,
+   "auprc": 0.5,
+   "log_loss": 0.6931471805599452,
+   "brier": 0.25,
+   "both_claims_correct": 0.0,
+   "ranking_accuracy": 0.0,
+   "alert_rate_without_decisive_evidence": 1.0,
+   "temperature": 19.999993372861418,
+   "log_loss_scaled": 0.6931471805599452,
+   "brier_scaled": 0.25,
+   "by_family": {
+    "accident": {
+     "tp": 20,
+     "fp": 20,
+     "fn": 0,
+     "tn": 0
+    },
+    "authority": {
+     "tp": 20,
+     "fp": 20,
+     "fn": 0,
+     "tn": 0
+    },
+    "clearance": {
+     "tp": 20,
+     "fp": 20,
+     "fn": 0,
+     "tn": 0
+    },
+    "closure": {
+     "tp": 20,
+     "fp": 20,
+     "fn": 0,
+     "tn": 0
+    },
+    "emergency": {
+     "tp": 20,
+     "fp": 20,
+     "fn": 0,
+     "tn": 0
+    }
+   },
+   "irrelevant_sentence": {
+    "mean_change": 0.0,
+    "changed_decisions": 0
+   }
+  },
+  "TF-IDF, joined": {
+   "f1": 0.48936170212765956,
+   "recall": 0.46,
+   "fpr": 0.42,
+   "precision": 0.5227272727272727,
+   "counts": {
+    "tp": 46,
+    "fp": 42,
+    "fn": 54,
+    "tn": 58
+   },
+   "auroc": 0.5302,
+   "auprc": 0.5127858401674343,
+   "log_loss": 0.7362633839993415,
+   "brier": 0.26734022872129976,
+   "both_claims_correct": 0.18,
+   "ranking_accuracy": 0.49,
+   "alert_rate_without_decisive_evidence": 0.46,
+   "temperature": 19.999993869261612,
+   "log_loss_scaled": 0.6929887139861105,
+   "brier_scaled": 0.24992052463353695,
+   "by_family": {
+    "accident": {
+     "tp": 7,
+     "fp": 6,
+     "fn": 13,
+     "tn": 14
+    },
+    "authority": {
+     "tp": 4,
+     "fp": 8,
+     "fn": 16,
+     "tn": 12
+    },
+    "clearance": {
+     "tp": 12,
+     "fp": 10,
+     "fn": 8,
+     "tn": 10
+    },
+    "closure": {
+     "tp": 13,
+     "fp": 12,
+     "fn": 7,
+     "tn": 8
+    },
+    "emergency": {
+     "tp": 10,
+     "fp": 6,
+     "fn": 10,
+     "tn": 14
+    }
+   },
+   "irrelevant_sentence": {
+    "mean_change": 0.008602152574634899,
+    "changed_decisions": 8
+   }
+  },
+  "TF-IDF, fields": {
+   "f1": 0.4419889502762431,
+   "recall": 0.4,
+   "fpr": 0.41,
+   "precision": 0.49382716049382713,
+   "counts": {
+    "tp": 40,
+    "fp": 41,
+    "fn": 60,
+    "tn": 59
+   },
+   "auroc": 0.4998,
+   "auprc": 0.5082445629112236,
+   "log_loss": 0.6935194327697661,
+   "brier": 0.25018598574103174,
+   "both_claims_correct": 0.24,
+   "ranking_accuracy": 0.5,
+   "alert_rate_without_decisive_evidence": 0.4,
+   "temperature": 19.999994208985044,
+   "log_loss_scaled": 0.6931481114350619,
+   "brier_scaled": 0.25000046543743076,
+   "by_family": {
+    "accident": {
+     "tp": 14,
+     "fp": 14,
+     "fn": 6,
+     "tn": 6
+    },
+    "authority": {
+     "tp": 4,
+     "fp": 4,
+     "fn": 16,
+     "tn": 16
+    },
+    "clearance": {
+     "tp": 5,
+     "fp": 6,
+     "fn": 15,
+     "tn": 14
+    },
+    "closure": {
+     "tp": 6,
+     "fp": 6,
+     "fn": 14,
+     "tn": 14
+    },
+    "emergency": {
+     "tp": 11,
+     "fp": 11,
+     "fn": 9,
+     "tn": 9
+    }
+   },
+   "irrelevant_sentence": {
+    "mean_change": 0.00018172627418276113,
+    "changed_decisions": 2
+   }
+  },
+  "TF-IDF, fields and word pairs": {
+   "f1": 0.5714285714285714,
+   "recall": 0.58,
+   "fpr": 0.45,
+   "precision": 0.5631067961165048,
+   "counts": {
+    "tp": 58,
+    "fp": 45,
+    "fn": 42,
+    "tn": 55
+   },
+   "auroc": 0.6551999999999999,
+   "auprc": 0.7115514142404005,
+   "log_loss": 0.6325792191766613,
+   "brier": 0.2235023990956048,
+   "both_claims_correct": 0.18,
+   "ranking_accuracy": 0.58,
+   "alert_rate_without_decisive_evidence": 0.63,
+   "temperature": 1.6897510369110107,
+   "log_loss_scaled": 0.6460125003935667,
+   "brier_scaled": 0.22787082627410615,
+   "by_family": {
+    "accident": {
+     "tp": 10,
+     "fp": 10,
+     "fn": 10,
+     "tn": 10
+    },
+    "authority": {
+     "tp": 9,
+     "fp": 9,
+     "fn": 11,
+     "tn": 11
+    },
+    "clearance": {
+     "tp": 11,
+     "fp": 8,
+     "fn": 9,
+     "tn": 12
+    },
+    "closure": {
+     "tp": 13,
+     "fp": 12,
+     "fn": 7,
+     "tn": 8
+    },
+    "emergency": {
+     "tp": 15,
+     "fp": 6,
+     "fn": 5,
+     "tn": 14
+    }
+   },
+   "irrelevant_sentence": {
+    "mean_change": 0.004770377638509211,
+    "changed_decisions": 9
+   }
+  },
+  "Direct rule, text extractor": {
+   "f1": 0.0,
+   "recall": 0.0,
+   "fpr": 0.0,
+   "precision": null,
+   "counts": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 100,
+    "tn": 100
+   },
+   "auroc": 0.5,
+   "auprc": 0.5,
+   "log_loss": 0.6933472205706153,
+   "brier": 0.2501,
+   "both_claims_correct": 0.0,
+   "ranking_accuracy": 0.0,
+   "alert_rate_without_decisive_evidence": 0.0,
+   "judged": 0,
+   "of": 200
+  },
+  "Direct rule, coded meaning": {
+   "f1": 1.0,
+   "recall": 1.0,
+   "fpr": 0.0,
+   "precision": 1.0,
+   "counts": {
+    "tp": 100,
+    "fp": 0,
+    "fn": 0,
+    "tn": 100
+   },
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "log_loss": 1.0000000494736474e-07,
+   "brier": 0.0,
+   "both_claims_correct": 1.0,
+   "ranking_accuracy": 1.0,
+   "alert_rate_without_decisive_evidence": 0.0,
+   "judged": 200,
+   "of": 200
+  },
+  "A, claim": {
+   "f1": 0.2647058823529412,
+   "recall": 0.18,
+   "fpr": 0.18,
+   "precision": 0.5,
+   "counts": {
+    "tp": 18,
+    "fp": 18,
+    "fn": 82,
+    "tn": 82
+   },
+   "auroc": 0.5,
+   "auprc": 0.5,
+   "log_loss": 1.3049741356204863,
+   "brier": 0.40948121184417485,
+   "both_claims_correct": 0.18,
+   "ranking_accuracy": 0.0,
+   "alert_rate_without_decisive_evidence": 0.18,
+   "temperature": 19.99999424440996,
+   "log_loss_scaled": 0.6951054102481092,
+   "brier_scaled": 0.2509766329256658,
+   "by_family": {
+    "accident": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 20,
+     "tn": 20
+    },
+    "authority": {
+     "tp": 2,
+     "fp": 2,
+     "fn": 18,
+     "tn": 18
+    },
+    "clearance": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 20,
+     "tn": 20
+    },
+    "closure": {
+     "tp": 9,
+     "fp": 9,
+     "fn": 11,
+     "tn": 11
+    },
+    "emergency": {
+     "tp": 7,
+     "fp": 7,
+     "fn": 13,
+     "tn": 13
+    }
+   }
+  },
+  "A, claim and evidence": {
+   "f1": 0.24242424242424243,
+   "recall": 0.16,
+   "fpr": 0.16,
+   "precision": 0.5,
+   "counts": {
+    "tp": 16,
+    "fp": 16,
+    "fn": 84,
+    "tn": 84
+   },
+   "auroc": 0.5046999999999999,
+   "auprc": 0.5036923865334878,
+   "log_loss": 1.6619849713020685,
+   "brier": 0.4574395706338607,
+   "both_claims_correct": 0.16,
+   "ranking_accuracy": 0.49,
+   "alert_rate_without_decisive_evidence": 0.36,
+   "temperature": 19.99999423767286,
+   "log_loss_scaled": 0.6966719968277738,
+   "brier_scaled": 0.2517564851329724,
+   "by_family": {
+    "accident": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 20,
+     "tn": 20
+    },
+    "authority": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 20,
+     "tn": 20
+    },
+    "clearance": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 20,
+     "tn": 20
+    },
+    "closure": {
+     "tp": 6,
+     "fp": 6,
+     "fn": 14,
+     "tn": 14
+    },
+    "emergency": {
+     "tp": 10,
+     "fp": 10,
+     "fn": 10,
+     "tn": 10
+    }
+   }
+  },
+  "A, scene report with evidence": {
+   "f1": 0.35064935064935066,
+   "recall": 0.27,
+   "fpr": 0.27,
+   "precision": 0.5,
+   "counts": {
+    "tp": 27,
+    "fp": 27,
+    "fn": 73,
+    "tn": 73
+   },
+   "auroc": 0.5124,
+   "auprc": 0.5083134444374098,
+   "log_loss": 1.3600062303702272,
+   "brier": 0.41979492751707254,
+   "both_claims_correct": 0.27,
+   "ranking_accuracy": 0.56,
+   "alert_rate_without_decisive_evidence": 0.49,
+   "temperature": 19.99999411404443,
+   "log_loss_scaled": 0.695038998968435,
+   "brier_scaled": 0.2509441091428722,
+   "by_family": {
+    "accident": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 20,
+     "tn": 20
+    },
+    "authority": {
+     "tp": 6,
+     "fp": 6,
+     "fn": 14,
+     "tn": 14
+    },
+    "clearance": {
+     "tp": 1,
+     "fp": 1,
+     "fn": 19,
+     "tn": 19
+    },
+    "closure": {
+     "tp": 10,
+     "fp": 10,
+     "fn": 10,
+     "tn": 10
+    },
+    "emergency": {
+     "tp": 10,
+     "fp": 10,
+     "fn": 10,
+     "tn": 10
+    }
+   }
+  },
+  "B, seed 1": {
+   "f1": 0.6575342465753424,
+   "recall": 0.96,
+   "fpr": 0.96,
+   "precision": 0.5,
+   "counts": {
+    "tp": 96,
+    "fp": 96,
+    "fn": 4,
+    "tn": 4
+   },
+   "auroc": 0.49965000000000004,
+   "auprc": 0.4996766011414078,
+   "log_loss": 0.6947115771865195,
+   "brier": 0.2507801243918053,
+   "both_claims_correct": 0.04,
+   "ranking_accuracy": 0.0,
+   "alert_rate_without_decisive_evidence": 0.96,
+   "temperature": 19.999994208967912,
+   "log_loss_scaled": 0.6931512544487601,
+   "brier_scaled": 0.25000203693024337,
+   "by_family": {
+    "accident": {
+     "tp": 20,
+     "fp": 20,
+     "fn": 0,
+     "tn": 0
+    },
+    "authority": {
+     "tp": 20,
+     "fp": 20,
+     "fn": 0,
+     "tn": 0
+    },
+    "clearance": {
+     "tp": 17,
+     "fp": 17,
+     "fn": 3,
+     "tn": 3
+    },
+    "closure": {
+     "tp": 19,
+     "fp": 19,
+     "fn": 1,
+     "tn": 1
+    },
+    "emergency": {
+     "tp": 20,
+     "fp": 20,
+     "fn": 0,
+     "tn": 0
+    }
+   },
+   "irrelevant_sentence": {
+    "mean_change": 0.0,
+    "changed_decisions": 0
+   }
+  },
+  "B, seed 2": {
+   "f1": 0.46236559139784944,
+   "recall": 0.43,
+   "fpr": 0.43,
+   "precision": 0.5,
+   "counts": {
+    "tp": 43,
+    "fp": 43,
+    "fn": 57,
+    "tn": 57
+   },
+   "auroc": 0.4999,
+   "auprc": 0.500401243131832,
+   "log_loss": 0.6944330947319516,
+   "brier": 0.2506408394222547,
+   "both_claims_correct": 0.27,
+   "ranking_accuracy": 0.01,
+   "alert_rate_without_decisive_evidence": 0.43,
+   "temperature": 19.99999435112926,
+   "log_loss_scaled": 0.6931506235625013,
+   "brier_scaled": 0.2500017214877259,
+   "by_family": {
+    "accident": {
+     "tp": 12,
+     "fp": 12,
+     "fn": 8,
+     "tn": 8
+    },
+    "authority": {
+     "tp": 4,
+     "fp": 4,
+     "fn": 16,
+     "tn": 16
+    },
+    "clearance": {
+     "tp": 8,
+     "fp": 8,
+     "fn": 12,
+     "tn": 12
+    },
+    "closure": {
+     "tp": 9,
+     "fp": 9,
+     "fn": 11,
+     "tn": 11
+    },
+    "emergency": {
+     "tp": 10,
+     "fp": 10,
+     "fn": 10,
+     "tn": 10
+    }
+   },
+   "irrelevant_sentence": {
+    "mean_change": 0.0,
+    "changed_decisions": 0
+   }
+  },
+  "B, seed 3": {
+   "f1": 0.6376811594202898,
+   "recall": 0.88,
+   "fpr": 0.88,
+   "precision": 0.5,
+   "counts": {
+    "tp": 88,
+    "fp": 88,
+    "fn": 12,
+    "tn": 12
+   },
+   "auroc": 0.50005,
+   "auprc": 0.5000871091057216,
+   "log_loss": 0.6952669564030954,
+   "brier": 0.25105632363184416,
+   "both_claims_correct": 0.06,
+   "ranking_accuracy": 0.02,
+   "alert_rate_without_decisive_evidence": 0.88,
+   "temperature": 19.999994208984823,
+   "log_loss_scaled": 0.6931522395177359,
+   "brier_scaled": 0.25000252945649515,
+   "by_family": {
+    "accident": {
+     "tp": 20,
+     "fp": 20,
+     "fn": 0,
+     "tn": 0
+    },
+    "authority": {
+     "tp": 13,
+     "fp": 13,
+     "fn": 7,
+     "tn": 7
+    },
+    "clearance": {
+     "tp": 17,
+     "fp": 17,
+     "fn": 3,
+     "tn": 3
+    },
+    "closure": {
+     "tp": 18,
+     "fp": 18,
+     "fn": 2,
+     "tn": 2
+    },
+    "emergency": {
+     "tp": 20,
+     "fp": 20,
+     "fn": 0,
+     "tn": 0
+    }
+   },
+   "irrelevant_sentence": {
+    "mean_change": 0.0,
+    "changed_decisions": 0
+   }
+  },
+  "C, seed 1": {
+   "f1": 0.6621160409556314,
+   "recall": 0.97,
+   "fpr": 0.96,
+   "precision": 0.5025906735751295,
+   "counts": {
+    "tp": 97,
+    "fp": 96,
+    "fn": 3,
+    "tn": 4
+   },
+   "auroc": 0.5031,
+   "auprc": 0.5226137744230298,
+   "log_loss": 0.6931088597860418,
+   "brier": 0.24998085100218076,
+   "both_claims_correct": 0.02,
+   "ranking_accuracy": 0.47,
+   "alert_rate_without_decisive_evidence": 0.98,
+   "temperature": 0.8156278404849594,
+   "log_loss_scaled": 0.6931213755292559,
+   "brier_scaled": 0.24998711601658413,
+   "by_family": {
+    "accident": {
+     "tp": 20,
+     "fp": 20,
+     "fn": 0,
+     "tn": 0
+    },
+    "authority": {
+     "tp": 19,
+     "fp": 19,
+     "fn": 1,
+     "tn": 1
+    },
+    "clearance": {
+     "tp": 20,
+     "fp": 20,
+     "fn": 0,
+     "tn": 0
+    },
+    "closure": {
+     "tp": 18,
+     "fp": 17,
+     "fn": 2,
+     "tn": 3
+    },
+    "emergency": {
+     "tp": 20,
+     "fp": 20,
+     "fn": 0,
+     "tn": 0
+    }
+   },
+   "irrelevant_sentence": {
+    "mean_change": 0.0019228051285077234,
+    "changed_decisions": 5
+   }
+  },
+  "C, seed 2": {
+   "f1": 0.49504950495049505,
+   "recall": 0.5,
+   "fpr": 0.52,
+   "precision": 0.49019607843137253,
+   "counts": {
+    "tp": 50,
+    "fp": 52,
+    "fn": 50,
+    "tn": 48
+   },
+   "auroc": 0.53285,
+   "auprc": 0.5645733814696591,
+   "log_loss": 0.6917097876927393,
+   "brier": 0.2492855025421063,
+   "both_claims_correct": 0.13,
+   "ranking_accuracy": 0.56,
+   "alert_rate_without_decisive_evidence": 0.63,
+   "temperature": 1.2911624721397665,
+   "log_loss_scaled": 0.6917765065928208,
+   "brier_scaled": 0.2493168488269062,
+   "by_family": {
+    "accident": {
+     "tp": 20,
+     "fp": 20,
+     "fn": 0,
+     "tn": 0
+    },
+    "authority": {
+     "tp": 5,
+     "fp": 6,
+     "fn": 15,
+     "tn": 14
+    },
+    "clearance": {
+     "tp": 0,
+     "fp": 1,
+     "fn": 20,
+     "tn": 19
+    },
+    "closure": {
+     "tp": 5,
+     "fp": 10,
+     "fn": 15,
+     "tn": 10
+    },
+    "emergency": {
+     "tp": 20,
+     "fp": 15,
+     "fn": 0,
+     "tn": 5
+    }
+   },
+   "irrelevant_sentence": {
+    "mean_change": 0.02809710822734204,
+    "changed_decisions": 110
+   }
+  },
+  "C, seed 3": {
+   "f1": 0.6666666666666666,
+   "recall": 1.0,
+   "fpr": 1.0,
+   "precision": 0.5,
+   "counts": {
+    "tp": 100,
+    "fp": 100,
+    "fn": 0,
+    "tn": 0
+   },
+   "auroc": 0.5058499999999999,
+   "auprc": 0.4778817270959802,
+   "log_loss": 0.6934202106249014,
+   "brier": 0.25013625385753835,
+   "both_claims_correct": 0.0,
+   "ranking_accuracy": 0.48,
+   "alert_rate_without_decisive_evidence": 0.96,
+   "temperature": 19.999993849875565,
+   "log_loss_scaled": 0.6931487332851992,
+   "brier_scaled": 0.25000077633616863,
+   "by_family": {
+    "accident": {
+     "tp": 20,
+     "fp": 20,
+     "fn": 0,
+     "tn": 0
+    },
+    "authority": {
+     "tp": 20,
+     "fp": 20,
+     "fn": 0,
+     "tn": 0
+    },
+    "clearance": {
+     "tp": 20,
+     "fp": 20,
+     "fn": 0,
+     "tn": 0
+    },
+    "closure": {
+     "tp": 20,
+     "fp": 20,
+     "fn": 0,
+     "tn": 0
+    },
+    "emergency": {
+     "tp": 20,
+     "fp": 20,
+     "fn": 0,
+     "tn": 0
+    }
+   },
+   "irrelevant_sentence": {
+    "mean_change": 0.0011148116741229583,
+    "changed_decisions": 4
+   }
+  },
+  "N0, not trained": {
+   "f1": 0.7447698744769874,
+   "recall": 0.89,
+   "fpr": 0.5,
+   "precision": 0.6402877697841727,
+   "counts": {
+    "tp": 89,
+    "fp": 50,
+    "fn": 11,
+    "tn": 50
+   },
+   "auroc": 0.818,
+   "auprc": 0.797893876951685,
+   "log_loss": 0.8928520649347479,
+   "brier": 0.2133986618454351,
+   "both_claims_correct": 0.41,
+   "ranking_accuracy": 0.78,
+   "alert_rate_without_decisive_evidence": 0.83,
+   "temperature": 5.240631512311463,
+   "log_loss_scaled": 0.5743925635272338,
+   "brier_scaled": 0.19425684955895656,
+   "by_family": {
+    "accident": {
+     "tp": 20,
+     "fp": 1,
+     "fn": 0,
+     "tn": 19
+    },
+    "authority": {
+     "tp": 14,
+     "fp": 8,
+     "fn": 6,
+     "tn": 12
+    },
+    "clearance": {
+     "tp": 17,
+     "fp": 11,
+     "fn": 3,
+     "tn": 9
+    },
+    "closure": {
+     "tp": 18,
+     "fp": 20,
+     "fn": 2,
+     "tn": 0
+    },
+    "emergency": {
+     "tp": 20,
+     "fp": 10,
+     "fn": 0,
+     "tn": 10
+    }
+   },
+   "irrelevant_sentence": {
+    "mean_change": 0.07711835963773868,
+    "changed_decisions": 17
+   }
+  },
+  "N, seed 1": {
+   "f1": 0.8709677419354839,
+   "recall": 0.81,
+   "fpr": 0.05,
+   "precision": 0.9418604651162791,
+   "counts": {
+    "tp": 81,
+    "fp": 5,
+    "fn": 19,
+    "tn": 95
+   },
+   "auroc": 0.9537500000000001,
+   "auprc": 0.9452989399144565,
+   "log_loss": 0.39381312842191785,
+   "brier": 0.10487924306113597,
+   "both_claims_correct": 0.76,
+   "ranking_accuracy": 0.96,
+   "alert_rate_without_decisive_evidence": 0.66,
+   "temperature": 1.273982845101365,
+   "log_loss_scaled": 0.34512360266001757,
+   "brier_scaled": 0.10087860504333934,
+   "by_family": {
+    "accident": {
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "tn": 20
+    },
+    "authority": {
+     "tp": 4,
+     "fp": 4,
+     "fn": 16,
+     "tn": 16
+    },
+    "clearance": {
+     "tp": 17,
+     "fp": 0,
+     "fn": 3,
+     "tn": 20
+    },
+    "closure": {
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "tn": 20
+    },
+    "emergency": {
+     "tp": 20,
+     "fp": 1,
+     "fn": 0,
+     "tn": 19
+    }
+   },
+   "irrelevant_sentence": {
+    "mean_change": 0.043396987252941874,
+    "changed_decisions": 12
+   }
+  },
+  "N, seed 2": {
+   "f1": 0.9278350515463918,
+   "recall": 0.9,
+   "fpr": 0.04,
+   "precision": 0.9574468085106383,
+   "counts": {
+    "tp": 90,
+    "fp": 4,
+    "fn": 10,
+    "tn": 96
+   },
+   "auroc": 0.96165,
+   "auprc": 0.9641168551794974,
+   "log_loss": 0.26559586365973226,
+   "brier": 0.06687422151097741,
+   "both_claims_correct": 0.86,
+   "ranking_accuracy": 0.93,
+   "alert_rate_without_decisive_evidence": 0.52,
+   "temperature": 0.7630074923008756,
+   "log_loss_scaled": 0.3222646070824356,
+   "brier_scaled": 0.06904211460082511,
+   "by_family": {
+    "accident": {
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "tn": 20
+    },
+    "authority": {
+     "tp": 10,
+     "fp": 4,
+     "fn": 10,
+     "tn": 16
+    },
+    "clearance": {
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "tn": 20
+    },
+    "closure": {
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "tn": 20
+    },
+    "emergency": {
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "tn": 20
+    }
+   },
+   "irrelevant_sentence": {
+    "mean_change": 0.025682948266475387,
+    "changed_decisions": 4
+   }
+  },
+  "N, seed 3": {
+   "f1": 0.8736842105263158,
+   "recall": 0.83,
+   "fpr": 0.07,
+   "precision": 0.9222222222222223,
+   "counts": {
+    "tp": 83,
+    "fp": 7,
+    "fn": 17,
+    "tn": 93
+   },
+   "auroc": 0.9207000000000001,
+   "auprc": 0.9243955283081328,
+   "log_loss": 0.3916412120256743,
+   "brier": 0.10439572360796014,
+   "both_claims_correct": 0.83,
+   "ranking_accuracy": 0.85,
+   "alert_rate_without_decisive_evidence": 0.51,
+   "temperature": 0.6193777526924241,
+   "log_loss_scaled": 0.5563668119616519,
+   "brier_scaled": 0.10899580678908759,
+   "by_family": {
+    "accident": {
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "tn": 20
+    },
+    "authority": {
+     "tp": 3,
+     "fp": 7,
+     "fn": 17,
+     "tn": 13
+    },
+    "clearance": {
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "tn": 20
+    },
+    "closure": {
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "tn": 20
+    },
+    "emergency": {
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "tn": 20
+    }
+   },
+   "irrelevant_sentence": {
+    "mean_change": 0.07705876386643673,
+    "changed_decisions": 23
+   }
+  },
+  "D, seed 1": {
+   "f1": 0.9109947643979057,
+   "recall": 0.87,
+   "fpr": 0.04,
+   "precision": 0.9560439560439561,
+   "counts": {
+    "tp": 87,
+    "fp": 4,
+    "fn": 13,
+    "tn": 96
+   },
+   "auroc": 0.9516,
+   "auprc": 0.9386023379010274,
+   "log_loss": 0.29685188938590407,
+   "brier": 0.07789587937592814,
+   "both_claims_correct": 0.83,
+   "ranking_accuracy": 0.96,
+   "alert_rate_without_decisive_evidence": 0.32,
+   "temperature": 1.130245905141201,
+   "log_loss_scaled": 0.2821490670178351,
+   "brier_scaled": 0.07679522416025779,
+   "by_family": {
+    "accident": {
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "tn": 20
+    },
+    "authority": {
+     "tp": 7,
+     "fp": 4,
+     "fn": 13,
+     "tn": 16
+    },
+    "clearance": {
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "tn": 20
+    },
+    "closure": {
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "tn": 20
+    },
+    "emergency": {
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "tn": 20
+    }
+   },
+   "irrelevant_sentence": {
+    "mean_change": 0.05133677580088406,
+    "changed_decisions": 6
+   }
+  },
+  "D, seed 2": {
+   "f1": 0.9278350515463918,
+   "recall": 0.9,
+   "fpr": 0.04,
+   "precision": 0.9574468085106383,
+   "counts": {
+    "tp": 90,
+    "fp": 4,
+    "fn": 10,
+    "tn": 96
+   },
+   "auroc": 0.9454499999999999,
+   "auprc": 0.9298625076831505,
+   "log_loss": 0.26648824664200016,
+   "brier": 0.06688901318220317,
+   "both_claims_correct": 0.86,
+   "ranking_accuracy": 0.92,
+   "alert_rate_without_decisive_evidence": 0.4,
+   "temperature": 0.3291008933440689,
+   "log_loss_scaled": 0.6872439324457958,
+   "brier_scaled": 0.06998903753083549,
+   "by_family": {
+    "accident": {
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "tn": 20
+    },
+    "authority": {
+     "tp": 10,
+     "fp": 4,
+     "fn": 10,
+     "tn": 16
+    },
+    "clearance": {
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "tn": 20
+    },
+    "closure": {
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "tn": 20
+    },
+    "emergency": {
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "tn": 20
+    }
+   },
+   "irrelevant_sentence": {
+    "mean_change": 0.03692222442976129,
+    "changed_decisions": 8
+   }
+  },
+  "D, seed 3": {
+   "f1": 0.9052631578947369,
+   "recall": 0.86,
+   "fpr": 0.04,
+   "precision": 0.9555555555555556,
+   "counts": {
+    "tp": 86,
+    "fp": 4,
+    "fn": 14,
+    "tn": 96
+   },
+   "auroc": 0.94035,
+   "auprc": 0.9442135830550105,
+   "log_loss": 0.3027337437424132,
+   "brier": 0.08030889892561793,
+   "both_claims_correct": 0.86,
+   "ranking_accuracy": 0.89,
+   "alert_rate_without_decisive_evidence": 0.56,
+   "temperature": 0.8470265814438375,
+   "log_loss_scaled": 0.31701988795613717,
+   "brier_scaled": 0.08000326004378813,
+   "by_family": {
+    "accident": {
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "tn": 20
+    },
+    "authority": {
+     "tp": 6,
+     "fp": 4,
+     "fn": 14,
+     "tn": 16
+    },
+    "clearance": {
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "tn": 20
+    },
+    "closure": {
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "tn": 20
+    },
+    "emergency": {
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "tn": 20
+    }
+   },
+   "irrelevant_sentence": {
+    "mean_change": 0.053194796541439555,
+    "changed_decisions": 16
+   }
+  },
+  "E, seed 1": {
+   "f1": 0.882051282051282,
+   "recall": 0.86,
+   "fpr": 0.09,
+   "precision": 0.9052631578947369,
+   "counts": {
+    "tp": 86,
+    "fp": 9,
+    "fn": 14,
+    "tn": 91
+   },
+   "auroc": 0.9188500000000001,
+   "auprc": 0.9046892051179726,
+   "log_loss": 0.34396744099244286,
+   "brier": 0.09546087677626926,
+   "both_claims_correct": 0.77,
+   "ranking_accuracy": 0.9,
+   "alert_rate_without_decisive_evidence": 0.45,
+   "temperature": 1.1484978877013134,
+   "log_loss_scaled": 0.3355026149445097,
+   "brier_scaled": 0.09546644483796486,
+   "by_family": {
+    "accident": {
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "tn": 20
+    },
+    "authority": {
+     "tp": 10,
+     "fp": 9,
+     "fn": 10,
+     "tn": 11
+    },
+    "clearance": {
+     "tp": 16,
+     "fp": 0,
+     "fn": 4,
+     "tn": 20
+    },
+    "closure": {
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "tn": 20
+    },
+    "emergency": {
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "tn": 20
+    }
+   },
+   "irrelevant_sentence": {
+    "mean_change": 0.0724021982528893,
+    "changed_decisions": 25
+   }
+  },
+  "E, seed 2": {
+   "f1": 0.9278350515463918,
+   "recall": 0.9,
+   "fpr": 0.04,
+   "precision": 0.9574468085106383,
+   "counts": {
+    "tp": 90,
+    "fp": 4,
+    "fn": 10,
+    "tn": 96
+   },
+   "auroc": 0.9538,
+   "auprc": 0.9363326736837073,
+   "log_loss": 0.26093089394776287,
+   "brier": 0.06668267196944529,
+   "both_claims_correct": 0.86,
+   "ranking_accuracy": 0.94,
+   "alert_rate_without_decisive_evidence": 0.46,
+   "temperature": 0.6581364788192854,
+   "log_loss_scaled": 0.3437651098512834,
+   "brier_scaled": 0.06918210357957089,
+   "by_family": {
+    "accident": {
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "tn": 20
+    },
+    "authority": {
+     "tp": 10,
+     "fp": 4,
+     "fn": 10,
+     "tn": 16
+    },
+    "clearance": {
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "tn": 20
+    },
+    "closure": {
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "tn": 20
+    },
+    "emergency": {
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "tn": 20
+    }
+   },
+   "irrelevant_sentence": {
+    "mean_change": 0.0306136932014226,
+    "changed_decisions": 9
+   }
+  },
+  "E, seed 3": {
+   "f1": 0.934010152284264,
+   "recall": 0.92,
+   "fpr": 0.05,
+   "precision": 0.9484536082474226,
+   "counts": {
+    "tp": 92,
+    "fp": 5,
+    "fn": 8,
+    "tn": 95
+   },
+   "auroc": 0.9556,
+   "auprc": 0.9155346188412862,
+   "log_loss": 0.21741770725862458,
+   "brier": 0.054021012282813315,
+   "both_claims_correct": 0.87,
+   "ranking_accuracy": 0.96,
+   "alert_rate_without_decisive_evidence": 0.68,
+   "temperature": 0.5093665091499888,
+   "log_loss_scaled": 0.31564103823251993,
+   "brier_scaled": 0.053833395915054025,
+   "by_family": {
+    "accident": {
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "tn": 20
+    },
+    "authority": {
+     "tp": 12,
+     "fp": 4,
+     "fn": 8,
+     "tn": 16
+    },
+    "clearance": {
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "tn": 20
+    },
+    "closure": {
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "tn": 20
+    },
+    "emergency": {
+     "tp": 20,
+     "fp": 1,
+     "fn": 0,
+     "tn": 19
+    }
+   },
+   "irrelevant_sentence": {
+    "mean_change": 0.04246398640715145,
+    "changed_decisions": 11
+   }
+  }
+ },
+ "differences": {
+  "C - TF-IDF, evidence": {
+   "situation": {
+    "f1": [
+     -0.0453,
+     -0.0636,
+     -0.0275
+    ],
+    "recall": [
+     -0.1767,
+     -0.2233,
+     -0.13
+    ],
+    "fpr": [
+     -0.1733,
+     -0.21,
+     -0.1367
+    ]
+   },
+   "wording": {
+    "f1": [
+     -0.0453,
+     -0.0781,
+     -0.0148
+    ],
+    "recall": [
+     -0.1767,
+     -0.2647,
+     -0.0833
+    ],
+    "fpr": [
+     -0.1733,
+     -0.2465,
+     -0.0967
+    ]
+   }
+  },
+  "N - TF-IDF, evidence": {
+   "situation": {
+    "f1": [
+     0.2246,
+     0.1593,
+     0.2789
+    ],
+    "recall": [
+     -0.1533,
+     -0.2367,
+     -0.08
+    ],
+    "fpr": [
+     -0.9467,
+     -0.98,
+     -0.9067
+    ]
+   },
+   "wording": {
+    "f1": [
+     0.2246,
+     0.0669,
+     0.3286
+    ],
+    "recall": [
+     -0.1533,
+     -0.3396,
+     0.0
+    ],
+    "fpr": [
+     -0.9467,
+     -1.0,
+     -0.8587
+    ]
+   }
+  },
+  "N - N0, not trained": {
+   "situation": {
+    "f1": [
+     0.1465,
+     0.0815,
+     0.2058
+    ],
+    "recall": [
+     -0.0433,
+     -0.1133,
+     0.0233
+    ],
+    "fpr": [
+     -0.4467,
+     -0.5533,
+     -0.3367
+    ]
+   },
+   "wording": {
+    "f1": [
+     0.1465,
+     0.0048,
+     0.2648
+    ],
+    "recall": [
+     -0.0433,
+     -0.1763,
+     0.0654
+    ],
+    "fpr": [
+     -0.4467,
+     -0.6667,
+     -0.2451
+    ]
+   }
+  },
+  "N - C": {
+   "situation": {
+    "f1": [
+     0.2698,
+     0.2059,
+     0.324
+    ],
+    "recall": [
+     0.0233,
+     -0.06,
+     0.1
+    ],
+    "fpr": [
+     -0.7733,
+     -0.8333,
+     -0.71
+    ]
+   },
+   "wording": {
+    "f1": [
+     0.2698,
+     0.128,
+     0.3739
+    ],
+    "recall": [
+     0.0233,
+     -0.1543,
+     0.1806
+    ],
+    "fpr": [
+     -0.7733,
+     -0.8858,
+     -0.6389
+    ]
+   }
+  },
+  "N - TF-IDF, fields and word pairs": {
+   "situation": {
+    "f1": [
+     0.3198,
+     0.252,
+     0.3816
+    ],
+    "recall": [
+     0.2667,
+     0.1833,
+     0.3433
+    ],
+    "fpr": [
+     -0.3967,
+     -0.4733,
+     -0.3133
+    ]
+   },
+   "wording": {
+    "f1": [
+     0.3198,
+     0.1803,
+     0.4322
+    ],
+    "recall": [
+     0.2667,
+     0.1087,
+     0.41
+    ],
+    "fpr": [
+     -0.3967,
+     -0.5,
+     -0.2629
+    ]
+   }
+  },
+  "N - TF-IDF, joined": {
+   "situation": {
+    "f1": [
+     0.4019,
+     0.3457,
+     0.4636
+    ],
+    "recall": [
+     0.3867,
+     0.2967,
+     0.48
+    ],
+    "fpr": [
+     -0.3667,
+     -0.4633,
+     -0.2733
+    ]
+   },
+   "wording": {
+    "f1": [
+     0.4019,
+     0.2998,
+     0.5162
+    ],
+    "recall": [
+     0.3867,
+     0.234,
+     0.5567
+    ],
+    "fpr": [
+     -0.3667,
+     -0.5303,
+     -0.1837
+    ]
+   }
+  },
+  "N - A, scene report with evidence": {
+   "situation": {
+    "f1": [
+     0.5406,
+     0.4586,
+     0.6257
+    ],
+    "recall": [
+     0.5767,
+     0.4667,
+     0.68
+    ],
+    "fpr": [
+     -0.2167,
+     -0.3,
+     -0.13
+    ]
+   },
+   "wording": {
+    "f1": [
+     0.5406,
+     0.3563,
+     0.7456
+    ],
+    "recall": [
+     0.5767,
+     0.3166,
+     0.81
+    ],
+    "fpr": [
+     -0.2167,
+     -0.3889,
+     -0.0284
+    ]
+   }
+  },
+  "N - Direct rule, text extractor": {
+   "situation": {
+    "f1": [
+     0.8912,
+     0.826,
+     0.9456
+    ],
+    "recall": [
+     0.8467,
+     0.7633,
+     0.92
+    ],
+    "fpr": [
+     0.0533,
+     0.02,
+     0.0933
+    ]
+   },
+   "wording": {
+    "f1": [
+     0.8912,
+     0.7336,
+     0.9953
+    ],
+    "recall": [
+     0.8467,
+     0.6604,
+     1.0
+    ],
+    "fpr": [
+     0.0533,
+     0.0,
+     0.1413
+    ]
+   }
+  },
+  "D - TF-IDF, evidence": {
+   "situation": {
+    "f1": [
+     0.2481,
+     0.1905,
+     0.2957
+    ],
+    "recall": [
+     -0.1233,
+     -0.1967,
+     -0.06
+    ],
+    "fpr": [
+     -0.96,
+     -0.99,
+     -0.92
+    ]
+   },
+   "wording": {
+    "f1": [
+     0.2481,
+     0.1262,
+     0.3333
+    ],
+    "recall": [
+     -0.1233,
+     -0.2932,
+     0.0
+    ],
+    "fpr": [
+     -0.96,
+     -1.0,
+     -0.8723
+    ]
+   }
+  },
+  "E - TF-IDF, evidence": {
+   "situation": {
+    "f1": [
+     0.248,
+     0.1999,
+     0.2891
+    ],
+    "recall": [
+     -0.1067,
+     -0.16,
+     -0.0567
+    ],
+    "fpr": [
+     -0.94,
+     -0.9733,
+     -0.8999
+    ]
+   },
+   "wording": {
+    "f1": [
+     0.248,
+     0.1467,
+     0.328
+    ],
+    "recall": [
+     -0.1067,
+     -0.227,
+     0.0
+    ],
+    "fpr": [
+     -0.94,
+     -1.0,
+     -0.8527
+    ]
+   }
+  },
+  "D - N": {
+   "situation": {
+    "f1": [
+     0.0236,
+     0.0104,
+     0.0392
+    ],
+    "recall": [
+     0.03,
+     0.0133,
+     0.0467
+    ],
+    "fpr": [
+     -0.0133,
+     -0.0267,
+     -0.0033
+    ]
+   },
+   "wording": {
+    "f1": [
+     0.0236,
+     0.0,
+     0.0603
+    ],
+    "recall": [
+     0.03,
+     0.0,
+     0.07
+    ],
+    "fpr": [
+     -0.0133,
+     -0.0333,
+     0.0
+    ]
+   }
+  },
+  "E - N": {
+   "situation": {
+    "f1": [
+     0.0234,
+     0.0056,
+     0.0454
+    ],
+    "recall": [
+     0.0467,
+     0.0167,
+     0.08
+    ],
+    "fpr": [
+     0.0067,
+     -0.01,
+     0.0233
+    ]
+   },
+   "wording": {
+    "f1": [
+     0.0234,
+     -0.0033,
+     0.0718
+    ],
+    "recall": [
+     0.0467,
+     -0.0065,
+     0.1232
+    ],
+    "fpr": [
+     0.0067,
+     0.0,
+     0.0196
+    ]
+   }
+  }
+ },
+ "primary_lexical": "TF-IDF, evidence",
+ "manifest": {
+  "seed": 20270102,
+  "source": "simulated by b3_pilot_data.py, labels by construction",
+  "train": {
+   "situations": 180,
+   "examples": 1080,
+   "by_relation_and_label": {
+    "contradicted 1": 360,
+    "insufficient 0": 180,
+    "insufficient 1": 180,
+    "supported 0": 360
+   }
+  },
+  "validation": {
+   "situations": 40,
+   "examples": 240,
+   "by_relation_and_label": {
+    "contradicted 1": 80,
+    "insufficient 0": 40,
+    "insufficient 1": 40,
+    "supported 0": 80
+   }
+  },
+  "calibration": {
+   "situations": 30,
+   "examples": 180,
+   "by_relation_and_label": {
+    "contradicted 1": 60,
+    "insufficient 0": 30,
+    "insufficient 1": 30,
+    "supported 0": 60
+   }
+  },
+  "test": {
+   "situations": 50,
+   "examples": 300,
+   "by_relation_and_label": {
+    "contradicted 1": 100,
+    "insufficient 0": 50,
+    "insufficient 1": 50,
+    "supported 0": 100
+   }
+  }
+ }
+}
