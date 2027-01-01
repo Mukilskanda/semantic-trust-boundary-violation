@@ -855,3 +855,32 @@ Rates tested: 2, 5, 8, 10, 12, 15, 20, 30, 40 and 60 per second. At 15 no mode i
 The queue never recovers within these 400 messages. Loading the model takes 3 to 4 s, and the first message 62 to 91 ms. Waiting for a corroborating reply is not included, see the receiver study.
 
 **Decision.** Batching across messages is not worth it: the GPU is already the limit, and waiting breaks the deadline at low load. `templates` is a safe gain of 15%. The pipeline uses it only if asked to, and that default is unchanged. Other hardware was not measured. Earlier RTX 4050 latencies are not comparable.
+
+## B3 and TF-IDF on identical inputs
+
+[semantic_comparison.py](semantic_comparison.py), [results](results/input_scope.json). All 10,098 v2.5b messages at threshold 0.5, intervals over 180 templates.
+
+| Input | Method | Recall | False positive rate | F1 | AUROC |
+|---|---|---:|---:|---:|---:|
+| Bare claim | B3 | 0.967 | 0.062 | 0.957 | 0.989 |
+| | TF-IDF | 0.994 | 0.115 | 0.948 | 0.996 |
+| | TF-IDF on B3's training split | 0.975 | 0.082 | 0.952 | 0.993 |
+| Scene report | B3 | 0.989 | 0.189 | 0.918 | 0.980 |
+| | TF-IDF | 1.000 | 0.325 | 0.874 | 0.996 |
+| | TF-IDF on B3's training split | 1.000 | 0.964 | 0.701 | 0.991 |
+| Claim and two honest reports | B3 | 0.945 | 0.136 | 0.915 | 0.972 |
+| | TF-IDF | 0.983 | 0.187 | 0.915 | 0.978 |
+| | TF-IDF on B3's training split | 0.913 | 0.107 | 0.910 | 0.967 |
+
+| F1 difference, B3 minus | Bare claim | Scene report | Claim and reports |
+|---|---|---|---|
+| TF-IDF | +0.008 [−0.016, 0.033] | +0.043 [0.017, 0.069] | 0.000 [−0.025, 0.024] |
+| TF-IDF on B3's training split | +0.004 [−0.018, 0.027] | +0.216 [0.195, 0.238] | +0.005 [−0.020, 0.031] |
+
+**Reading.** On bare claims and on joined reports the methods are tied. The earlier result that TF-IDF beats the pipeline compared a bare claim with a scene report. Inside the scene report B3 is ahead at 0.5, but TF-IDF ranks the messages better. Its threshold is shifted by the template words, most strongly when it learned from the same one-sided scene reports as B3. B3 was hard-mined on errors from this set, and TF-IDF was not.
+
+**Adaptive attacks.** No model or policy is proposed for adoption, so the archived comparison on 89 attacks stands and was not repeated.
+
+## Overlap check of the pilot data
+
+All 600 different pilot claims were compared with every known training and evaluation file. No exact match, and none reached a screening threshold. The highest character similarity is 0.27 (limit 0.80) and the highest cosine 0.79 (limit 0.95).

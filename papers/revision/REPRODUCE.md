@@ -52,6 +52,7 @@ python ite_bench/build_ite_bench.py
 | v2.5b, first three rows | Archived runs in `b3_eval/v25_finetune/` | Base, mixed, continued |
 | Bare claim against scene report | `b3_format.py` | Hard-mined |
 | Fusion rules | `semantic_comparison.py fusion` | Hard-mined (recorded scores) |
+| B3 and TF-IDF on identical inputs | `semantic_comparison.py inputs` | Hard-mined |
 | TF-IDF and intervals | `text_baseline.py`, `cluster_ci.py` | TF-IDF |
 | Prompt guard | `guard_baseline.py` | ProtectAI |
 | Field study | `field_results.py` | **Mixed**. See below |
