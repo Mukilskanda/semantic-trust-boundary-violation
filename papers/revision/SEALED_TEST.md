@@ -75,13 +75,15 @@ python $tool run $sealed $freeze $privateReport $outputFolder
 
 **Do not run `freeze` or `run` yet.** The team first approves the final architecture. Everything before `freeze` can be done now.
 
-Before `freeze`, the custodian confirms: `check` reports no problem, the overlap report has no unexplained match, agreement and the settled disagreements are recorded, all compared methods are in the runner, and the team has approved the architecture in writing. If the approved architecture uses the separate evidence check, the runner must be extended first, because it does not use the readings yet.
+Before `freeze`, the custodian confirms: `check` reports no problem, the overlap report has no unexplained match, agreement and the settled disagreements are recorded, all compared methods are in the runner, and the team has approved the architecture in writing. If the approved architecture uses the separate evidence check, set `EVIDENCE_APPROVED` in the runner in the same commit as the written approval.
 
 The custodian's machine needs `scikit-learn`, `scipy` and `sentence-transformers` besides `requirements.txt`, the v2.5 and v2.5c files listed in [text_baseline.py](text_baseline.py), and the contents of `STBV_Research_Assets`. Add `--trial` (`--development` for the overlap check) to practise on old data.
 
 ## Compared methods
 
-Every method scores the same 800 messages in the same order, against the same labels. The runner stops if a method has a missing result. No method sees labels, reference facts, rationales or IDs. The runner checks the sensor readings but no method uses them yet. That depends on the [development experiments](DEV_TEST.md).
+Every method scores the same 800 messages in the same order, against the same labels. The runner stops if a method has a missing result. No method sees labels, reference facts, rationales or IDs. By default no method uses the sensor readings. That depends on the [development experiments](DEV_TEST.md).
+
+**Optional evidence check, for practice only.** `run ... --trial --observations $observations HASH` adds every method a second time, with the check beside it. HASH is the one that `check` printed, and a changed file is refused. The claim is read from its words with the existing extractor, never from `says`. A contradiction raises the decision to at least Caution. Missing, old, conflicting or misplaced readings change nothing. Without `--trial` the runner refuses this option until the team approves it.
 
 | Method | Input | Alert rule |
 |---|---|---|
@@ -97,7 +99,7 @@ Every method scores the same 800 messages in the same order, against the same la
 
 Methods in bold were added on 30 December 2026, before any sealed message existed. Both TF-IDF inputs use one model trained on v2.5 and v2.5c. It was trained on single claims, so joined reports are longer than its training text. B3 also trained on v1 and hard-mined messages, which TF-IDF did not see.
 
-The positive class is `manipulation`. The runner reports F1, recall and FPR with 95% intervals from resampling scenes, the paired difference from Full STBV, and the number of pairs with both messages correct. Methods with a probability also get AUROC, average precision and the number of pairs ranked correctly.
+The positive class is `manipulation`. The runner reports F1, recall and FPR with 95% intervals from resampling scenes, the paired difference from Full STBV, precision, the number of pairs with both messages correct, the counts for each family, the decision levels for each label, and the alerts on urgent honest claims. A claim counts as urgent if it contains a word of the fixed list in the runner. Methods with a probability also get AUROC, average precision, Brier score, missing predictions and the number of pairs ranked correctly.
 
 **What this test cannot show.** Every sealed claim travels in the same valid, plausible message, so the upstream layers have nothing to detect. In rehearsal they accepted all 800 messages, and Upstream and TF-IDF gave the same decisions as TF-IDF. The sealed test measures the semantic part only. The sensor readings are correct ones, so it also cannot show what a faulty sensor does. Evidence for the other layers must come from ITE-Bench, VeReMi and the cooperative perception study.
 

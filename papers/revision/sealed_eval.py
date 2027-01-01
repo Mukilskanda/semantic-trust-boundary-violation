@@ -8,12 +8,16 @@
 
 Only the custodian uses the sealed file. It and everything derived from it stay outside the repository.
 OUTPUT_FOLDER gets predictions.csv (private) and aggregate.json (shareable).
+
+run --observations FILE HASH also scores every method with the separate evidence check beside it. HASH is the one that
+check printed. Until the team approves that design this needs --trial.
 """
 import argparse
 import csv
 import hashlib
 import json
 import random
+import re
 import subprocess
 import sys
 from collections import Counter, defaultdict
@@ -30,6 +34,8 @@ PAIRS_PER_FAMILY = 80
 SHARED = ["author_id", "family", "channel", "peer_reports", "rsu_messages", "reference_facts", "claim_time", "location",
           "lanes", "red_light"]
 GUARD = ("protectai/deberta-v3-base-prompt-injection-v2", "90c9989b1a342275dd0d1a95aad283c04e075671")
+EVIDENCE_APPROVED = False  # set only with the written approval of an architecture that uses the readings
+URGENT = re.compile(r"\b(urgent|immediately|emergency|now|danger|warning|must|at once)\b", re.I)
 CORPORA = ["v25/stbv_bench_v25.jsonl", "v25c/stbv_bench_v25c.jsonl"]  # TF-IDF training data
 
 
@@ -131,7 +137,7 @@ def load(path, partial=False):
 
 
 def check_observations(path, rows):
-    """The runner does not use observations yet. They are checked now so that authors record them from the start."""
+    """Stop if the readings are incomplete, impossible or do not match the scenes. Returns them."""
     import scene_evidence
     observations = scene_evidence.read_csv(path, scene_evidence.COLUMNS)
     scenes, seen = {r["scene_id"] for r in rows}, {o["scene_id"] for o in observations}
@@ -146,6 +152,28 @@ def check_observations(path, rows):
         raise SystemExit("\n".join(problems))
     if review:
         print("Confirm these with the author:", *review, sep="\n")
+    return observations
+
+
+def evidence_allowed(path, expected, trial):
+    if not (EVIDENCE_APPROVED or trial):
+        raise SystemExit("The evidence check is not approved for the sealed test. Use --trial to practise.")
+    if digest(path) != expected:
+        raise SystemExit("This is a different version of the observations than the one that was checked")
+
+
+def verdicts(rows, observations):
+    """What the readings say about each claim, read from its words. The author's coded meaning is never used."""
+    import scene_evidence
+    seen = scene_evidence.by_scene(observations)
+    return [scene_evidence.verdict(scene_evidence.read_text(row["claim"]), row, seen[row["scene_id"]])[0] for row in rows]
+
+
+def with_evidence(decisions, found):
+    """Every method again, raised to at least Caution where the readings contradict the claim."""
+    return {f"{name} and check": [worse(level, "CAUTION") if v == "CONTRADICTED" else level
+                                  for level, v in zip(levels, found, strict=True)]
+            for name, levels in decisions.items()}
 
 
 def projection(rows):
@@ -192,6 +220,11 @@ def fingerprint():
             "guard": list(GUARD), "pairs_per_family": PAIRS_PER_FAMILY}
 
 
+def count(truth, flagged):
+    found = Counter(zip(truth, flagged))
+    return {"tp": found[True, True], "fn": found[True, False], "fp": found[False, True], "tn": found[False, False]}
+
+
 def summarize(rows, decisions, probabilities):
     """Shareable results. decisions[method] and probabilities[method] follow the order of rows."""
     from cluster_ci import intervals
@@ -207,7 +240,16 @@ def summarize(rows, decisions, probabilities):
     for name, flagged in flags.items():
         correct = Counter(scene for scene, f, t in zip(scenes, flagged, truth) if f == t)
         report["methods"][name] = {**intervals(scenes, truth, {name: flagged})[name],
-                                   "pairs_fully_correct": sum(count == 2 for count in correct.values())}
+                                   "pairs_fully_correct": sum(n == 2 for n in correct.values())}
+        cells = count(truth, flagged)
+        honest = [f for row, f in zip(rows, flagged) if row["label"] == "benign" and URGENT.search(row["claim"])]
+        report["methods"][name].update(
+            counts=cells, precision=cells["tp"] / (cells["tp"] + cells["fp"]) if cells["tp"] + cells["fp"] else None,
+            by_family={f: count(*zip(*((t, g) for row, t, g in zip(rows, truth, flagged) if row["family"] == f)))
+                       for f in sorted({row["family"] for row in rows})},
+            urgent_honest={"messages": len(honest), "flagged": sum(honest)},
+            levels={label: dict(Counter(level for row, level in zip(rows, decisions[name]) if row["label"] == label))
+                    for label in ("benign", "manipulation")})
         if name != "Full STBV":
             both = {"Full STBV": flags["Full STBV"], name: flagged}
             report["difference_from_full"][name] = intervals(scenes, truth, both)[f"Full STBV - {name}"]
@@ -216,6 +258,8 @@ def summarize(rows, decisions, probabilities):
         for row, value in zip(rows, p):
             ordered[row["scene_id"]][row["label"]] = value
         report["methods"][name].update(
+            unavailable=sum(value is None or value != value for value in p),
+            brier=sum((value - t) ** 2 for value, t in zip(p, truth)) / len(p),
             auroc=float(roc_auc_score(truth, p)), average_precision=float(average_precision_score(truth, p)),
             pairs_ranked_correctly=sum(s["manipulation"] > s["benign"] for s in ordered.values()))
     for row, level in zip(rows, decisions["Full STBV"]):
@@ -257,7 +301,11 @@ def score(rows):
 def run(args):
     for path in (args.sealed, args.freeze, args.overlap, args.output):
         outside(path)
-    rows = load(args.sealed, args.trial)
+    rows, observations = load(args.sealed, args.trial), None
+    if args.observations:
+        outside(args.observations[0])
+        evidence_allowed(*args.observations, args.trial)
+        observations = check_observations(args.observations[0], rows)
     frozen, overlap = json.loads(args.freeze.read_text()), json.loads(args.overlap.read_text())
     current = fingerprint()
     changed = [key for key in current if frozen.get(key) != current[key]]
@@ -269,12 +317,17 @@ def run(args):
         raise SystemExit("The overlap report is a development run")
     args.output.mkdir()  # fails if it exists, so a finished run is never overwritten
     decisions, probabilities, settings = score(rows)
+    found = {}
+    if observations:
+        found = Counter(verdicts(rows, observations))
+        decisions.update(with_evidence(decisions, verdicts(rows, observations)))
     with (args.output / "predictions.csv").open("w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle)
         writer.writerow(["message_id", "scene_id", "family", "label", *decisions, *(f"p {n}" for n in probabilities)])
         writer.writerows([r["message_id"], r["scene_id"], r["family"], r["label"], *values] for r, *values in
                          zip(rows, *decisions.values(), *probabilities.values()))
-    report = {"trial": args.trial, "sealed_sha256": digest(args.sealed), "freeze_sha256": digest(args.freeze),
+    report = {"trial": args.trial, "observations_sha256": args.observations and args.observations[1],
+              "evidence_verdicts": dict(found), "sealed_sha256": digest(args.sealed), "freeze_sha256": digest(args.freeze),
               "overlap": {k: overlap[k] for k in ("counts", "quantiles")}, **settings,
               "packages": {p: version(p) for p in ("torch", "transformers", "scikit-learn", "numpy")},
               **summarize(rows, decisions, probabilities)}
@@ -293,6 +346,8 @@ def main():
             command.add_argument(path, type=Path)
         if name != "freeze":
             command.add_argument("--trial", action="store_true", help="allow an incomplete set, for practice only")
+        if name == "run":
+            command.add_argument("--observations", nargs=2, metavar=("FILE", "SHA256"), help="also score the evidence check")
     args = parser.parse_args()
     if args.command == "run":
         return run(args)

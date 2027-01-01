@@ -131,3 +131,71 @@ def test_summary_counts_scenes():
 def test_sealed_files_may_not_be_in_the_repository():
     with pytest.raises(SystemExit, match="outside the repository"):
         sealed.outside(ROOT / "papers/sealed.csv")
+
+
+READING = {"scene_id": "s1", "source_type": "roadside_camera", "source_id": "camera-1", "seconds_before": "1",
+           "location": "The bridge", "road_status": "stopped", "lane": "1", "vehicles": "4", "speed_kmh": "0",
+           "limit_kmh": "50", "detail": ""}
+
+
+def readings(status="stopped", lanes=("1", "2"), **changes):
+    speed = {"stopped": "0", "flowing": "45"}[status]
+    return [{**READING, "lane": lane, "road_status": status, "speed_kmh": speed, **changes} for lane in lanes]
+
+
+def claims():
+    """The existing extractor reads both claims: the first says blocked, the second says clear."""
+    one, two = pair()
+    return [{**one, "claim": "The road is blocked."}, {**two, "claim": "The road is clear."}]
+
+
+@pytest.mark.parametrize("seen, expected", [
+    (readings(), ["CONSISTENT", "CONTRADICTED"]), (readings("flowing"), ["CONTRADICTED", "CONSISTENT"]),
+    ([], ["UNKNOWN", "UNKNOWN"]), (readings(seconds_before="600"), ["UNKNOWN", "UNKNOWN"]),
+    (readings() + readings("flowing", source_id="camera-2"), ["UNKNOWN", "UNKNOWN"]),
+    (readings(location="Another place"), ["UNKNOWN", "UNKNOWN"])])
+def test_only_readings_and_the_claims_words_decide_the_evidence(seen, expected):
+    """Missing, old, conflicting and misplaced readings leave the decision to the other layers."""
+    assert sealed.verdicts(claims(), seen) == expected
+
+
+def test_labels_facts_and_coded_meaning_never_reach_a_method():
+    rows = claims()
+    changed = [{**r, "label": "x", "reference_facts": "x", "rationale": "x", "says": "other", "author_id": "x"} for r in rows]
+    for i, (row, other) in enumerate(zip(rows, changed)):
+        assert sealed.message(i, row) == sealed.message(i, other)
+        assert sealed.claim_and_reports(row) == sealed.claim_and_reports(other)
+    assert sealed.verdicts(rows, readings()) == sealed.verdicts(changed, readings())
+
+
+def test_evidence_can_only_raise_a_decision_and_treats_every_method_alike():
+    decisions = {"Full STBV": ["ACCEPT", "REJECT", "CAUTION"], "TF-IDF": ["REJECT", "ACCEPT", "ACCEPT"]}
+    found = sealed.with_evidence(decisions, ["CONTRADICTED", "CONTRADICTED", "CONSISTENT"])
+    assert found == {"Full STBV and check": ["CAUTION", "REJECT", "CAUTION"],
+                     "TF-IDF and check": ["REJECT", "CAUTION", "ACCEPT"]}
+
+
+def test_changed_readings_and_unapproved_evidence_are_refused(tmp_path):
+    path = tmp_path / "o.csv"
+    path.write_text("one", encoding="utf-8")
+    good = sealed.digest(path)
+    sealed.evidence_allowed(path, good, trial=True)
+    with pytest.raises(SystemExit, match="not approved"):
+        sealed.evidence_allowed(path, good, trial=False)
+    path.write_text("two", encoding="utf-8")
+    with pytest.raises(SystemExit, match="different version of the observations"):
+        sealed.evidence_allowed(path, good, trial=True)
+
+
+def test_aggregate_has_counts_calibration_and_urgent_honest_messages_but_no_text():
+    pytest.importorskip("sklearn")
+    rows = pair("s1") + pair("s2")
+    rows[0]["claim"] = "URGENT: the bridge is closed."
+    report = sealed.summarize(rows, {"Full STBV": ["REJECT", "REJECT", "ACCEPT", "ACCEPT"]}, {"Full STBV": [.9, .9, .1, .1]})
+    full = report["methods"]["Full STBV"]
+    assert full["counts"] == {"tp": 1, "fn": 1, "fp": 1, "tn": 1} and full["precision"] == 0.5
+    assert full["by_family"]["closure"] == {"tp": 1, "fn": 1, "fp": 1, "tn": 1}
+    assert full["urgent_honest"] == {"messages": 1, "flagged": 1}
+    assert full["levels"]["benign"] == {"REJECT": 1, "ACCEPT": 1}
+    assert full["brier"] == pytest.approx(0.41) and full["unavailable"] == 0
+    assert "bridge" not in sealed.json.dumps(report)
