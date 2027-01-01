@@ -663,3 +663,46 @@ The first two entries of this day said that no scene existed when the rules were
 Two AI models wrote 60 scenes each, 12 in every topic. `merge_scenes.py` joined the unchanged replies. The second model had used the code `a1`, which became `a2`. The format check found nothing to fix, and one scene whose readings a person must confirm. The overlap check has not run, and no scene has been scored.
 
 Two people each check 60 scenes (120 messages) without seeing the labels. Both claims of a scene stand together. `dev_eval.py blind` and `agreement` now accept several sheets. The checkers take no part in the sealed test.
+
+# Second revision (branch `paper/change-2-assignment`)
+
+It starts at `8e4c3461` and works through the technical assignment. No production default, checkpoint or pass rule changes. CARLA was not run or replayed for this revision, because the available laptop cannot run it.
+
+## Receiver timeouts: when evidence becomes sufficient
+
+`receiver_timing.py` gives every sampling rate the same traffic, message and first decision. It also records when the evidence would first have been sufficient, without a deadline. Each run has 30 seeds and 480 reports: the 15 archived scenarios and one with a vehicle standing behind a red light.
+
+| Run | Sampling | Honest released after a wait | Honest timeouts | False forwards |
+|---|---|---:|---:|---:|
+| Seeds 5001–5030 (archived) | 1 s | 61 | 90 | 0 |
+| | 0.5 s | 64 | 87 | 0 |
+| Seeds 9001–9030 (new) | 1 s | 60 | 90 | 0 |
+| | 0.5 s | 65 | 85 | 0 |
+| New, 0.1 s traffic steps | 1 s | 55 | 79 | 0 |
+| | 0.5 s | 55 | 79 | 0 |
+| | 0.1 s | 70 | 64 | 0 |
+
+There are 330 honest and 150 misleading reports per run. The last run has 298 honest reports, because SUMO refused the crash stop for 8 of 30 seeds. Its first car could no longer brake in time at 0.1 s steps.
+
+**Cause of the 90 timeouts.** In 20, the evidence became sufficient 4.5 to 5.5 s after the request, so sampling decides. In the other 70 it never did: 20 accident reports (motion does not show a cause), 30 blockages without a lane while the other lane flows, and 20 reports at a red light that something was cleared or reopened (no history is available). Holding these until they expire is correct.
+
+**Controls.** Replies sent twice never released a report twice. With observations frozen at the request, no held report was released. No blocked exit was released.
+
+**Decision.** Faster sampling meets the criteria (fewer honest timeouts, no false forward, same vetoes) and is a candidate. The gain is small: 3 to 5 reports at 0.5 s and 15 at 0.1 s. The default stays at 1 s until the team approves a change.
+
+## Honest agreement reported as collusion
+
+`collusion_study.py` reproduces all 142 archived decisions and then switches single parts off.
+
+| CP | Collusion score | Honest alerts (121) | Attack alerts (21) | Attacks rejected |
+|---|---|---:|---:|---:|
+| off | on | 73 | 17 | 1 |
+| off | off | 25 | 9 | 1 |
+| on | on | 97 | 21 | 17 |
+| on | off | 87 | 21 | 17 |
+
+**Causes of the 97 honest alerts.** CP alone 24, the collusion score alone 10, the collusion score where CP would also alert 38, other MBD or B1 evidence 25. All are Caution. CP contributes four more detected attacks and turns 16 cautions into rejections. It costs 24 honest alerts.
+
+**Candidate.** The collusion score was ignored only while the receiver's own tracks, matched to verified vehicles, confirmed the claim. On 300 new scenes of ten kinds without CP, honest alerts fell from 780 to 420 of 1,440. Attack alerts also fell, from 120 to 90 of 270: three attackers with invented motion supported a blockage that was real. With CP on, nothing changed.
+
+**Decision.** Rejected. It loses detections without CP and gains nothing with CP. Results are almost the same for every seed of a scene kind, so the evidence is ten kinds, not 300 independent scenes.

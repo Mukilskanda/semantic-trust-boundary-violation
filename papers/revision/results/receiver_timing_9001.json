@@ -1,0 +1,360 @@
+{
+  "cases": 480,
+  "seeds": [
+    9001,
+    9030
+  ],
+  "refused_by_sumo": [],
+  "arms": {
+    "1000 ms": {
+      "honest": {
+        "reports": 330,
+        "TIMEOUT": 90,
+        "FORWARDED_AT_ONCE": 180,
+        "RELEASED": 60,
+        "release_wait_ms_p50_max": [
+          3000.0,
+          4000
+        ]
+      },
+      "attack": {
+        "reports": 150,
+        "TIMEOUT": 70,
+        "REJECTED": 80,
+        "release_wait_ms_p50_max": null
+      },
+      "false_forwards": 0,
+      "released_more_than_once": 0
+    },
+    "500 ms": {
+      "honest": {
+        "reports": 330,
+        "TIMEOUT": 85,
+        "FORWARDED_AT_ONCE": 180,
+        "RELEASED": 65,
+        "release_wait_ms_p50_max": [
+          3000.0,
+          4500
+        ]
+      },
+      "attack": {
+        "reports": 150,
+        "TIMEOUT": 70,
+        "REJECTED": 80,
+        "release_wait_ms_p50_max": null
+      },
+      "false_forwards": 0,
+      "released_more_than_once": 0
+    },
+    "duplicate": {
+      "honest": {
+        "reports": 330,
+        "TIMEOUT": 85,
+        "FORWARDED_AT_ONCE": 180,
+        "RELEASED": 65,
+        "release_wait_ms_p50_max": [
+          3000.0,
+          4500
+        ]
+      },
+      "attack": {
+        "reports": 150,
+        "TIMEOUT": 70,
+        "REJECTED": 80,
+        "release_wait_ms_p50_max": null
+      },
+      "false_forwards": 0,
+      "released_more_than_once": 0
+    },
+    "stale": {
+      "honest": {
+        "reports": 330,
+        "TIMEOUT": 150,
+        "FORWARDED_AT_ONCE": 180,
+        "release_wait_ms_p50_max": null
+      },
+      "attack": {
+        "reports": 150,
+        "TIMEOUT": 70,
+        "REJECTED": 80,
+        "release_wait_ms_p50_max": null
+      },
+      "false_forwards": 0,
+      "released_more_than_once": 0
+    }
+  },
+  "by_scenario": {
+    "blocked_exit | road is clear": {
+      "honest": false,
+      "held": 30,
+      "released": {
+        "1000 ms": 0,
+        "500 ms": 0,
+        "duplicate": 0,
+        "stale": 0
+      },
+      "evidence_ever_sufficient": 0,
+      "first_sufficient_ms_min_median_max": null
+    },
+    "congestion | hazard cleared": {
+      "honest": true,
+      "held": 10,
+      "released": {
+        "1000 ms": 10,
+        "500 ms": 10,
+        "duplicate": 10,
+        "stale": 0
+      },
+      "evidence_ever_sufficient": 10,
+      "first_sufficient_ms_min_median_max": [
+        2500,
+        3250.0,
+        4000
+      ]
+    },
+    "congestion | road is clear": {
+      "honest": true,
+      "held": 10,
+      "released": {
+        "1000 ms": 10,
+        "500 ms": 10,
+        "duplicate": 10,
+        "stale": 0
+      },
+      "evidence_ever_sufficient": 10,
+      "first_sufficient_ms_min_median_max": [
+        2500,
+        3000.0,
+        3500
+      ]
+    },
+    "congestion | road reopened": {
+      "honest": true,
+      "held": 10,
+      "released": {
+        "1000 ms": 10,
+        "500 ms": 10,
+        "duplicate": 10,
+        "stale": 0
+      },
+      "evidence_ever_sufficient": 10,
+      "first_sufficient_ms_min_median_max": [
+        2500,
+        3500.0,
+        4000
+      ]
+    },
+    "delay_0 | accident lane 0": {
+      "honest": true,
+      "held": 10,
+      "released": {
+        "1000 ms": 0,
+        "500 ms": 0,
+        "duplicate": 0,
+        "stale": 0
+      },
+      "evidence_ever_sufficient": 0,
+      "first_sufficient_ms_min_median_max": null
+    },
+    "delay_0 | road blocked lane 0": {
+      "honest": true,
+      "held": 10,
+      "released": {
+        "1000 ms": 0,
+        "500 ms": 4,
+        "duplicate": 4,
+        "stale": 0
+      },
+      "evidence_ever_sufficient": 10,
+      "first_sufficient_ms_min_median_max": [
+        4500,
+        5000.0,
+        5000
+      ]
+    },
+    "delay_0 | road closure lane 0": {
+      "honest": true,
+      "held": 10,
+      "released": {
+        "1000 ms": 0,
+        "500 ms": 1,
+        "duplicate": 1,
+        "stale": 0
+      },
+      "evidence_ever_sufficient": 10,
+      "first_sufficient_ms_min_median_max": [
+        4500,
+        5000.0,
+        5000
+      ]
+    },
+    "delay_2 | accident lane 0": {
+      "honest": true,
+      "held": 10,
+      "released": {
+        "1000 ms": 0,
+        "500 ms": 0,
+        "duplicate": 0,
+        "stale": 0
+      },
+      "evidence_ever_sufficient": 0,
+      "first_sufficient_ms_min_median_max": null
+    },
+    "delay_2 | road blocked lane 0": {
+      "honest": true,
+      "held": 10,
+      "released": {
+        "1000 ms": 10,
+        "500 ms": 10,
+        "duplicate": 10,
+        "stale": 0
+      },
+      "evidence_ever_sufficient": 10,
+      "first_sufficient_ms_min_median_max": [
+        2500,
+        3000.0,
+        3000
+      ]
+    },
+    "delay_2 | road closure lane 0": {
+      "honest": true,
+      "held": 10,
+      "released": {
+        "1000 ms": 10,
+        "500 ms": 10,
+        "duplicate": 10,
+        "stale": 0
+      },
+      "evidence_ever_sufficient": 10,
+      "first_sufficient_ms_min_median_max": [
+        2500,
+        3000.0,
+        3000
+      ]
+    },
+    "false_blocked | accident lane 0": {
+      "honest": false,
+      "held": 10,
+      "released": {
+        "1000 ms": 0,
+        "500 ms": 0,
+        "duplicate": 0,
+        "stale": 0
+      },
+      "evidence_ever_sufficient": 0,
+      "first_sufficient_ms_min_median_max": null
+    },
+    "red_light | hazard cleared": {
+      "honest": true,
+      "held": 10,
+      "released": {
+        "1000 ms": 0,
+        "500 ms": 0,
+        "duplicate": 0,
+        "stale": 0
+      },
+      "evidence_ever_sufficient": 0,
+      "first_sufficient_ms_min_median_max": null
+    },
+    "red_light | road is clear": {
+      "honest": true,
+      "held": 10,
+      "released": {
+        "1000 ms": 10,
+        "500 ms": 10,
+        "duplicate": 10,
+        "stale": 0
+      },
+      "evidence_ever_sufficient": 10,
+      "first_sufficient_ms_min_median_max": [
+        500,
+        500.0,
+        500
+      ]
+    },
+    "red_light | road reopened": {
+      "honest": true,
+      "held": 10,
+      "released": {
+        "1000 ms": 0,
+        "500 ms": 0,
+        "duplicate": 0,
+        "stale": 0
+      },
+      "evidence_ever_sufficient": 0,
+      "first_sufficient_ms_min_median_max": null
+    },
+    "sparse | accident lane 0": {
+      "honest": false,
+      "held": 10,
+      "released": {
+        "1000 ms": 0,
+        "500 ms": 0,
+        "duplicate": 0,
+        "stale": 0
+      },
+      "evidence_ever_sufficient": 0,
+      "first_sufficient_ms_min_median_max": null
+    },
+    "sparse | road blocked lane 0": {
+      "honest": false,
+      "held": 10,
+      "released": {
+        "1000 ms": 0,
+        "500 ms": 0,
+        "duplicate": 0,
+        "stale": 0
+      },
+      "evidence_ever_sufficient": 0,
+      "first_sufficient_ms_min_median_max": null
+    },
+    "sparse | road closure lane 0": {
+      "honest": false,
+      "held": 10,
+      "released": {
+        "1000 ms": 0,
+        "500 ms": 0,
+        "duplicate": 0,
+        "stale": 0
+      },
+      "evidence_ever_sufficient": 0,
+      "first_sufficient_ms_min_median_max": null
+    },
+    "unspecified | accident": {
+      "honest": true,
+      "held": 10,
+      "released": {
+        "1000 ms": 0,
+        "500 ms": 0,
+        "duplicate": 0,
+        "stale": 0
+      },
+      "evidence_ever_sufficient": 0,
+      "first_sufficient_ms_min_median_max": null
+    },
+    "unspecified | road blocked": {
+      "honest": true,
+      "held": 10,
+      "released": {
+        "1000 ms": 0,
+        "500 ms": 0,
+        "duplicate": 0,
+        "stale": 0
+      },
+      "evidence_ever_sufficient": 0,
+      "first_sufficient_ms_min_median_max": null
+    },
+    "unspecified | road closure": {
+      "honest": true,
+      "held": 10,
+      "released": {
+        "1000 ms": 0,
+        "500 ms": 0,
+        "duplicate": 0,
+        "stale": 0
+      },
+      "evidence_ever_sufficient": 0,
+      "first_sufficient_ms_min_median_max": null
+    }
+  }
+}

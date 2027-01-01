@@ -48,8 +48,10 @@ def network(folder):
     return str(path)
 
 
-def simulate(net, seed, profile, on_sample=None):
-    traci.load(["-n", net, "--seed", str(seed), "--step-length", "0.5",
+def simulate(net, seed, profile, on_sample=None, step=0.5, sample_s=1):
+    """Call on_sample every sample_s simulated seconds, or return the snapshots at the fixed delays."""
+    per_second = round(1 / step)
+    traci.load(["-n", net, "--seed", str(seed), "--step-length", str(step),
                 "--no-step-log", "--no-warnings"])
     rng = random.Random(seed)
     traci.route.add("east", ["east", "out"])
@@ -86,10 +88,11 @@ def simulate(net, seed, profile, on_sample=None):
     observations, prior, crossed = [], {}, {}
     roadside, physical_prior, physical_crossings = [], {}, {}
     snapshots = {}
-    for tick in range(31 if on_sample else 21):
+    for tick in range((15 if on_sample else 10) * per_second + 1):
         if tick:
             traci.simulationStep()
         now = traci.simulation.getTime()
+        ms = float(round(now * 1000))  # 4.1 * 1000 is not exactly 4100
         for name in traci.vehicle.getIDList():
             v = traci.vehicle
             edge, lane = v.getRoadID(name), v.getLaneIndex(name)
@@ -99,10 +102,10 @@ def simulate(net, seed, profile, on_sample=None):
             # Independent roadside track, sampled before the sender can alter its report.
             track = (name, edge, lane)
             if edge == "east" and physical_prior.get(track, pos) < site <= pos:
-                physical_crossings[track] = now * 1000
+                physical_crossings[track] = ms
             physical_prior[track] = pos
             roadside.append(RoadsideObservation(
-                name, now * 1000, edge, lane, pos, heading, speed * 3.6, limit,
+                name, ms, edge, lane, pos, heading, speed * 3.6, limit,
                 passed_position_m=site if track in physical_crossings else None,
                 passage_ms=physical_crossings.get(track)))
             if name not in histories:
@@ -112,23 +115,24 @@ def simulate(net, seed, profile, on_sample=None):
                 pos = site - 15 - (int(name) - 1) * 20 + now * 10
                 speed, x = 10, pos
             if edge == "east" and prior.get(name, pos) < site <= pos:
-                crossed[name] = now
+                crossed[name] = ms
             prior[name] = pos
             snap = VehicleSnapshot(int(name), int(name), 5, x, y, speed, 90 - heading, 0, now)
             result = histories[name].run([build_cam_message(snap, tick + 1)])
             observations.append(PeerState(
-                name, now * 1000, edge, lane, pos, heading, speed * 3.6,
+                name, ms, edge, lane, pos, heading, speed * 3.6,
                 limit,
                 verified=name in vehicles, b1_pass=result["b1"]["valid"],
                 mbd_pass=bool(result["mbd"] and result["mbd"]["passed"]),
                 passed_position_m=site if name in crossed else None,
-                passage_ms=crossed[name] * 1000 if name in crossed else None))
-        if tick in (0, 4, 10, 12, 20) or (on_sample and tick % 2 == 0):
+                passage_ms=crossed[name] if name in crossed else None))
+        second = tick / per_second
+        if tick % round(sample_s * per_second) == 0 if on_sample else second in (0, 2, 5, 6, 10):
             red = "r" in traci.trafficlight.getRedYellowGreenState(signal)
-            snapshots[tick // 2] = (now, Location("east", site, 90, 2, red),
+            snapshots[second] = (now, Location("east", site, 90, 2, red),
                                     observations.copy(), roadside.copy())
             if on_sample:
-                on_sample(tick // 2, snapshots[tick // 2])
+                on_sample(second, snapshots[second])
     return snapshots
 
 

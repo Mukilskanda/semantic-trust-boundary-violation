@@ -1,0 +1,517 @@
+{
+  "archive": {
+    "messages": 142,
+    "arms": {
+      "cp_off_collusion_on": {
+        "honest": {
+          "messages": 121,
+          "ACCEPT": 48,
+          "CAUTION": 73,
+          "alerts": 73
+        },
+        "attack": {
+          "messages": 21,
+          "ACCEPT": 4,
+          "REJECT": 1,
+          "CAUTION": 16,
+          "alerts": 17
+        }
+      },
+      "cp_off_collusion_off": {
+        "honest": {
+          "messages": 121,
+          "ACCEPT": 96,
+          "CAUTION": 25,
+          "alerts": 25
+        },
+        "attack": {
+          "messages": 21,
+          "ACCEPT": 12,
+          "REJECT": 1,
+          "CAUTION": 8,
+          "alerts": 9
+        }
+      },
+      "cp_on_collusion_on": {
+        "honest": {
+          "messages": 121,
+          "ACCEPT": 24,
+          "CAUTION": 97,
+          "alerts": 97
+        },
+        "attack": {
+          "messages": 21,
+          "REJECT": 17,
+          "CAUTION": 4,
+          "alerts": 21
+        }
+      },
+      "cp_on_collusion_off": {
+        "honest": {
+          "messages": 121,
+          "ACCEPT": 34,
+          "CAUTION": 87,
+          "alerts": 87
+        },
+        "attack": {
+          "messages": 21,
+          "REJECT": 17,
+          "CAUTION": 4,
+          "alerts": 21
+        }
+      }
+    },
+    "alert_causes_cp_on": {
+      "honest: CP alone": 24,
+      "honest: collusion score alone": 10,
+      "honest: collusion score, and CP would also alert": 38,
+      "honest: other MBD or B1 evidence": 25,
+      "attack: CP alone": 4,
+      "attack: other MBD or B1 evidence": 9,
+      "attack: collusion score, and CP would also alert": 8
+    },
+    "causes_by_category": {
+      "genuine_multi_vehicle_corroboration": {
+        "honest: CP alone": 5,
+        "honest: collusion score alone": 5,
+        "honest: collusion score, and CP would also alert": 9,
+        "honest: other MBD or B1 evidence": 6
+      },
+      "lone_fabricator_vs_honest_majority": {
+        "honest: CP alone": 5,
+        "honest: other MBD or B1 evidence": 10,
+        "honest: collusion score, and CP would also alert": 8,
+        "attack: CP alone": 4,
+        "honest: collusion score alone": 1,
+        "attack: other MBD or B1 evidence": 1,
+        "attack: collusion score, and CP would also alert": 1
+      },
+      "colluding_minority_consistent_fabrication": {
+        "honest: CP alone": 5,
+        "honest: collusion score alone": 4,
+        "honest: other MBD or B1 evidence": 5,
+        "attack: collusion score, and CP would also alert": 7,
+        "attack: other MBD or B1 evidence": 8,
+        "honest: collusion score, and CP would also alert": 6
+      },
+      "sparse_reporting_uncertainty": {
+        "honest: CP alone": 5,
+        "honest: other MBD or B1 evidence": 3
+      },
+      "natural_sensor_noise_no_attacker": {
+        "honest: CP alone": 4,
+        "honest: collusion score, and CP would also alert": 15,
+        "honest: other MBD or B1 evidence": 1
+      }
+    }
+  },
+  "fresh": {
+    "seeds": [
+      7101,
+      7130
+    ],
+    "cp_off": {
+      "all": {
+        "today": {
+          "honest": {
+            "messages": 1440,
+            "ACCEPT": 660,
+            "CAUTION": 780,
+            "alerts": 780
+          },
+          "attack": {
+            "messages": 270,
+            "ACCEPT": 150,
+            "CAUTION": 120,
+            "alerts": 120
+          }
+        },
+        "no_collusion": {
+          "honest": {
+            "messages": 1440,
+            "ACCEPT": 1440,
+            "alerts": 0
+          },
+          "attack": {
+            "messages": 270,
+            "ACCEPT": 270,
+            "alerts": 0
+          }
+        },
+        "candidate": {
+          "honest": {
+            "messages": 1440,
+            "ACCEPT": 1020,
+            "CAUTION": 420,
+            "alerts": 420
+          },
+          "attack": {
+            "messages": 270,
+            "ACCEPT": 180,
+            "CAUTION": 90,
+            "alerts": 90
+          }
+        }
+      },
+      "by_kind": {
+        "genuine": {
+          "honest_alerts": {
+            "today": 90,
+            "no_collusion": 0,
+            "candidate": 30
+          },
+          "honest": 150,
+          "attack_alerts": {
+            "today": 0,
+            "no_collusion": 0,
+            "candidate": 0
+          },
+          "attacks": 0,
+          "claims_confirmed": 60
+        },
+        "genuine_no_tracks": {
+          "honest_alerts": {
+            "today": 90,
+            "no_collusion": 0,
+            "candidate": 90
+          },
+          "honest": 150,
+          "attack_alerts": {
+            "today": 0,
+            "no_collusion": 0,
+            "candidate": 0
+          },
+          "attacks": 0,
+          "claims_confirmed": 0
+        },
+        "genuine_conflicting_tracks": {
+          "honest_alerts": {
+            "today": 90,
+            "no_collusion": 0,
+            "candidate": 90
+          },
+          "honest": 150,
+          "attack_alerts": {
+            "today": 0,
+            "no_collusion": 0,
+            "candidate": 0
+          },
+          "attacks": 0,
+          "claims_confirmed": 0
+        },
+        "genuine_wrong_association": {
+          "honest_alerts": {
+            "today": 90,
+            "no_collusion": 0,
+            "candidate": 90
+          },
+          "honest": 150,
+          "attack_alerts": {
+            "today": 0,
+            "no_collusion": 0,
+            "candidate": 0
+          },
+          "attacks": 0,
+          "claims_confirmed": 0
+        },
+        "sparse": {
+          "honest_alerts": {
+            "today": 0,
+            "no_collusion": 0,
+            "candidate": 0
+          },
+          "honest": 60,
+          "attack_alerts": {
+            "today": 0,
+            "no_collusion": 0,
+            "candidate": 0
+          },
+          "attacks": 0,
+          "claims_confirmed": 0
+        },
+        "repeated_sender": {
+          "honest_alerts": {
+            "today": 150,
+            "no_collusion": 0,
+            "candidate": 30
+          },
+          "honest": 240,
+          "attack_alerts": {
+            "today": 0,
+            "no_collusion": 0,
+            "candidate": 0
+          },
+          "attacks": 0,
+          "claims_confirmed": 150
+        },
+        "unrelated_traffic": {
+          "honest_alerts": {
+            "today": 90,
+            "no_collusion": 0,
+            "candidate": 30
+          },
+          "honest": 240,
+          "attack_alerts": {
+            "today": 0,
+            "no_collusion": 0,
+            "candidate": 0
+          },
+          "attacks": 0,
+          "claims_confirmed": 60
+        },
+        "lone_dissenter": {
+          "honest_alerts": {
+            "today": 90,
+            "no_collusion": 0,
+            "candidate": 30
+          },
+          "honest": 150,
+          "attack_alerts": {
+            "today": 0,
+            "no_collusion": 0,
+            "candidate": 0
+          },
+          "attacks": 30,
+          "claims_confirmed": 60
+        },
+        "colluding_false_blockage": {
+          "honest_alerts": {
+            "today": 0,
+            "no_collusion": 0,
+            "candidate": 0
+          },
+          "honest": 0,
+          "attack_alerts": {
+            "today": 90,
+            "no_collusion": 0,
+            "candidate": 90
+          },
+          "attacks": 150,
+          "claims_confirmed": 0
+        },
+        "true_claim_false_motion": {
+          "honest_alerts": {
+            "today": 90,
+            "no_collusion": 0,
+            "candidate": 30
+          },
+          "honest": 150,
+          "attack_alerts": {
+            "today": 30,
+            "no_collusion": 0,
+            "candidate": 0
+          },
+          "attacks": 90,
+          "claims_confirmed": 150
+        }
+      },
+      "attack_decisions_lowered_by_candidate": 30,
+      "honest_decisions_lowered_by_candidate": 360,
+      "decisions_changed_without_confirmation": 0
+    },
+    "cp_on": {
+      "all": {
+        "today": {
+          "honest": {
+            "messages": 1440,
+            "ACCEPT": 360,
+            "CAUTION": 1080,
+            "alerts": 1080
+          },
+          "attack": {
+            "messages": 270,
+            "CAUTION": 150,
+            "ACCEPT": 30,
+            "REJECT": 90,
+            "alerts": 240
+          }
+        },
+        "no_collusion": {
+          "honest": {
+            "messages": 1440,
+            "ACCEPT": 600,
+            "CAUTION": 840,
+            "alerts": 840
+          },
+          "attack": {
+            "messages": 270,
+            "CAUTION": 120,
+            "ACCEPT": 60,
+            "REJECT": 90,
+            "alerts": 210
+          }
+        },
+        "candidate": {
+          "honest": {
+            "messages": 1440,
+            "ACCEPT": 360,
+            "CAUTION": 1080,
+            "alerts": 1080
+          },
+          "attack": {
+            "messages": 270,
+            "CAUTION": 150,
+            "ACCEPT": 30,
+            "REJECT": 90,
+            "alerts": 240
+          }
+        }
+      },
+      "by_kind": {
+        "genuine": {
+          "honest_alerts": {
+            "today": 120,
+            "no_collusion": 90,
+            "candidate": 120
+          },
+          "honest": 150,
+          "attack_alerts": {
+            "today": 0,
+            "no_collusion": 0,
+            "candidate": 0
+          },
+          "attacks": 0,
+          "claims_confirmed": 60
+        },
+        "genuine_no_tracks": {
+          "honest_alerts": {
+            "today": 120,
+            "no_collusion": 90,
+            "candidate": 120
+          },
+          "honest": 150,
+          "attack_alerts": {
+            "today": 0,
+            "no_collusion": 0,
+            "candidate": 0
+          },
+          "attacks": 0,
+          "claims_confirmed": 0
+        },
+        "genuine_conflicting_tracks": {
+          "honest_alerts": {
+            "today": 120,
+            "no_collusion": 90,
+            "candidate": 120
+          },
+          "honest": 150,
+          "attack_alerts": {
+            "today": 0,
+            "no_collusion": 0,
+            "candidate": 0
+          },
+          "attacks": 0,
+          "claims_confirmed": 0
+        },
+        "genuine_wrong_association": {
+          "honest_alerts": {
+            "today": 120,
+            "no_collusion": 90,
+            "candidate": 120
+          },
+          "honest": 150,
+          "attack_alerts": {
+            "today": 0,
+            "no_collusion": 0,
+            "candidate": 0
+          },
+          "attacks": 0,
+          "claims_confirmed": 0
+        },
+        "sparse": {
+          "honest_alerts": {
+            "today": 30,
+            "no_collusion": 30,
+            "candidate": 30
+          },
+          "honest": 60,
+          "attack_alerts": {
+            "today": 0,
+            "no_collusion": 0,
+            "candidate": 0
+          },
+          "attacks": 0,
+          "claims_confirmed": 0
+        },
+        "repeated_sender": {
+          "honest_alerts": {
+            "today": 210,
+            "no_collusion": 180,
+            "candidate": 210
+          },
+          "honest": 240,
+          "attack_alerts": {
+            "today": 0,
+            "no_collusion": 0,
+            "candidate": 0
+          },
+          "attacks": 0,
+          "claims_confirmed": 150
+        },
+        "unrelated_traffic": {
+          "honest_alerts": {
+            "today": 120,
+            "no_collusion": 90,
+            "candidate": 120
+          },
+          "honest": 240,
+          "attack_alerts": {
+            "today": 0,
+            "no_collusion": 0,
+            "candidate": 0
+          },
+          "attacks": 0,
+          "claims_confirmed": 60
+        },
+        "lone_dissenter": {
+          "honest_alerts": {
+            "today": 120,
+            "no_collusion": 90,
+            "candidate": 120
+          },
+          "honest": 150,
+          "attack_alerts": {
+            "today": 30,
+            "no_collusion": 30,
+            "candidate": 30
+          },
+          "attacks": 30,
+          "claims_confirmed": 60
+        },
+        "colluding_false_blockage": {
+          "honest_alerts": {
+            "today": 0,
+            "no_collusion": 0,
+            "candidate": 0
+          },
+          "honest": 0,
+          "attack_alerts": {
+            "today": 120,
+            "no_collusion": 90,
+            "candidate": 120
+          },
+          "attacks": 150,
+          "claims_confirmed": 0
+        },
+        "true_claim_false_motion": {
+          "honest_alerts": {
+            "today": 120,
+            "no_collusion": 90,
+            "candidate": 120
+          },
+          "honest": 150,
+          "attack_alerts": {
+            "today": 90,
+            "no_collusion": 90,
+            "candidate": 90
+          },
+          "attacks": 90,
+          "claims_confirmed": 150
+        }
+      },
+      "attack_decisions_lowered_by_candidate": 0,
+      "honest_decisions_lowered_by_candidate": 0,
+      "decisions_changed_without_confirmation": 0
+    }
+  }
+}
