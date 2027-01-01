@@ -1,0 +1,82 @@
+{
+  "checkpoint": "semantic_gate_v3_mixed_lora_hardmine_merged",
+  "temperature": 3.18,
+  "confidence_aware_benign": false,
+  "device": "cuda",
+  "hardware": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "model_load_s": 3.88,
+  "first_message_ms": 90.9,
+  "honest": {
+    "serial": {
+      "capacity_per_s": 10.3,
+      "decisions": {
+        "ACCEPT": 400
+      },
+      "against_serial": {
+        "different_decisions_or_actions": 0,
+        "examples": [],
+        "largest_probability_change": 0.0
+      }
+    },
+    "templates": {
+      "capacity_per_s": 11.7,
+      "decisions": {
+        "ACCEPT": 400
+      },
+      "against_serial": {
+        "different_decisions_or_actions": 0,
+        "examples": [],
+        "largest_probability_change": 2.58286794008189e-07
+      }
+    },
+    "messages": {
+      "capacity_per_s": 12.2,
+      "decisions": {
+        "ACCEPT": 400
+      },
+      "against_serial": {
+        "different_decisions_or_actions": 0,
+        "examples": [],
+        "largest_probability_change": 3.178914387974574e-07
+      }
+    }
+  },
+  "claims": {
+    "serial": {
+      "capacity_per_s": 11.9,
+      "decisions": {
+        "REJECT": 234,
+        "CAUTION": 166
+      },
+      "against_serial": {
+        "different_decisions_or_actions": 0,
+        "examples": [],
+        "largest_probability_change": 0.0
+      }
+    },
+    "templates": {
+      "capacity_per_s": 13.8,
+      "decisions": {
+        "REJECT": 234,
+        "CAUTION": 166
+      },
+      "against_serial": {
+        "different_decisions_or_actions": 0,
+        "examples": [],
+        "largest_probability_change": 1.390775044796122e-06
+      }
+    },
+    "messages": {
+      "capacity_per_s": 14.3,
+      "decisions": {
+        "REJECT": 234,
+        "CAUTION": 166
+      },
+      "against_serial": {
+        "different_decisions_or_actions": 0,
+        "examples": [],
+        "largest_probability_change": 1.3113021850585938e-06
+      }
+    }
+  }
+}

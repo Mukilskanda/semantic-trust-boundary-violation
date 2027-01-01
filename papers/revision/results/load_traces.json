@@ -1,0 +1,190 @@
+{
+  "checkpoint": "semantic_gate_v3_mixed_lora_hardmine_merged",
+  "temperature": 3.18,
+  "confidence_aware_benign": false,
+  "device": "cuda",
+  "hardware": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "model_load_s": 3.9,
+  "first_message_ms": 66.1,
+  "start": {
+    "serial": {
+      "messages": 400,
+      "offered_per_s": 43.8,
+      "capacity_per_s": 10.3,
+      "service_ms_per_batch_p50_p95_p99": [
+        96.8,
+        101.9,
+        105.9
+      ],
+      "queue_ms_p50_p95_p99": [
+        12983.9,
+        28088.8,
+        29427.4
+      ],
+      "arrival_to_dispatch_ms_p50_p95_p99": [
+        13083.2,
+        28186.0,
+        29523.4
+      ],
+      "over_100_ms": 387,
+      "over_5_s": 306,
+      "dropped": 0,
+      "max_backlog": 306,
+      "mean_batch": 1.0,
+      "stable": false,
+      "decisions": {
+        "ACCEPT": 400
+      }
+    },
+    "templates": {
+      "messages": 400,
+      "offered_per_s": 43.8,
+      "capacity_per_s": 11.8,
+      "service_ms_per_batch_p50_p95_p99": [
+        84.6,
+        85.3,
+        85.6
+      ],
+      "queue_ms_p50_p95_p99": [
+        10755.1,
+        23358.3,
+        24508.5
+      ],
+      "arrival_to_dispatch_ms_p50_p95_p99": [
+        10839.6,
+        23442.8,
+        24592.6
+      ],
+      "over_100_ms": 387,
+      "over_5_s": 290,
+      "dropped": 0,
+      "max_backlog": 295,
+      "mean_batch": 1.0,
+      "stable": false,
+      "decisions": {
+        "ACCEPT": 400
+      }
+    },
+    "messages": {
+      "messages": 400,
+      "offered_per_s": 43.8,
+      "capacity_per_s": 12.2,
+      "service_ms_per_batch_p50_p95_p99": [
+        1297.6,
+        1334.6,
+        1340.2
+      ],
+      "queue_ms_p50_p95_p99": [
+        9933.5,
+        21832.7,
+        22939.6
+      ],
+      "arrival_to_dispatch_ms_p50_p95_p99": [
+        11271.3,
+        23132.3,
+        23919.1
+      ],
+      "over_100_ms": 398,
+      "over_5_s": 300,
+      "dropped": 0,
+      "max_backlog": 300,
+      "mean_batch": 10.0,
+      "stable": false,
+      "decisions": {
+        "ACCEPT": 400
+      }
+    }
+  },
+  "peak": {
+    "serial": {
+      "messages": 400,
+      "offered_per_s": 498.8,
+      "capacity_per_s": 10.4,
+      "service_ms_per_batch_p50_p95_p99": [
+        95.7,
+        98.3,
+        102.9
+      ],
+      "queue_ms_p50_p95_p99": [
+        18629.7,
+        35479.5,
+        37009.6
+      ],
+      "arrival_to_dispatch_ms_p50_p95_p99": [
+        18725.0,
+        35575.3,
+        37105.0
+      ],
+      "over_100_ms": 399,
+      "over_5_s": 347,
+      "dropped": 0,
+      "max_backlog": 391,
+      "mean_batch": 1.0,
+      "stable": false,
+      "decisions": {
+        "ACCEPT": 399,
+        "CAUTION": 1
+      }
+    },
+    "templates": {
+      "messages": 400,
+      "offered_per_s": 498.8,
+      "capacity_per_s": 11.8,
+      "service_ms_per_batch_p50_p95_p99": [
+        84.6,
+        86.0,
+        88.0
+      ],
+      "queue_ms_p50_p95_p99": [
+        16364.5,
+        31212.1,
+        32569.1
+      ],
+      "arrival_to_dispatch_ms_p50_p95_p99": [
+        16448.8,
+        31297.1,
+        32654.4
+      ],
+      "over_100_ms": 398,
+      "over_5_s": 339,
+      "dropped": 0,
+      "max_backlog": 390,
+      "mean_batch": 1.0,
+      "stable": false,
+      "decisions": {
+        "ACCEPT": 399,
+        "CAUTION": 1
+      }
+    },
+    "messages": {
+      "messages": 400,
+      "offered_per_s": 498.8,
+      "capacity_per_s": 12.3,
+      "service_ms_per_batch_p50_p95_p99": [
+        1308.4,
+        1320.6,
+        1335.0
+      ],
+      "queue_ms_p50_p95_p99": [
+        15363.5,
+        29182.7,
+        30481.3
+      ],
+      "arrival_to_dispatch_ms_p50_p95_p99": [
+        16639.5,
+        30477.1,
+        31791.9
+      ],
+      "over_100_ms": 400,
+      "over_5_s": 352,
+      "dropped": 0,
+      "max_backlog": 400,
+      "mean_batch": 16.0,
+      "stable": false,
+      "decisions": {
+        "ACCEPT": 399,
+        "CAUTION": 1
+      }
+    }
+  }
+}

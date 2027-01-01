@@ -821,3 +821,37 @@ Hard mining changes nothing here. Neither model detects a wrong field claim.
 The 20 timeouts are 17 stationary claims, 2 tracks that contradict the movement and 1 ambiguous track. The result equals the mixed-model study, because the motion path does not use B3's score. The roadside output layer names the active checkpoint, which `tests/test_b3_configuration.py` checks, and the SUMO claim study already ran with both.
 
 **Further datasets.** [Feasibility table](DATASETS.md). The full V2X-Seq trajectory part is the first choice. Terms and access must be confirmed first.
+
+## Load curve
+
+[load_curve.py](load_curve.py). RTX 3050 Laptop, active checkpoint, one worker, nothing else running. Each message's work is measured, and the waiting time follows from the arrival times. `serial` is today's order, `templates` scores a message's three templates together, and `messages` also collects up to 16 messages for at most 30 ms. Nothing is dropped, so every message counts.
+
+**Same decisions.** On 400 honest SUMO messages and 400 v2.5b claims (half misleading), both batched modes gave the same decision and dispatcher action as `serial` every time. Probabilities moved by at most 0.0000014 ([results](results/load_check.json)).
+
+| Messages | Mode | Capacity per s | Highest stable rate tested | p95 / p99 there | Over 100 ms there |
+|---|---|---:|---:|---:|---:|
+| Honest SUMO | serial | 10.7 | 10 | 97 / 98 ms | 0 of 400 |
+| | templates | 12.3 | 12 | 84 / 84 ms | 0 of 400 |
+| | messages | 12.0–12.5 | 12 | 297 / 302 ms | 397 of 400 |
+| v2.5b claims | serial | 13.0 | 12 | 152 / 213 ms | 124 of 400 |
+| | templates | 14.8 | 12 | 122 / 158 ms | 54 of 400 |
+| | messages | 14.5–14.9 | 12 | 163 / 252 ms | 175 of 400 |
+
+Rates tested: 2, 5, 8, 10, 12, 15, 20, 30, 40 and 60 per second. At 15 no mode is stable.
+
+**Limit.** For honest CAMs, `templates` is stable and meets 100 ms for every message up to 12 per second. For text claims no rate meets it at p95: even at 2 per second, 27 of 400 messages take longer, because long or swapped texts need more work.
+
+**Real arrival times.** 400 messages of the SUMO trace, at its start (44 per s) and its peak (499 per s):
+
+| Part | Mode | Arrival to dispatch p50 | p99 | Over 100 ms | Over 5 s | Largest backlog |
+|---|---|---:|---:|---:|---:|---:|
+| Start | serial | 13.1 s | 29.5 s | 387 | 306 | 306 |
+| | templates | 10.8 s | 24.6 s | 387 | 290 | 295 |
+| | messages | 11.3 s | 23.9 s | 398 | 300 | 300 |
+| Peak | serial | 18.7 s | 37.1 s | 399 | 347 | 391 |
+| | templates | 16.4 s | 32.7 s | 398 | 339 | 390 |
+| | messages | 16.6 s | 31.8 s | 400 | 352 | 400 |
+
+The queue never recovers within these 400 messages. Loading the model takes 3 to 4 s, and the first message 62 to 91 ms. Waiting for a corroborating reply is not included, see the receiver study.
+
+**Decision.** Batching across messages is not worth it: the GPU is already the limit, and waiting breaks the deadline at low load. `templates` is a safe gain of 15%. The pipeline uses it only if asked to, and that default is unchanged. Other hardware was not measured. Earlier RTX 4050 latencies are not comparable.

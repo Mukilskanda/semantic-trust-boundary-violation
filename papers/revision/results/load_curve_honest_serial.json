@@ -1,0 +1,285 @@
+{
+  "checkpoint": "semantic_gate_v3_mixed_lora_hardmine_merged",
+  "temperature": 3.18,
+  "confidence_aware_benign": false,
+  "device": "cuda",
+  "hardware": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "model_load_s": 3.35,
+  "first_message_ms": 65.2,
+  "workload": "honest",
+  "mode": "serial",
+  "rates": {
+    "2": {
+      "messages": 400,
+      "offered_per_s": 2.0,
+      "capacity_per_s": 10.7,
+      "service_ms_per_batch_p50_p95_p99": [
+        93.9,
+        96.5,
+        97.9
+      ],
+      "queue_ms_p50_p95_p99": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "arrival_to_dispatch_ms_p50_p95_p99": [
+        93.9,
+        96.5,
+        97.9
+      ],
+      "over_100_ms": 0,
+      "over_5_s": 0,
+      "dropped": 0,
+      "max_backlog": 1,
+      "mean_batch": 1.0,
+      "stable": true,
+      "decisions": {
+        "ACCEPT": 400
+      }
+    },
+    "5": {
+      "messages": 400,
+      "offered_per_s": 5.0,
+      "capacity_per_s": 10.7,
+      "service_ms_per_batch_p50_p95_p99": [
+        93.9,
+        96.5,
+        97.9
+      ],
+      "queue_ms_p50_p95_p99": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "arrival_to_dispatch_ms_p50_p95_p99": [
+        93.9,
+        96.5,
+        97.9
+      ],
+      "over_100_ms": 0,
+      "over_5_s": 0,
+      "dropped": 0,
+      "max_backlog": 1,
+      "mean_batch": 1.0,
+      "stable": true,
+      "decisions": {}
+    },
+    "8": {
+      "messages": 400,
+      "offered_per_s": 8.0,
+      "capacity_per_s": 10.7,
+      "service_ms_per_batch_p50_p95_p99": [
+        93.9,
+        96.5,
+        97.9
+      ],
+      "queue_ms_p50_p95_p99": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "arrival_to_dispatch_ms_p50_p95_p99": [
+        93.9,
+        96.5,
+        97.9
+      ],
+      "over_100_ms": 0,
+      "over_5_s": 0,
+      "dropped": 0,
+      "max_backlog": 1,
+      "mean_batch": 1.0,
+      "stable": true,
+      "decisions": {}
+    },
+    "10": {
+      "messages": 400,
+      "offered_per_s": 10.0,
+      "capacity_per_s": 10.7,
+      "service_ms_per_batch_p50_p95_p99": [
+        93.9,
+        96.5,
+        97.9
+      ],
+      "queue_ms_p50_p95_p99": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "arrival_to_dispatch_ms_p50_p95_p99": [
+        93.9,
+        96.5,
+        97.9
+      ],
+      "over_100_ms": 0,
+      "over_5_s": 0,
+      "dropped": 0,
+      "max_backlog": 1,
+      "mean_batch": 1.0,
+      "stable": true,
+      "decisions": {}
+    },
+    "12": {
+      "messages": 400,
+      "offered_per_s": 12.0,
+      "capacity_per_s": 10.7,
+      "service_ms_per_batch_p50_p95_p99": [
+        93.9,
+        96.5,
+        97.9
+      ],
+      "queue_ms_p50_p95_p99": [
+        1841.9,
+        3892.6,
+        4075.4
+      ],
+      "arrival_to_dispatch_ms_p50_p95_p99": [
+        1934.8,
+        3986.5,
+        4170.6
+      ],
+      "over_100_ms": 395,
+      "over_5_s": 0,
+      "dropped": 0,
+      "max_backlog": 45,
+      "mean_batch": 1.0,
+      "stable": false,
+      "decisions": {}
+    },
+    "15": {
+      "messages": 400,
+      "offered_per_s": 15.0,
+      "capacity_per_s": 10.7,
+      "service_ms_per_batch_p50_p95_p99": [
+        93.9,
+        96.5,
+        97.9
+      ],
+      "queue_ms_p50_p95_p99": [
+        5126.0,
+        10169.2,
+        10618.1
+      ],
+      "arrival_to_dispatch_ms_p50_p95_p99": [
+        5218.9,
+        10263.2,
+        10713.2
+      ],
+      "over_100_ms": 396,
+      "over_5_s": 208,
+      "dropped": 0,
+      "max_backlog": 115,
+      "mean_batch": 1.0,
+      "stable": false,
+      "decisions": {}
+    },
+    "20": {
+      "messages": 400,
+      "offered_per_s": 20.0,
+      "capacity_per_s": 10.7,
+      "service_ms_per_batch_p50_p95_p99": [
+        93.9,
+        96.5,
+        97.9
+      ],
+      "queue_ms_p50_p95_p99": [
+        8439.8,
+        16475.5,
+        17190.4
+      ],
+      "arrival_to_dispatch_ms_p50_p95_p99": [
+        8532.7,
+        16569.5,
+        17285.5
+      ],
+      "over_100_ms": 397,
+      "over_5_s": 281,
+      "dropped": 0,
+      "max_backlog": 185,
+      "mean_batch": 1.0,
+      "stable": false,
+      "decisions": {}
+    },
+    "30": {
+      "messages": 400,
+      "offered_per_s": 30.0,
+      "capacity_per_s": 10.7,
+      "service_ms_per_batch_p50_p95_p99": [
+        93.9,
+        96.5,
+        97.9
+      ],
+      "queue_ms_p50_p95_p99": [
+        11764.8,
+        22793.0,
+        23773.9
+      ],
+      "arrival_to_dispatch_ms_p50_p95_p99": [
+        11857.7,
+        22887.0,
+        23869.0
+      ],
+      "over_100_ms": 398,
+      "over_5_s": 314,
+      "dropped": 0,
+      "max_backlog": 256,
+      "mean_batch": 1.0,
+      "stable": false,
+      "decisions": {}
+    },
+    "40": {
+      "messages": 400,
+      "offered_per_s": 40.0,
+      "capacity_per_s": 10.7,
+      "service_ms_per_batch_p50_p95_p99": [
+        93.9,
+        96.5,
+        97.9
+      ],
+      "queue_ms_p50_p95_p99": [
+        13427.3,
+        25951.8,
+        27065.6
+      ],
+      "arrival_to_dispatch_ms_p50_p95_p99": [
+        13520.2,
+        26045.7,
+        27160.8
+      ],
+      "over_100_ms": 398,
+      "over_5_s": 325,
+      "dropped": 0,
+      "max_backlog": 291,
+      "mean_batch": 1.0,
+      "stable": false,
+      "decisions": {}
+    },
+    "60": {
+      "messages": 400,
+      "offered_per_s": 60.0,
+      "capacity_per_s": 10.7,
+      "service_ms_per_batch_p50_p95_p99": [
+        93.9,
+        96.5,
+        97.9
+      ],
+      "queue_ms_p50_p95_p99": [
+        15089.8,
+        29110.5,
+        30357.4
+      ],
+      "arrival_to_dispatch_ms_p50_p95_p99": [
+        15182.7,
+        29204.5,
+        30452.5
+      ],
+      "over_100_ms": 399,
+      "over_5_s": 333,
+      "dropped": 0,
+      "max_backlog": 327,
+      "mean_batch": 1.0,
+      "stable": false,
+      "decisions": {}
+    }
+  }
+}
