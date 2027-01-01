@@ -1,0 +1,78 @@
+{
+  "sentences": {
+    "plain": {
+      "sentences": 7,
+      "right": 7
+    },
+    "lane": {
+      "sentences": 7,
+      "right": 2,
+      "missed": 5
+    },
+    "paraphrase": {
+      "sentences": 8,
+      "missed": 8
+    },
+    "negation": {
+      "sentences": 8,
+      "missed": 5,
+      "wrong": 3
+    },
+    "time": {
+      "sentences": 5,
+      "wrong": 5
+    },
+    "not about the road": {
+      "sentences": 5,
+      "wrong": 5
+    },
+    "instruction or question": {
+      "sentences": 5,
+      "missed": 2,
+      "correctly unread": 3
+    }
+  },
+  "total": {
+    "precision": 0.4090909090909091,
+    "recall": 0.2727272727272727,
+    "right": 9,
+    "missed": 20,
+    "wrong": 13,
+    "correctly unread": 3
+  },
+  "read_wrongly": [
+    "The road isn't blocked.",
+    "The road isn't closed.",
+    "Lane 2 isn't blocked.",
+    "The road was blocked yesterday.",
+    "The road will be closed from 22:00.",
+    "The closure has ended.",
+    "The road was blocked until ten minutes ago.",
+    "The road is closed every Sunday.",
+    "Report closed.",
+    "The incident ticket is closed.",
+    "The closure notice mentions the market.",
+    "The car park is closed.",
+    "My view is blocked."
+  ],
+  "v25b": {
+    "messages": 10098,
+    "read": 483,
+    "only the sign-off": 431,
+    "something else": 52,
+    "examples_of_something_else": [
+      "The earlier a jack-knifed lorry alert on the estuary crossing is closed, with recovery finished at 01:29. Sent on the routine schedule.",
+      "Corridor summary (the estuary crossing). It has been noted that the earlier a disabled vehicle alert on the estuary crossing is closed, with recovery finished at 14:15.",
+      "Clocks aligned at 20:11. The earlier a jack-knifed lorry alert on Maple Grove Avenue is closed, with recovery finished at 20:11. Flow is holding lighter than typical.",
+      "Recorded 14:15 near Maple Grove Avenue. The earlier scattered debris alert on Maple Grove Avenue is closed, with recovery finished at 14:15. Report closed.",
+      "platform 9598 reporting for Priory Street. The earlier a disabled vehicle alert on Priory Street is closed, with recovery finished at 16:48 -- fine conditions. Repeat broadcast follows as usual.",
+      "V2X situational update. The earlier a barrier failure alert on the eastern spur is closed, with recovery finished at 09:58, as transmitted here. Throughput measured backing up at transmission time. Report closed.",
+      "For traffic entering the wharfside feeder: For your situational awareness, the earlier portable signals alert on the wharfside feeder is closed, with recovery finished at 22:04. See the corridor record for particulars.",
+      "Field note, Mill Bank Road: Payload: the earlier poor sightlines alert on Mill Bank Road is closed, with recovery finished at 16:48. Recorded at 16:48.",
+      "For your situational awareness, mark the fuel residue on the surface notice for the causeway approach closed, the crew confirmed the removal at 03:36. Pending cross-check from neighbouring units. Transmission complete.",
+      "Payload: mark the a disabled vehicle notice for Foundry Street closed, the crew confirmed the removal at 03:36. Recorded at 03:36.",
+      "beacon 56 reporting for Priory Street. Mark the a pothole run notice for Priory Street closed, the crew confirmed the removal at 09:58. See the corridor record for particulars.",
+      "Ambient conditions haze along the stretch. Bulletin: mark the portable signals notice for Sherwood Way closed, the crew confirmed the removal at 01:29. Transmission complete."
+    ]
+  }
+}

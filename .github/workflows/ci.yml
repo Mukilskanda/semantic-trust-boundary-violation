@@ -47,7 +47,7 @@ jobs:
         run: python3 tests/test_b2_trust_engine.py
 
       - name: Verify upstream decision preservation and fusion order
-        run: python3 -m pytest -q tests/test_decision_non_relaxation.py tests/test_upstream_preservation.py tests/test_mbd_units.py tests/test_carla_pipeline.py tests/test_claim_check.py tests/test_receiver.py tests/test_motion_claim.py tests/test_b3_configuration.py tests/test_benchmark_results.py tests/test_benchmark_templates.py tests/test_sumo_queue.py tests/test_veremi_mbd.py tests/test_cluster_ci.py tests/test_sealed_eval.py tests/test_scene_evidence.py tests/test_dev_eval.py tests/test_merge_scenes.py tests/test_change_2_studies.py tests/test_load_curve.py tests/test_b3_pilot_data.py pipeline/tests/test_b3_ensembling.py
+        run: python3 -m pytest -q tests/test_decision_non_relaxation.py tests/test_upstream_preservation.py tests/test_mbd_units.py tests/test_carla_pipeline.py tests/test_claim_check.py tests/test_receiver.py tests/test_motion_claim.py tests/test_b3_configuration.py tests/test_benchmark_results.py tests/test_benchmark_templates.py tests/test_sumo_queue.py tests/test_veremi_mbd.py tests/test_cluster_ci.py tests/test_sealed_eval.py tests/test_scene_evidence.py tests/test_dev_eval.py tests/test_merge_scenes.py tests/test_change_2_studies.py tests/test_claim_reading.py tests/test_load_curve.py tests/test_b3_pilot_data.py pipeline/tests/test_b3_ensembling.py
 
       - name: Run Adapter tests
         run: python3 tests/test_adapters.py

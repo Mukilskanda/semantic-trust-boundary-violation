@@ -706,3 +706,35 @@ There are 330 honest and 150 misleading reports per run. The last run has 298 ho
 **Candidate.** The collusion score was ignored only while the receiver's own tracks, matched to verified vehicles, confirmed the claim. On 300 new scenes of ten kinds without CP, honest alerts fell from 780 to 420 of 1,440. Attack alerts also fell, from 120 to 90 of 270: three attackers with invented motion supported a blockage that was real. With CP on, nothing changed.
 
 **Decision.** Rejected. It loses detections without CP and gains nothing with CP. Results are almost the same for every seed of a scene kind, so the evidence is ten kinds, not 300 independent scenes.
+
+## The claim extractor reads almost no free text
+
+[claim_reading.py](claim_reading.py), [results](results/claim_reading.json). The separate evidence check depends on this extractor (`extract_claim` in `cp/claim_check.py`).
+
+**Correction.** Earlier entries say that it reads 483 of 10,098 v2.5b messages (4.8%). None of the 483 is a correctly read road claim. 431 match only because the message ends with "Report closed.", 47 say that an *alert* was closed, which means the opposite of a blocked road, and 5 quote a condition.
+
+| Kind of sentence | Read correctly | Missed | Read wrongly |
+|---|---:|---:|---:|
+| Plain ("The road is blocked.") | 7 of 7 | 0 | 0 |
+| With a lane | 2 of 7 | 5 | 0 |
+| Paraphrase ("The road is shut.") | 0 of 8 | 8 | 0 |
+| Negation ("The road isn't closed.") | 0 of 8 | 5 | 3 |
+| Past, future or ended | 0 of 5 | 0 | 5 |
+| Not about the road ("Report closed.") | 0 of 5 | 0 | 5 |
+| Instruction, question or condition | 3 of 5 rightly unread | 2 | 0 |
+
+One person's wording, so this finds errors and does not estimate how often they occur. Contractions such as "isn't" are not recognised as negation, so "The road isn't closed" is read as blocked.
+
+**Not changed.** The development experiment uses this extractor, and its rules are frozen. A fix needs the team's approval before those scenes are scored. The receiver does not release a report because of these errors, since `standalone_road_status` accepts only complete standard sentences.
+
+## Saved tables recomputed
+
+| Table | Result |
+|---|---|
+| ITE-Bench, v2.5b, fusion rules, TF-IDF baseline | Same numbers |
+| Intervals on v2.5b | Identical file |
+| Claim and load tables | Regenerated without a change |
+| Training audit | Passes after the archive's files are restored. A checkout alone lacks the benchmark manifests |
+| Field table | Identical, but only with `isce_config.yaml` from `ec3a7e53` and `evaluate_field.py` from `0626bace`, because it is bound to the mixed model |
+
+On v2.5b, B3 alone, the full engine, maximum severity, Dempster and Yager raise the same alerts. On ITE-Bench the maximum rule and the engine raise the same alerts and differ in severity in 26 cases. Fusion therefore adds no measured detection in either set.
