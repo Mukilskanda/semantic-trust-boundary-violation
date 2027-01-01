@@ -773,3 +773,15 @@ On v2.5b, B3 alone, the full engine, maximum severity, Dempster and Yager raise 
 Without floors every rule relaxes 3,300 upstream decisions on ITE-Bench. With floors, three of the four rules raise exactly the alerts of maximum severity. Only the plain average differs, and it adds false alerts.
 
 **What fusion changes.** Only severity. On v2.5b the engine turns 210 honest and 103 attack Cautions of the maximum rule into Rejects, and on ITE-Bench 26 attack Cautions. Majority voting is not included, because it needs a rule for layers without evidence.
+
+## Fresh clone and full rehearsal of the sealed test
+
+Cloned the branch, added the weights and the archive's contents, rebuilt the benchmark files and ran [rehearse_sealed.py](rehearse_sealed.py) on invented messages. It covers checking, the blind file, the freeze, the overlap check against every known file, scoring with the evidence check, and 14 mistakes that must be refused. [Setup and traps](REPRODUCE.md).
+
+- **First run: 24 of 26 checks passed.** The two failures came from the rehearsal itself. It compared probabilities as text, and the GPU rounds differently by up to 2e-8 between runs. Decisions were identical. The comparison now allows 1e-6 for probabilities and nothing for decisions.
+- **Nothing private reaches a method.** With all labels, facts, rationales and coded meanings exchanged, no decision changed. With opposite readings, only methods with the evidence check changed.
+- **Rebuilt benchmark files differ from older copies** in the template numbers only. Texts, labels and grouping are equal for all 28,439 messages. ITE-Bench is identical byte for byte.
+
+Not done: no official `freeze` or `run`, and no Llama Prompt Guard, because its licence needs someone's acceptance.
+
+A [worked example](WORKED_EXAMPLE.md) follows one message from arrival to decision.

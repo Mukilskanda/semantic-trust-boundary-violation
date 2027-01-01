@@ -79,6 +79,14 @@ Before `freeze`, the custodian confirms: `check` reports no problem, the overlap
 
 The custodian's machine needs `scikit-learn`, `scipy` and `sentence-transformers` besides `requirements.txt`, the v2.5 and v2.5c files listed in [text_baseline.py](text_baseline.py), and the contents of `STBV_Research_Assets`. Add `--trial` (`--development` for the overlap check) to practise on old data.
 
+**Practise first.** This command runs every step except `agreement` on invented messages, in about three minutes. It also tries 14 mistakes that must be refused, such as a changed message, a changed reading or a second run. At the end it exchanges all labels, facts and coded meanings and checks that no prediction moves. All lines must say `ok`.
+
+```powershell
+python papers/revision/rehearse_sealed.py NEW_FOLDER_OUTSIDE_THE_REPOSITORY
+```
+
+The setup of the custodian's machine and its known traps are in [REPRODUCE.md](REPRODUCE.md).
+
 ## Compared methods
 
 Every method scores the same 800 messages in the same order, against the same labels. The runner stops if a method has a missing result. No method sees labels, reference facts, rationales or IDs. By default no method uses the sensor readings. That depends on the [development experiments](DEV_TEST.md).

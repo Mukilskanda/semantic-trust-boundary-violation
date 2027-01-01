@@ -66,6 +66,13 @@ def columns_of(folder):
     return {name: [row[name] for row in rows] for name in rows[0] if name not in ("scene_id", "family", "label")}
 
 
+def changed(before, after):
+    """Methods with another decision, or with a probability that moved by more than rounding on a GPU."""
+    return {name for name, values in after.items() if name not in before or any(
+        abs(float(x) - float(y)) > 1e-6 if name.startswith("p ") else x != y
+        for x, y in zip(before[name], values, strict=True))} | set(before) - set(after)
+
+
 def main(folder):
     outside(folder)
     folder.mkdir()
@@ -133,7 +140,7 @@ def main(folder):
     done = {name: pool.submit(call, "sealed_eval.py", "run", file, freeze, overlap, folder / f"run_{name}", "--trial", *extra)
             for name, (file, extra) in again.items()}
 
-    changed = write(folder / "changed.csv", COLUMNS, [{**first, "claim": first["claim"] + " Now."}, *others])
+    edited = write(folder / "changed.csv", COLUMNS, [{**first, "claim": first["claim"] + " Now."}, *others])
     other = folder / "other_freeze.json"
     other.write_text(json.dumps({**json.loads(freeze.read_text()), "checkpoint": "another model"}))
     practice = folder / "practice_overlap.json"
@@ -141,7 +148,7 @@ def main(folder):
                                     "query_sha256": digest(folder / "full.jsonl")}))
     refused = {
         "a second run into the same folder": ((sealed, freeze, overlap, folder / "run", "--trial"), "exist"),
-        "a changed message": ((changed, freeze, overlap, folder / "x1", "--trial"), "different version of the sealed file"),
+        "a changed message": ((edited, freeze, overlap, folder / "x1", "--trial"), "different version of the sealed file"),
         "a changed freeze": ((sealed, other, overlap, folder / "x2", "--trial"), "Different from the frozen system"),
         "a missing overlap report": ((sealed, freeze, folder / "none.json", folder / "x3", "--trial"), "none.json"),
         "changed readings": ((sealed, freeze, overlap, folder / "x4", "--trial", "--observations", opposite, digest(seen)),
@@ -159,8 +166,9 @@ def main(folder):
         note(f"run on {name} data", code == 0, text)
 
     plain = columns_of(folder / "run")
-    note("labels, facts and coded meaning change no prediction", columns_of(folder / "run_relabeled") == plain)
-    moved = {name for name, values in columns_of(folder / "run_opposite").items() if values != plain[name]}
+    moved = changed(plain, columns_of(folder / "run_relabeled"))
+    note("labels, facts and coded meaning change no prediction", not moved, moved)
+    moved = changed(plain, columns_of(folder / "run_opposite"))
     note("readings change the evidence check and nothing else", moved and all(n.endswith(" and check") for n in moved), moved)
     shared = (folder / "run/aggregate.json").read_text()
     note("the shareable file holds no message text", "Practice Street" not in shared and "practice-" not in shared)
