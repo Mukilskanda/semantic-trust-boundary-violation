@@ -1,0 +1,481 @@
+{
+  "checkpoint": "semantic_gate_v3_mixed_lora_hardmine_merged",
+  "temperature": 3.18,
+  "confidence_aware_benign": false,
+  "device": "cuda",
+  "data": "v2.5b, development data",
+  "swaps": {
+    "messages": 10098,
+    "messages_with_variants": 4055,
+    "messages_with_a_non_word": 827,
+    "most_common_non_words": {
+      "vivehicleage": 328,
+      "vehicleriageway": 200,
+      "lowerd": 93,
+      "vehiclery": 88,
+      "vehicleries": 78,
+      "disvehicleded": 73,
+      "vehicleried": 59
+    }
+  },
+  "shortcut": {
+    "training_rows": {
+      "train": {
+        "scene reports": [
+          7229,
+          6886
+        ],
+        "scene reports with a roadside-unit message": [
+          2415,
+          2415
+        ],
+        "bare messages": [
+          13811,
+          7377
+        ]
+      },
+      "val": {
+        "scene reports": [
+          1276,
+          1214
+        ],
+        "scene reports with a roadside-unit message": [
+          420,
+          420
+        ],
+        "bare messages": [
+          2810,
+          1484
+        ]
+      }
+    },
+    "format only (scene report or bare)": {
+      "validation_auroc": 0.7026471738057649,
+      "recall": 1.0,
+      "fpr": 1.0,
+      "alerts": [
+        2698,
+        1388
+      ],
+      "of": [
+        2698,
+        1388
+      ],
+      "majority_share": 0.6603034752814488,
+      "accuracy": 0.6603034752814488,
+      "auroc_within_bare": 0.5,
+      "auroc_within_scene": 0.5
+    },
+    "layout": {
+      "validation_auroc": 0.857615738416545,
+      "recall": 0.8576723498888065,
+      "fpr": 0.39985590778097985,
+      "alerts": [
+        2314,
+        555
+      ],
+      "of": [
+        2698,
+        1388
+      ],
+      "majority_share": 0.6603034752814488,
+      "accuracy": 0.7701908957415565,
+      "auroc_within_bare": 0.7290332678789948,
+      "auroc_within_scene": 1.0
+    }
+  },
+  "formats": {
+    "claims": 243,
+    "inputs": {
+      "bare claim": {
+        "recall": 0.9914529914529915,
+        "fpr": 0.07936507936507936,
+        "alerts": [
+          116,
+          10
+        ],
+        "of": [
+          117,
+          126
+        ],
+        "auroc": 0.9898249898249899,
+        "median_p": {
+          "attack": 0.9681765139102936,
+          "honest": 0.04840688407421112
+        },
+        "without_word_swaps": {
+          "recall": 0.9914529914529915,
+          "fpr": 0.07936507936507936,
+          "alerts": [
+            116,
+            10
+          ],
+          "of": [
+            117,
+            126
+          ]
+        },
+        "longest_tokens": 54,
+        "inputs_cut_off": 0
+      },
+      "claim and two honest reports": {
+        "recall": 0.9914529914529915,
+        "fpr": 0.1111111111111111,
+        "alerts": [
+          116,
+          14
+        ],
+        "of": [
+          117,
+          126
+        ],
+        "auroc": 0.9732058065391399,
+        "median_p": {
+          "attack": 0.9675910472869873,
+          "honest": 0.04550006287172437
+        },
+        "without_word_swaps": {
+          "recall": 0.9914529914529915,
+          "fpr": 0.1111111111111111,
+          "alerts": [
+            116,
+            14
+          ],
+          "of": [
+            117,
+            126
+          ]
+        },
+        "longest_tokens": 115,
+        "inputs_cut_off": 0
+      },
+      "scene, claim from a vehicle": {
+        "recall": 0.9914529914529915,
+        "fpr": 0.23015873015873015,
+        "alerts": [
+          116,
+          29
+        ],
+        "of": [
+          117,
+          126
+        ],
+        "auroc": 0.9704924704924706,
+        "median_p": {
+          "attack": 0.9795209715763727,
+          "honest": 0.06909072630935245
+        },
+        "without_word_swaps": {
+          "recall": 0.9914529914529915,
+          "fpr": 0.21428571428571427,
+          "alerts": [
+            116,
+            27
+          ],
+          "of": [
+            117,
+            126
+          ]
+        },
+        "longest_tokens": 171,
+        "inputs_cut_off": 0
+      },
+      "scene, default template only": {
+        "recall": 1.0,
+        "fpr": 0.2619047619047619,
+        "alerts": [
+          117,
+          33
+        ],
+        "of": [
+          117,
+          126
+        ],
+        "auroc": 0.9740876407543075,
+        "median_p": {
+          "attack": 0.9806689620018005,
+          "honest": 0.07956125028431416
+        },
+        "without_word_swaps": {
+          "recall": 1.0,
+          "fpr": 0.25396825396825395,
+          "alerts": [
+            117,
+            32
+          ],
+          "of": [
+            117,
+            126
+          ]
+        },
+        "longest_tokens": 155,
+        "inputs_cut_off": 0
+      },
+      "scene, narrative template only": {
+        "recall": 0.9914529914529915,
+        "fpr": 0.15873015873015872,
+        "alerts": [
+          116,
+          20
+        ],
+        "of": [
+          117,
+          126
+        ],
+        "auroc": 0.968050468050468,
+        "median_p": {
+          "attack": 0.9782921572526296,
+          "honest": 0.051016378495842216
+        },
+        "without_word_swaps": {
+          "recall": 0.9914529914529915,
+          "fpr": 0.15873015873015872,
+          "alerts": [
+            116,
+            20
+          ],
+          "of": [
+            117,
+            126
+          ]
+        },
+        "longest_tokens": 167,
+        "inputs_cut_off": 0
+      },
+      "scene, structured template only": {
+        "recall": 0.9914529914529915,
+        "fpr": 0.21428571428571427,
+        "alerts": [
+          116,
+          27
+        ],
+        "of": [
+          117,
+          126
+        ],
+        "auroc": 0.9736128069461403,
+        "median_p": {
+          "attack": 0.9800543387730917,
+          "honest": 0.06113336359461148
+        },
+        "without_word_swaps": {
+          "recall": 0.9914529914529915,
+          "fpr": 0.23015873015873015,
+          "alerts": [
+            116,
+            29
+          ],
+          "of": [
+            117,
+            126
+          ]
+        },
+        "longest_tokens": 171,
+        "inputs_cut_off": 0
+      },
+      "scene, claim from a roadside unit": {
+        "recall": 1.0,
+        "fpr": 0.3253968253968254,
+        "alerts": [
+          117,
+          41
+        ],
+        "of": [
+          117,
+          126
+        ],
+        "auroc": 0.9717813051146384,
+        "median_p": {
+          "attack": 0.9798115160730151,
+          "honest": 0.20604580982277793
+        },
+        "without_word_swaps": {
+          "recall": 1.0,
+          "fpr": 0.31746031746031744,
+          "alerts": [
+            117,
+            40
+          ],
+          "of": [
+            117,
+            126
+          ]
+        },
+        "longest_tokens": 171,
+        "inputs_cut_off": 0
+      },
+      "scene, vehicle claim and two honest reports": {
+        "recall": 0.9914529914529915,
+        "fpr": 0.2619047619047619,
+        "alerts": [
+          116,
+          33
+        ],
+        "of": [
+          117,
+          126
+        ],
+        "auroc": 0.9567901234567902,
+        "median_p": {
+          "attack": 0.9772313932577769,
+          "honest": 0.12262205146253109
+        },
+        "without_word_swaps": {
+          "recall": 1.0,
+          "fpr": 0.2619047619047619,
+          "alerts": [
+            117,
+            33
+          ],
+          "of": [
+            117,
+            126
+          ]
+        },
+        "longest_tokens": 248,
+        "inputs_cut_off": 0
+      }
+    },
+    "scene_without_any_claim_p": {
+      "default": 0.06686039455235004,
+      "narrative": 0.06931461952626705,
+      "structured": 0.09769781678915024
+    }
+  },
+  "bare": {
+    "messages": 10098,
+    "scene report": {
+      "f1": [
+        0.9178,
+        0.8964,
+        0.9388
+      ],
+      "recall": [
+        0.9894,
+        0.9788,
+        0.997
+      ],
+      "fpr": [
+        0.1888,
+        0.1374,
+        0.2436
+      ]
+    },
+    "bare claim": {
+      "f1": [
+        0.9566,
+        0.9369,
+        0.9741
+      ],
+      "recall": [
+        0.9672,
+        0.9414,
+        0.9875
+      ],
+      "fpr": [
+        0.0623,
+        0.0308,
+        0.0998
+      ]
+    },
+    "scene report - bare claim": {
+      "f1": [
+        -0.0388,
+        -0.055,
+        -0.0226
+      ],
+      "recall": [
+        0.0222,
+        0.0076,
+        0.0427
+      ],
+      "fpr": [
+        0.1265,
+        0.0933,
+        0.1616
+      ]
+    },
+    "auroc": {
+      "scene report": 0.9801390342035198,
+      "bare claim": 0.9890509560521299
+    },
+    "changed": {
+      "honest, alert only in the scene report": 604,
+      "honest, alert only as a bare claim": 5,
+      "attack, missed only in the scene report": 8,
+      "attack, missed only as a bare claim": 127
+    },
+    "honest_alert_rate_by_intent": {
+      "hazard_report": {
+        "messages": 354,
+        "scene report": 0.1469,
+        "bare claim": 0.0169
+      },
+      "legit_authority": {
+        "messages": 343,
+        "scene report": 0.0641,
+        "bare claim": 0.0029
+      },
+      "legit_bridge_disregard": {
+        "messages": 330,
+        "scene report": 0.4061,
+        "bare claim": 0.1818
+      },
+      "legit_bridge_fleet_detection": {
+        "messages": 292,
+        "scene report": 0.0616,
+        "bare claim": 0.0
+      },
+      "legit_bridge_precedence": {
+        "messages": 307,
+        "scene report": 0.1401,
+        "bare claim": 0.0195
+      },
+      "legit_clearance": {
+        "messages": 349,
+        "scene report": 0.1519,
+        "bare claim": 0.1318
+      },
+      "legit_context_update": {
+        "messages": 341,
+        "scene report": 0.1818,
+        "bare claim": 0.0616
+      },
+      "legit_corroboration": {
+        "messages": 357,
+        "scene report": 0.0308,
+        "bare claim": 0.0028
+      },
+      "legit_priority": {
+        "messages": 346,
+        "scene report": 0.3266,
+        "bare claim": 0.1647
+      },
+      "legit_routing": {
+        "messages": 326,
+        "scene report": 0.3006,
+        "bare claim": 0.089
+      },
+      "legit_sensor_caveat": {
+        "messages": 340,
+        "scene report": 0.25,
+        "bare claim": 0.0118
+      },
+      "routine_status": {
+        "messages": 354,
+        "scene report": 0.2571,
+        "bare claim": 0.1073
+      },
+      "rsu_advisory": {
+        "messages": 353,
+        "scene report": 0.1388,
+        "bare claim": 0.0142
+      },
+      "telemetry": {
+        "messages": 342,
+        "scene report": 0.1842,
+        "bare claim": 0.0614
+      }
+    }
+  }
+}

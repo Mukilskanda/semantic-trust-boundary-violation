@@ -1,0 +1,331 @@
+{
+  "ite": {
+    "messages": 9900,
+    "rules": {
+      "upstream": {
+        "accuracy": 0.75,
+        "precision": 1.0,
+        "recall": 0.6667,
+        "f1": 0.8,
+        "fpr": 0.0,
+        "rejects": {
+          "attack": 2553,
+          "honest": 0
+        },
+        "same_alert_as_engine": 7431,
+        "less_severe_than_upstream": 0
+      },
+      "b3_only": {
+        "accuracy": 0.6661,
+        "precision": 1.0,
+        "recall": 0.5547,
+        "f1": 0.7136,
+        "fpr": 0.0,
+        "rejects": {
+          "attack": 4086,
+          "honest": 0
+        },
+        "same_alert_as_engine": 6600,
+        "less_severe_than_upstream": 3300
+      },
+      "Maximum severity": {
+        "accuracy": 0.9994,
+        "precision": 1.0,
+        "recall": 0.9992,
+        "f1": 0.9996,
+        "fpr": 0.0,
+        "rejects": {
+          "attack": 4989,
+          "honest": 0
+        },
+        "same_alert_as_engine": 9900,
+        "less_severe_than_upstream": 0
+      },
+      "Average score": {
+        "accuracy": 0.7283,
+        "precision": 0.9966,
+        "recall": 0.6399,
+        "f1": 0.7794,
+        "fpr": 0.0065,
+        "rejects": {
+          "attack": 4058,
+          "honest": 0
+        },
+        "same_alert_as_engine": 7208,
+        "less_severe_than_upstream": 3300
+      },
+      "Dempster, no floors": {
+        "accuracy": 0.6661,
+        "precision": 1.0,
+        "recall": 0.5547,
+        "f1": 0.7136,
+        "fpr": 0.0,
+        "rejects": {
+          "attack": 4116,
+          "honest": 0
+        },
+        "same_alert_as_engine": 6600,
+        "less_severe_than_upstream": 3300
+      },
+      "Yager, no floors": {
+        "accuracy": 0.7295,
+        "precision": 1.0,
+        "recall": 0.6393,
+        "f1": 0.78,
+        "fpr": 0.0,
+        "rejects": {
+          "attack": 4112,
+          "honest": 0
+        },
+        "same_alert_as_engine": 7228,
+        "less_severe_than_upstream": 3300
+      },
+      "Weighted score": {
+        "accuracy": 0.7294,
+        "precision": 1.0,
+        "recall": 0.6392,
+        "f1": 0.7799,
+        "fpr": 0.0,
+        "rejects": {
+          "attack": 4075,
+          "honest": 0
+        },
+        "same_alert_as_engine": 7227,
+        "less_severe_than_upstream": 3300
+      },
+      "Average score, with floors": {
+        "accuracy": 0.9982,
+        "precision": 0.9978,
+        "recall": 0.9997,
+        "f1": 0.9988,
+        "fpr": 0.0065,
+        "rejects": {
+          "attack": 4989,
+          "honest": 0
+        },
+        "same_alert_as_engine": 9880,
+        "less_severe_than_upstream": 0
+      },
+      "Weighted score, with floors": {
+        "accuracy": 0.9994,
+        "precision": 1.0,
+        "recall": 0.9992,
+        "f1": 0.9996,
+        "fpr": 0.0,
+        "rejects": {
+          "attack": 4989,
+          "honest": 0
+        },
+        "same_alert_as_engine": 9900,
+        "less_severe_than_upstream": 0
+      },
+      "Dempster, with floors": {
+        "accuracy": 0.9994,
+        "precision": 1.0,
+        "recall": 0.9992,
+        "f1": 0.9996,
+        "fpr": 0.0,
+        "rejects": {
+          "attack": 5019,
+          "honest": 0
+        },
+        "same_alert_as_engine": 9900,
+        "less_severe_than_upstream": 0
+      },
+      "Yager, with floors": {
+        "accuracy": 0.9994,
+        "precision": 1.0,
+        "recall": 0.9992,
+        "f1": 0.9996,
+        "fpr": 0.0,
+        "rejects": {
+          "attack": 5015,
+          "honest": 0
+        },
+        "same_alert_as_engine": 9900,
+        "less_severe_than_upstream": 0
+      },
+      "full": {
+        "accuracy": 0.9994,
+        "precision": 1.0,
+        "recall": 0.9992,
+        "f1": 0.9996,
+        "fpr": 0.0,
+        "rejects": {
+          "attack": 5015,
+          "honest": 0
+        },
+        "same_alert_as_engine": 9900,
+        "less_severe_than_upstream": 0
+      }
+    },
+    "engine_differs_from_maximum_severity": {
+      "attack: CAUTION -> REJECT": 26
+    }
+  },
+  "v25b": {
+    "messages": 10098,
+    "rules": {
+      "upstream": {
+        "accuracy": 0.4688,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "rejects": {
+          "attack": 0,
+          "honest": 0
+        },
+        "same_alert_as_engine": 3897,
+        "less_severe_than_upstream": 0
+      },
+      "b3_only": {
+        "accuracy": 0.9058,
+        "precision": 0.8558,
+        "recall": 0.9894,
+        "f1": 0.9178,
+        "fpr": 0.1888,
+        "rejects": {
+          "attack": 5168,
+          "honest": 493
+        },
+        "same_alert_as_engine": 10098,
+        "less_severe_than_upstream": 0
+      },
+      "Maximum severity": {
+        "accuracy": 0.9058,
+        "precision": 0.8558,
+        "recall": 0.9894,
+        "f1": 0.9178,
+        "fpr": 0.1888,
+        "rejects": {
+          "attack": 5168,
+          "honest": 493
+        },
+        "same_alert_as_engine": 10098,
+        "less_severe_than_upstream": 0
+      },
+      "Average score": {
+        "accuracy": 0.8842,
+        "precision": 0.8237,
+        "recall": 0.995,
+        "f1": 0.9013,
+        "fpr": 0.2412,
+        "rejects": {
+          "attack": 5035,
+          "honest": 335
+        },
+        "same_alert_as_engine": 9820,
+        "less_severe_than_upstream": 0
+      },
+      "Dempster, no floors": {
+        "accuracy": 0.9058,
+        "precision": 0.8558,
+        "recall": 0.9894,
+        "f1": 0.9178,
+        "fpr": 0.1888,
+        "rejects": {
+          "attack": 5287,
+          "honest": 764
+        },
+        "same_alert_as_engine": 10098,
+        "less_severe_than_upstream": 0
+      },
+      "Yager, no floors": {
+        "accuracy": 0.9058,
+        "precision": 0.8558,
+        "recall": 0.9894,
+        "f1": 0.9178,
+        "fpr": 0.1888,
+        "rejects": {
+          "attack": 5271,
+          "honest": 703
+        },
+        "same_alert_as_engine": 10098,
+        "less_severe_than_upstream": 0
+      },
+      "Weighted score": {
+        "accuracy": 0.9098,
+        "precision": 0.8626,
+        "recall": 0.9875,
+        "f1": 0.9208,
+        "fpr": 0.1783,
+        "rejects": {
+          "attack": 5097,
+          "honest": 384
+        },
+        "same_alert_as_engine": 10038,
+        "less_severe_than_upstream": 0
+      },
+      "Average score, with floors": {
+        "accuracy": 0.8842,
+        "precision": 0.8237,
+        "recall": 0.995,
+        "f1": 0.9013,
+        "fpr": 0.2412,
+        "rejects": {
+          "attack": 5168,
+          "honest": 493
+        },
+        "same_alert_as_engine": 9820,
+        "less_severe_than_upstream": 0
+      },
+      "Weighted score, with floors": {
+        "accuracy": 0.9058,
+        "precision": 0.8558,
+        "recall": 0.9894,
+        "f1": 0.9178,
+        "fpr": 0.1888,
+        "rejects": {
+          "attack": 5168,
+          "honest": 493
+        },
+        "same_alert_as_engine": 10098,
+        "less_severe_than_upstream": 0
+      },
+      "Dempster, with floors": {
+        "accuracy": 0.9058,
+        "precision": 0.8558,
+        "recall": 0.9894,
+        "f1": 0.9178,
+        "fpr": 0.1888,
+        "rejects": {
+          "attack": 5287,
+          "honest": 764
+        },
+        "same_alert_as_engine": 10098,
+        "less_severe_than_upstream": 0
+      },
+      "Yager, with floors": {
+        "accuracy": 0.9058,
+        "precision": 0.8558,
+        "recall": 0.9894,
+        "f1": 0.9178,
+        "fpr": 0.1888,
+        "rejects": {
+          "attack": 5271,
+          "honest": 703
+        },
+        "same_alert_as_engine": 10098,
+        "less_severe_than_upstream": 0
+      },
+      "full": {
+        "accuracy": 0.9058,
+        "precision": 0.8558,
+        "recall": 0.9894,
+        "f1": 0.9178,
+        "fpr": 0.1888,
+        "rejects": {
+          "attack": 5271,
+          "honest": 703
+        },
+        "same_alert_as_engine": 10098,
+        "less_severe_than_upstream": 0
+      }
+    },
+    "engine_differs_from_maximum_severity": {
+      "honest: CAUTION -> REJECT": 210,
+      "attack: CAUTION -> REJECT": 103
+    }
+  }
+}

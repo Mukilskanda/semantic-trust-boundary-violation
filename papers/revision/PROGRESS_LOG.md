@@ -738,3 +738,38 @@ One person's wording, so this finds errors and does not estimate how often they 
 | Field table | Identical, but only with `isce_config.yaml` from `ec3a7e53` and `evaluate_field.py` from `0626bace`, because it is bound to the mixed model |
 
 On v2.5b, B3 alone, the full engine, maximum severity, Dempster and Yager raise the same alerts. On ITE-Bench the maximum rule and the engine raise the same alerts and differ in severity in 26 cases. Fusion therefore adds no measured detection in either set.
+
+## B3 reacts to the message format
+
+[b3_format.py](b3_format.py), [results](results/b3_format.json), [audit](B3_PLAN_AUDIT.md). Active model, the same 10,098 v2.5b claims in both formats.
+
+| Input | Recall | False positive rate | AUROC |
+|---|---:|---:|---:|
+| Scene report (what the pipeline uses) | 0.989 | 0.189 | 0.980 |
+| Bare claim | 0.967 | 0.062 | 0.989 |
+| Difference, 95% interval over 180 templates | +0.022 [0.008, 0.043] | +0.127 [0.093, 0.162] | |
+
+604 honest messages raise an alert only inside the scene report, 5 only without it. The bare claim misses 127 attacks that the scene report catches, and catches 8 that it misses. A likely cause is the training split: 95.3% of its scene reports are attacks, and so are all 2,415 that contain a roadside-unit message. Moving the same claim from a vehicle to a roadside unit raised the false positive rate from 0.230 to 0.325 in a sample of 243 claims.
+
+**Word swaps.** The augmentation replaces parts of words ("carriageway" becomes "vehicleriageway") in 827 messages. Few decisions change. Not fixed, because a fix changes every recorded probability and needs approval.
+
+**Decision.** No production change. The frozen 120-scene study compares both inputs and decides.
+
+## Fusion rules with and without the floors
+
+[semantic_comparison.py](semantic_comparison.py), [results](results/fusion_rules.json). Every rule gets the same recorded upstream and B3 evidence. The floors are the upstream decision and the severity that B3's risk band asks for.
+
+| Rule | ITE recall | ITE FPR | v2.5b recall | v2.5b FPR | Honest v2.5b rejected |
+|---|---:|---:|---:|---:|---:|
+| Average, no floors | 0.640 | 0.006 | 0.995 | 0.241 | 335 |
+| Weighted average, no floors | 0.639 | 0.000 | 0.988 | 0.178 | 384 |
+| Dempster, no floors | 0.555 | 0.000 | 0.989 | 0.189 | 764 |
+| Yager, no floors | 0.639 | 0.000 | 0.989 | 0.189 | 703 |
+| Maximum severity | 0.999 | 0.000 | 0.989 | 0.189 | 493 |
+| Weighted average, with floors | 0.999 | 0.000 | 0.989 | 0.189 | 493 |
+| Dempster, with floors | 0.999 | 0.000 | 0.989 | 0.189 | 764 |
+| Yager, with floors (the engine) | 0.999 | 0.000 | 0.989 | 0.189 | 703 |
+
+Without floors every rule relaxes 3,300 upstream decisions on ITE-Bench. With floors, three of the four rules raise exactly the alerts of maximum severity. Only the plain average differs, and it adds false alerts.
+
+**What fusion changes.** Only severity. On v2.5b the engine turns 210 honest and 103 attack Cautions of the maximum rule into Rejects, and on ITE-Bench 26 attack Cautions. Majority voting is not included, because it needs a rule for layers without evidence.
