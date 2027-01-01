@@ -5,6 +5,7 @@ from types import SimpleNamespace
 import pytest
 
 pytest.importorskip("sklearn")
+pytest.importorskip("requests")
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "papers/revision"))
 
 from field_hardmined import why

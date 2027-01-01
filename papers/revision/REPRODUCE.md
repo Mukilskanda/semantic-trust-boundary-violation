@@ -18,7 +18,7 @@ Written on 2 January 2027 for branch `paper/change-2-assignment`, checked in a f
 | Software | Python 3.15.2, PyTorch 2.16.0+cu134, transformers 5.27.1, tokenizers 0.23.3, scikit-learn 1.10.0, SciPy 1.18.1, NumPy 2.6.0, sentence-transformers 5.6.1, SUMO and TraCI 1.27.0, pytest 9.2.0 |
 | Not available here | CARLA 0.9.16, `STBV_Research_Assets.zip` (only its extracted contents), Llama Prompt Guard |
 
-`requirements.txt` describes the CI environment (Python 3.12), not this one.
+`requirements.txt` describes the CI environment (Python 3.12), not this one. `field_hardmined.py` also needs `requests`.
 
 ## Set up a clean checkout
 
