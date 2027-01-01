@@ -884,3 +884,14 @@ The queue never recovers within these 400 messages. Loading the model takes 3 to
 ## Overlap check of the pilot data
 
 All 600 different pilot claims were compared with every known training and evaluation file. No exact match, and none reached a screening threshold. The highest character similarity is 0.27 (limit 0.80) and the highest cosine 0.79 (limit 0.95).
+
+## Final checks of this revision
+
+- **Rehearsal** repeated in the clean clone at `c4da3565`: 26 of 26 checks passed.
+- **Tests:** 542 passed, and the five check scripts passed. `tests/test_carla_pipeline.py` was left out, because nothing related to CARLA runs on this computer.
+- **Paper:** compiles to 8 pages, as before, without undefined references. The preview compiler replaces the fonts, so the PDFs in the repository were not replaced. They must be rebuilt from the current source with a normal LaTeX installation.
+- **Review:** the author of the changes read the whole difference again. No second person has reviewed it.
+
+**Changed in the paper:** related work (Naveed and Li, what is new), format effect, fusion with equal floors, TF-IDF on identical inputs, load limit, causes of the receiver timeouts, causes of the collusion alerts, and two limitations (no use of evidence, claim reading).
+
+**Not done:** live CARLA runs and the traces of its 771 accepted attacks, the 120 development scenes (the checkers' sheets are missing), the sealed test, Llama Prompt Guard (licence), the full text of Naveed and Li (access), and new field data (terms).
