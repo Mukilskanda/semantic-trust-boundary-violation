@@ -1,0 +1,6 @@
+# What the tests need beyond the system itself. Without these, pytest skips tests instead of failing.
+-r requirements.txt
+requests==2.32.3
+scikit-learn==1.7.2
+scipy==1.16.3
+traci==1.27.0
