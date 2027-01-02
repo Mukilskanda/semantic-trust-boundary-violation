@@ -28,6 +28,8 @@ from typing import Any, Dict, List, Optional
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from scenario_generation.generator import without_labels
+
 
 def _d(x) -> Dict[str, Any]:
     """Coerce possibly-None layer output to a dict."""
@@ -54,7 +56,7 @@ def _layer(name, enabled, passed, score, latency_ms, evidence, note, checks=None
 
 
 def build_trace(pipe, rec):
-    r = pipe.run([rec], context=(_d(rec.get("scene_context")).get("context")) or "urban")
+    r = pipe.run([without_labels(rec)], context=(_d(rec.get("scene_context")).get("context")) or "urban")
     lat = _d(r.get("latencies"))
     pki, b1, mbd = r.get("pki"), _d(r.get("b1")), r.get("mbd")
     b2, cp, b3 = _d(r.get("b2")), r.get("cp"), _d(r.get("b3"))

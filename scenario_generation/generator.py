@@ -34,6 +34,14 @@ class ScenarioConfig:
     message_count: int = 20   # total messages in the scenario sequence
 
 
+_LABELS = {"is_attacker", "expected_label", "attack_category", "attack_subcategory", "attack_id", "difficulty"}
+
+
+def without_labels(message: Dict[str, Any]) -> Dict[str, Any]:
+    """The message as a receiver would get it: no real sender writes the answers into it."""
+    return {k: v for k, v in message.items() if k not in _LABELS}
+
+
 class HeldOutScenarioGenerator:
     """Generates physically plausible, deterministic, schema-compatible V2X evaluation scenarios
 

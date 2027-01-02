@@ -43,13 +43,14 @@ def _dataset_fingerprint(paths) -> Dict[str, str]:
     out = {}
     for p in paths:
         p = pathlib.Path(p)
+        name = str(p.relative_to(ROOT)) if p.is_relative_to(ROOT) else p.name
         if p.is_file():
-            out[str(p.relative_to(ROOT))] = hashlib.sha256(p.read_bytes()).hexdigest()[:16]
+            out[name] = hashlib.sha256(p.read_bytes()).hexdigest()[:16]
         elif p.is_dir():
             h = hashlib.sha256()
             for f in sorted(p.rglob("*.json")):
                 h.update(f.read_bytes())
-            out[str(p.relative_to(ROOT)) + "/ (aggregate)"] = h.hexdigest()[:16]
+            out[name + "/ (aggregate)"] = h.hexdigest()[:16]
     return out
 
 

@@ -54,9 +54,8 @@ sys.path.insert(0, str(ROOT))
 
 from b1_scsv.scsv import SCSV
 from pipeline.orchestrator import ISCEPipeline
-import pipeline.orchestrator as _orch_module
 from adapters import LoggingAdapter, APIAdapter, DSMassAdapter
-from scenario_generation.generator import HeldOutScenarioGenerator, ScenarioConfig
+from scenario_generation.generator import HeldOutScenarioGenerator, ScenarioConfig, without_labels
 
 CONFIGURATIONS = ["full", "no_b1", "no_mbd", "no_b2", "no_cp", "no_b3", "no_fusion"]
 BASELINES = ["baseline_pki_only", "baseline_pki_mbd", "baseline_threshold"]
@@ -97,7 +96,7 @@ def _build_pipeline(configuration: str) -> Tuple[ISCEPipeline, Callable[[], None
         class _FakePass:
             valid, fatal, validation_score, confidence = True, False, 1.0, 1.0
             reasons, checks, details = [], {}, {}
-        pipe.scsv.check_stateful = lambda message: _FakePass()
+        pipe.scsv.check_stateful = lambda message, **_: _FakePass()
         restores.append(lambda: setattr(pipe.scsv, "check_stateful", original))
 
     if configuration == "no_b2":
@@ -120,18 +119,14 @@ def _build_pipeline(configuration: str) -> Tuple[ISCEPipeline, Callable[[], None
                                   setattr(pipe.b2, "explain_evidence", orig_ev)))
 
     if configuration == "no_b3":
-        original_ct = _orch_module.classify_text
-        _orch_module.classify_text = lambda text, metadata=None: {
-            "available": False, "label": None, "confidence": None,
-            "risk_level": "unavailable", "status": "ABLATED (no_b3)"}
-        restores.append(lambda: setattr(_orch_module, "classify_text", original_ct))
+        pipe.enable_b3 = False  # an unavailable B3 would force Caution instead
 
     if configuration == "no_fusion":
         # "Without Trust Engine": naive conjunction null model. Decision is
         # REJECT iff any available layer's own pass flag is False.
         original_decide = pipe.trust_engine.decide
         from trust_engine.models import FinalTrustDecision, TrustLevel, SemanticRisk
-        def naive_decide(b1, b2, b3):
+        def naive_decide(b1, b2, b3, **_):
             passed = bool(b1.get("valid", True)) and not bool(b1.get("fatal", False))
             level = TrustLevel.ACCEPT if passed else TrustLevel.REJECT
             return FinalTrustDecision(
@@ -202,7 +197,7 @@ def run_scenario(configuration: str, scenario_cfg: ScenarioConfig,
     window: List[Dict[str, Any]] = []
     try:
         for i, m in enumerate(messages):
-            window.append(m)
+            window.append(without_labels(m))
             truth = bool(m.get("is_attacker", False))
             row: Dict[str, Any] = {
                 "scenario_id": scenario_cfg.scenario_id, "family": scenario_cfg.scenario_family,

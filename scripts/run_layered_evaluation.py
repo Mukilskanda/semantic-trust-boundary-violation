@@ -86,6 +86,7 @@ def main():
     try:
         sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
         from semantic_evaluation.semantic_attack_generator import generate_corpus
+        from scenario_generation.generator import without_labels
         from pipeline.orchestrator import ISCEPipeline
     except Exception as e:
         print(f"[FATAL] import failed: {e}\nRun from the stbv_engine repo root.")
@@ -113,7 +114,7 @@ def main():
             fam = rec.get("attack_category", "benign")
             t0 = time.perf_counter()
             try:
-                r = pipe.run([rec], context=(_d(rec.get("scene_context")).get("context") or "urban"))
+                r = pipe.run([without_labels(rec)], context=(_d(rec.get("scene_context")).get("context") or "urban"))
             except Exception:
                 continue
             dt = (time.perf_counter() - t0) * 1000.0

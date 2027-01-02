@@ -153,9 +153,11 @@ def plot_roc_pr(rows: Sequence[Dict[str, Any]], title: str, out_dir: pathlib.Pat
     N = len(scored) - P
     tpr, fpr, prec_pts = [0.0], [0.0], []
     tp = fp = 0
-    for s, t in scored:
+    for i, (s, t) in enumerate(scored):
         if t: tp += 1
         else: fp += 1
+        if i + 1 < len(scored) and scored[i + 1][0] == s:
+            continue  # equal scores have no order, so they form one point
         tpr.append(tp / P)
         fpr.append(fp / N)
         prec_pts.append((tp / (tp + fp), tp / P))

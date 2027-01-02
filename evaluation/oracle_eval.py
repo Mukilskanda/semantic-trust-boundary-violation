@@ -37,6 +37,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from evaluation.runner import _build_pipeline, generate_scenarios_for_seed
+from scenario_generation.generator import without_labels
 from evaluation.oracle import oracle_for
 
 
@@ -68,7 +69,7 @@ def run_oracle_eval(seeds: List[int], message_count: int, out_dir: pathlib.Path)
                     continue
                 window: List[Dict[str, Any]] = []
                 for i, m in enumerate(messages):
-                    window.append(m)
+                    window.append(without_labels(m))
                     truth_attacker = bool(m.get("is_attacker", False))
                     try:
                         r = pipe.run(list(window), context=cfg.road_context)

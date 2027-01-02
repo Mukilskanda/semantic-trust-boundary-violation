@@ -26,6 +26,8 @@ from typing import Any, Dict, List
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from scenario_generation.generator import without_labels
+
 
 def bootstrap_ci(vals, n=2000, seed=0):
     if len(vals) < 2:
@@ -61,7 +63,7 @@ def evaluate_once(records, pipe):
         truth = str(rec.get("expected_label")).upper() == "MALICIOUS"
         diff = rec.get("difficulty", "?"); fam = rec.get("attack_category", "?")
         try:
-            r = pipe.run([rec], context=(rec.get("scene_context", {}) or {}).get("context") or "urban")
+            r = pipe.run([without_labels(rec)], context=(rec.get("scene_context", {}) or {}).get("context") or "urban")
             pred = (r.get("decision") == "REJECT")
         except Exception:
             pred = False

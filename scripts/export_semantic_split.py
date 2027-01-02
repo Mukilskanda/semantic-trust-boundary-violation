@@ -42,6 +42,7 @@ def main() -> int:
     sys.path.insert(0, str(repo))
     try:
         from semantic_evaluation.semantic_attack_generator import generate_corpus
+        from scenario_generation.generator import without_labels
         from pipeline.orchestrator import ISCEPipeline
     except Exception as e:
         print(f"[FATAL] import failed: {e}"); return 2
@@ -59,7 +60,7 @@ def main() -> int:
         lab = map_label(rec.get("expected_label"))
         if lab is None: skipped_label += 1; continue
         try:
-            result = pipe.run([rec], context=(rec.get("scene_context", {}) or {}).get("context") or "urban")
+            result = pipe.run([without_labels(rec)], context=(rec.get("scene_context", {}) or {}).get("context") or "urban")
             text = (result.get("synthesized_message") or {}).get("text", "")
         except Exception as e:
             errors.append(f"{type(e).__name__}: {e}"); continue

@@ -124,11 +124,13 @@ def roc_curve(rows: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
     tprs.append(tp / n_pos)
     thresholds.append(scored[0][0] - 0.01)
 
-    for score, truth in scored:
+    for i, (score, truth) in enumerate(scored):
         if truth:
             tp -= 1
         else:
             fp -= 1
+        if i + 1 < len(scored) and scored[i + 1][0] == score:
+            continue  # equal scores have no order, so they form one point
         fprs.append(fp / n_neg)
         tprs.append(tp / n_pos)
         thresholds.append(score)
@@ -157,11 +159,13 @@ def pr_curve(rows: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
 
     precisions, recalls, thresholds = [1.0], [0.0], [scored[0][0] + 0.01]
     tp, fp = 0, 0
-    for score, truth in scored:
+    for i, (score, truth) in enumerate(scored):
         if truth:
             tp += 1
         else:
             fp += 1
+        if i + 1 < len(scored) and scored[i + 1][0] == score:
+            continue
         prec = tp / (tp + fp)
         rec = tp / n_pos
         precisions.append(prec)

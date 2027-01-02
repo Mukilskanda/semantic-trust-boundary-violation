@@ -41,7 +41,7 @@ from evaluation.manifest import build_manifest, write_manifest
 from evaluation.runner import _build_pipeline, _verify_contracts
 from large_scale import scaling, semantic_attacks as sem
 from large_scale.reporting import write_all_outputs
-from scenario_generation.generator import HeldOutScenarioGenerator
+from scenario_generation.generator import HeldOutScenarioGenerator, without_labels
 
 try:
     import psutil
@@ -134,7 +134,7 @@ def run(scaled_list: List[scaling.ScaledScenario], b3_available: bool,
         window: List[Dict[str, Any]] = []
         try:
             for i, m in enumerate(messages):
-                window.append(m)
+                window.append(without_labels(m))
                 if len(window) > 12:
                     window = window[-12:]   # bounded window for tractability
                 truth = bool(m.get("is_attacker", False))

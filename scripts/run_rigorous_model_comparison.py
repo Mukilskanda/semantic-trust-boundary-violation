@@ -53,6 +53,7 @@ def build_records(seed: int) -> List[Dict[str, Any]]:
     """All (text, label, attack_id) for one generator seed, via the SAME
     synthesizer path B3 sees."""
     from semantic_evaluation.semantic_attack_generator import generate_corpus
+    from scenario_generation.generator import without_labels
     from pipeline.orchestrator import ISCEPipeline
     global _PIPE
     try:
@@ -66,7 +67,7 @@ def build_records(seed: int) -> List[Dict[str, Any]]:
         if el not in ("BENIGN", "MALICIOUS"):
             continue
         label = 0 if el == "BENIGN" else 1
-        res = _PIPE.run([r], context=(r.get("scene_context", {}) or {}).get("context") or "urban")
+        res = _PIPE.run([without_labels(r)], context=(r.get("scene_context", {}) or {}).get("context") or "urban")
         text = (res.get("synthesized_message") or {}).get("text", "")
         if not text.strip():
             continue

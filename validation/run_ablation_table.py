@@ -77,10 +77,10 @@ CATEGORIES = {
 }
 
 
-def build_pipeline(enable_mbd: bool, enable_cp: bool, b1_only: bool) -> ISCEPipeline:
+def build_pipeline(enable_mbd: bool, enable_cp: bool, b1_only: bool, enable_b3: bool = True) -> ISCEPipeline:
     scsv = SCSV(cert_rotation_owner="mbd")
     return ISCEPipeline(
-        scsv=scsv, enable_mbd=enable_mbd, enable_cp=enable_cp, pki_ca=None,
+        scsv=scsv, enable_mbd=enable_mbd, enable_cp=enable_cp, enable_b3=enable_b3, pki_ca=None,
         adapters={"log": LoggingAdapter(), "api": APIAdapter(), "ds_mass": DSMassAdapter()},
     )
 
@@ -158,20 +158,14 @@ for cat_name, msgs in CATEGORIES.items():
     m_b1 = metrics(*confusion_counts(preds_b1, truths))
 
     # Column 2: B1+B2 (MBD+CP folded into B2's evidence, matching this
-    # repo's actual architecture -- B3 forced unavailable for this column
+    # repo's actual architecture -- B3 switched off for this column
     # regardless of real availability, to isolate B1+B2's contribution).
-    pipe_b12 = build_pipeline(enable_mbd=True, enable_cp=True, b1_only=False)
-    original_classify = sys.modules["pipeline.orchestrator"].classify_text
-    sys.modules["pipeline.orchestrator"].classify_text = lambda text, metadata=None: {
-        "available": False, "label": None, "confidence": None,
-        "risk_level": "unavailable", "status": "FORCED UNAVAILABLE for B1+B2 ablation column",
-    }
+    pipe_b12 = build_pipeline(enable_mbd=True, enable_cp=True, b1_only=False, enable_b3=False)
     decisions_b12 = []
     window = []
     for m in msgs:
         window.append(m)
         decisions_b12.append(predict_full(pipe_b12, window))
-    sys.modules["pipeline.orchestrator"].classify_text = original_classify
     # Both REJECT and CAUTION count as flagged/predicted attack.
     preds_b12 = [d in ("REJECT", "CAUTION") for d in decisions_b12]
     caution_rate_b12 = sum(1 for d in decisions_b12 if d == "CAUTION") / len(decisions_b12)

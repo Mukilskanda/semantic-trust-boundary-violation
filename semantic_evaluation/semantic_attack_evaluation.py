@@ -25,9 +25,9 @@ if str(ROOT) not in sys.path:
 
 from b1_scsv.scsv import SCSV
 from pipeline.orchestrator import ISCEPipeline
-import pipeline.orchestrator as _orch_module
 from pipeline.b3_bridge import preload_classifier
 
+from scenario_generation.generator import without_labels
 from semantic_evaluation.semantic_attack_dataset import (
     ALL_SCENARIOS,
     SemanticAttackScenario,
@@ -52,12 +52,13 @@ def _build_pipeline(configuration: str) -> Tuple[ISCEPipeline, Callable[[], None
         scsv=SCSV(),
         enable_mbd=False,
         enable_cp=False,
+        enable_b3=configuration == "full",  # an unavailable B3 would force Caution instead
         pki_ca=None,
     )
     restores: List[Callable[[], None]] = []
 
     if configuration == "b1_only":
-        # Neuter B2 to passthrough AND force B3 unavailable.
+        # Neuter B2 to passthrough.
         from b2_explain.models import ExplainabilityReport
 
         orig_explain = pipe.b2.explain
@@ -72,28 +73,6 @@ def _build_pipeline(configuration: str) -> Tuple[ISCEPipeline, Callable[[], None
             )
         pipe.b2.explain = fake_explain
         restores.append(lambda: setattr(pipe.b2, "explain", orig_explain))
-
-        # Force B3 unavailable
-        original_ct = _orch_module.classify_text
-        _orch_module.classify_text = lambda text, metadata=None: {
-            "available": False, "label": None, "confidence": None,
-            "risk_level": "unavailable", "status": "ABLATED (b1_only)",
-            "p_malicious": None,
-        }
-        restores.append(lambda: setattr(_orch_module, "classify_text", original_ct))
-
-    elif configuration == "b1_b2":
-        # B2 runs normally; force B3 unavailable.
-        original_ct = _orch_module.classify_text
-        _orch_module.classify_text = lambda text, metadata=None: {
-            "available": False, "label": None, "confidence": None,
-            "risk_level": "unavailable", "status": "ABLATED (b1_b2)",
-            "p_malicious": None,
-        }
-        restores.append(lambda: setattr(_orch_module, "classify_text", original_ct))
-
-    elif configuration == "full":
-        pass  # No ablation — B1 + B2 + B3 all active.
 
     def restore_all() -> None:
         for r in reversed(restores):
@@ -119,7 +98,7 @@ def evaluate_scenario(
     }
     try:
         t0 = time.perf_counter()
-        result = pipe.run([msg])
+        result = pipe.run([without_labels(msg)])
         elapsed_ms = (time.perf_counter() - t0) * 1000.0
 
         row.update({
