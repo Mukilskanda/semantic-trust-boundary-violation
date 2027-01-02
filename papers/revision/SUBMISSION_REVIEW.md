@@ -38,7 +38,7 @@ The same 742 constructed messages with the real model. They are development data
 - No earlier result, dataset or weight file changed since `7367492e`. New results have new names.
 - All 33,293 recorded messages of v2.5b, ITE-Bench, STBV-Bench v2 and SUMO fit into one window, so B3 gets the same input as before.
 - 700 random messages of v2.5b and ITE-Bench were decided again with the real model. All decisions are the same as the saved ones.
-- CARLA was not checked, because it does not run on this computer.
+- The original review lacked a CARLA check. A second computer has since reproduced all 4,000 recorded decisions on both branches. See the [replay report](carla_recheck/README.md).
 
 ## 4. What remains open in the system
 
@@ -124,7 +124,8 @@ With new work, which needs approval:
 
 1. The sealed test with outside writers and labellers. This matters most.
 2. One learned detector on the same VeReMi split.
-3. CARLA decisions with the fixed version, on another computer.
+
+Completed on a second computer: the recorded CARLA decision check. See the [handoff](CARLA_HANDOFF.md) for remaining receiver and event-tag work.
 
 ## Changed in the paper
 

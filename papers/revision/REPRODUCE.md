@@ -59,6 +59,7 @@ python ite_bench/build_ite_bench.py
 | Field study | `field_results.py` | **Mixed**. See below |
 | VeReMi | `veremi_mbd.py` | None, MBD only |
 | CARLA decisions | `carla_rescore.py` on the recorded windows | Hard-mined |
+| Second-computer CARLA check | [Commands, commits, device and outputs](carla_recheck/README.md) | Hard-mined |
 | CARLA recordings | `deployment_eval/run_carla_paired.py` (live server) | Mixed |
 | SUMO load | `sumo_queue.py` | Hard-mined |
 | Load replay | `load_results.py` | Hard-mined |

@@ -936,3 +936,11 @@ All 600 different pilot claims were compared with every known training and evalu
 - **Added:** seven references. **Removed:** the probe with 55 messages, which an AI assistant wrote and nobody reviewed.
 - **Checklist:** [REWORD_CHECKLIST.md](REWORD_CHECKLIST.md) lists the 171 sentences that an AI assistant drafted or edited.
 - **Length:** 7 pages, with room for the statement on AI tools. Measured with a preview compiler, not with pdfLaTeX.
+
+## Second-computer CARLA decision check
+
+The requested replay is complete. On an RTX 4050 with PyTorch 2.13.0+cu130, the hard-mined checkpoint reproduced all 4,000 saved rows on `df1f3820` and `8940cd53`. The two outputs agree across all eight columns. The ten scenario counts and per-seed alert ranges in the submission table also agree.
+
+Without deferral, 771 attacks were accepted and 36 honest windows received CAUTION. With deferral, zero attacks were accepted and 1,216 honest windows received CAUTION. The check measured decisions on existing recordings. Receiver outcomes and the 771 individual stage traces remain open.
+
+[Replay files and console output](carla_recheck/README.md) · [Teammate handoff and verification checklist](CARLA_HANDOFF.md)
