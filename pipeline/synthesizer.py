@@ -1255,9 +1255,11 @@ _RENDERERS: Dict[TemplateStyle, Callable[[SceneEvidence], str]] = {
 # Public API
 # ---------------------------------------------------------------------------
 
-#: Strings that identify a message or its sender. They make no claim, so B3 is not shown them.
-_IDENTIFIERS = {"certificate_id", "cert_id", "source", "message_type", "_validation_assessment",
-                "_pki_signature", "_pki_certificate", "_pki_public_key"}
+#: Fields that the receiver itself checks or adds.
+_INTERNAL = {"_validation_assessment", "_pki_signature", "_pki_certificate", "_pki_public_key"}
+#: Names of a message, its sender or its file. They make no claim, so B3 is not shown them.
+#: A name has no spaces. Anything longer in these fields counts as text.
+_IDENTIFIERS = {"certificate_id", "cert_id", "source", "message_type", "_source_file"}
 
 
 def _numbers_only(evidence: SceneEvidence, text: str, render: Callable[[SceneEvidence], str]) -> int:
@@ -1286,7 +1288,8 @@ def unread_text(message: Dict[str, Any], rendered: List[str]) -> Optional[str]:
     The renderers show known fields only. Text in an unknown field, or in a
     report of an unexpected shape, would otherwise be missing without a trace.
     """
-    todo: List[Any] = [v for k, v in message.items() if k not in _IDENTIFIERS]
+    todo: List[Any] = [v for k, v in message.items() if k not in _INTERNAL
+                       and not (k in _IDENTIFIERS and isinstance(v, str) and " " not in v.strip())]
     todo += [k for k in message if " " in str(k).strip()]
     while todo:
         item = todo.pop()
