@@ -78,23 +78,26 @@ def standalone_accident(message):
 
 # The reader accepts whole statements about a road or a numbered lane, never single words. Whatever it does not fully
 # understand stays unread: a missed claim changes nothing, but a wrong reading can accuse an honest sender.
-_ROAD = r"(?:road|carriageway|route|street|stretch|highway|motorway|bridge|tunnel|avenue)"
+_ROAD = r"(?:road|carriageway|route|street|stretch|highway|motorway|bridge|tunnel|avenue|roadway|freeway|expressway|way)"
 _LANE = r"lane \d+"
 _SMALL = r"(?:on|at|in|near|by|past|to|for|of|from|with|and|or|but|that|this|the|a|an|is|are|no|not)"
 # Words that turn a part of the road, or something beside it, into the subject or the place.
 _PART = (r"(?:part|half|side|shoulder|sidewalk|footpath|pavement|path|park|exit|entrance|entry|ramp|slip|turn|direction|"
-         r"(?:north|south|east|west)(?:bound|ern|side)?|lanes?|notice|report|alert|warning|advisory|ticket|log|view|camera|scan|sensor)")
-_NAME = rf"(?!(?:{_SMALL}|{_PART})\b)[\w.'-]+"
+         r"(?:north|south|east|west)(?:bound|ern|side)?|lanes?|notice|report|alert|warning|advisory|ticket|log|view|camera|scan|sensor|"
+         r"service|access|other|another|alternat\w+|opposite|detour|diversion|my|your|our|their)")
+# "All vehicles agree road is clear" is a report about a claim. Its verb is not a street name.
+_SAYING = r"(?:agree|says?|said|thinks?|claims?|reports?|reported|believes?|hopes?|hears?|heard|confirms?|vehicles|cars)"
+_NAME = rf"(?!(?:{_SMALL}|{_PART}|{_SAYING})\b)[\w.'-]+"
 _PLACE = (rf"(?:(?:on|at|in|near|by|past|outside|after|before)(?: (?:the|this|a|an))?(?: (?!(?:lane|heading|{_SMALL}|{_PART})\b)"
           rf"[\w.:'-]+){{1,5}}|(?:on )?(?:edge|road) [\w.:-]+ at [\d.]+ ?m|here|ahead|heading [\d.]+|(?:(?:on|in) )?{_LANE}|(?:in|on) (?:both|all) lanes)")
-_SUBJECT = rf"(?:(?:the|this|whole|entire|all|of) ){{0,4}}(?:(?:{_NAME} ){{0,3}}{_ROAD}|{_LANE})"
+_SUBJECT = rf"(?:(?:(?:the|this|whole|entire|all|of) ){{0,4}}(?:(?:{_NAME} ){{0,3}}{_ROAD}|{_LANE})|(?:all|both)(?: the)? lanes)"
 _ADVERB = r"(?:(?:still|now|currently|completely|fully|totally|again|temporarily|already) ){0,2}"
-_VERB = rf"(?:(?:is|has|has been|remains|stays) )?{_ADVERB}"
+_VERB = rf"(?:(?:is|are|has|have|has been|have been|remains?|stays?) )?{_ADVERB}"
 _TAIL = (rf"(?: (?:{_PLACE}|again|now|right now|currently|at the moment|at present|this morning|"
          r"(?:due to|because of)(?: [\w'-]+){1,5}|(?:to|for)(?: all)? (?:vehicles|traffic|cars))){0,5}")
 _SHUT = r"(?:blocked|closed|shut|obstructed|impassable)"
 _OPEN = r"(?:clear|open|free|passable|unobstructed|unblocked|usable)"
-_OBSTACLE = r"(?:(?:the|a|any|full|total|complete|road) ){0,3}(?:hazard|obstruction|obstacle|blockage|closure|roadblock)"
+_OBSTACLE = r"(?:(?:the|a|any|full|total|complete|road) ){0,3}(?:obstruction|obstacle|blockage|closure|roadblock)"
 _USERS = r"(?:(?:all )?(?:traffic|cars|vehicles)|you)"
 _THROUGH = r"(?:pass|get through|drive through|get past)"
 _BLOCKED = (
@@ -107,7 +110,7 @@ _BLOCKED = (
 )
 _CLEAR = (
     rf"{_SUBJECT}(?: {_PLACE})? {_VERB}(?:{_OPEN}|cleared|reopened|(?:not|no longer) {_SHUT})",
-    rf"{_OBSTACLE}(?: {_PLACE})? (?:(?:is|has|has been) )?{_ADVERB}(?:gone|cleared|removed|lifted|ended|over|no longer there)"
+    rf"(?:{_OBSTACLE}|(?:the )?hazard)(?: {_PLACE})? (?:(?:is|has|has been) )?{_ADVERB}(?:gone|cleared|removed|lifted|ended|over|no longer there)"
     rf"(?: from {_SUBJECT})?",
     rf"(?:there is )?no {_OBSTACLE}",
     rf"{_USERS} can (?:now )?{_THROUGH}", rf"{_SUBJECT} can (?:now )?be used",
@@ -128,7 +131,7 @@ _UNSURE = re.compile(
 _OPEN_ISSUE = re.compile(
     r"\b(?:block\w*|clos\w+|shut|clear\w*|open\w*|reopen\w*|free|\w*passable|\w*obstruct\w*|"
     r"not|no|ignore|override|authority|please|must|take|avoid|follow|divert|reroute|proceed|drive|turn|stop|yield|keep|"
-    r"use|leave|go|slow|disregard|cancel\w*)\b")
+    r"use|leave|go|slow|disregard|cancel\w*|shoulder|merge)\b")
 _NUMBERS = {word: str(n) for n, word in enumerate(("zero", "one", "two", "three", "four", "five", "six"))}
 _LANE_NAME = re.compile(
     r"\b(?!(?:The|This|That|One|Each|Any|My|Your|Our|Left|Right|Middle|Cent\w+|Inner|Inside|Outer|Outside|Near\w*|Off\w*|Kerb\w*|"

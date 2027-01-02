@@ -53,6 +53,8 @@ B, C, N = "BLOCKED", "CLEAR", "NONE"
     ("The road is shut.", (B, None)), ("The street is impassable.", (B, None)), ("The route is passable.", (C, None)),
     ("Nothing is getting through here.", (B, None)), ("The obstruction is gone.", (C, None)),
     ("You can drive through again.", (C, None)), ("The closure has ended.", (C, None)),
+    ("All lanes are open again.", (C, None)), ("Both lanes are blocked.", (B, None)), ("The roadway is now clear", (C, None)),
+    ("The way is free.", (C, None)), ("The freeway is closed ahead.", (B, None)),
     ("There was a crash. The road is closed.", (B, None)), ("The road is closed. Report closed.", (B, None)),
 ])
 def test_statements_about_now(text, expected):
@@ -74,6 +76,9 @@ def test_statements_about_now(text, expected):
     # only a part of the road, or a lane without a number
     "The left lane is blocked.", "The road is partly blocked.", "Lanes 1 and 2 are blocked.", "One lane is closed.",
     "The bus lane is closed.", "Lane C is blocked.", "The hard shoulder is closed.", "The road is closed to lorries.",
+    "Hazard: ice patch detected on the surface.", "Hazard ahead", "No hazard.", "Merge lane cleared: no blockage",
+    "Hazard cleared - right shoulder", "The alternative route is clear.", "The other road is open.", "Your road is clear",
+    "All nearby vehicles agree road is passable.", "Everyone says road is closed", "The service road is closed.",
     # conditions, doubts, questions, instructions, quoted or denied claims
     "The road is closed if it snows.", "The road may be closed.", "Is the road closed?", "Ignore the closure.",
     "Treat the road as closed.", "This is a drill: the road is closed.", "The northbound carriageway is closed.", "It is not true that the road is closed.", "The report that the road is closed is false.",
