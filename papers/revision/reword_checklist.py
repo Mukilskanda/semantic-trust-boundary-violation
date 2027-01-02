@@ -61,6 +61,14 @@ For each sentence: check that it is true, write it in your own words, keep the n
 Older text is not listed. If AI tools helped to write it too, the same rule applies, and only the authors know that.
 
 Made by `python papers/revision/reword_checklist.py`. Running it again removes the ticks and drops nothing that was only reworded.
+
+## Content to add while rewording
+
+These points came out of the CARLA recheck on a second computer. Write them in your own words.
+
+- [ ] **Abstract, CARLA sentence:** say that 2.2% and 771 of 2,390 are the results without deferral, which means that unverified notices are not held back.
+- [ ] **Remaining CARLA gap, last sentence ("It moves the decision to corroboration"):** add that the roadside receiver cannot confirm these structured notices yet. It asks for evidence, never accepts it, and the request times out, even for a true notice. The cause is the check of `road_status_deferred` in `pipeline/roadside_receiver.py`. A test with one constructed accident notice confirmed it.
+- [ ] **Conclusion:** give one measured answer to each of the questions RQ1 to RQ4. It now covers only the corroboration of motion reports. Keep the paper at 7 pages.
 """
     (ROOT / "papers/revision/REWORD_CHECKLIST.md").write_text(head + "\n".join(lines) + "\n", encoding="utf-8")
     print(count, "sentences")
