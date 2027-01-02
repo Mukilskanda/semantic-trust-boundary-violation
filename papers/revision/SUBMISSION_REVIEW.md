@@ -58,32 +58,48 @@ Not recomputed in this review: the B1 row of ITE-Bench, the first four rows of t
 
 ## 6. Weaknesses that could lead to a rejection
 
-Most serious first.
+Most serious first. The first five were handled in the text of the paper on 2 January 2027. **Wording does not remove the weaknesses 2 to 4. It only states them.**
 
-1. **PKI was never active in an experiment.** No evaluation program passes a certificate authority, and the PKI module is an in-memory simulation. The paper shows PKI as a stage, gives "PKI/B1 report a valid certificate (1.00)" in the running example, and rates itself "full" for communication in Table I. It must say that valid signatures were assumed.
-2. **B1 is called "Secure Cryptographic Validation"** but checks replay, age and plausibility. It does no cryptography.
-3. **The fusion brings no measured gain.** Taking the more severe decision raises the same alerts. On v2.5b fusion only turns 313 Cautions into Rejects, 210 of them on honest messages. The paper says so, but title, abstract and contribution 2 still lead with fusion.
-4. **A word-count model does as well.** TF-IDF reaches F1 0.948, the full pipeline 0.918.
-5. **No independent test of semantic detection.** v2.5b guided development, and the semantic part of ITE-Bench repeats training templates. The probe with n=55 is mentioned without its result.
+| | Weakness | In the paper now |
+|---|---|---|
+| 1 | PKI was never active in an experiment: no evaluation program passes a certificate authority, and the PKI module is a simulation. B1 was called "Secure Cryptographic Validation" but does no cryptography | Signatures are assumed valid, stated in the abstract, threat model, figure and running example. B1 is called "structural validation". Table I rates STBV as partial for communication |
+| 2 | Fusion raises the same alerts as taking the more severe decision | Stated in the abstract and in contribution 2 |
+| 3 | TF-IDF reaches F1 0.948, the full pipeline 0.918 | Both numbers stand side by side in the abstract |
+| 4 | No independent test of semantic detection | Stated in the abstract, the methodology and as the most important next step. Only the sealed test can solve it |
+| 5 | Closely related work was missing | Prompt Overflow and MistralBSM are cited, also DeBERTaV3, LoRA, temperature scaling, CARLA and SUMO |
+
+Still open:
+
 6. **The input is an assumption.** No V2X standard defines the free-text field. The motivation needs a source for such text in practice.
 7. **High cost for honest traffic and low speed:** 18.9% alarms on v2.5b, 12 messages per second against 476.
 8. **CARLA:** 771 of 2,390 attack windows are accepted, and all eight vehicles run in one town.
-9. **No comparison with the closest systems.** SafeCoop and Guarded-V2X are discussed but not compared, and no learned detector is compared on VeReMi.
-10. **Artifacts are not public,** so reviewers cannot repeat anything.
-11. **Much material in 7 pages.** The conclusion gives no numbers and does not answer the research questions.
+9. **No comparison with the closest systems,** and no learned detector on VeReMi.
+10. **Artifacts are not public for reviewers** in a prepared form.
+11. **The conclusion** gives no numbers and does not answer the research questions.
 
-Smaller points: "We formalize" describes a definition in words. Table I is the authors' own rating without criteria. The field table and Algorithm 1 are not referred to in the text. The checkpoints have several names (final, hard-mined, continued, historical, mixed, previous, current).
+Smaller points: Table I is the authors' own rating without criteria (the text now says whose rating it is). The field table and Algorithm 1 are not referred to in the text. The checkpoints have several names. The references are not numbered in the order of citation.
 
-## 7. Missing references
+## The probe with 55 messages
 
-| Reference | Why |
+B3 alone with the final checkpoint: 28 of 30 attacks found, 1 of 25 honest messages flagged, precision 0.966, recall 0.933, **F1 0.949 (95% interval 0.885 to 1.000)**. Source: `b3_eval/v25_finetune/ablation_results/nontemplated_probe_v1_results.csv` and [the earlier review](../../docs/manuscript/NONTEMPLATED_PROBE_REVIEW.md).
+
+**An AI assistant wrote these messages, and nobody has reviewed them.** The paper called the probe an external check and did not say this. Both mentions were removed. To use the probe again, people have to check its messages and labels, and the paper has to name their origin.
+
+## 7. References
+
+Details were read on the pages linked here.
+
+| In the paper | Source |
 |---|---|
-| Zhou et al., *Prompt Overflow: What the Guardrail Inspects Is Not What the Model Infers*, [arXiv:2605.23196](https://arxiv.org/abs/2605.23196), 2026 | The same weakness as our unread text, for general guard models. It reports that overlapping windows can be bypassed too |
-| Hamhoum and Cherkaoui, *MistralBSM*, [arXiv:2407.18462](https://arxiv.org/abs/2407.18462), 2024 | A language model as misbehavior detector on VeReMi attacks. The abstract reports 98% accuracy, on other attacks and windows than ours |
-| Nayak, Gungor and Rosing, *Security in Collaborative Driving*, [Electronics 15(11), 2389](https://doi.org/10.3390/electronics15112389), 2026 | Recent survey that includes language models |
-| DeBERTa, LoRA, temperature scaling, CARLA, SUMO | Used in the paper without a reference |
+| Zhou et al., *Prompt Overflow*, 2026 | [arXiv:2605.23196](https://arxiv.org/abs/2605.23196) |
+| Hamhoum and Cherkaoui, *MistralBSM*, 2024 | [arXiv:2407.18462](https://arxiv.org/abs/2407.18462) |
+| He, Gao and Chen, *DeBERTaV3*, ICLR 2023 | [arXiv:2111.09543](https://arxiv.org/abs/2111.09543) |
+| Hu et al., *LoRA*, 2021 | [arXiv:2106.09685](https://arxiv.org/abs/2106.09685) |
+| Guo et al., *On Calibration of Modern Neural Networks*, ICML 2017, pp. 1321-1330 | [PMLR 70](https://proceedings.mlr.press/v70/guo17a.html) |
+| Dosovitskiy et al., *CARLA*, CoRL 2017, pp. 1-16 | [PMLR 78](https://proceedings.mlr.press/v78/dosovitskiy17a.html) |
+| Alvarez Lopez et al., *Microscopic Traffic Simulation using SUMO*, ITSC 2018, pp. 2575-2582 | [DLR](https://elib.dlr.de/127994/) |
 
-The first three were found by web search and read only in part. **Read them before citing.**
+**Read Prompt Overflow and MistralBSM before submitting.** Both were read only in part. Not added for lack of space: S. Nayak, O. Gungor and T. Rosing, "Security in Collaborative Driving: A Survey of Threats, Defenses, and Emerging Trends," *Electronics*, vol. 15, no. 11, Art. 2389, 2026, [doi:10.3390/electronics15112389](https://doi.org/10.3390/electronics15112389).
 
 ## 8. Conference rules
 
@@ -92,21 +108,17 @@ Read on 2 January 2027 on the [conference pages](https://events.vtsociety.org/vt
 - **The regular track is closed** (final extension 14 October 2026).
 - **[Recent Results](https://events.vtsociety.org/vtc2027-spring/recent-results/)** is open until **1 February 2027**. Decision 15 March, final paper 15 April. It is described as "rapid publication of emerging work". The pages do not say whether these papers appear in IEEE Xplore. Ask the organizers.
 - **Workshops** are open until **8 January 2027**. Workshop 9 covers security and resilience of connected mobility.
-- **Length:** up to 7 pages. Pages 6 and 7 cost 100 USD each. Our draft has 7 and is full. Whether references count is not stated.
-- **AI tools:** they may improve text that authors wrote, not write it. Their use must be disclosed in the acknowledgment. **The paper has no such sentence yet, and several sentences were drafted by an AI tool** ([list](PAPER_CORRECTIONS.md)).
+- **Length:** up to 7 pages. Pages 6 and 7 cost 100 USD each. Our draft has 7, with room for the statement on AI tools. Whether references count is not stated.
+- **AI tools:** they may improve text that authors wrote, not write it. Their use must be disclosed in the acknowledgment. **The paper has no such sentence yet, and many sentences were drafted by an AI tool** ([list](REWORD_CHECKLIST.md)).
 - Not stated on these pages: blind review, paper size, fonts, PDF eXpress.
 
 ## 9. What would help most
 
 Without new experiments:
 
-1. State that signatures were assumed valid, and rename or explain B1.
-2. Lead with what was measured: reading the text finds attacks that the other layers pass, physical evidence beats wording, and what this costs. Present fusion as a design choice.
-3. Reword the sentences drafted by AI and add the disclosure.
-4. Add the references of section 7.
-5. Give the result of the n=55 probe or remove it.
-6. End with the answers to the four research questions.
-7. Publish code and benchmark, or give reviewers access.
+1. Reword the sentences in [REWORD_CHECKLIST.md](REWORD_CHECKLIST.md) and add the statement on AI tools. The paper has room for about three lines in the acknowledgment.
+2. End with the answers to the four research questions.
+3. Give reviewers access to code and benchmark.
 
 With new work, which needs approval:
 
@@ -116,7 +128,14 @@ With new work, which needs approval:
 
 ## Changed in the paper
 
-Two corrections, no number: the limitation now also names text in fields that the scene does not show, and v2.5b also guided the choice of the final checkpoint. Both need rewording by the authors.
+No measured number was changed. The changes are:
+
+- the points of section 6
+- the limitation now also names text in fields that the scene does not show
+- v2.5b also guided the choice of the final checkpoint
+- the model is named DeBERTa-v3-small. The weights have its size (6 layers of width 768), and an earlier review of the project names it. The library calls the architecture "deberta-v2"
+- the precision of 0.856 left the abstract and is still in Table IV
+- five repeated or introductory sentences were cut or shortened
 
 ## Repeat it
 

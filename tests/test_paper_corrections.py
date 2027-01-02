@@ -33,3 +33,11 @@ def test_the_paper_names_every_attack_family():
     table = re.sub("[-_]", " ", table[:table.index("\\end{table}")]).lower()
     assert len(MALICIOUS_CORE) == 13
     assert [f for f in MALICIOUS_CORE if f.replace("_", " ") not in table] == []
+
+
+def test_checklist_sees_the_sentences_of_the_paper():
+    """Tables and references are left out, and a changed sentence is noticed."""
+    from reword_checklist import FILES, ROOT, key, sentences
+    found = [s for _, s in sentences((ROOT / FILES[0]).read_text(encoding="utf-8"))]
+    assert len(found) > 150 and not any("bibitem" in s or "toprule" in s for s in found)
+    assert key("It is \\textbf{not} 0.5.") == key("it is not 0.5") != key("It is 0.5.")

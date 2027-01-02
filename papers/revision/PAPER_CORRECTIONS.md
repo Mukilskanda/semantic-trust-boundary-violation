@@ -27,6 +27,8 @@ The confidence of 0.984 in the running example comes from an earlier run. A reco
 
 ## New sentences
 
+**This list covers only this step.** All sentences that need rewording are in [REWORD_CHECKLIST.md](REWORD_CHECKLIST.md).
+
 - *Related work:* from "Three recent works are closest to ours" to "honest traffic and receiver actions".
 - *Methodology:* from "Its semantic part is not independent of training" to "the final checkpoint on all".
 - *Layer validation:* "We give no significance test, because ..."

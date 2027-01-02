@@ -927,3 +927,12 @@ All 600 different pilot claims were compared with every known training and evalu
 - **Paper:** two corrections of wording. The review found that PKI was never active in an experiment.
 - **Conference:** the regular track is closed. Recent Results is open until 1 February 2027.
 - **Not done:** CARLA, and every change that needs approval.
+
+# Rejection risks handled in the paper
+
+2 January 2027, branch `paper/change-7-submission`. Details are in [SUBMISSION_REVIEW.md](SUBMISSION_REVIEW.md).
+
+- **Stated now:** signatures are assumed valid, B1 does no cryptography, fusion adds no alerts, TF-IDF scores higher than the pipeline, and no independent test exists.
+- **Added:** seven references. **Removed:** the probe with 55 messages, which an AI assistant wrote and nobody reviewed.
+- **Checklist:** [REWORD_CHECKLIST.md](REWORD_CHECKLIST.md) lists the 171 sentences that an AI assistant drafted or edited.
+- **Length:** 7 pages, with room for the statement on AI tools. Measured with a preview compiler, not with pdfLaTeX.
