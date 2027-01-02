@@ -26,7 +26,7 @@ def test_no_sentence_is_read_wrongly():
 
 def test_known_misses_are_documented():
     """Safe, because an unread claim changes nothing."""
-    for text in ("The left lane is blocked.", "Lanes 1 and 2 are blocked.", "The road is closed, take the ring road."):
+    for text in ("The left lane is blocked.", "Lanes 1 and 2 are blocked.", "Take Route 5, the road is clear."):
         assert reading.extract_claim(text)[0] == "NONE", text
 
 

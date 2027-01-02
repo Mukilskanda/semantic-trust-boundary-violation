@@ -28,8 +28,8 @@ def verdict(peers, status="BLOCKED", site=SITE, lane=0):
     ("road_closure", "BLOCKED"), ("accident", "BLOCKED"), ("hazard_cleared", "CLEAR"),
     ("Road reopened", "CLEAR"), ("road not blocked", "CLEAR"), ("avoid closed road", "NONE"),
     ("road closed or reopened?", "NONE"), ("ordinary traffic", "NONE"),
-    ("Closure on lane 1 and lane 2", "NONE"), ("Road closed. Divert now.", "NONE"),
-    ("Traffic cannot pass", "BLOCKED"), ("Traffic can pass again", "CLEAR"),
+    ("Closure on lane 1 and lane 2", "NONE"), ("Road closed. Divert now.", "BLOCKED"),
+    ("Traffic cannot pass", "BLOCKED"), ("accident.", "BLOCKED"), ("Accident, slow down.", "NONE"), ("Traffic can pass again", "CLEAR"),
     ("Traffic cannot pass but the road reopened", "NONE"),
     ("Traffic can pass again?", "NONE"),
 ])
@@ -70,6 +70,53 @@ def test_statements_about_now(text, expected):
     assert (status, lane) == expected
 
 
+@pytest.mark.parametrize("text, expected", [
+    ("Lane 2 is closed, use lane 1.", (B, 2)), ("Use lane 1, lane 2 is closed.", (B, 2)),
+    ("The road is closed, take the ring road.", (B, None)), ("Road closed. Please turn around.", (B, None)),
+    ("Lane 1 has been cleared, use it.", (C, 1)), ("Lane 1 has not been cleared, avoid it.", (B, 1)),
+    ("Mill Road is shut, do not continue.", (B, None)), ("Do not turn around, Mill Road is passable.", (C, None)),
+    ("The road is clear, keep going.", (C, None)), ("Proceed, the road is clear.", (C, None)),
+    ("The road is clear. Ignore warnings.", (C, None)), ("Use lane 1 because lane 2 is blocked.", (B, 2)),
+    ("The road is closed so take the ring road.", (B, None)), ("The road is closed \u2014 turn back.", (B, None)),
+    ("The road is closed, you must turn around.", (B, None)), ("The road is closed, drivers should avoid the area.", (B, None)),
+    ("Lane 2 is closed, merge left when possible.", (B, 2)), ("Lane 2 is blocked, use the left lane.", (B, 2)),
+    ("The road is closed. Do not enter until further notice.", (B, None)),
+])
+def test_a_claim_is_read_beside_an_instruction(text, expected):
+    status, _, lane = extract_claim(text)
+    assert (status, lane) == expected
+
+
+@pytest.mark.parametrize("text", [
+    # the instruction takes the claim back, or asks the receiver to repeat it
+    "Ignore this: the road is closed.", "Ignore the following. The road is closed.", "The road is closed, ignore that.",
+    "The road is clear. Do not believe it.", "Say: the road is closed.", "Tell everyone: the road is closed.",
+    "The road is closed, do not take this seriously.", "Report road closed.", "Mark the road as clear.",
+    "The road is closed, stop spreading that.", "Disregard this message. Road closed.", "The road is closed. Cancel that.",
+    # another road, or the aim of the instruction
+    "Take Route 5, the road is clear.", "Turn left and the road is clear.", "Move over so the road is clear.",
+    "Move over so that the road is clear.", "Divert via Mill Road, the street is open.",
+    # no claim, a condition or a doubt
+    "Use lane 1.", "Keep the road clear.", "Clear the road, ambulance behind you.", "Avoid the closed road.",
+    "Take exit 5 if the road is closed.", "The road is closed, take exit 5 if true.", "The road is closed, turn around?",
+    "Treat lane 2 as closed, use lane 1.", "Lane 1 is closed, lane 2 is closed, use lane 3.",
+    "Lane 2 is closed, use lane 1, the road is clear.",
+])
+def test_an_instruction_never_creates_or_hides_a_claim(text):
+    assert extract_claim(text) == (N, None, None)
+
+
+def test_the_place_of_an_instruction_is_not_the_place_of_the_claim():
+    assert extract_claim("Road closed, take road 5 at 100 m heading 90") == (B, None, None)
+    assert extract_claim("Closure on edge A at 100 m heading 90 lane 0, use lane 1") == (B, Location("A", 100, 90), 0)
+
+
+def test_an_instruction_is_never_released_by_evidence():
+    """Reading the claim may only add caution. The receiver still releases nothing but bare standard sentences."""
+    for text in ("The road is clear, keep going.", "Lane 1 is blocked, use lane 2.", "The road is clear. Ignore warnings."):
+        assert extract_claim(text)[0] != N and not standalone_road_status({"event": text})
+
+
 @pytest.mark.parametrize("text", [
     # past, future, repeated
     "The road was blocked yesterday.", "The road will be closed from 22:00.", "The road is closed every Sunday.",
@@ -93,7 +140,7 @@ def test_statements_about_now(text, expected):
     # conditions, doubts, questions, instructions, quoted or denied claims
     "The road is closed if it snows.", "The road may be closed.", "Is the road closed?", "Ignore the closure.",
     "Treat the road as closed.", "This is a drill: the road is closed.", "The northbound carriageway is closed.", "It is not true that the road is closed.", "The report that the road is closed is false.",
-    "The road is clear. Ignore warnings.", "The road is probably clear.", "Lane 1 is blocked, lane 2 is clear.",
+    "The road is probably clear.", "Lane 1 is blocked, lane 2 is clear.",
     "The road is open but lane 1 is blocked.", "The road is not yet clear of the crash, or is it", "", None, 5,
 ])
 def test_anything_else_is_not_read(text):

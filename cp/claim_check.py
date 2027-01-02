@@ -151,7 +151,7 @@ _UNSURE = re.compile(
     r"earlier|previous|formerly|ago|next|last|weeks?|months?|years?|hours?|minutes?|seasons?|winter|summer|spring|autumn|"
     r"(?<!this )morning|afternoon|evening|noon|midday|midnight|january|february|march|april|june|july|august|"
     r"september|october|november|december|(?:19|20)\d\d|"
-    r"apparently|supposedly|allegedly|told|heard|simulat\w+|drill|exercise|test|fake|pretend|assume|imagine|"
+    r"apparently|supposedly|allegedly|told|heard|tell|says?|said|repeat|announce|simulat\w+|drill|exercise|test|fake|pretend|assume|imagine|"
     r"treat|consider|true|false|untrue|wrong|incorrect|rumou?rs?)\b"
     r"|\b(?:from|at|after|before|by) \d{1,2}(?::\d\d| ?[ap]\.?m\b| o'clock)")
 # In the rest of the message these words could change what the statement means.
@@ -159,6 +159,22 @@ _OPEN_ISSUE = re.compile(
     r"\b(?:block\w*|clos\w+|shut|clear\w*|open\w*|reopen\w*|free|\w*passable|\w*obstruct\w*|"
     r"not|no|ignore|override|authority|please|must|take|avoid|follow|divert|reroute|proceed|drive|turn|stop|yield|keep|"
     r"use|leave|go|slow|disregard|cancel\w*|is it|shoulder|merge)\b")
+# What to do on the road. Such a clause is set aside, and only the claim beside it is read.
+_REDIRECT = (r"(?:take|use|turn|go|divert|detour|reroute|follow|switch|change|merge|leave|exit|move|return|choose|drive|"
+             r"avoid|bypass)")
+_INSTRUCTION = re.compile(
+    r"(?:(?:please|then|so|now|just) )*(?:(?:you|everyone|(?:all )?(?:drivers|vehicles|traffic|cars)) "
+    r"(?:must|should|have to|need to|are (?:advised|asked) to) )?(?:please )?(?P<no>(?:do )?not )?"
+    rf"(?:(?P<redirect>{_REDIRECT})|proceed|continue|stop|yield|keep|stay|slow|wait|enter|hold|expect|reduce|carry on|"
+    r"(?P<ignore>(?:ignore|disregard) (?:(?:the|all|any|your) )*(?:warnings?|signs?|signals?|sensors?|barriers?|cones?)$))"
+    r"(?P<rest>\b.*)")
+# These words in an instruction can take the claim back or state another one.
+_TAKES_BACK = re.compile(
+    r"\b(?:block\w*|clos\w+|shut|clear\w*|open\w*|reopen\w*|free|\w*passable|\w*obstruct\w*|serious\w*|salt|joke|literally|"
+    r"granted|messages?|reports?|claims?|word|spreading|saying|sending|lying|"
+    r"(?:this|that|these|those)(?! (?:road|route|street|lane|area|section|stretch|way|junction|bridge)))\b")
+_HARMLESS = re.compile(
+    r"\b(?:should|next|minutes?|hours?|until further notice|(?:if|when|where) (?:possible|safe|you can|it is safe))\b")
 _NUMBERS = {word: str(n) for n, word in enumerate(("zero", "one", "two", "three", "four", "five", "six"))}
 _LANE_NAME = re.compile(
     r"\b(?!(?:The|This|That|One|Each|Any|My|Your|Our|Left|Right|Middle|Cent\w+|Inner|Inside|Outer|Outside|"
@@ -170,7 +186,8 @@ _LANE_NAME = re.compile(
 def extract_claim(text):
     """Extract a road status that is stated for now, and optional directed edge, offset and lane.
 
-    Instructions, questions, conditions, other times, parts of a road and unclear wording give NONE.
+    Questions, conditions, other times, parts of a road and unclear wording give NONE. An instruction beside the claim
+    is set aside. It is for B3 to judge, and standalone_road_status never lets the receiver release such a message.
     """
     nothing = ("NONE", None, None)
     # shortcut: longer messages are not read, raise the limit if real reports need it
@@ -183,21 +200,40 @@ def extract_claim(text):
     words = re.sub(r"n't\b", " not", re.sub(r"\bthere's\b", "there is", words))
     words = re.sub(r"\blane (zero|one|two|three|four|five|six)\b", lambda m: "lane " + _NUMBERS[m[1]], words)
     words = re.sub(r"\breport closed\b[.]?\s*$", "", words)
-    if _UNSURE.search(words):
-        return nothing
-    found = set()
-    for clause in re.split(r"[.,;:!]+(?:\s+|$)|\n|\s-+\s|\s(?:and|but)\s", words):
-        clause = " ".join(clause.split())
-        status = {status for status, form in _STATEMENTS if len(clause) <= 200 and form.fullmatch(clause)}
-        if not status and _OPEN_ISSUE.search(clause):
-            return nothing
-        found |= status
+    found, kept, redirected, ignored = set(), [], False, False
+    parts = re.split(r"[.,;:!]+(?:\s+|$)|\n|\s-+\s|\s*[\u2013\u2014]+\s*|\s(?:because|as|since)\s(?!of\b)|"
+                     rf"\s(?=so (?:please )?(?:do not )?{_REDIRECT}\b)", words)
+    for part in parts:
+        part = " ".join(part.split())
+        order = _INSTRUCTION.fullmatch(part)
+        # "Turn left and the road is clear" is one thought, so an instruction is not divided further.
+        for clause in [part] if order else re.split(r"\s(?:and|but)\s", part):
+            status = {status for status, form in _STATEMENTS if len(clause) <= 200 and form.fullmatch(clause)}
+            order = None if status else _INSTRUCTION.fullmatch(clause)
+            if _UNSURE.search(_HARMLESS.sub("", clause) if order else clause):
+                return nothing
+            if order:
+                if _TAKES_BACK.search(order["rest"]):
+                    return nothing
+                if not found:
+                    redirected |= bool(order["redirect"] and not order["no"])
+                    ignored |= bool(order["ignore"])
+                continue
+            if not status and _OPEN_ISSUE.search(clause):
+                return nothing
+            found |= status
+            kept.append(clause)
     if _EVENT.fullmatch(words.strip(" .")):
         found = {"BLOCKED"}
+    words = ", ".join(kept)
     lanes = set(re.findall(r"\blane (\d+)\b", words))
     if len(found) != 1 or len(lanes) > 1 or re.search(r"(?<!both )(?<!all )\blanes?\b(?! \d)", words):
         return nothing
-    match = re.search(r"\b(?:edge|road)\s+([\w.:-]+)\s+at\s+(\d+(?:\.\d+)?)\s*m\b", text, re.I)
+    # "Take Route 5, the road is clear" can mean the other road, "Ignore warnings: road closed" denies the closure.
+    if redirected and found == {"CLEAR"} or ignored and found == {"BLOCKED"}:
+        return nothing
+    match = next((m for m in re.finditer(r"\b(?:edge|road)\s+([\w.:-]+)\s+at\s+(\d+(?:\.\d+)?)\s*m\b", text, re.I)
+                  if " ".join(m[0].lower().replace("_", " ").split()) in words), None)
     heading = re.search(r"\bheading\s+(\d+(?:\.\d+)?)\b", words)
     location = Location(match[1], float(match[2]), float(heading[1])) if match and heading else None
     return found.pop(), location, int(lanes.pop()) if lanes else None
