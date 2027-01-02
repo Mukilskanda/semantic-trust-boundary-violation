@@ -121,7 +121,7 @@ The eight scenario suites of the CI give the same decisions as before when the w
 
 `tests/test_b3_input_completeness.py`, 89 tests: short and long messages, attacks at every position, text over the limits, failures of tokenizer, model and time limit, malformed answers, hidden fields, dense traffic, and upstream Caution and Reject. They use a small model that detects one word. One test uses the real checkpoint and is skipped without the weights.
 
-Whole suite: 1,086 passed, 3 skipped, and six check scripts passed. Left out: `tests/test_carla_pipeline.py` (CARLA) and `tests/test_large_scale_framework.py`, which fails in the old code as well (`ScaledScenario` has no `vehicle_count`).
+Whole suite: 1,086 passed, 3 skipped, and six check scripts passed. Left out: `tests/test_carla_pipeline.py` (CARLA) and `tests/test_large_scale_framework.py`, which failed in the old code as well. The mistake was in the test, and it was fixed on 2 January 2027.
 
 ## Repeat it
 

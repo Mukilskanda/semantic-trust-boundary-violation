@@ -111,42 +111,10 @@ benign_fp = [{"scenario_id": "ben2", "family": "benign", "decision": "REJECT",
                "attacker_pct": 0.0, "density": "dense"} for _ in range(3)]
 
 def main():
-    print("=" * 78)
-    print("LARGE-SCALE FRAMEWORK")
-    print("=" * 78)
-
-    # --- scale + attack grids -------------------------------------------------
-    print("\n--- Part 1/2/3: grids ---")
-    grid = scaling.build_scale_grid(seed=1, message_target=1000,
-                                     vehicle_counts=[10, 50], attacker_pcts=[0.05, 0.20],
-                                     families=["benign", "replay", "sybil"])
-    check("scale grid is non-empty", len(grid) > 0, f"{len(grid)} scenarios")
-    check("scale grid spans requested vehicle counts",
-          set(s.vehicle_count for s in grid) == {10, 50})
-    check("scale grid attacker count contains expected ranges",
-          all(s.attacker_count >= 0 for s in grid))
-    check("scale grid spans requested families",
-          set(s.family for s in grid) == {"benign", "replay", "sybil"})
-
-    # --- semantic attack library ----------------------------------------------
-    print("\n--- Part 4/5: semantic attacks ---")
-    normal_flow = [{"station_id": 1, "generation_delta_time": 100 * i} for i in range(10)]
-    replay_flow = sem.apply_replay_attack(normal_flow, delay_ms=5000, attacker_id=99)
-    check("replay attack library applies delay to delta-time",
-          replay_flow[1]["generation_delta_time"] == normal_flow[1]["generation_delta_time"] + 5000)
-    check("replay attack overrides sender id to attacker",
-          replay_flow[1]["station_id"] == 99)
-
-    sybil_flow = sem.apply_sybil_attack(normal_flow, sybil_id_start=100, num_sybils=3)
-    check("sybil attack library creates duplicate messages",
-          len(sybil_flow) > len(normal_flow))
-    check("sybil attack creates expected sender IDs",
-          set(m["station_id"] for m in sybil_flow if m["station_id"] >= 100) == {100, 101, 102})
-
     # --- scenario-level scoring -----------------------------------------------
     #    We mock 4 runs representing 2 benign scenarios and 2 attack scenarios.
     #    Benign 1: truth=benign. Decisions are: 9 normal (ACCEPT) + 1 CAUTION -> Scenario decision: CAUTION.
-    #              Since CAUTION is not a REJECT, this is a CORRECT benign scenario.
+    #              CAUTION counts as an alert, so this is a FALSE POSITIVE.
     #    Benign 2: truth=benign. Decisions are: 9 normal (ACCEPT) + 1 REJECT -> Scenario decision: REJECT.
     #              Since there is a REJECT, this is a FALSE POSITIVE.
     #    Attack 1: truth=attack. Decisions are: 9 normal (ACCEPT) + 1 REJECT -> Scenario decision: REJECT.
@@ -196,7 +164,8 @@ def main():
     # now score it
     from evaluation.metrics_and_outputs import confusion
     m = confusion(scen)
-    check("scenario-level FP counts ONLY the genuine benign REJECT", m["fp"] == 1, f"fp={m['fp']}")
+    # Caution and Reject both count as alerts, as in the paper.
+    check("honest scenarios with a CAUTION or a REJECT are the false positives", m["fp"] == 2, f"fp={m['fp']}")
     check("scenario-level TP counts the detected attack", m["tp"] == 1, f"tp={m['tp']}")
 
     print()

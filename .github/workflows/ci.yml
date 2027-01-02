@@ -64,9 +64,8 @@ jobs:
         run: python3 tests/test_b2_trust_engine.py
 
       # Whole folders, so a new test file cannot be forgotten. -rs lists what was skipped.
-      # test_large_scale_framework.py is left out: it expects ScaledScenario.base.vehicle_count, which does not exist.
       - name: Run all tests of the tests folder
-        run: python3 -m pytest -q -rs tests --ignore=tests/test_large_scale_framework.py
+        run: python3 -m pytest -q -rs tests
 
       - name: Run all tests of the components
         run: python3 -m pytest -q -rs pipeline validation b1_scsv b2_csia
@@ -79,6 +78,9 @@ jobs:
 
       - name: Run PKI, MBD and CP integration checks
         run: python3 tests/test_pki_mbd_cp_integration.py
+
+      - name: Run large-scale framework checks
+        run: python3 tests/test_large_scale_framework.py
 
       - name: Run interface and fusion checks
         run: |
