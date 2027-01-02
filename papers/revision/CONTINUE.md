@@ -28,6 +28,10 @@ Branch `paper/change-2-assignment` starts at `8e4c3461`. It changes no productio
 
 Branch `paper/change-3-unread-text` starts at `7367492e`. It changes the production default on purpose: B3 reads long messages to the end, and a message that B3 could not read gets at least Caution. Read [UNREAD_TEXT_FIX.md](UNREAD_TEXT_FIX.md). The paper still describes the old behaviour. Before its text or numbers change, the recorded CARLA decisions have to be repeated with the new code, and a second person should check the fix. The other audit recommendations are not started.
 
+## Fix 3 of the audit: the paper
+
+Branch `paper/change-4-paper-corrections` starts at `1c5a2613`. It corrects errors in the paper, cites two missed papers and cuts it to 7 pages. Read [PAPER_CORRECTIONS.md](PAPER_CORRECTIONS.md), which also lists the new sentences that the authors must check and reword before submission.
+
 ## Checkout and verify
 
 Use Git LFS for the hard-mined B3 checkpoint. Avoid downloading unrelated weights and preserve exact bytes for frozen inputs.

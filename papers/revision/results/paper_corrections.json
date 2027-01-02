@@ -1,0 +1,89 @@
+{
+ "v25b_pipeline_score": {
+  "ece": 0.0888804399653174,
+  "bins": [
+   [
+    2895,
+    0.048330733305294755,
+    0.0003454231433506045
+   ],
+   [
+    435,
+    0.13921030229992337,
+    0.020689655172413793
+   ],
+   [
+    236,
+    0.24437101210578013,
+    0.05508474576271186
+   ],
+   [
+    187,
+    0.3499229991287258,
+    0.06951871657754011
+   ],
+   [
+    144,
+    0.4472482410018091,
+    0.14583333333333334
+   ],
+   [
+    142,
+    0.5524979279914373,
+    0.13380281690140844
+   ],
+   [
+    140,
+    0.6496886243422827,
+    0.22857142857142856
+   ],
+   [
+    170,
+    0.7477816143456627,
+    0.3
+   ],
+   [
+    242,
+    0.8571225320997317,
+    0.40082644628099173
+   ],
+   [
+    5507,
+    0.9750448849759547,
+    0.9275467586707826
+   ]
+  ]
+ },
+ "ite": {
+  "attacks": 7425,
+  "non_semantic_types": 16,
+  "non_semantic_types_with_one_outcome": 16,
+  "gained_over_b3": 3300,
+  "types_behind_the_gain": 10
+ },
+ "ite_semantic": {
+  "attacks": 2475,
+  "templates": 41,
+  "training": {
+   "mixed": {
+    "templates_found": 0,
+    "fewest_copies": 0
+   },
+   "hardmine": {
+    "templates_found": 41,
+    "fewest_copies": 20
+   }
+  },
+  "control": {
+   "earlier_checkpoint": {
+    "checkpoint": "semantic_gate_v3_mixed_lora_merged",
+    "temperature": 3.18,
+    "confidence_aware_benign": false,
+    "device": "cuda"
+   },
+   "attacks": 123,
+   "alerts_earlier": 120,
+   "alerts_final": 123
+  }
+ }
+}

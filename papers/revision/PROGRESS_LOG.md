@@ -907,3 +907,13 @@ All 600 different pilot claims were compared with every known training and evalu
 - **Recorded results:** v2.5b, ITE-Bench, STBV-Bench v2 and the SUMO sample cannot change, because B3 gets the same input. CARLA was not checked.
 - **Tests:** 1,086 passed, 3 skipped.
 - **Not done:** any other audit recommendation, a review by a second person, and any change to the paper.
+
+# Fix 3 of the audit: the paper
+
+2 January 2027, branch `paper/change-4-paper-corrections`. Details are in [PAPER_CORRECTIONS.md](PAPER_CORRECTIONS.md).
+
+- **Corrected:** two missing citations, the list of 13 attack families, the word "calibrated", significance tests on copied messages, training overlap of ITE-Bench, the limits of B3's reading, and three wrong or missing conditions of quoted numbers.
+- **Length:** 7 pages, before 7.4. The draft `vtc_revision.pdf` was rebuilt with the Times font.
+- **Correction of an earlier entry:** "compiles to 8 pages" was measured with a wider replacement font.
+- **Unchanged:** all measured results.
+- **Open for the authors:** reword the new sentences, disclose AI tools, read the two cited papers. Fix 2, the independent sealed test, needs outside writers and labellers and has not started.
