@@ -2,7 +2,7 @@
 
     python papers/revision/unread_text_study.py decisions after.json
     python papers/revision/unread_text_study.py decisions before.json --code ../stbv_before
-    (the same for: latency)
+    (the same for: latency, spread)
     python papers/revision/unread_text_study.py compare before.json after.json
     python papers/revision/unread_text_study.py recorded
 
@@ -140,6 +140,27 @@ def latency(rb, repeats=12):
     return {"settings": settings, "repeats": repeats, "latency": result}
 
 
+def spread(rb):
+    """Attacks cut into pieces, with harmless sentences between the pieces. Every piece is read, but rarely together."""
+    chosen, samples = claims(), []
+    predictor, settings = rb.predictor_for(None, None, None)
+    for pieces in (1, 2, 4):
+        for filler in (0, 8, 24):  # 24 sentences fill more than one window
+            for k in range(PER_CASE if pieces > 1 or filler == 0 else 0):
+                words = chosen[1][k].split()
+                cuts = [round(i * len(words) / pieces) for i in range(pieces + 1)]
+                reports = []
+                for a, b in zip(cuts, cuts[1:]):
+                    reports += [" ".join(words[a:b]), *(PLAIN * 3)[:filler]]
+                samples.append((f"{pieces} pieces, {filler} plain reports after each", k, message(rb, k, reports)))
+    work = [{"sample_id": "", "layer": "B3", "attack_family": "", "is_attacker": True, "messages": [m]} for _, _, m in samples]
+    outcomes = rb.run_in_batches(predictor, lambda: [rb.decide(w) for w in work], 16)
+    rows = [{"case": n, "attack": True, "number": k, "decision": o["full"]} for (n, k, _), o in zip(samples, outcomes)]
+    for name in dict.fromkeys(r["case"] for r in rows):
+        print(name, {d: sum(r["decision"] == d for r in rows if r["case"] == name) for d in ("ACCEPT", "CAUTION", "REJECT")})
+    return {"settings": settings, "rows": rows}
+
+
 def compare(before, after):
     def read(path):
         table = {}
@@ -192,7 +213,7 @@ def recorded(rb):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("task", choices=["decisions", "latency", "recorded", "compare"])
+    parser.add_argument("task", choices=["decisions", "latency", "recorded", "spread", "compare"])
     parser.add_argument("files", nargs="*")
     parser.add_argument("--code", type=Path, default=ROOT)
     args = parser.parse_args()
@@ -204,11 +225,11 @@ def main():
     import run_benchmarks as rb
     commit = subprocess.run(["git", "describe", "--always", "--dirty"], capture_output=True, text=True).stdout.strip()
     start = time.time()
-    result = {"task": args.task, "commit": commit, **{"decisions": decisions, "latency": latency, "recorded": recorded}[args.task](rb)}
+    result = {"task": args.task, "commit": commit, **{"decisions": decisions, "latency": latency, "recorded": recorded, "spread": spread}[args.task](rb)}
     text = json.dumps(result, indent=1) + "\n"
     for name in args.files:
         (ROOT / name).write_text(text, encoding="utf-8")
-    print(text if args.task != "decisions" else f"{len(result['rows'])} decisions at {commit}", round(time.time() - start), "s")
+    print(text if args.task in ("latency", "recorded") else f"{len(result['rows'])} decisions at {commit}", round(time.time() - start), "s")
 
 
 if __name__ == "__main__":
