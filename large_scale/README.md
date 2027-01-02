@@ -44,9 +44,9 @@ Remove/raise the caps on a cluster for the full volumes.
 `is_attacker` flag miscounts honest vehicles inside an attack scenario as false
 positives (an early version of this harness reported a spurious FPR of 0.71
 exactly this way). The framework therefore scores at **scenario level**: truth =
-"scenario contains an attacker"; prediction = "REJECT raised anywhere in the
-scenario". Benign scenarios still contribute genuine false positives (a REJECT
-in a fully-benign scenario). Locked by `tests/test_large_scale_framework.py`.
+"scenario contains an attacker"; prediction = "CAUTION or REJECT raised anywhere
+in the scenario". Benign scenarios still contribute genuine false positives (an
+alert in a fully-benign scenario). Reports made before 15 July 2026 count REJECT only. Locked by `tests/test_large_scale_framework.py`.
 
 **2. Semantic verdicts are synthetic without the model.** When the B3 checkpoint
 / GPU are absent (as in this sandbox), semantic-attack scenarios inject a

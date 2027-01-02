@@ -159,11 +159,10 @@ def _detection_vs_attacker_pct(rows, path):
         return
     ys = []
     for pct in xs:
-        det = sum(1 for r in groups[pct] if r["decision"] == "REJECT") / len(groups[pct])
-        ys.append(det)
+        ys.append(mo.confusion(groups[pct])["recall"])
     fig, ax = plt.subplots(figsize=(4, 3))
     ax.plot([x * 100 for x in xs], ys, "o-")
-    ax.set_xlabel("attacker %"); ax.set_ylabel("REJECT rate on attackers")
+    ax.set_xlabel("attacker %"); ax.set_ylabel("alert rate on attackers")
     ax.set_title("Detection vs attacker density", fontsize=9)
     fig.tight_layout(); fig.savefig(path, dpi=200); plt.close(fig)
 
@@ -195,7 +194,7 @@ def _final_report(rows, per_msg, scored, by_family, sweep_rows, agg, resource, o
         "per_message.csv; nothing here is hand-entered.*",
         "",
         "## Provenance",
-        f"- Messages scored: **{len(scored)}**  (rows total {len(rows)}, errors {n_err})",
+        f"- Scored: **{len(scored)}** scenarios or messages (message rows {len(rows)}, errors {n_err})",
         f"- Throughput: **{resource['throughput_msgs_per_s']:.0f} msg/s** (single core), "
         f"wall {resource['wall_seconds']:.1f}s, peak RSS {resource['peak_host_rss_mb']:.0f} MB",
         f"- B3 real model available: **{b3_available}**",
@@ -214,6 +213,7 @@ def _final_report(rows, per_msg, scored, by_family, sweep_rows, agg, resource, o
         f"Recall **{fmt(agg['recall'])}**, F1 **{fmt(agg['f1'])}**",
         f"- FPR **{fmt(agg['fpr'])}**, FNR **{fmt(agg['fnr'])}**, "
         f"CAUTION rate **{agg['caution_rate']:.3f}**",
+        "- CAUTION and REJECT both count as alerts, for attacks and for benign scenarios.",
         f"- ROC-AUC: **{fmt(auc['auc_roc']) if auc else 'n/a (no continuous score / single class)'}**",
         "",
         "## Best-performing configuration",
@@ -265,39 +265,37 @@ def fmt(v):
 def _weakness(by_family, agg):
     benign = by_family.get("benign")
     if benign and benign.get("caution_rate", 0) > 0.5:
-        return (f"- **Benign CAUTION rate {benign['caution_rate']:.3f}**: while the REJECT-based "
-                "false-positive rate is low, most benign scenarios are flagged CAUTION at least "
-                "once (by design: fresh/unverified senders are cautioned until corroborated — see "
+        return (f"- **Benign CAUTION rate {benign['caution_rate']:.3f}**: most benign scenarios are "
+                "flagged CAUTION at least once and count as false positives (by design: fresh/unverified senders are cautioned until corroborated — see "
                 "CHANGELOG.md). This is the main operational cost and a reviewer will ask for its "
                 "downstream impact; quantify how often CAUTION would gate a real application action.")
     if agg["fpr"] == agg["fpr"] and agg["fpr"] > 0.10:
-        return (f"- **False-positive rate {agg['fpr']:.3f}** (REJECT on benign) is the dominant "
+        return (f"- **False-positive rate {agg['fpr']:.3f}** (CAUTION or REJECT on benign) is the dominant "
                 "weakness; see FP diagnosis below.")
     low_recall = [(f, m) for f, m in by_family.items() if m["recall"] == m["recall"] and m["recall"] < 0.5]
     if low_recall:
         worst = min(low_recall, key=lambda kv: kv[1]["recall"])
         return (f"- **Low recall on {worst[0]}** ({worst[1]['recall']:.3f}): a substantial share of "
-                "these attacks reach ACCEPT/CAUTION rather than REJECT.")
+                "these attacks reach ACCEPT.")
     return "- No single dominant weakness at this scale; benign CAUTION rate is the main cost."
 
 
 def _fp_diagnosis(scored):
-    fps = [r for r in scored if r["decision"] == "REJECT" and not r["truth_attacker"]]
+    fps = [r for r in scored if r["decision"] in ("CAUTION", "REJECT") and not r["truth_attacker"]]
     if not fps:
         return "- No false positives to diagnose."
     from collections import Counter
     by_den = Counter(r.get("density") for r in fps)
-    return (f"- Diagnosis: {len(fps)} benign REJECTs concentrated in density "
+    n = Counter(r["decision"] for r in fps)
+    return (f"- Diagnosis: {len(fps)} benign alerts ({n['CAUTION']} CAUTION, {n['REJECT']} REJECT) by density "
             f"{dict(by_den)}; inspect CP corroboration / MBD fresh-sender confidence in those cells.")
 
 
 def _fn_diagnosis(scored, b3_available):
-    fns = [r for r in scored if r["decision"] != "REJECT" and r["truth_attacker"]]
+    fns = [r for r in scored if r["decision"] == "ACCEPT" and r["truth_attacker"]]
     if not fns:
         return "- No false negatives to diagnose."
-    caution = sum(1 for r in fns if r["decision"] == "CAUTION")
-    base = (f"- Diagnosis: {len(fns)} missed attacks, of which {caution} landed in CAUTION "
-            "(flagged-but-not-rejected) rather than ACCEPT.")
+    base = f"- Diagnosis: {len(fns)} missed attacks (every message ACCEPT)."
     if not b3_available:
         base += (" Because B3 verdicts are synthetic here, the semantic-attack FN rate is not a "
                  "real measurement — confirm on GPU.")
@@ -310,7 +308,7 @@ def _pub_recs(agg, by_family, b3_available, n_contract):
         recs.append("1. **Blocking for submission:** re-run with the real B3 checkpoint on GPU; "
                     "the semantic-attack columns must be measured, not synthetic.")
     if agg["fpr"] == agg["fpr"] and agg["fpr"] > 0.05:
-        recs.append(f"2. Reduce benign FPR ({agg['fpr']:.3f}) via a cost-sensitive risk-band "
+        recs.append(f"{len(recs)+1}. Reduce benign FPR ({agg['fpr']:.3f}) via a cost-sensitive risk-band "
                     "threshold study (report an ROC/operating-point analysis).")
     recs.append(f"{len(recs)+1}. Report multi-seed CIs (evaluation/stats.py) on the headline "
                 "metrics; single-seed points are not sufficient for a top venue.")

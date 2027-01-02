@@ -86,9 +86,9 @@ def scenario_level_rows(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     is_attacker flag conflates 'benign vehicle inside an attack scenario' with
     'benign scenario' -- inflating apparent false positives. At scenario level:
       truth   = the scenario contains an attacker (expected_label == MALICIOUS)
-      predict = the stack raised REJECT on ANY message in the scenario
+      predict = the stack raised CAUTION or REJECT on ANY message in the scenario
                 (an attack detected anywhere in the window is a detection)
-    Benign scenarios contribute the false-positive signal correctly (a REJECT
+    Benign scenarios contribute the false-positive signal correctly (an alert
     anywhere in a fully-benign scenario is a genuine FP).
     """
     from collections import defaultdict

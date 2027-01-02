@@ -15,11 +15,12 @@ from __future__ import annotations
 import pathlib
 import random
 import sys
+from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from large_scale import scaling, semantic_attacks as sem
+from large_scale import reporting, scaling, semantic_attacks as sem
 from large_scale.run_large_scale import scenario_level_rows
 
 _FAILURES = []
@@ -167,6 +168,27 @@ def main():
     # Caution and Reject both count as alerts, as in the paper.
     check("honest scenarios with a CAUTION or a REJECT are the false positives", m["fp"] == 2, f"fp={m['fp']}")
     check("scenario-level TP counts the detected attack", m["tp"] == 1, f"tp={m['tp']}")
+
+    # --- the report must describe the same counts -----------------------------
+    print("\n--- Part 7: report wording ---")
+    cautioned = {"scenario_id": "att3", "family": "replay", "truth_attacker": True,
+                 "decision": "CAUTION", "density": "dense", "attacker_pct": 0.1}
+    missed = dict(cautioned, scenario_id="att4", decision="ACCEPT")
+    fp_text = reporting._fp_diagnosis(scen)
+    check("FP diagnosis counts both honest alerts", "2 benign alerts (1 CAUTION, 1 REJECT)" in fp_text, fp_text)
+    fn_text = reporting._fn_diagnosis([cautioned, missed], True)
+    check("FN diagnosis leaves a cautioned attack out", "1 missed attacks" in fn_text, fn_text)
+    ax = mock.MagicMock()
+    with mock.patch.object(reporting.plt, "subplots", return_value=(mock.MagicMock(), ax)):
+        reporting._detection_vs_attacker_pct([cautioned, missed], "unused.png")
+    check("detection curve counts a cautioned attack", ax.plot.call_args[0][1] == [0.5],
+          f"{ax.plot.call_args[0][1]}")
+    benign = confusion([r for r in scen if r["family"] == "benign"])
+    text = " ".join(reporting._weakness({"benign": dict(benign, caution_rate=rate)}, m) for rate in (0.9, 0.0))
+    check("weakness text does not call false positives REJECT only",
+          "REJECT-based" not in text and "(REJECT on benign)" not in text, text)
+    recs = [line.split(".")[0] for line in reporting._pub_recs(m, {}, True, 0).split("\n")]
+    check("recommendations are numbered from 1", recs == ["1", "2", "3", "4"], f"{recs}")
 
     print()
     print("=" * 78)
