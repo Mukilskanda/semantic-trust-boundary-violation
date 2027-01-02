@@ -1,0 +1,12 @@
+{
+  "run": "1798482113312408000",
+  "windows": 4000,
+  "same_as_recorded": {
+    "before": 3355,
+    "after": 4000
+  },
+  "checkpoint": "semantic_gate_v3_mixed_lora_hardmine_merged",
+  "temperature": 3.18,
+  "confidence_aware_benign": false,
+  "device": "cuda"
+}
