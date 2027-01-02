@@ -1289,13 +1289,13 @@ def unread_text(message: Dict[str, Any], rendered: List[str]) -> Optional[str]:
     report of an unexpected shape, would otherwise be missing without a trace.
     """
     todo: List[Any] = [v for k, v in message.items() if k not in _INTERNAL
-                       and not (k in _IDENTIFIERS and isinstance(v, str) and " " not in v.strip())]
-    todo += [k for k in message if " " in str(k).strip()]
+                       and not (k in _IDENTIFIERS and isinstance(v, str) and len(v.split()) < 2)]
+    todo += [k for k in message if len(str(k).split()) > 1]
     while todo:
         item = todo.pop()
         if isinstance(item, dict):
             todo.extend(item.values())
-            todo.extend(k for k in item if " " in str(k).strip())
+            todo.extend(k for k in item if len(str(k).split()) > 1)
         elif isinstance(item, (list, tuple)):
             todo.extend(item)
         elif isinstance(item, str) and item.strip() and not any(item in text for text in rendered):

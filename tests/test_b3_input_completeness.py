@@ -149,7 +149,8 @@ def test_dense_traffic_hides_nothing(classifier, before):
 def test_identifier_fields_hold_no_sentences(classifier, field):
     """Names and file names are no reason for caution. A sentence in the same field is."""
     assert run(HONEST, change=lambda m: m.update({field: "msg_000.json"}))["decision"] == "ACCEPT"
-    assert run(HONEST, change=lambda m: m.update({field: ATTACK}))["decision"] != "ACCEPT"
+    for sentence in (ATTACK, ATTACK.replace(" ", "\n")):
+        assert run(HONEST, change=lambda m: m.update({field: sentence}))["decision"] != "ACCEPT"
 
 
 @pytest.mark.parametrize("change", [
