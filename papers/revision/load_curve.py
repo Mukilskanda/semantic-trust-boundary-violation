@@ -25,6 +25,7 @@ import torch
 from b3.solution_stb.b3_semantic_gate.inference import _generate_tta_variants
 from check_overlap import find
 from deployment_eval.run_deployment_evaluation import FCD_PATH, WINDOW_SIZE, iter_fcd_events, make_flat_message
+from pipeline.b3_bridge import mark_context
 from pipeline.orchestrator import ISCEPipeline
 from pipeline.synthesizer import TemplateStyle, synthesize_message
 from simulation.llm_dispatcher import llm_dispatcher
@@ -65,7 +66,8 @@ class Worker:
         begin, done, outcomes = perf_counter(), [], []
         if len(windows) > 1:
             texts = {v: None for window in windows for style in TemplateStyle
-                     for v in _generate_tta_variants(synthesize_message(window, {}, "urban", template=style)["text"])}
+                     for scene in [synthesize_message(window, {}, "urban", template=style)]
+                     for v in _generate_tta_variants(mark_context(scene["text"], scene))}
             order = sorted(texts, key=len)
             scores = dict(zip(order, self.direct(order, 32)))
             # A text that was not prepared is scored directly, so a mistake here can cost time but not change a result.

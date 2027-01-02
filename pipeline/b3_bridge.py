@@ -25,6 +25,10 @@ import yaml
 # Twice the characters that eight windows of English can hold (see MAX_WINDOWS in inference.py).
 MAX_CHARACTERS = 16_384
 
+# Tells the predictor (same constant in inference.py) that only numbers follow. BERT tokenizers drop this
+# control character, so it never changes what the model sees.
+CONTEXT_MARK = "\x01"
+
 _DEFAULT_CONFIG_PATH = pathlib.Path(__file__).resolve().parent.parent / "isce_config.yaml"
 
 
@@ -166,6 +170,13 @@ class StubSemanticClassifier:
     def classify(self, message: str, metadata: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         return SemanticResult.unavailable("B3 integration unavailable").to_dict()
 
+def mark_context(text: str, metadata: Optional[Dict[str, Any]] = None) -> str:
+    """Put the mark where the synthesizer says that only numbers follow. Marks that a sender wrote are removed."""
+    start = len(text) - (metadata or {}).get("numbers_only", 0)
+    head, tail = (part.replace(CONTEXT_MARK, "") for part in (text[:start], text[start:]))
+    return head + CONTEXT_MARK + tail if tail else head
+
+
 class SemanticGateClassifier:
     """Real B3 classifier wrapper loading the trained DeBERTa model and performing inference."""
 
@@ -272,7 +283,7 @@ class SemanticGateClassifier:
             self.load_time_ms = (_time.perf_counter() - _load_start) * 1000.0
 
     def classify(self, message: str, metadata: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
-        return self.classify_batch([message])[0]
+        return self.classify_batch([message], [metadata])[0]
 
     def classify_batch(
         self,
@@ -283,22 +294,25 @@ class SemanticGateClassifier:
 
         A message that B3 did not read to the end, or for which it gave no valid
         answer in time, is "unavailable" with the reason as its status. It is
-        never reported as benign.
+        never reported as benign. metadata is the synthesizer's output for each
+        message. Without it, every message has to be read to the end.
         """
         if self.error_status or self.predictor is None:
             status = self.error_status or "B3 predictor uninitialized"
             return [SemanticResult.unavailable(status).to_dict() for _ in messages]
         # Cutting keeps an endless text from occupying the tokenizer. What was cut off is unread, so
         # only an attack found in the first part counts.
-        texts = [m[:MAX_CHARACTERS] for m in messages if isinstance(m, str)]
+        metadata = [*(metadata or []), *[None] * len(messages)]
+        messages = [mark_context(m, about) if isinstance(m, str) else None for m, about in zip(messages, metadata)]
+        texts = [m[:MAX_CHARACTERS] for m in messages if m is not None]
         answers = iter(self._predict(texts) if texts else ())
         output = []
         for message in messages:
-            if not isinstance(message, str):
+            if message is None:
                 result = SemanticResult.unavailable("Input is not text")
             else:
                 result = next(answers)
-                if len(message) > MAX_CHARACTERS and result.available and result.p_malicious < 0.5:
+                if len(message.split(CONTEXT_MARK)[0]) > MAX_CHARACTERS and result.available and result.p_malicious < 0.5:
                     result = SemanticResult.unavailable("Input is too long to read in full")
             output.append(result.to_dict())
         return output

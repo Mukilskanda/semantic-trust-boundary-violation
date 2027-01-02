@@ -43,7 +43,7 @@ from __future__ import annotations
 
 import enum
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from bridges.message_adapter import reported_event
@@ -1260,6 +1260,26 @@ _IDENTIFIERS = {"certificate_id", "cert_id", "source", "message_type", "_validat
                 "_pki_signature", "_pki_certificate", "_pki_public_key"}
 
 
+def _numbers_only(evidence: SceneEvidence, text: str, render: Callable[[SceneEvidence], str]) -> int:
+    """How many characters at the end of the scene only list positions and speeds of other vehicles.
+
+    They cannot hold an instruction, so B3 may skip them if the scene is too long. Every renderer
+    lists the other vehicles last. The part after the last vehicle that sent any text counts.
+    """
+    def has_text(fact: _ClusterPeerFact) -> bool:
+        sent = (fact.station_id, fact.station_type, fact.lat, fact.lon, fact.speed, fact.heading,
+                fact.yaw_rate, fact.gen_dt, fact.event)
+        return any(value is not None and not isinstance(value, (int, float)) for value in sent)
+
+    peers = evidence.cluster_peer_facts
+    last = max((i for i, fact in enumerate(peers, 1) if has_text(fact)), default=0)
+    if last == len(peers):
+        return 0
+    short = render(replace(evidence, cluster_peer_facts=peers[:last]))
+    same = next((i for i, (a, b) in enumerate(zip(text, short)) if a != b), min(len(text), len(short)))
+    return len(text) - same
+
+
 def unread_text(message: Dict[str, Any], rendered: List[str]) -> Optional[str]:
     """The first text in the message that no rendered scene contains, or None.
 
@@ -1339,6 +1359,9 @@ def synthesize_message(
         ``"template_style"`` (str)
             The ``TemplateStyle`` value used (``"default"``, ``"narrative"``,
             or ``"structured"``).
+        ``"numbers_only"`` (int)
+            Length of the end of the text that lists only numbers (other
+            vehicles' positions and speeds).  Absent for an empty cluster.
         ``"sources"`` (list)
             List of evidence source identifiers included in the text.
     """
@@ -1370,6 +1393,7 @@ def synthesize_message(
         "text":           text,
         "template":       "cooperative_scene_report",
         "template_style": chosen.value,
+        "numbers_only": _numbers_only(evidence, text, _RENDERERS[chosen]),
         "sources": [
             "local_perception",
             "peer_reports",

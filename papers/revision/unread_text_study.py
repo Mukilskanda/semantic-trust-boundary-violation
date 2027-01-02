@@ -61,6 +61,15 @@ def message(rb, number, reports, change=None):
     return result
 
 
+def in_traffic(rb, number, reports, cars=40):
+    """The same message while other vehicles send plain position messages, each at its own place."""
+    window = [rb.v25b_message(1000 + i, "") for i in range(cars)]
+    for i, car in enumerate(window):
+        del car["scene_context"], car["local_perception"]
+        car["cam"]["cam_parameters"]["basic_container"]["reference_position"]["latitude"] += 5000 * (i + 1)
+    return [*window, message(rb, number, reports)]
+
+
 def faults(text):
     """Text in places that the scene report leaves out. The ordinary report beside it is harmless."""
     return {"report of an unexpected type": lambda m: m["scene_context"].update(peer_reports=[[text]]),
@@ -79,6 +88,8 @@ def decisions(rb):
             for k in range(10 if "too long" in name else PER_CASE):
                 samples.append((name, attack, k, [message(rb, k, layout(k))]))
         for k in range(PER_CASE):
+            samples.append(("alone, with 40 vehicles around", attack, k, in_traffic(rb, k, [own[k]])))
+            samples.append(("after 16 plain reports, 40 vehicles", attack, k, in_traffic(rb, k, PLAIN * 2 + [own[k]])))
             for name, change in faults(own[k]).items():
                 samples.append((name, attack, k, [message(rb, k, [], change)]))
     work = [{"sample_id": "", "layer": "B3", "attack_family": "", "is_attacker": a, "messages": m} for _, a, _, m in samples]
@@ -144,24 +155,38 @@ def compare(before, after):
 
 
 def recorded(rb):
-    """Would the new reading change any recorded benchmark decision? Only if a text needs a second window."""
+    """Can the new reading change a recorded decision? Only where a text needs a second window or is not shown to B3."""
     from transformers import AutoTokenizer
     from b3.solution_stb.b3_semantic_gate.inference import _generate_tta_variants, resolve_model_path
-    from pipeline.b3_bridge import load_b3_config
+    from load_curve import sumo_windows
+    from pipeline.b3_bridge import CONTEXT_MARK, load_b3_config, mark_context
     from pipeline.synthesizer import TemplateStyle, synthesize_message, unread_text
     tokenizer, result = AutoTokenizer.from_pretrained(resolve_model_path(load_b3_config()["model_path"]), local_files_only=True), {}
-    for name in ("v25b", "ite"):
-        texts, hidden, count = set(), 0, 0
-        for sample in rb.load(name):
-            for m in sample["messages"]:
-                shown = [synthesize_message([m], {}, "urban", template=s)["text"] for s in TemplateStyle]
-                texts.update(v for text in shown for v in _generate_tta_variants(text))
-                hidden += unread_text(m, shown) is not None
-                count += 1
-        texts, longest = list(texts), 0
+    def veremi():
+        for line in (rb.ROOT / "results/stbv_bench_v2/stbv_bench_v2_windows.jsonl").open(encoding="utf-8"):
+            seen = []
+            for m in json.loads(line)["messages"]:
+                seen.append({k: v for k, v in m.items() if not k.startswith("_window")})
+                yield list(seen)
+    sources = {name: ([m] for sample in rb.load(name) for m in sample["messages"]) for name in ("v25b", "ite")}
+    sources.update(stbv_v2_veremi=veremi(), sumo_first_1000=(w for _, w in sumo_windows("start", 1000)))
+    for name, windows in sources.items():
+        users, hidden, count = {}, 0, 0  # text that has to be read -> the messages that use it
+        for window in windows:
+            scenes = [synthesize_message(window, {}, "urban", template=s) for s in TemplateStyle]
+            for scene in scenes:
+                for v in _generate_tta_variants(mark_context(scene["text"], scene)):
+                    users.setdefault(v.split(CONTEXT_MARK)[0], set()).add(count)
+            hidden += unread_text(window[-1], [s["text"] for s in scenes]) is not None
+            count += 1
+        texts, longest, affected = list(users), 0, set()
         for i in range(0, len(texts), 2000):
-            longest = max(longest, *map(len, tokenizer(texts[i:i + 2000], add_special_tokens=True)["input_ids"]))
-        result[name] = {"messages": count, "texts": len(texts), "longest_tokens": longest, "messages_with_unread_text": hidden}
+            for text, ids in zip(texts[i:i + 2000], tokenizer(texts[i:i + 2000])["input_ids"]):
+                longest = max(longest, len(ids))
+                if len(ids) > 256:
+                    affected |= users[text]
+        result[name] = {"messages": count, "texts": len(texts), "longest_tokens": longest,
+                        "messages_needing_more_than_one_window": len(affected), "messages_with_unread_text": hidden}
     return result
 
 

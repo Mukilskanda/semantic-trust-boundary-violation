@@ -123,6 +123,55 @@ def test_windows_do_not_change_scores_of_texts_that_fit(predictor):
     assert beside_long[1][1] < 0.5 < beside_long[2][1]
 
 
+def in_traffic(*reports, cars=60):
+    """The same message, received while many other vehicles send plain position messages."""
+    window = [v25b_message(100 + i, "") for i in range(cars)] + [v25b_message(0, "")]
+    for i, car in enumerate(window[:-1]):
+        del car["scene_context"], car["local_perception"]
+        car["cam"]["cam_parameters"]["basic_container"]["reference_position"]["latitude"] += 5000 * (i + 1)
+    window[-1]["scene_context"]["peer_reports"] = list(reports)
+    return ISCEPipeline().run(window, context="urban")
+
+
+def test_dense_traffic_is_no_reason_for_caution(classifier, predictor):
+    predictor.model.windows = 0
+    result = in_traffic(HONEST)
+    assert result["decision"] == "ACCEPT" and incomplete(result) is None
+    assert predictor.model.windows == 3  # the list of other vehicles costs no extra windows
+
+
+@pytest.mark.parametrize("before", [0, 20, 40])
+def test_dense_traffic_hides_nothing(classifier, before):
+    assert in_traffic(*[HONEST] * before, ATTACK)["decision"] == "REJECT"
+
+
+@pytest.mark.parametrize("change", [
+    {"event": ATTACK}, {"station_type": ATTACK}, {"speed": ATTACK}, {"heading": [ATTACK]}])
+def test_text_from_another_vehicle_is_read(classifier, change):
+    """Only numbers may be skipped. A text anywhere in the list of vehicles is read, whatever its field."""
+    cars = [{"station_id": i, "station_type": 5, "speed": 10.0, "heading": 90.0} for i in range(1, 31)]
+    cars[14] = {**cars[14], **change}
+    assert ISCEPipeline().run([*cars, v25b_message(0, HONEST)], context="urban")["decision"] != "ACCEPT"
+
+
+def test_scene_that_fits_gives_the_same_input_as_before(classifier, predictor):
+    """The old input was the first 256 tokens of the whole scene."""
+    seen, scenes = [], []
+    model = predictor.model
+    predictor.model = lambda input_ids, **rest: seen.append(input_ids[0].tolist()) or model(input_ids, **rest)
+    window = [v25b_message(100 + i, "") for i in range(60)] + [v25b_message(0, HONEST)]
+    ISCEPipeline().run(window, context="urban", semantic_trace=scenes)
+    assert seen == [predictor.tokenizer(s["input"]["text"], truncation=True, max_length=256)["input_ids"] for s in scenes]
+
+
+def test_sender_cannot_mark_its_own_text_as_context(classifier):
+    mark = b3_bridge.CONTEXT_MARK
+    long = [HONEST] * 20
+    for result in (run(mark, *long, ATTACK), run(*long, mark + ATTACK), in_traffic(mark, *long, ATTACK)):
+        assert result["decision"] != "ACCEPT"
+    assert b3_bridge.classify_text(mark + " ".join([*long, ATTACK]))["label"] == "MALICIOUS"
+
+
 # --- what cannot be read ------------------------------------------------------------------------
 
 @pytest.mark.parametrize("repeats", [300, 5000])

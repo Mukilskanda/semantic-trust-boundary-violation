@@ -65,6 +65,9 @@ class SemanticGateResult:
 # 8 windows of 256 tokens hold about 1,100 tokens. The text of one 2,304-byte radio frame fits.
 MAX_WINDOWS = 8
 
+# Only numbers follow this character (see mark_context in pipeline/b3_bridge.py, which sets it).
+CONTEXT_MARK = "\x01"
+
 _PREDICTOR_CACHE: Dict[tuple, 'SemanticGatePredictor'] = {}
 
 def resolve_model_path(model_path: str) -> str:
@@ -231,8 +234,9 @@ class SemanticGatePredictor:
 
         Half of each window is repeated in the next one, so no passage of up to
         max_length // 2 - 1 tokens is cut in two. A text that fits gives one window,
-        identical to the input without windows. Returns the windows, the text that
-        each one belongs to, and which texts need more than MAX_WINDOWS.
+        identical to the input without windows. Windows that hold nothing but what
+        follows CONTEXT_MARK are left out. Returns the windows, the text that each
+        one belongs to, and which texts need more than MAX_WINDOWS.
         """
         enc = tokenizer(
             texts,
@@ -241,13 +245,17 @@ class SemanticGatePredictor:
             truncation=True,
             stride=self.max_length // 2,
             return_overflowing_tokens=True,
+            return_offsets_mapping=True,
             return_tensors=tensors,
         )
         # Slow tokenizers drop the rest of the text and lack this key. The KeyError is intended.
         owner = np.asarray(enc.pop("overflow_to_sample_mapping"))
         position = np.arange(len(owner)) - np.searchsorted(owner, owner)
-        keep = position < MAX_WINDOWS
-        return {k: v[keep] for k, v in enc.items()}, owner[keep], set(owner[~keep].tolist())
+        read_to = np.asarray(enc.pop("offset_mapping"))[:, :, 1].max(axis=1)
+        mark = np.array([t.find(CONTEXT_MARK) if CONTEXT_MARK in t else len(t) for t in texts])
+        needed = (position == 0) | (np.roll(read_to, 1) <= mark[owner])  # did the window before pass the mark?
+        keep = needed & (position < MAX_WINDOWS)
+        return {k: v[keep] for k, v in enc.items()}, owner[keep], set(owner[needed & ~keep].tolist())
 
     @staticmethod
     def _worst_window(probs: np.ndarray, owner: np.ndarray, unread: set) -> List[np.ndarray]:
