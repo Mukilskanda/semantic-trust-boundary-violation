@@ -917,3 +917,13 @@ All 600 different pilot claims were compared with every known training and evalu
 - **Correction of an earlier entry:** "compiles to 8 pages" was measured with a wider replacement font.
 - **Unchanged:** all measured results.
 - **Open for the authors:** reword the new sentences, disclose AI tools, read the two cited papers. Fix 2, the independent sealed test, needs outside writers and labellers and has not started.
+
+# Submission branch
+
+2 January 2027, branch `paper/change-7-submission`, started from `paper/change-4-paper-corrections`. Details are in [SUBMISSION_REVIEW.md](SUBMISSION_REVIEW.md).
+
+- **Fix:** text in names and certificates, scores that are not a number, and the cost of long texts. Accepted attacks in long messages: 115 of 150 in the original, 6 of 150 now. Honest alarms: 4 before, 21 now.
+- **Recorded results:** unchanged. 700 messages decided again gave the saved decisions.
+- **Paper:** two corrections of wording. The review found that PKI was never active in an experiment.
+- **Conference:** the regular track is closed. Recent Results is open until 1 February 2027.
+- **Not done:** CARLA, and every change that needs approval.

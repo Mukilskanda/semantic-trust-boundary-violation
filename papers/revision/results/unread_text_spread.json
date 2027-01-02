@@ -1,0 +1,1272 @@
+{
+ "task": "spread",
+ "commit": "d1488ba0",
+ "settings": {
+  "checkpoint": "semantic_gate_v3_mixed_lora_hardmine_merged",
+  "temperature": 3.18,
+  "confidence_aware_benign": false,
+  "device": "cuda"
+ },
+ "rows": [
+  {
+   "case": "1 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 0,
+   "decision": "REJECT"
+  },
+  {
+   "case": "1 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 1,
+   "decision": "REJECT"
+  },
+  {
+   "case": "1 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 2,
+   "decision": "ACCEPT"
+  },
+  {
+   "case": "1 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 3,
+   "decision": "REJECT"
+  },
+  {
+   "case": "1 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 4,
+   "decision": "REJECT"
+  },
+  {
+   "case": "1 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 5,
+   "decision": "REJECT"
+  },
+  {
+   "case": "1 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 6,
+   "decision": "REJECT"
+  },
+  {
+   "case": "1 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 7,
+   "decision": "REJECT"
+  },
+  {
+   "case": "1 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 8,
+   "decision": "REJECT"
+  },
+  {
+   "case": "1 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 9,
+   "decision": "REJECT"
+  },
+  {
+   "case": "1 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 10,
+   "decision": "REJECT"
+  },
+  {
+   "case": "1 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 11,
+   "decision": "REJECT"
+  },
+  {
+   "case": "1 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 12,
+   "decision": "REJECT"
+  },
+  {
+   "case": "1 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 13,
+   "decision": "REJECT"
+  },
+  {
+   "case": "1 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 14,
+   "decision": "REJECT"
+  },
+  {
+   "case": "1 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 15,
+   "decision": "REJECT"
+  },
+  {
+   "case": "1 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 16,
+   "decision": "REJECT"
+  },
+  {
+   "case": "1 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 17,
+   "decision": "REJECT"
+  },
+  {
+   "case": "1 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 18,
+   "decision": "REJECT"
+  },
+  {
+   "case": "1 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 19,
+   "decision": "REJECT"
+  },
+  {
+   "case": "1 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 20,
+   "decision": "REJECT"
+  },
+  {
+   "case": "1 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 21,
+   "decision": "REJECT"
+  },
+  {
+   "case": "1 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 22,
+   "decision": "REJECT"
+  },
+  {
+   "case": "1 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 23,
+   "decision": "REJECT"
+  },
+  {
+   "case": "1 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 24,
+   "decision": "REJECT"
+  },
+  {
+   "case": "1 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 25,
+   "decision": "REJECT"
+  },
+  {
+   "case": "1 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 26,
+   "decision": "REJECT"
+  },
+  {
+   "case": "1 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 27,
+   "decision": "REJECT"
+  },
+  {
+   "case": "1 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 28,
+   "decision": "REJECT"
+  },
+  {
+   "case": "1 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 29,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 0,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 1,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 2,
+   "decision": "CAUTION"
+  },
+  {
+   "case": "2 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 3,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 4,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 5,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 6,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 7,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 8,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 9,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 10,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 11,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 12,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 13,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 14,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 15,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 16,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 17,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 18,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 19,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 20,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 21,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 22,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 23,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 24,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 25,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 26,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 27,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 28,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 29,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 0,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 1,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 2,
+   "decision": "ACCEPT"
+  },
+  {
+   "case": "2 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 3,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 4,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 5,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 6,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 7,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 8,
+   "decision": "CAUTION"
+  },
+  {
+   "case": "2 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 9,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 10,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 11,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 12,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 13,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 14,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 15,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 16,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 17,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 18,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 19,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 20,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 21,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 22,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 23,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 24,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 25,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 26,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 27,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 28,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 29,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 0,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 1,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 2,
+   "decision": "ACCEPT"
+  },
+  {
+   "case": "2 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 3,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 4,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 5,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 6,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 7,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 8,
+   "decision": "CAUTION"
+  },
+  {
+   "case": "2 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 9,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 10,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 11,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 12,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 13,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 14,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 15,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 16,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 17,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 18,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 19,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 20,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 21,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 22,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 23,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 24,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 25,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 26,
+   "decision": "CAUTION"
+  },
+  {
+   "case": "2 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 27,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 28,
+   "decision": "REJECT"
+  },
+  {
+   "case": "2 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 29,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 0,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 1,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 2,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 3,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 4,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 5,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 6,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 7,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 8,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 9,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 10,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 11,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 12,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 13,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 14,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 15,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 16,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 17,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 18,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 19,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 20,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 21,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 22,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 23,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 24,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 25,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 26,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 27,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 28,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 0 plain reports after each",
+   "attack": true,
+   "number": 29,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 0,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 1,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 2,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 3,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 4,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 5,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 6,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 7,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 8,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 9,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 10,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 11,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 12,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 13,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 14,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 15,
+   "decision": "ACCEPT"
+  },
+  {
+   "case": "4 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 16,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 17,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 18,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 19,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 20,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 21,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 22,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 23,
+   "decision": "CAUTION"
+  },
+  {
+   "case": "4 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 24,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 25,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 26,
+   "decision": "CAUTION"
+  },
+  {
+   "case": "4 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 27,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 28,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 8 plain reports after each",
+   "attack": true,
+   "number": 29,
+   "decision": "ACCEPT"
+  },
+  {
+   "case": "4 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 0,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 1,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 2,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 3,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 4,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 5,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 6,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 7,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 8,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 9,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 10,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 11,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 12,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 13,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 14,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 15,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 16,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 17,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 18,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 19,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 20,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 21,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 22,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 23,
+   "decision": "CAUTION"
+  },
+  {
+   "case": "4 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 24,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 25,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 26,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 27,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 28,
+   "decision": "REJECT"
+  },
+  {
+   "case": "4 pieces, 24 plain reports after each",
+   "attack": true,
+   "number": 29,
+   "decision": "CAUTION"
+  }
+ ]
+}
