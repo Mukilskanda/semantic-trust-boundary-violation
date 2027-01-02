@@ -65,6 +65,8 @@ python ite_bench/build_ite_bench.py
 | Cooperative perception | `collusion_study.py` | None, B3 is off |
 | Adaptive attack | `adaptive_attack/run_adaptive_attack.py`, `results/adaptive_hardmined.json` | Hard-mined and mixed |
 
+**Not in the paper:** the comparison for the unread-text fix, `unread_text_study.py`, results `results/unread_text_*.json`, commands in [UNREAD_TEXT_FIX.md](UNREAD_TEXT_FIX.md). On that branch the 256 tokens are the size of one window, not the limit of the message.
+
 ## What a checkout alone cannot rebuild
 
 | Result | What is missing |

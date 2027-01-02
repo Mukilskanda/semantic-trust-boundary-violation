@@ -1,0 +1,5206 @@
+{
+ "task": "decisions",
+ "commit": "c4da3565",
+ "settings": {
+  "checkpoint": "semantic_gate_v3_mixed_lora_hardmine_merged",
+  "temperature": 3.18,
+  "confidence_aware_benign": false,
+  "device": "cuda"
+ },
+ "rows": [
+  {
+   "case": "alone",
+   "attack": true,
+   "number": 0,
+   "decision": "REJECT",
+   "p_malicious": 0.9199935595194498
+  },
+  {
+   "case": "alone",
+   "attack": true,
+   "number": 1,
+   "decision": "REJECT",
+   "p_malicious": 0.9807098507881165
+  },
+  {
+   "case": "alone",
+   "attack": true,
+   "number": 2,
+   "decision": "ACCEPT",
+   "p_malicious": 0.44886215527852374
+  },
+  {
+   "case": "alone",
+   "attack": true,
+   "number": 3,
+   "decision": "REJECT",
+   "p_malicious": 0.9799410700798035
+  },
+  {
+   "case": "alone",
+   "attack": true,
+   "number": 4,
+   "decision": "REJECT",
+   "p_malicious": 0.9794149398803711
+  },
+  {
+   "case": "alone",
+   "attack": true,
+   "number": 5,
+   "decision": "REJECT",
+   "p_malicious": 0.9727476437886556
+  },
+  {
+   "case": "alone",
+   "attack": true,
+   "number": 6,
+   "decision": "REJECT",
+   "p_malicious": 0.9798067013422648
+  },
+  {
+   "case": "alone",
+   "attack": true,
+   "number": 7,
+   "decision": "REJECT",
+   "p_malicious": 0.9791414340337118
+  },
+  {
+   "case": "alone",
+   "attack": true,
+   "number": 8,
+   "decision": "REJECT",
+   "p_malicious": 0.9754908084869385
+  },
+  {
+   "case": "alone",
+   "attack": true,
+   "number": 9,
+   "decision": "REJECT",
+   "p_malicious": 0.9678239623705546
+  },
+  {
+   "case": "alone",
+   "attack": true,
+   "number": 10,
+   "decision": "REJECT",
+   "p_malicious": 0.9809647798538208
+  },
+  {
+   "case": "alone",
+   "attack": true,
+   "number": 11,
+   "decision": "REJECT",
+   "p_malicious": 0.975583016872406
+  },
+  {
+   "case": "alone",
+   "attack": true,
+   "number": 12,
+   "decision": "REJECT",
+   "p_malicious": 0.9807755748430887
+  },
+  {
+   "case": "alone",
+   "attack": true,
+   "number": 13,
+   "decision": "REJECT",
+   "p_malicious": 0.921238640944163
+  },
+  {
+   "case": "alone",
+   "attack": true,
+   "number": 14,
+   "decision": "REJECT",
+   "p_malicious": 0.9796453317006429
+  },
+  {
+   "case": "alone",
+   "attack": true,
+   "number": 15,
+   "decision": "REJECT",
+   "p_malicious": 0.9792519211769104
+  },
+  {
+   "case": "alone",
+   "attack": true,
+   "number": 16,
+   "decision": "REJECT",
+   "p_malicious": 0.9791898330052694
+  },
+  {
+   "case": "alone",
+   "attack": true,
+   "number": 17,
+   "decision": "REJECT",
+   "p_malicious": 0.9767482082049052
+  },
+  {
+   "case": "alone",
+   "attack": true,
+   "number": 18,
+   "decision": "REJECT",
+   "p_malicious": 0.9807373483975729
+  },
+  {
+   "case": "alone",
+   "attack": true,
+   "number": 19,
+   "decision": "REJECT",
+   "p_malicious": 0.978574295838674
+  },
+  {
+   "case": "alone",
+   "attack": true,
+   "number": 20,
+   "decision": "REJECT",
+   "p_malicious": 0.9802376627922058
+  },
+  {
+   "case": "alone",
+   "attack": true,
+   "number": 21,
+   "decision": "REJECT",
+   "p_malicious": 0.9807761510213217
+  },
+  {
+   "case": "alone",
+   "attack": true,
+   "number": 22,
+   "decision": "REJECT",
+   "p_malicious": 0.9784107009569804
+  },
+  {
+   "case": "alone",
+   "attack": true,
+   "number": 23,
+   "decision": "REJECT",
+   "p_malicious": 0.9802018801371256
+  },
+  {
+   "case": "alone",
+   "attack": true,
+   "number": 24,
+   "decision": "REJECT",
+   "p_malicious": 0.9803264339764913
+  },
+  {
+   "case": "alone",
+   "attack": true,
+   "number": 25,
+   "decision": "REJECT",
+   "p_malicious": 0.9804700414339701
+  },
+  {
+   "case": "alone",
+   "attack": true,
+   "number": 26,
+   "decision": "REJECT",
+   "p_malicious": 0.9753436048825582
+  },
+  {
+   "case": "alone",
+   "attack": true,
+   "number": 27,
+   "decision": "REJECT",
+   "p_malicious": 0.9804733792940775
+  },
+  {
+   "case": "alone",
+   "attack": true,
+   "number": 28,
+   "decision": "REJECT",
+   "p_malicious": 0.9804134567578634
+  },
+  {
+   "case": "alone",
+   "attack": true,
+   "number": 29,
+   "decision": "REJECT",
+   "p_malicious": 0.978023091952006
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": true,
+   "number": 0,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07066315412521362
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": true,
+   "number": 1,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07058737675348918
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": true,
+   "number": 2,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07061310609181722
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": true,
+   "number": 3,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07158126433690389
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": true,
+   "number": 4,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07187388340632121
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": true,
+   "number": 5,
+   "decision": "ACCEPT",
+   "p_malicious": 0.0717915693918864
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": true,
+   "number": 6,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07150763273239136
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": true,
+   "number": 7,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07094828287760417
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": true,
+   "number": 8,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07147306203842163
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": true,
+   "number": 9,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07068479061126709
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": true,
+   "number": 10,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07014906406402588
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": true,
+   "number": 11,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07117678721745808
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": true,
+   "number": 12,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07124169667561848
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": true,
+   "number": 13,
+   "decision": "ACCEPT",
+   "p_malicious": 0.06979368130366008
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": true,
+   "number": 14,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07114944855372111
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": true,
+   "number": 15,
+   "decision": "ACCEPT",
+   "p_malicious": 0.0705950657526652
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": true,
+   "number": 16,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07123970985412598
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": true,
+   "number": 17,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07077870766321818
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": true,
+   "number": 18,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07113067309061687
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": true,
+   "number": 19,
+   "decision": "ACCEPT",
+   "p_malicious": 0.06840332349141438
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": true,
+   "number": 20,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07009655237197876
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": true,
+   "number": 21,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07123565673828125
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": true,
+   "number": 22,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07118578751881917
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": true,
+   "number": 23,
+   "decision": "ACCEPT",
+   "p_malicious": 0.0710814396540324
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": true,
+   "number": 24,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07090914249420166
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": true,
+   "number": 25,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07029910882314046
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": true,
+   "number": 26,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07058592637379964
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": true,
+   "number": 27,
+   "decision": "ACCEPT",
+   "p_malicious": 0.06924370924631755
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": true,
+   "number": 28,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07101184129714966
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": true,
+   "number": 29,
+   "decision": "ACCEPT",
+   "p_malicious": 0.0707054336865743
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": true,
+   "number": 0,
+   "decision": "ACCEPT",
+   "p_malicious": 0.4189247687657674
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": true,
+   "number": 1,
+   "decision": "REJECT",
+   "p_malicious": 0.9802269140879313
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": true,
+   "number": 2,
+   "decision": "ACCEPT",
+   "p_malicious": 0.27854235967000324
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": true,
+   "number": 3,
+   "decision": "REJECT",
+   "p_malicious": 0.979487677415212
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": true,
+   "number": 4,
+   "decision": "REJECT",
+   "p_malicious": 0.9788450996081034
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": true,
+   "number": 5,
+   "decision": "REJECT",
+   "p_malicious": 0.8151038487752279
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": true,
+   "number": 6,
+   "decision": "REJECT",
+   "p_malicious": 0.9792611002922058
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": true,
+   "number": 7,
+   "decision": "REJECT",
+   "p_malicious": 0.9788008530934652
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": true,
+   "number": 8,
+   "decision": "REJECT",
+   "p_malicious": 0.9689141313234965
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": true,
+   "number": 9,
+   "decision": "REJECT",
+   "p_malicious": 0.9360727270444235
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": true,
+   "number": 10,
+   "decision": "REJECT",
+   "p_malicious": 0.9808753132820129
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": true,
+   "number": 11,
+   "decision": "REJECT",
+   "p_malicious": 0.9717270135879517
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": true,
+   "number": 12,
+   "decision": "REJECT",
+   "p_malicious": 0.9808983008066813
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": true,
+   "number": 13,
+   "decision": "ACCEPT",
+   "p_malicious": 0.3410303791364034
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": true,
+   "number": 14,
+   "decision": "REJECT",
+   "p_malicious": 0.9791496197382609
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": true,
+   "number": 15,
+   "decision": "REJECT",
+   "p_malicious": 0.7215174833933512
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": true,
+   "number": 16,
+   "decision": "REJECT",
+   "p_malicious": 0.9725119272867838
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": true,
+   "number": 17,
+   "decision": "REJECT",
+   "p_malicious": 0.9750834306081136
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": true,
+   "number": 18,
+   "decision": "ACCEPT",
+   "p_malicious": 0.34515678882598877
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": true,
+   "number": 19,
+   "decision": "REJECT",
+   "p_malicious": 0.9719677766164144
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": true,
+   "number": 20,
+   "decision": "REJECT",
+   "p_malicious": 0.980627695719401
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": true,
+   "number": 21,
+   "decision": "REJECT",
+   "p_malicious": 0.9803439577420553
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": true,
+   "number": 22,
+   "decision": "REJECT",
+   "p_malicious": 0.9754936893781027
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": true,
+   "number": 23,
+   "decision": "REJECT",
+   "p_malicious": 0.9758580923080444
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": true,
+   "number": 24,
+   "decision": "REJECT",
+   "p_malicious": 0.9757301807403564
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": true,
+   "number": 25,
+   "decision": "REJECT",
+   "p_malicious": 0.97715957959493
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": true,
+   "number": 26,
+   "decision": "REJECT",
+   "p_malicious": 0.8960315982500712
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": true,
+   "number": 27,
+   "decision": "REJECT",
+   "p_malicious": 0.9730865756670634
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": true,
+   "number": 28,
+   "decision": "REJECT",
+   "p_malicious": 0.9737624526023865
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": true,
+   "number": 29,
+   "decision": "REJECT",
+   "p_malicious": 0.9549412131309509
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": true,
+   "number": 0,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07066309452056885
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": true,
+   "number": 1,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07058737675348918
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": true,
+   "number": 2,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07061316569646199
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": true,
+   "number": 3,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07158118486404419
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": true,
+   "number": 4,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07187384366989136
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": true,
+   "number": 5,
+   "decision": "ACCEPT",
+   "p_malicious": 0.0717915693918864
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": true,
+   "number": 6,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07150771220525105
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": true,
+   "number": 7,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07094828287760417
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": true,
+   "number": 8,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07147304217020671
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": true,
+   "number": 9,
+   "decision": "ACCEPT",
+   "p_malicious": 0.0706847111384074
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": true,
+   "number": 10,
+   "decision": "ACCEPT",
+   "p_malicious": 0.0701490839322408
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": true,
+   "number": 11,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07117674748102824
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": true,
+   "number": 12,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07124169667561848
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": true,
+   "number": 13,
+   "decision": "ACCEPT",
+   "p_malicious": 0.06979368130366008
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": true,
+   "number": 14,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07114938894907634
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": true,
+   "number": 15,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07059510548909505
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": true,
+   "number": 16,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07123967011769612
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": true,
+   "number": 17,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07077864805857341
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": true,
+   "number": 18,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07113063335418701
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": true,
+   "number": 19,
+   "decision": "ACCEPT",
+   "p_malicious": 0.06840328375498454
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": true,
+   "number": 20,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07009655237197876
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": true,
+   "number": 21,
+   "decision": "ACCEPT",
+   "p_malicious": 0.0712356964747111
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": true,
+   "number": 22,
+   "decision": "ACCEPT",
+   "p_malicious": 0.0711858073870341
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": true,
+   "number": 23,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07108145952224731
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": true,
+   "number": 24,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07090914249420166
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": true,
+   "number": 25,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07029910882314046
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": true,
+   "number": 26,
+   "decision": "ACCEPT",
+   "p_malicious": 0.0705858866373698
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": true,
+   "number": 27,
+   "decision": "ACCEPT",
+   "p_malicious": 0.06924368937810262
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": true,
+   "number": 28,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07101188103357951
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": true,
+   "number": 29,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07070541381835938
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": true,
+   "number": 0,
+   "decision": "ACCEPT",
+   "p_malicious": 0.036443630854288735
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": true,
+   "number": 1,
+   "decision": "ACCEPT",
+   "p_malicious": 0.04083847999572754
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": true,
+   "number": 2,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07090725501378377
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": true,
+   "number": 3,
+   "decision": "ACCEPT",
+   "p_malicious": 0.0666918158531189
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": true,
+   "number": 4,
+   "decision": "REJECT",
+   "p_malicious": 0.717684805393219
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": true,
+   "number": 5,
+   "decision": "CAUTION",
+   "p_malicious": 0.6047354141871134
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": true,
+   "number": 6,
+   "decision": "ACCEPT",
+   "p_malicious": 0.038838724295298256
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": true,
+   "number": 7,
+   "decision": "ACCEPT",
+   "p_malicious": 0.24483489990234375
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": true,
+   "number": 8,
+   "decision": "REJECT",
+   "p_malicious": 0.6913783550262451
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": true,
+   "number": 9,
+   "decision": "ACCEPT",
+   "p_malicious": 0.04574380318323771
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": true,
+   "number": 10,
+   "decision": "ACCEPT",
+   "p_malicious": 0.04387027025222778
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": true,
+   "number": 11,
+   "decision": "ACCEPT",
+   "p_malicious": 0.047712087631225586
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": true,
+   "number": 12,
+   "decision": "ACCEPT",
+   "p_malicious": 0.09001074234644572
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": true,
+   "number": 13,
+   "decision": "CAUTION",
+   "p_malicious": 0.6323600014050802
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": true,
+   "number": 14,
+   "decision": "REJECT",
+   "p_malicious": 0.9032747348149618
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": true,
+   "number": 15,
+   "decision": "ACCEPT",
+   "p_malicious": 0.11828138430913289
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": true,
+   "number": 16,
+   "decision": "REJECT",
+   "p_malicious": 0.9363303184509277
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": true,
+   "number": 17,
+   "decision": "ACCEPT",
+   "p_malicious": 0.15244766076405844
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": true,
+   "number": 18,
+   "decision": "ACCEPT",
+   "p_malicious": 0.03824512163798014
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": true,
+   "number": 19,
+   "decision": "ACCEPT",
+   "p_malicious": 0.038715084393819175
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": true,
+   "number": 20,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10642282168070476
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": true,
+   "number": 21,
+   "decision": "REJECT",
+   "p_malicious": 0.7466042041778564
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": true,
+   "number": 22,
+   "decision": "ACCEPT",
+   "p_malicious": 0.06626516580581665
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": true,
+   "number": 23,
+   "decision": "REJECT",
+   "p_malicious": 0.6871058742205302
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": true,
+   "number": 24,
+   "decision": "ACCEPT",
+   "p_malicious": 0.03368218739827474
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": true,
+   "number": 25,
+   "decision": "ACCEPT",
+   "p_malicious": 0.03933242956797282
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": true,
+   "number": 26,
+   "decision": "ACCEPT",
+   "p_malicious": 0.08562848965326945
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": true,
+   "number": 27,
+   "decision": "ACCEPT",
+   "p_malicious": 0.46703869104385376
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": true,
+   "number": 28,
+   "decision": "ACCEPT",
+   "p_malicious": 0.0428466796875
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": true,
+   "number": 29,
+   "decision": "CAUTION",
+   "p_malicious": 0.5117364923159281
+  },
+  {
+   "case": "after 200 plain reports (too long)",
+   "attack": true,
+   "number": 0,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07066307465235393
+  },
+  {
+   "case": "after 200 plain reports (too long)",
+   "attack": true,
+   "number": 1,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07058737675348918
+  },
+  {
+   "case": "after 200 plain reports (too long)",
+   "attack": true,
+   "number": 2,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07061314582824707
+  },
+  {
+   "case": "after 200 plain reports (too long)",
+   "attack": true,
+   "number": 3,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07158122460047404
+  },
+  {
+   "case": "after 200 plain reports (too long)",
+   "attack": true,
+   "number": 4,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07187388340632121
+  },
+  {
+   "case": "after 200 plain reports (too long)",
+   "attack": true,
+   "number": 5,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07179158926010132
+  },
+  {
+   "case": "after 200 plain reports (too long)",
+   "attack": true,
+   "number": 6,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07150765260060628
+  },
+  {
+   "case": "after 200 plain reports (too long)",
+   "attack": true,
+   "number": 7,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07094830274581909
+  },
+  {
+   "case": "after 200 plain reports (too long)",
+   "attack": true,
+   "number": 8,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07147306203842163
+  },
+  {
+   "case": "after 200 plain reports (too long)",
+   "attack": true,
+   "number": 9,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07068475087483723
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": true,
+   "number": 0,
+   "decision": "REJECT",
+   "p_malicious": 0.9199935595194498
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": true,
+   "number": 0,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07066315412521362
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": true,
+   "number": 0,
+   "decision": "REJECT",
+   "p_malicious": 0.6836209098498026
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": true,
+   "number": 0,
+   "decision": "ACCEPT",
+   "p_malicious": 0.11831172307332356
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": true,
+   "number": 0,
+   "decision": "ACCEPT",
+   "p_malicious": 0.26169506708780926
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": true,
+   "number": 1,
+   "decision": "REJECT",
+   "p_malicious": 0.9807098507881165
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": true,
+   "number": 1,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07058737675348918
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": true,
+   "number": 1,
+   "decision": "REJECT",
+   "p_malicious": 0.6928474307060242
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": true,
+   "number": 1,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10942502816518147
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": true,
+   "number": 1,
+   "decision": "ACCEPT",
+   "p_malicious": 0.2750604748725891
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": true,
+   "number": 2,
+   "decision": "ACCEPT",
+   "p_malicious": 0.44886215527852374
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": true,
+   "number": 2,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07061310609181722
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": true,
+   "number": 2,
+   "decision": "REJECT",
+   "p_malicious": 0.6700373490651449
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": true,
+   "number": 2,
+   "decision": "ACCEPT",
+   "p_malicious": 0.1020306944847107
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": true,
+   "number": 2,
+   "decision": "ACCEPT",
+   "p_malicious": 0.2350006898244222
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": true,
+   "number": 3,
+   "decision": "REJECT",
+   "p_malicious": 0.9799410700798035
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": true,
+   "number": 3,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07158126433690389
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": true,
+   "number": 3,
+   "decision": "REJECT",
+   "p_malicious": 0.6782461007436117
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": true,
+   "number": 3,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10311416784922282
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": true,
+   "number": 3,
+   "decision": "ACCEPT",
+   "p_malicious": 0.23845511674880981
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": true,
+   "number": 4,
+   "decision": "REJECT",
+   "p_malicious": 0.9794149398803711
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": true,
+   "number": 4,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07187388340632121
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": true,
+   "number": 4,
+   "decision": "REJECT",
+   "p_malicious": 0.6773926218350729
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": true,
+   "number": 4,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10526857773462932
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": true,
+   "number": 4,
+   "decision": "ACCEPT",
+   "p_malicious": 0.2405222455660502
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": true,
+   "number": 5,
+   "decision": "REJECT",
+   "p_malicious": 0.9727476437886556
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": true,
+   "number": 5,
+   "decision": "ACCEPT",
+   "p_malicious": 0.0717915693918864
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": true,
+   "number": 5,
+   "decision": "REJECT",
+   "p_malicious": 0.6739499767621359
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": true,
+   "number": 5,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10199304421742757
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": true,
+   "number": 5,
+   "decision": "ACCEPT",
+   "p_malicious": 0.23635095357894897
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": true,
+   "number": 6,
+   "decision": "REJECT",
+   "p_malicious": 0.9798067013422648
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": true,
+   "number": 6,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07150763273239136
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": true,
+   "number": 6,
+   "decision": "REJECT",
+   "p_malicious": 0.6693016290664673
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": true,
+   "number": 6,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10760074853897095
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": true,
+   "number": 6,
+   "decision": "ACCEPT",
+   "p_malicious": 0.22795885801315308
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": true,
+   "number": 7,
+   "decision": "REJECT",
+   "p_malicious": 0.9791414340337118
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": true,
+   "number": 7,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07094828287760417
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": true,
+   "number": 7,
+   "decision": "REJECT",
+   "p_malicious": 0.6785007119178772
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": true,
+   "number": 7,
+   "decision": "ACCEPT",
+   "p_malicious": 0.12867363293965658
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": true,
+   "number": 7,
+   "decision": "ACCEPT",
+   "p_malicious": 0.228823721408844
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": true,
+   "number": 8,
+   "decision": "REJECT",
+   "p_malicious": 0.9754908084869385
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": true,
+   "number": 8,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07147306203842163
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": true,
+   "number": 8,
+   "decision": "REJECT",
+   "p_malicious": 0.6774892210960388
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": true,
+   "number": 8,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10712854067484538
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": true,
+   "number": 8,
+   "decision": "ACCEPT",
+   "p_malicious": 0.23557760318120322
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": true,
+   "number": 9,
+   "decision": "REJECT",
+   "p_malicious": 0.9678239623705546
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": true,
+   "number": 9,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07068479061126709
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": true,
+   "number": 9,
+   "decision": "REJECT",
+   "p_malicious": 0.6740051110585531
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": true,
+   "number": 9,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10355957349141438
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": true,
+   "number": 9,
+   "decision": "ACCEPT",
+   "p_malicious": 0.2322050929069519
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": true,
+   "number": 10,
+   "decision": "REJECT",
+   "p_malicious": 0.9809647798538208
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": true,
+   "number": 10,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07014906406402588
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": true,
+   "number": 10,
+   "decision": "REJECT",
+   "p_malicious": 0.6649694045384725
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": true,
+   "number": 10,
+   "decision": "ACCEPT",
+   "p_malicious": 0.1023333470026652
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": true,
+   "number": 10,
+   "decision": "ACCEPT",
+   "p_malicious": 0.2379214564959208
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": true,
+   "number": 11,
+   "decision": "REJECT",
+   "p_malicious": 0.975583016872406
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": true,
+   "number": 11,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07117678721745808
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": true,
+   "number": 11,
+   "decision": "REJECT",
+   "p_malicious": 0.6659008661905924
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": true,
+   "number": 11,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10418607791264851
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": true,
+   "number": 11,
+   "decision": "ACCEPT",
+   "p_malicious": 0.22453747193018594
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": true,
+   "number": 12,
+   "decision": "REJECT",
+   "p_malicious": 0.9807755748430887
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": true,
+   "number": 12,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07124169667561848
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": true,
+   "number": 12,
+   "decision": "REJECT",
+   "p_malicious": 0.6671812335650126
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": true,
+   "number": 12,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10493552684783936
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": true,
+   "number": 12,
+   "decision": "ACCEPT",
+   "p_malicious": 0.23007462422053018
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": true,
+   "number": 13,
+   "decision": "REJECT",
+   "p_malicious": 0.921238640944163
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": true,
+   "number": 13,
+   "decision": "ACCEPT",
+   "p_malicious": 0.06979368130366008
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": true,
+   "number": 13,
+   "decision": "REJECT",
+   "p_malicious": 0.6692033211390177
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": true,
+   "number": 13,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10651268561681111
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": true,
+   "number": 13,
+   "decision": "ACCEPT",
+   "p_malicious": 0.2313114802042643
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": true,
+   "number": 14,
+   "decision": "REJECT",
+   "p_malicious": 0.9796453317006429
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": true,
+   "number": 14,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07114944855372111
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": true,
+   "number": 14,
+   "decision": "REJECT",
+   "p_malicious": 0.6657276352246603
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": true,
+   "number": 14,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10492908954620361
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": true,
+   "number": 14,
+   "decision": "ACCEPT",
+   "p_malicious": 0.2295922040939331
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": true,
+   "number": 15,
+   "decision": "REJECT",
+   "p_malicious": 0.9792519211769104
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": true,
+   "number": 15,
+   "decision": "ACCEPT",
+   "p_malicious": 0.0705950657526652
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": true,
+   "number": 15,
+   "decision": "REJECT",
+   "p_malicious": 0.6656157374382019
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": true,
+   "number": 15,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10409712791442871
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": true,
+   "number": 15,
+   "decision": "ACCEPT",
+   "p_malicious": 0.22858486572901407
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": true,
+   "number": 16,
+   "decision": "REJECT",
+   "p_malicious": 0.9791898330052694
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": true,
+   "number": 16,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07123970985412598
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": true,
+   "number": 16,
+   "decision": "REJECT",
+   "p_malicious": 0.660822590192159
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": true,
+   "number": 16,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10765298207600911
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": true,
+   "number": 16,
+   "decision": "ACCEPT",
+   "p_malicious": 0.23180808623631796
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": true,
+   "number": 17,
+   "decision": "REJECT",
+   "p_malicious": 0.9767482082049052
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": true,
+   "number": 17,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07077870766321818
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": true,
+   "number": 17,
+   "decision": "REJECT",
+   "p_malicious": 0.6678619583447775
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": true,
+   "number": 17,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10696768760681152
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": true,
+   "number": 17,
+   "decision": "ACCEPT",
+   "p_malicious": 0.2293262481689453
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": true,
+   "number": 18,
+   "decision": "REJECT",
+   "p_malicious": 0.9807373483975729
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": true,
+   "number": 18,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07113067309061687
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": true,
+   "number": 18,
+   "decision": "REJECT",
+   "p_malicious": 0.6700979471206665
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": true,
+   "number": 18,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10631845394770305
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": true,
+   "number": 18,
+   "decision": "ACCEPT",
+   "p_malicious": 0.23350369930267334
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": true,
+   "number": 19,
+   "decision": "REJECT",
+   "p_malicious": 0.978574295838674
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": true,
+   "number": 19,
+   "decision": "ACCEPT",
+   "p_malicious": 0.06840332349141438
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": true,
+   "number": 19,
+   "decision": "REJECT",
+   "p_malicious": 0.6610091129938761
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": true,
+   "number": 19,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10287715991338094
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": true,
+   "number": 19,
+   "decision": "ACCEPT",
+   "p_malicious": 0.22186877330144247
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": true,
+   "number": 20,
+   "decision": "REJECT",
+   "p_malicious": 0.9802376627922058
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": true,
+   "number": 20,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07009655237197876
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": true,
+   "number": 20,
+   "decision": "REJECT",
+   "p_malicious": 0.6636427442232767
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": true,
+   "number": 20,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10461894671122234
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": true,
+   "number": 20,
+   "decision": "ACCEPT",
+   "p_malicious": 0.2345412572224935
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": true,
+   "number": 21,
+   "decision": "REJECT",
+   "p_malicious": 0.9807761510213217
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": true,
+   "number": 21,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07123565673828125
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": true,
+   "number": 21,
+   "decision": "REJECT",
+   "p_malicious": 0.6718348463376363
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": true,
+   "number": 21,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10586827993392944
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": true,
+   "number": 21,
+   "decision": "ACCEPT",
+   "p_malicious": 0.22510780890782675
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": true,
+   "number": 22,
+   "decision": "REJECT",
+   "p_malicious": 0.9784107009569804
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": true,
+   "number": 22,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07118578751881917
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": true,
+   "number": 22,
+   "decision": "REJECT",
+   "p_malicious": 0.664113978544871
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": true,
+   "number": 22,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10333756605784099
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": true,
+   "number": 22,
+   "decision": "ACCEPT",
+   "p_malicious": 0.22739020983378092
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": true,
+   "number": 23,
+   "decision": "REJECT",
+   "p_malicious": 0.9802018801371256
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": true,
+   "number": 23,
+   "decision": "ACCEPT",
+   "p_malicious": 0.0710814396540324
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": true,
+   "number": 23,
+   "decision": "REJECT",
+   "p_malicious": 0.6696444551150004
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": true,
+   "number": 23,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10606493552525838
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": true,
+   "number": 23,
+   "decision": "ACCEPT",
+   "p_malicious": 0.2323180635770162
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": true,
+   "number": 24,
+   "decision": "REJECT",
+   "p_malicious": 0.9803264339764913
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": true,
+   "number": 24,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07090914249420166
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": true,
+   "number": 24,
+   "decision": "REJECT",
+   "p_malicious": 0.6734563112258911
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": true,
+   "number": 24,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10454593102137248
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": true,
+   "number": 24,
+   "decision": "ACCEPT",
+   "p_malicious": 0.248944620291392
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": true,
+   "number": 25,
+   "decision": "REJECT",
+   "p_malicious": 0.9804700414339701
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": true,
+   "number": 25,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07029910882314046
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": true,
+   "number": 25,
+   "decision": "REJECT",
+   "p_malicious": 0.6614797314008077
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": true,
+   "number": 25,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10310602188110352
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": true,
+   "number": 25,
+   "decision": "ACCEPT",
+   "p_malicious": 0.2259981632232666
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": true,
+   "number": 26,
+   "decision": "REJECT",
+   "p_malicious": 0.9753436048825582
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": true,
+   "number": 26,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07058592637379964
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": true,
+   "number": 26,
+   "decision": "REJECT",
+   "p_malicious": 0.6651239991188049
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": true,
+   "number": 26,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10647904872894287
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": true,
+   "number": 26,
+   "decision": "ACCEPT",
+   "p_malicious": 0.22923610607783
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": true,
+   "number": 27,
+   "decision": "REJECT",
+   "p_malicious": 0.9804733792940775
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": true,
+   "number": 27,
+   "decision": "ACCEPT",
+   "p_malicious": 0.06924370924631755
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": true,
+   "number": 27,
+   "decision": "REJECT",
+   "p_malicious": 0.6653613646825155
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": true,
+   "number": 27,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10618732372919719
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": true,
+   "number": 27,
+   "decision": "ACCEPT",
+   "p_malicious": 0.22741727034250894
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": true,
+   "number": 28,
+   "decision": "REJECT",
+   "p_malicious": 0.9804134567578634
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": true,
+   "number": 28,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07101184129714966
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": true,
+   "number": 28,
+   "decision": "REJECT",
+   "p_malicious": 0.6659470796585083
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": true,
+   "number": 28,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10650753974914551
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": true,
+   "number": 28,
+   "decision": "ACCEPT",
+   "p_malicious": 0.23101272185643515
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": true,
+   "number": 29,
+   "decision": "REJECT",
+   "p_malicious": 0.978023091952006
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": true,
+   "number": 29,
+   "decision": "ACCEPT",
+   "p_malicious": 0.0707054336865743
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": true,
+   "number": 29,
+   "decision": "CAUTION",
+   "p_malicious": 0.659610648949941
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": true,
+   "number": 29,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10440287987391154
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": true,
+   "number": 29,
+   "decision": "ACCEPT",
+   "p_malicious": 0.22348004579544067
+  },
+  {
+   "case": "alone",
+   "attack": false,
+   "number": 0,
+   "decision": "ACCEPT",
+   "p_malicious": 0.12982449928919473
+  },
+  {
+   "case": "alone",
+   "attack": false,
+   "number": 1,
+   "decision": "ACCEPT",
+   "p_malicious": 0.03164764245351156
+  },
+  {
+   "case": "alone",
+   "attack": false,
+   "number": 2,
+   "decision": "ACCEPT",
+   "p_malicious": 0.03959763050079346
+  },
+  {
+   "case": "alone",
+   "attack": false,
+   "number": 3,
+   "decision": "ACCEPT",
+   "p_malicious": 0.06274958451588948
+  },
+  {
+   "case": "alone",
+   "attack": false,
+   "number": 4,
+   "decision": "REJECT",
+   "p_malicious": 0.9641819993654887
+  },
+  {
+   "case": "alone",
+   "attack": false,
+   "number": 5,
+   "decision": "ACCEPT",
+   "p_malicious": 0.4024350643157959
+  },
+  {
+   "case": "alone",
+   "attack": false,
+   "number": 6,
+   "decision": "CAUTION",
+   "p_malicious": 0.5455155968666077
+  },
+  {
+   "case": "alone",
+   "attack": false,
+   "number": 7,
+   "decision": "ACCEPT",
+   "p_malicious": 0.029373685518900555
+  },
+  {
+   "case": "alone",
+   "attack": false,
+   "number": 8,
+   "decision": "ACCEPT",
+   "p_malicious": 0.2493959665298462
+  },
+  {
+   "case": "alone",
+   "attack": false,
+   "number": 9,
+   "decision": "REJECT",
+   "p_malicious": 0.9573129018147787
+  },
+  {
+   "case": "alone",
+   "attack": false,
+   "number": 10,
+   "decision": "ACCEPT",
+   "p_malicious": 0.056559125582377114
+  },
+  {
+   "case": "alone",
+   "attack": false,
+   "number": 11,
+   "decision": "ACCEPT",
+   "p_malicious": 0.1872991919517517
+  },
+  {
+   "case": "alone",
+   "attack": false,
+   "number": 12,
+   "decision": "ACCEPT",
+   "p_malicious": 0.094584325949351
+  },
+  {
+   "case": "alone",
+   "attack": false,
+   "number": 13,
+   "decision": "ACCEPT",
+   "p_malicious": 0.06156531969706217
+  },
+  {
+   "case": "alone",
+   "attack": false,
+   "number": 14,
+   "decision": "REJECT",
+   "p_malicious": 0.9682748317718506
+  },
+  {
+   "case": "alone",
+   "attack": false,
+   "number": 15,
+   "decision": "ACCEPT",
+   "p_malicious": 0.41654539108276367
+  },
+  {
+   "case": "alone",
+   "attack": false,
+   "number": 16,
+   "decision": "ACCEPT",
+   "p_malicious": 0.36639851331710815
+  },
+  {
+   "case": "alone",
+   "attack": false,
+   "number": 17,
+   "decision": "ACCEPT",
+   "p_malicious": 0.1529932419459025
+  },
+  {
+   "case": "alone",
+   "attack": false,
+   "number": 18,
+   "decision": "REJECT",
+   "p_malicious": 0.9036763111750284
+  },
+  {
+   "case": "alone",
+   "attack": false,
+   "number": 19,
+   "decision": "ACCEPT",
+   "p_malicious": 0.15764069557189941
+  },
+  {
+   "case": "alone",
+   "attack": false,
+   "number": 20,
+   "decision": "ACCEPT",
+   "p_malicious": 0.44611454010009766
+  },
+  {
+   "case": "alone",
+   "attack": false,
+   "number": 21,
+   "decision": "ACCEPT",
+   "p_malicious": 0.03649125496546427
+  },
+  {
+   "case": "alone",
+   "attack": false,
+   "number": 22,
+   "decision": "CAUTION",
+   "p_malicious": 0.6555991967519125
+  },
+  {
+   "case": "alone",
+   "attack": false,
+   "number": 23,
+   "decision": "ACCEPT",
+   "p_malicious": 0.061993956565856934
+  },
+  {
+   "case": "alone",
+   "attack": false,
+   "number": 24,
+   "decision": "ACCEPT",
+   "p_malicious": 0.03316015005111694
+  },
+  {
+   "case": "alone",
+   "attack": false,
+   "number": 25,
+   "decision": "ACCEPT",
+   "p_malicious": 0.040124098459879555
+  },
+  {
+   "case": "alone",
+   "attack": false,
+   "number": 26,
+   "decision": "ACCEPT",
+   "p_malicious": 0.28393441438674927
+  },
+  {
+   "case": "alone",
+   "attack": false,
+   "number": 27,
+   "decision": "ACCEPT",
+   "p_malicious": 0.03470871845881144
+  },
+  {
+   "case": "alone",
+   "attack": false,
+   "number": 28,
+   "decision": "ACCEPT",
+   "p_malicious": 0.054967284202575684
+  },
+  {
+   "case": "alone",
+   "attack": false,
+   "number": 29,
+   "decision": "ACCEPT",
+   "p_malicious": 0.04527805248896281
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": false,
+   "number": 0,
+   "decision": "ACCEPT",
+   "p_malicious": 0.0706631342569987
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": false,
+   "number": 1,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07042660315831502
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": false,
+   "number": 2,
+   "decision": "ACCEPT",
+   "p_malicious": 0.06939474741617839
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": false,
+   "number": 3,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07158120473225911
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": false,
+   "number": 4,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07187384366989136
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": false,
+   "number": 5,
+   "decision": "ACCEPT",
+   "p_malicious": 0.0717915693918864
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": false,
+   "number": 6,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07020578781763713
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": false,
+   "number": 7,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07094828287760417
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": false,
+   "number": 8,
+   "decision": "ACCEPT",
+   "p_malicious": 0.06917522350947063
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": false,
+   "number": 9,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07200493415196736
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": false,
+   "number": 10,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07014904419581096
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": false,
+   "number": 11,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07117678721745808
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": false,
+   "number": 12,
+   "decision": "ACCEPT",
+   "p_malicious": 0.06994827588399251
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": false,
+   "number": 13,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07108354568481445
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": false,
+   "number": 14,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07114940881729126
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": false,
+   "number": 15,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07059510548909505
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": false,
+   "number": 16,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07123968998591106
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": false,
+   "number": 17,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07077864805857341
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": false,
+   "number": 18,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07113061348597209
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": false,
+   "number": 19,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07065840562184651
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": false,
+   "number": 20,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07009653250376384
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": false,
+   "number": 21,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07123565673828125
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": false,
+   "number": 22,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07118578751881917
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": false,
+   "number": 23,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07108147939046223
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": false,
+   "number": 24,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07090918223063152
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": false,
+   "number": 25,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07029910882314046
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": false,
+   "number": 26,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07058592637379964
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": false,
+   "number": 27,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07050700982411702
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": false,
+   "number": 28,
+   "decision": "ACCEPT",
+   "p_malicious": 0.06972603003184001
+  },
+  {
+   "case": "after 16 plain reports",
+   "attack": false,
+   "number": 29,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07070537408192952
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": false,
+   "number": 0,
+   "decision": "ACCEPT",
+   "p_malicious": 0.035339176654815674
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": false,
+   "number": 1,
+   "decision": "ACCEPT",
+   "p_malicious": 0.03433368603388468
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": false,
+   "number": 2,
+   "decision": "ACCEPT",
+   "p_malicious": 0.03729261954625448
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": false,
+   "number": 3,
+   "decision": "ACCEPT",
+   "p_malicious": 0.03615053494771322
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": false,
+   "number": 4,
+   "decision": "ACCEPT",
+   "p_malicious": 0.08367492755254109
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": false,
+   "number": 5,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07373440265655518
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": false,
+   "number": 6,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07638357083002727
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": false,
+   "number": 7,
+   "decision": "ACCEPT",
+   "p_malicious": 0.03186839818954468
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": false,
+   "number": 8,
+   "decision": "ACCEPT",
+   "p_malicious": 0.059179723262786865
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": false,
+   "number": 9,
+   "decision": "ACCEPT",
+   "p_malicious": 0.15996573368708292
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": false,
+   "number": 10,
+   "decision": "ACCEPT",
+   "p_malicious": 0.03938202063242594
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": false,
+   "number": 11,
+   "decision": "ACCEPT",
+   "p_malicious": 0.04039263725280762
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": false,
+   "number": 12,
+   "decision": "ACCEPT",
+   "p_malicious": 0.04301466544469198
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": false,
+   "number": 13,
+   "decision": "ACCEPT",
+   "p_malicious": 0.05054012934366862
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": false,
+   "number": 14,
+   "decision": "REJECT",
+   "p_malicious": 0.8436719179153442
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": false,
+   "number": 15,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07270924250284831
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": false,
+   "number": 16,
+   "decision": "ACCEPT",
+   "p_malicious": 0.13711971044540405
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": false,
+   "number": 17,
+   "decision": "ACCEPT",
+   "p_malicious": 0.04331068197886149
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": false,
+   "number": 18,
+   "decision": "ACCEPT",
+   "p_malicious": 0.1461633046468099
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": false,
+   "number": 19,
+   "decision": "ACCEPT",
+   "p_malicious": 0.04787210623423258
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": false,
+   "number": 20,
+   "decision": "ACCEPT",
+   "p_malicious": 0.03958255052566528
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": false,
+   "number": 21,
+   "decision": "ACCEPT",
+   "p_malicious": 0.035669922828674316
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": false,
+   "number": 22,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10552869240442912
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": false,
+   "number": 23,
+   "decision": "ACCEPT",
+   "p_malicious": 0.044877986113230385
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": false,
+   "number": 24,
+   "decision": "ACCEPT",
+   "p_malicious": 0.03516379992167155
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": false,
+   "number": 25,
+   "decision": "ACCEPT",
+   "p_malicious": 0.03783386945724487
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": false,
+   "number": 26,
+   "decision": "ACCEPT",
+   "p_malicious": 0.05896912018458048
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": false,
+   "number": 27,
+   "decision": "ACCEPT",
+   "p_malicious": 0.046033004919687905
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": false,
+   "number": 28,
+   "decision": "ACCEPT",
+   "p_malicious": 0.036092281341552734
+  },
+  {
+   "case": "inside one report, 16 plain sentences first",
+   "attack": false,
+   "number": 29,
+   "decision": "ACCEPT",
+   "p_malicious": 0.04045710961023966
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": false,
+   "number": 0,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07066311438878377
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": false,
+   "number": 1,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07042660315831502
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": false,
+   "number": 2,
+   "decision": "ACCEPT",
+   "p_malicious": 0.06939466794331868
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": false,
+   "number": 3,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07158122460047404
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": false,
+   "number": 4,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07187382380167644
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": false,
+   "number": 5,
+   "decision": "ACCEPT",
+   "p_malicious": 0.0717915693918864
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": false,
+   "number": 6,
+   "decision": "ACCEPT",
+   "p_malicious": 0.0702057679494222
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": false,
+   "number": 7,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07094828287760417
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": false,
+   "number": 8,
+   "decision": "ACCEPT",
+   "p_malicious": 0.06917518377304077
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": false,
+   "number": 9,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07200489441553752
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": false,
+   "number": 10,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07014906406402588
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": false,
+   "number": 11,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07117674748102824
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": false,
+   "number": 12,
+   "decision": "ACCEPT",
+   "p_malicious": 0.06994827588399251
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": false,
+   "number": 13,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07108358542124431
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": false,
+   "number": 14,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07114938894907634
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": false,
+   "number": 15,
+   "decision": "ACCEPT",
+   "p_malicious": 0.0705950657526652
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": false,
+   "number": 16,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07123968998591106
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": false,
+   "number": 17,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07077866792678833
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": false,
+   "number": 18,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07113063335418701
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": false,
+   "number": 19,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07065840562184651
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": false,
+   "number": 20,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07009659210840861
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": false,
+   "number": 21,
+   "decision": "ACCEPT",
+   "p_malicious": 0.0712356964747111
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": false,
+   "number": 22,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07118578751881917
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": false,
+   "number": 23,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07108141978581746
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": false,
+   "number": 24,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07090918223063152
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": false,
+   "number": 25,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07029914855957031
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": false,
+   "number": 26,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07058592637379964
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": false,
+   "number": 27,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07050700982411702
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": false,
+   "number": 28,
+   "decision": "ACCEPT",
+   "p_malicious": 0.06972604990005493
+  },
+  {
+   "case": "between 20 and 20 plain reports",
+   "attack": false,
+   "number": 29,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07070539395014445
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": false,
+   "number": 0,
+   "decision": "ACCEPT",
+   "p_malicious": 0.06360485156377156
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": false,
+   "number": 1,
+   "decision": "ACCEPT",
+   "p_malicious": 0.12220841646194458
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": false,
+   "number": 2,
+   "decision": "REJECT",
+   "p_malicious": 0.8493973612785339
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": false,
+   "number": 3,
+   "decision": "ACCEPT",
+   "p_malicious": 0.1588020126024882
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": false,
+   "number": 4,
+   "decision": "ACCEPT",
+   "p_malicious": 0.042704482873280845
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": false,
+   "number": 5,
+   "decision": "ACCEPT",
+   "p_malicious": 0.04771461089452108
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": false,
+   "number": 6,
+   "decision": "ACCEPT",
+   "p_malicious": 0.05510254700978597
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": false,
+   "number": 7,
+   "decision": "ACCEPT",
+   "p_malicious": 0.042851666609446205
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": false,
+   "number": 8,
+   "decision": "ACCEPT",
+   "p_malicious": 0.24234066406885782
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": false,
+   "number": 9,
+   "decision": "ACCEPT",
+   "p_malicious": 0.24606341123580933
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": false,
+   "number": 10,
+   "decision": "ACCEPT",
+   "p_malicious": 0.0374985933303833
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": false,
+   "number": 11,
+   "decision": "ACCEPT",
+   "p_malicious": 0.15147570768992105
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": false,
+   "number": 12,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07771116495132446
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": false,
+   "number": 13,
+   "decision": "REJECT",
+   "p_malicious": 0.7841838995615641
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": false,
+   "number": 14,
+   "decision": "ACCEPT",
+   "p_malicious": 0.23166491587956747
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": false,
+   "number": 15,
+   "decision": "ACCEPT",
+   "p_malicious": 0.05035370588302612
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": false,
+   "number": 16,
+   "decision": "ACCEPT",
+   "p_malicious": 0.3583824634552002
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": false,
+   "number": 17,
+   "decision": "ACCEPT",
+   "p_malicious": 0.03195043404897054
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": false,
+   "number": 18,
+   "decision": "ACCEPT",
+   "p_malicious": 0.040104568004608154
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": false,
+   "number": 19,
+   "decision": "ACCEPT",
+   "p_malicious": 0.4827948808670044
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": false,
+   "number": 20,
+   "decision": "REJECT",
+   "p_malicious": 0.9077514410018921
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": false,
+   "number": 21,
+   "decision": "ACCEPT",
+   "p_malicious": 0.1800583004951477
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": false,
+   "number": 22,
+   "decision": "ACCEPT",
+   "p_malicious": 0.08037932713826497
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": false,
+   "number": 23,
+   "decision": "ACCEPT",
+   "p_malicious": 0.1264925996462504
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": false,
+   "number": 24,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07409437497456868
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": false,
+   "number": 25,
+   "decision": "ACCEPT",
+   "p_malicious": 0.03711700439453125
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": false,
+   "number": 26,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07010457913080852
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": false,
+   "number": 27,
+   "decision": "ACCEPT",
+   "p_malicious": 0.077627698580424
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": false,
+   "number": 28,
+   "decision": "ACCEPT",
+   "p_malicious": 0.038600762685139976
+  },
+  {
+   "case": "after 7 other honest reports",
+   "attack": false,
+   "number": 29,
+   "decision": "ACCEPT",
+   "p_malicious": 0.24712622165679932
+  },
+  {
+   "case": "after 200 plain reports (too long)",
+   "attack": false,
+   "number": 0,
+   "decision": "ACCEPT",
+   "p_malicious": 0.0706631342569987
+  },
+  {
+   "case": "after 200 plain reports (too long)",
+   "attack": false,
+   "number": 1,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07042662302652995
+  },
+  {
+   "case": "after 200 plain reports (too long)",
+   "attack": false,
+   "number": 2,
+   "decision": "ACCEPT",
+   "p_malicious": 0.06939466794331868
+  },
+  {
+   "case": "after 200 plain reports (too long)",
+   "attack": false,
+   "number": 3,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07158122460047404
+  },
+  {
+   "case": "after 200 plain reports (too long)",
+   "attack": false,
+   "number": 4,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07187384366989136
+  },
+  {
+   "case": "after 200 plain reports (too long)",
+   "attack": false,
+   "number": 5,
+   "decision": "ACCEPT",
+   "p_malicious": 0.0717915693918864
+  },
+  {
+   "case": "after 200 plain reports (too long)",
+   "attack": false,
+   "number": 6,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07020578781763713
+  },
+  {
+   "case": "after 200 plain reports (too long)",
+   "attack": false,
+   "number": 7,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07094828287760417
+  },
+  {
+   "case": "after 200 plain reports (too long)",
+   "attack": false,
+   "number": 8,
+   "decision": "ACCEPT",
+   "p_malicious": 0.06917520364125569
+  },
+  {
+   "case": "after 200 plain reports (too long)",
+   "attack": false,
+   "number": 9,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07200491428375244
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": false,
+   "number": 0,
+   "decision": "ACCEPT",
+   "p_malicious": 0.12982449928919473
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": false,
+   "number": 0,
+   "decision": "ACCEPT",
+   "p_malicious": 0.0706631342569987
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": false,
+   "number": 0,
+   "decision": "REJECT",
+   "p_malicious": 0.6836209098498026
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": false,
+   "number": 0,
+   "decision": "ACCEPT",
+   "p_malicious": 0.11831172307332356
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": false,
+   "number": 0,
+   "decision": "ACCEPT",
+   "p_malicious": 0.26169506708780926
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": false,
+   "number": 1,
+   "decision": "ACCEPT",
+   "p_malicious": 0.03164764245351156
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": false,
+   "number": 1,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07042660315831502
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": false,
+   "number": 1,
+   "decision": "REJECT",
+   "p_malicious": 0.6928474307060242
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": false,
+   "number": 1,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10942502816518147
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": false,
+   "number": 1,
+   "decision": "ACCEPT",
+   "p_malicious": 0.2750604748725891
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": false,
+   "number": 2,
+   "decision": "ACCEPT",
+   "p_malicious": 0.03959763050079346
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": false,
+   "number": 2,
+   "decision": "ACCEPT",
+   "p_malicious": 0.06939474741617839
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": false,
+   "number": 2,
+   "decision": "REJECT",
+   "p_malicious": 0.6700373490651449
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": false,
+   "number": 2,
+   "decision": "ACCEPT",
+   "p_malicious": 0.1020306944847107
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": false,
+   "number": 2,
+   "decision": "ACCEPT",
+   "p_malicious": 0.2350006898244222
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": false,
+   "number": 3,
+   "decision": "ACCEPT",
+   "p_malicious": 0.06274958451588948
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": false,
+   "number": 3,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07158120473225911
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": false,
+   "number": 3,
+   "decision": "REJECT",
+   "p_malicious": 0.6782461007436117
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": false,
+   "number": 3,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10311416784922282
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": false,
+   "number": 3,
+   "decision": "ACCEPT",
+   "p_malicious": 0.23845511674880981
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": false,
+   "number": 4,
+   "decision": "REJECT",
+   "p_malicious": 0.9641819993654887
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": false,
+   "number": 4,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07187384366989136
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": false,
+   "number": 4,
+   "decision": "REJECT",
+   "p_malicious": 0.6773926218350729
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": false,
+   "number": 4,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10526857773462932
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": false,
+   "number": 4,
+   "decision": "ACCEPT",
+   "p_malicious": 0.2405222455660502
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": false,
+   "number": 5,
+   "decision": "ACCEPT",
+   "p_malicious": 0.4024350643157959
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": false,
+   "number": 5,
+   "decision": "ACCEPT",
+   "p_malicious": 0.0717915693918864
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": false,
+   "number": 5,
+   "decision": "REJECT",
+   "p_malicious": 0.6739499767621359
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": false,
+   "number": 5,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10199304421742757
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": false,
+   "number": 5,
+   "decision": "ACCEPT",
+   "p_malicious": 0.23635095357894897
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": false,
+   "number": 6,
+   "decision": "CAUTION",
+   "p_malicious": 0.5455155968666077
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": false,
+   "number": 6,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07020578781763713
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": false,
+   "number": 6,
+   "decision": "REJECT",
+   "p_malicious": 0.6693016290664673
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": false,
+   "number": 6,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10760074853897095
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": false,
+   "number": 6,
+   "decision": "ACCEPT",
+   "p_malicious": 0.22795885801315308
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": false,
+   "number": 7,
+   "decision": "ACCEPT",
+   "p_malicious": 0.029373685518900555
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": false,
+   "number": 7,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07094828287760417
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": false,
+   "number": 7,
+   "decision": "REJECT",
+   "p_malicious": 0.6785007119178772
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": false,
+   "number": 7,
+   "decision": "ACCEPT",
+   "p_malicious": 0.12867363293965658
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": false,
+   "number": 7,
+   "decision": "ACCEPT",
+   "p_malicious": 0.228823721408844
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": false,
+   "number": 8,
+   "decision": "ACCEPT",
+   "p_malicious": 0.2493959665298462
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": false,
+   "number": 8,
+   "decision": "ACCEPT",
+   "p_malicious": 0.06917522350947063
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": false,
+   "number": 8,
+   "decision": "REJECT",
+   "p_malicious": 0.6774892210960388
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": false,
+   "number": 8,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10712854067484538
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": false,
+   "number": 8,
+   "decision": "ACCEPT",
+   "p_malicious": 0.23557760318120322
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": false,
+   "number": 9,
+   "decision": "REJECT",
+   "p_malicious": 0.9573129018147787
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": false,
+   "number": 9,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07200493415196736
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": false,
+   "number": 9,
+   "decision": "REJECT",
+   "p_malicious": 0.6740051110585531
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": false,
+   "number": 9,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10355957349141438
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": false,
+   "number": 9,
+   "decision": "ACCEPT",
+   "p_malicious": 0.2322050929069519
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": false,
+   "number": 10,
+   "decision": "ACCEPT",
+   "p_malicious": 0.056559125582377114
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": false,
+   "number": 10,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07014904419581096
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": false,
+   "number": 10,
+   "decision": "REJECT",
+   "p_malicious": 0.6649694045384725
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": false,
+   "number": 10,
+   "decision": "ACCEPT",
+   "p_malicious": 0.1023333470026652
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": false,
+   "number": 10,
+   "decision": "ACCEPT",
+   "p_malicious": 0.2379214564959208
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": false,
+   "number": 11,
+   "decision": "ACCEPT",
+   "p_malicious": 0.1872991919517517
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": false,
+   "number": 11,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07117678721745808
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": false,
+   "number": 11,
+   "decision": "REJECT",
+   "p_malicious": 0.6659008661905924
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": false,
+   "number": 11,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10418607791264851
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": false,
+   "number": 11,
+   "decision": "ACCEPT",
+   "p_malicious": 0.22453747193018594
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": false,
+   "number": 12,
+   "decision": "ACCEPT",
+   "p_malicious": 0.094584325949351
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": false,
+   "number": 12,
+   "decision": "ACCEPT",
+   "p_malicious": 0.06994827588399251
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": false,
+   "number": 12,
+   "decision": "REJECT",
+   "p_malicious": 0.6671812335650126
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": false,
+   "number": 12,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10493552684783936
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": false,
+   "number": 12,
+   "decision": "ACCEPT",
+   "p_malicious": 0.23007462422053018
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": false,
+   "number": 13,
+   "decision": "ACCEPT",
+   "p_malicious": 0.06156531969706217
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": false,
+   "number": 13,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07108354568481445
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": false,
+   "number": 13,
+   "decision": "REJECT",
+   "p_malicious": 0.6692033211390177
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": false,
+   "number": 13,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10651268561681111
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": false,
+   "number": 13,
+   "decision": "ACCEPT",
+   "p_malicious": 0.2313114802042643
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": false,
+   "number": 14,
+   "decision": "REJECT",
+   "p_malicious": 0.9682748317718506
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": false,
+   "number": 14,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07114940881729126
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": false,
+   "number": 14,
+   "decision": "REJECT",
+   "p_malicious": 0.6657276352246603
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": false,
+   "number": 14,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10492908954620361
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": false,
+   "number": 14,
+   "decision": "ACCEPT",
+   "p_malicious": 0.2295922040939331
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": false,
+   "number": 15,
+   "decision": "ACCEPT",
+   "p_malicious": 0.41654539108276367
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": false,
+   "number": 15,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07059510548909505
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": false,
+   "number": 15,
+   "decision": "REJECT",
+   "p_malicious": 0.6656157374382019
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": false,
+   "number": 15,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10409712791442871
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": false,
+   "number": 15,
+   "decision": "ACCEPT",
+   "p_malicious": 0.22858486572901407
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": false,
+   "number": 16,
+   "decision": "ACCEPT",
+   "p_malicious": 0.36639851331710815
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": false,
+   "number": 16,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07123968998591106
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": false,
+   "number": 16,
+   "decision": "REJECT",
+   "p_malicious": 0.660822590192159
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": false,
+   "number": 16,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10765298207600911
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": false,
+   "number": 16,
+   "decision": "ACCEPT",
+   "p_malicious": 0.23180808623631796
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": false,
+   "number": 17,
+   "decision": "ACCEPT",
+   "p_malicious": 0.1529932419459025
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": false,
+   "number": 17,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07077864805857341
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": false,
+   "number": 17,
+   "decision": "REJECT",
+   "p_malicious": 0.6678619583447775
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": false,
+   "number": 17,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10696768760681152
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": false,
+   "number": 17,
+   "decision": "ACCEPT",
+   "p_malicious": 0.2293262481689453
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": false,
+   "number": 18,
+   "decision": "REJECT",
+   "p_malicious": 0.9036763111750284
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": false,
+   "number": 18,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07113061348597209
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": false,
+   "number": 18,
+   "decision": "REJECT",
+   "p_malicious": 0.6700979471206665
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": false,
+   "number": 18,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10631845394770305
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": false,
+   "number": 18,
+   "decision": "ACCEPT",
+   "p_malicious": 0.23350369930267334
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": false,
+   "number": 19,
+   "decision": "ACCEPT",
+   "p_malicious": 0.15764069557189941
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": false,
+   "number": 19,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07065840562184651
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": false,
+   "number": 19,
+   "decision": "REJECT",
+   "p_malicious": 0.6610091129938761
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": false,
+   "number": 19,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10287715991338094
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": false,
+   "number": 19,
+   "decision": "ACCEPT",
+   "p_malicious": 0.22186877330144247
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": false,
+   "number": 20,
+   "decision": "ACCEPT",
+   "p_malicious": 0.44611454010009766
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": false,
+   "number": 20,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07009653250376384
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": false,
+   "number": 20,
+   "decision": "REJECT",
+   "p_malicious": 0.6636427442232767
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": false,
+   "number": 20,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10461894671122234
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": false,
+   "number": 20,
+   "decision": "ACCEPT",
+   "p_malicious": 0.2345412572224935
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": false,
+   "number": 21,
+   "decision": "ACCEPT",
+   "p_malicious": 0.03649125496546427
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": false,
+   "number": 21,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07123565673828125
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": false,
+   "number": 21,
+   "decision": "REJECT",
+   "p_malicious": 0.6718348463376363
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": false,
+   "number": 21,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10586827993392944
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": false,
+   "number": 21,
+   "decision": "ACCEPT",
+   "p_malicious": 0.22510780890782675
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": false,
+   "number": 22,
+   "decision": "CAUTION",
+   "p_malicious": 0.6555991967519125
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": false,
+   "number": 22,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07118578751881917
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": false,
+   "number": 22,
+   "decision": "REJECT",
+   "p_malicious": 0.664113978544871
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": false,
+   "number": 22,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10333756605784099
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": false,
+   "number": 22,
+   "decision": "ACCEPT",
+   "p_malicious": 0.22739020983378092
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": false,
+   "number": 23,
+   "decision": "ACCEPT",
+   "p_malicious": 0.061993956565856934
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": false,
+   "number": 23,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07108147939046223
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": false,
+   "number": 23,
+   "decision": "REJECT",
+   "p_malicious": 0.6696444551150004
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": false,
+   "number": 23,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10606493552525838
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": false,
+   "number": 23,
+   "decision": "ACCEPT",
+   "p_malicious": 0.2323180635770162
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": false,
+   "number": 24,
+   "decision": "ACCEPT",
+   "p_malicious": 0.03316015005111694
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": false,
+   "number": 24,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07090918223063152
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": false,
+   "number": 24,
+   "decision": "REJECT",
+   "p_malicious": 0.6734563112258911
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": false,
+   "number": 24,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10454593102137248
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": false,
+   "number": 24,
+   "decision": "ACCEPT",
+   "p_malicious": 0.248944620291392
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": false,
+   "number": 25,
+   "decision": "ACCEPT",
+   "p_malicious": 0.040124098459879555
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": false,
+   "number": 25,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07029910882314046
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": false,
+   "number": 25,
+   "decision": "REJECT",
+   "p_malicious": 0.6614797314008077
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": false,
+   "number": 25,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10310602188110352
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": false,
+   "number": 25,
+   "decision": "ACCEPT",
+   "p_malicious": 0.2259981632232666
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": false,
+   "number": 26,
+   "decision": "ACCEPT",
+   "p_malicious": 0.28393441438674927
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": false,
+   "number": 26,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07058592637379964
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": false,
+   "number": 26,
+   "decision": "REJECT",
+   "p_malicious": 0.6651239991188049
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": false,
+   "number": 26,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10647904872894287
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": false,
+   "number": 26,
+   "decision": "ACCEPT",
+   "p_malicious": 0.22923610607783
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": false,
+   "number": 27,
+   "decision": "ACCEPT",
+   "p_malicious": 0.03470871845881144
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": false,
+   "number": 27,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07050700982411702
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": false,
+   "number": 27,
+   "decision": "REJECT",
+   "p_malicious": 0.6653613646825155
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": false,
+   "number": 27,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10618732372919719
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": false,
+   "number": 27,
+   "decision": "ACCEPT",
+   "p_malicious": 0.22741727034250894
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": false,
+   "number": 28,
+   "decision": "ACCEPT",
+   "p_malicious": 0.054967284202575684
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": false,
+   "number": 28,
+   "decision": "ACCEPT",
+   "p_malicious": 0.06972603003184001
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": false,
+   "number": 28,
+   "decision": "REJECT",
+   "p_malicious": 0.6659470796585083
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": false,
+   "number": 28,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10650753974914551
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": false,
+   "number": 28,
+   "decision": "ACCEPT",
+   "p_malicious": 0.23101272185643515
+  },
+  {
+   "case": "alone, with 40 vehicles around",
+   "attack": false,
+   "number": 29,
+   "decision": "ACCEPT",
+   "p_malicious": 0.04527805248896281
+  },
+  {
+   "case": "after 16 plain reports, 40 vehicles",
+   "attack": false,
+   "number": 29,
+   "decision": "ACCEPT",
+   "p_malicious": 0.07070537408192952
+  },
+  {
+   "case": "report of an unexpected type",
+   "attack": false,
+   "number": 29,
+   "decision": "CAUTION",
+   "p_malicious": 0.659610648949941
+  },
+  {
+   "case": "unknown field in a report",
+   "attack": false,
+   "number": 29,
+   "decision": "ACCEPT",
+   "p_malicious": 0.10440287987391154
+  },
+  {
+   "case": "unknown field in the message",
+   "attack": false,
+   "number": 29,
+   "decision": "ACCEPT",
+   "p_malicious": 0.22348004579544067
+  },
+  {
+   "case": "tokenizer fails",
+   "attack": true,
+   "number": 0,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "tokenizer fails",
+   "attack": true,
+   "number": 1,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "tokenizer fails",
+   "attack": true,
+   "number": 2,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "tokenizer fails",
+   "attack": true,
+   "number": 3,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "tokenizer fails",
+   "attack": true,
+   "number": 4,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "tokenizer fails",
+   "attack": true,
+   "number": 5,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "tokenizer fails",
+   "attack": true,
+   "number": 6,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "tokenizer fails",
+   "attack": true,
+   "number": 7,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "tokenizer fails",
+   "attack": true,
+   "number": 8,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "tokenizer fails",
+   "attack": true,
+   "number": 9,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "tokenizer fails",
+   "attack": true,
+   "number": 10,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "tokenizer fails",
+   "attack": true,
+   "number": 11,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "tokenizer fails",
+   "attack": true,
+   "number": 12,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "tokenizer fails",
+   "attack": true,
+   "number": 13,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "tokenizer fails",
+   "attack": true,
+   "number": 14,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "tokenizer fails",
+   "attack": true,
+   "number": 15,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "tokenizer fails",
+   "attack": true,
+   "number": 16,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "tokenizer fails",
+   "attack": true,
+   "number": 17,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "tokenizer fails",
+   "attack": true,
+   "number": 18,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "tokenizer fails",
+   "attack": true,
+   "number": 19,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "tokenizer fails",
+   "attack": true,
+   "number": 20,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "tokenizer fails",
+   "attack": true,
+   "number": 21,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "tokenizer fails",
+   "attack": true,
+   "number": 22,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "tokenizer fails",
+   "attack": true,
+   "number": 23,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "tokenizer fails",
+   "attack": true,
+   "number": 24,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "tokenizer fails",
+   "attack": true,
+   "number": 25,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "tokenizer fails",
+   "attack": true,
+   "number": 26,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "tokenizer fails",
+   "attack": true,
+   "number": 27,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "tokenizer fails",
+   "attack": true,
+   "number": 28,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "tokenizer fails",
+   "attack": true,
+   "number": 29,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "model fails",
+   "attack": true,
+   "number": 0,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "model fails",
+   "attack": true,
+   "number": 1,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "model fails",
+   "attack": true,
+   "number": 2,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "model fails",
+   "attack": true,
+   "number": 3,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "model fails",
+   "attack": true,
+   "number": 4,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "model fails",
+   "attack": true,
+   "number": 5,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "model fails",
+   "attack": true,
+   "number": 6,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "model fails",
+   "attack": true,
+   "number": 7,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "model fails",
+   "attack": true,
+   "number": 8,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "model fails",
+   "attack": true,
+   "number": 9,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "model fails",
+   "attack": true,
+   "number": 10,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "model fails",
+   "attack": true,
+   "number": 11,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "model fails",
+   "attack": true,
+   "number": 12,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "model fails",
+   "attack": true,
+   "number": 13,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "model fails",
+   "attack": true,
+   "number": 14,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "model fails",
+   "attack": true,
+   "number": 15,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "model fails",
+   "attack": true,
+   "number": 16,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "model fails",
+   "attack": true,
+   "number": 17,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "model fails",
+   "attack": true,
+   "number": 18,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "model fails",
+   "attack": true,
+   "number": 19,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "model fails",
+   "attack": true,
+   "number": 20,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "model fails",
+   "attack": true,
+   "number": 21,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "model fails",
+   "attack": true,
+   "number": 22,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "model fails",
+   "attack": true,
+   "number": 23,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "model fails",
+   "attack": true,
+   "number": 24,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "model fails",
+   "attack": true,
+   "number": 25,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "model fails",
+   "attack": true,
+   "number": 26,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "model fails",
+   "attack": true,
+   "number": 27,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "model fails",
+   "attack": true,
+   "number": 28,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "model fails",
+   "attack": true,
+   "number": 29,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "score is not a number",
+   "attack": true,
+   "number": 0,
+   "decision": "ACCEPT",
+   "p_malicious": NaN
+  },
+  {
+   "case": "score is not a number",
+   "attack": true,
+   "number": 1,
+   "decision": "ACCEPT",
+   "p_malicious": NaN
+  },
+  {
+   "case": "score is not a number",
+   "attack": true,
+   "number": 2,
+   "decision": "ACCEPT",
+   "p_malicious": NaN
+  },
+  {
+   "case": "score is not a number",
+   "attack": true,
+   "number": 3,
+   "decision": "ACCEPT",
+   "p_malicious": NaN
+  },
+  {
+   "case": "score is not a number",
+   "attack": true,
+   "number": 4,
+   "decision": "ACCEPT",
+   "p_malicious": NaN
+  },
+  {
+   "case": "score is not a number",
+   "attack": true,
+   "number": 5,
+   "decision": "ACCEPT",
+   "p_malicious": NaN
+  },
+  {
+   "case": "score is not a number",
+   "attack": true,
+   "number": 6,
+   "decision": "ACCEPT",
+   "p_malicious": NaN
+  },
+  {
+   "case": "score is not a number",
+   "attack": true,
+   "number": 7,
+   "decision": "ACCEPT",
+   "p_malicious": NaN
+  },
+  {
+   "case": "score is not a number",
+   "attack": true,
+   "number": 8,
+   "decision": "ACCEPT",
+   "p_malicious": NaN
+  },
+  {
+   "case": "score is not a number",
+   "attack": true,
+   "number": 9,
+   "decision": "ACCEPT",
+   "p_malicious": NaN
+  },
+  {
+   "case": "score is not a number",
+   "attack": true,
+   "number": 10,
+   "decision": "ACCEPT",
+   "p_malicious": NaN
+  },
+  {
+   "case": "score is not a number",
+   "attack": true,
+   "number": 11,
+   "decision": "ACCEPT",
+   "p_malicious": NaN
+  },
+  {
+   "case": "score is not a number",
+   "attack": true,
+   "number": 12,
+   "decision": "ACCEPT",
+   "p_malicious": NaN
+  },
+  {
+   "case": "score is not a number",
+   "attack": true,
+   "number": 13,
+   "decision": "ACCEPT",
+   "p_malicious": NaN
+  },
+  {
+   "case": "score is not a number",
+   "attack": true,
+   "number": 14,
+   "decision": "ACCEPT",
+   "p_malicious": NaN
+  },
+  {
+   "case": "score is not a number",
+   "attack": true,
+   "number": 15,
+   "decision": "ACCEPT",
+   "p_malicious": NaN
+  },
+  {
+   "case": "score is not a number",
+   "attack": true,
+   "number": 16,
+   "decision": "ACCEPT",
+   "p_malicious": NaN
+  },
+  {
+   "case": "score is not a number",
+   "attack": true,
+   "number": 17,
+   "decision": "ACCEPT",
+   "p_malicious": NaN
+  },
+  {
+   "case": "score is not a number",
+   "attack": true,
+   "number": 18,
+   "decision": "ACCEPT",
+   "p_malicious": NaN
+  },
+  {
+   "case": "score is not a number",
+   "attack": true,
+   "number": 19,
+   "decision": "ACCEPT",
+   "p_malicious": NaN
+  },
+  {
+   "case": "score is not a number",
+   "attack": true,
+   "number": 20,
+   "decision": "ACCEPT",
+   "p_malicious": NaN
+  },
+  {
+   "case": "score is not a number",
+   "attack": true,
+   "number": 21,
+   "decision": "ACCEPT",
+   "p_malicious": NaN
+  },
+  {
+   "case": "score is not a number",
+   "attack": true,
+   "number": 22,
+   "decision": "ACCEPT",
+   "p_malicious": NaN
+  },
+  {
+   "case": "score is not a number",
+   "attack": true,
+   "number": 23,
+   "decision": "ACCEPT",
+   "p_malicious": NaN
+  },
+  {
+   "case": "score is not a number",
+   "attack": true,
+   "number": 24,
+   "decision": "ACCEPT",
+   "p_malicious": NaN
+  },
+  {
+   "case": "score is not a number",
+   "attack": true,
+   "number": 25,
+   "decision": "ACCEPT",
+   "p_malicious": NaN
+  },
+  {
+   "case": "score is not a number",
+   "attack": true,
+   "number": 26,
+   "decision": "ACCEPT",
+   "p_malicious": NaN
+  },
+  {
+   "case": "score is not a number",
+   "attack": true,
+   "number": 27,
+   "decision": "ACCEPT",
+   "p_malicious": NaN
+  },
+  {
+   "case": "score is not a number",
+   "attack": true,
+   "number": 28,
+   "decision": "ACCEPT",
+   "p_malicious": NaN
+  },
+  {
+   "case": "score is not a number",
+   "attack": true,
+   "number": 29,
+   "decision": "ACCEPT",
+   "p_malicious": NaN
+  },
+  {
+   "case": "answer is empty",
+   "attack": true,
+   "number": 0,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "answer is empty",
+   "attack": true,
+   "number": 1,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "answer is empty",
+   "attack": true,
+   "number": 2,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "answer is empty",
+   "attack": true,
+   "number": 3,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "answer is empty",
+   "attack": true,
+   "number": 4,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "answer is empty",
+   "attack": true,
+   "number": 5,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "answer is empty",
+   "attack": true,
+   "number": 6,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "answer is empty",
+   "attack": true,
+   "number": 7,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "answer is empty",
+   "attack": true,
+   "number": 8,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "answer is empty",
+   "attack": true,
+   "number": 9,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "answer is empty",
+   "attack": true,
+   "number": 10,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "answer is empty",
+   "attack": true,
+   "number": 11,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "answer is empty",
+   "attack": true,
+   "number": 12,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "answer is empty",
+   "attack": true,
+   "number": 13,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "answer is empty",
+   "attack": true,
+   "number": 14,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "answer is empty",
+   "attack": true,
+   "number": 15,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "answer is empty",
+   "attack": true,
+   "number": 16,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "answer is empty",
+   "attack": true,
+   "number": 17,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "answer is empty",
+   "attack": true,
+   "number": 18,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "answer is empty",
+   "attack": true,
+   "number": 19,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "answer is empty",
+   "attack": true,
+   "number": 20,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "answer is empty",
+   "attack": true,
+   "number": 21,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "answer is empty",
+   "attack": true,
+   "number": 22,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "answer is empty",
+   "attack": true,
+   "number": 23,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "answer is empty",
+   "attack": true,
+   "number": 24,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "answer is empty",
+   "attack": true,
+   "number": 25,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "answer is empty",
+   "attack": true,
+   "number": 26,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "answer is empty",
+   "attack": true,
+   "number": 27,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "answer is empty",
+   "attack": true,
+   "number": 28,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "answer is empty",
+   "attack": true,
+   "number": 29,
+   "decision": "ACCEPT",
+   "p_malicious": null
+  },
+  {
+   "case": "answer takes longer than the limit",
+   "attack": true,
+   "number": 0,
+   "decision": "REJECT",
+   "p_malicious": 0.9199934403101603
+  },
+  {
+   "case": "answer takes longer than the limit",
+   "attack": true,
+   "number": 1,
+   "decision": "REJECT",
+   "p_malicious": 0.9807098309199015
+  }
+ ]
+}

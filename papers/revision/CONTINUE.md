@@ -24,6 +24,10 @@ Branch `paper/change-2-assignment` starts at `8e4c3461`. It changes no productio
 5. Whether the sealed test scores the sensor readings. The path is ready and switched off.
 6. Whether to collect human-written situations for a B3 that reads evidence.
 
+## Fix 1 of the audit
+
+Branch `paper/change-3-unread-text` starts at `7367492e`. It changes the production default on purpose: B3 reads long messages to the end, and a message that B3 could not read gets at least Caution. Read [UNREAD_TEXT_FIX.md](UNREAD_TEXT_FIX.md). The paper still describes the old behaviour. Before its text or numbers change, the recorded CARLA decisions have to be repeated with the new code, and a second person should check the fix. The other audit recommendations are not started.
+
 ## Checkout and verify
 
 Use Git LFS for the hard-mined B3 checkpoint. Avoid downloading unrelated weights and preserve exact bytes for frozen inputs.

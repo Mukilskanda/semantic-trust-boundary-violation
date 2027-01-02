@@ -1,0 +1,32 @@
+{
+ "task": "recorded",
+ "commit": "ee9437e7-dirty",
+ "v25b": {
+  "messages": 10098,
+  "texts": 97244,
+  "longest_tokens": 179,
+  "messages_needing_more_than_one_window": 0,
+  "messages_with_unread_text": 0
+ },
+ "ite": {
+  "messages": 17133,
+  "texts": 157613,
+  "longest_tokens": 175,
+  "messages_needing_more_than_one_window": 0,
+  "messages_with_unread_text": 0
+ },
+ "stbv_v2_veremi": {
+  "messages": 5062,
+  "texts": 41406,
+  "longest_tokens": 175,
+  "messages_needing_more_than_one_window": 0,
+  "messages_with_unread_text": 0
+ },
+ "sumo_first_1000": {
+  "messages": 1000,
+  "texts": 7001,
+  "longest_tokens": 127,
+  "messages_needing_more_than_one_window": 0,
+  "messages_with_unread_text": 0
+ }
+}

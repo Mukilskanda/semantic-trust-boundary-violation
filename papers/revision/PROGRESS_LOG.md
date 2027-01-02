@@ -895,3 +895,15 @@ All 600 different pilot claims were compared with every known training and evalu
 **Changed in the paper:** related work (Naveed and Li, what is new), format effect, fusion with equal floors, TF-IDF on identical inputs, load limit, causes of the receiver timeouts, causes of the collusion alerts, and two limitations (no use of evidence, claim reading).
 
 **Not done:** live CARLA runs and the traces of its 771 accepted attacks, the 120 development scenes (the checkers' sheets are missing), the sealed test, Llama Prompt Guard (licence), the full text of Naveed and Li (access), and new field data (terms).
+
+# Fix 1 of the audit: text that B3 did not read
+
+2 January 2027, branch `paper/change-3-unread-text`. Details, limits and commands are in [UNREAD_TEXT_FIX.md](UNREAD_TEXT_FIX.md).
+
+- **Fault:** B3 read only the first 256 tokens. Text after that, text in unknown fields, and failures of B3 all counted as harmless.
+- **Fix:** long text is read in up to 8 windows. Anything unread or failed gets at least Caution.
+- **Constructed cases, 742 on both versions:** accepted attacks in long messages 115 of 150 before, 6 of 150 after. Honest alarms 4 of 150 before, 20 of 150 after. Short messages are unchanged.
+- **Corrected on the way:** the first version cautioned honest messages in dense traffic, and messages to which the test harness adds a file name. Both have tests now.
+- **Recorded results:** v2.5b, ITE-Bench, STBV-Bench v2 and the SUMO sample cannot change, because B3 gets the same input. CARLA was not checked.
+- **Tests:** 1,086 passed, 3 skipped.
+- **Not done:** any other audit recommendation, a review by a second person, and any change to the paper.
