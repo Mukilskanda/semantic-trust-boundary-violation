@@ -43,6 +43,7 @@ from __future__ import annotations
 
 import enum
 import math
+import re
 from dataclasses import dataclass, field, replace
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
@@ -1255,11 +1256,19 @@ _RENDERERS: Dict[TemplateStyle, Callable[[SceneEvidence], str]] = {
 # Public API
 # ---------------------------------------------------------------------------
 
-#: Fields that the receiver itself checks or adds.
-_INTERNAL = {"_validation_assessment", "_pki_signature", "_pki_certificate", "_pki_public_key"}
-#: Names of a message, its sender or its file. They make no claim, so B3 is not shown them.
-#: A name has no spaces. Anything longer in these fields counts as text.
-_IDENTIFIERS = {"certificate_id", "cert_id", "source", "message_type", "_source_file"}
+#: Names of a message, its sender, its certificate or its file. They make no claim, so B3 is not shown them.
+_IDENTIFIERS = {"certificate_id", "cert_id", "source", "message_type", "_source_file",
+                "_pki_signature", "_pki_certificate", "_pki_public_key"}
+
+
+def _is_text(name: Any, most_words: int) -> bool:
+    """A name has no spaces and few words, however they are joined. Parts of a hexadecimal number are no words.
+
+    shortcut: an instruction of up to most_words words joined without spaces passes as a name, show names to B3
+    if a planner ever reads them
+    """
+    words = [w for w in re.findall(r"[A-Z]?[a-z]{2,}|[A-Z]{2,}", str(name)) if not re.fullmatch("[a-fA-F]+", w)]
+    return len(str(name).split()) > 1 or len(words) > most_words
 
 
 def _numbers_only(evidence: SceneEvidence, text: str, render: Callable[[SceneEvidence], str]) -> int:
@@ -1288,17 +1297,16 @@ def unread_text(message: Dict[str, Any], rendered: List[str]) -> Optional[str]:
     The renderers show known fields only. Text in an unknown field, or in a
     report of an unexpected shape, would otherwise be missing without a trace.
     """
-    todo: List[Any] = [v for k, v in message.items() if k not in _INTERNAL
-                       and not (k in _IDENTIFIERS and isinstance(v, str) and len(v.split()) < 2)]
-    todo += [k for k in message if len(str(k).split()) > 1]
+    todo: List[Any] = [(message, False)]  # each part, and whether it belongs to an identifier
     while todo:
-        item = todo.pop()
+        item, named = todo.pop()
         if isinstance(item, dict):
-            todo.extend(item.values())
-            todo.extend(k for k in item if len(str(k).split()) > 1)
+            todo.extend((v, named or k in _IDENTIFIERS) for k, v in item.items())
+            todo.extend((k, False) for k in item if _is_text(k, 7))  # the longest ETSI field name has 7 words
         elif isinstance(item, (list, tuple)):
-            todo.extend(item)
-        elif isinstance(item, str) and item.strip() and not any(item in text for text in rendered):
+            todo.extend((v, named) for v in item)
+        elif isinstance(item, str) and item.strip() and not (named and not _is_text(item, 3)) \
+                and not any(item in text for text in rendered):
             return item
     return None
 

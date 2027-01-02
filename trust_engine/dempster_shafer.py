@@ -91,6 +91,7 @@ banding against the same thresholds already used elsewhere:
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 
@@ -120,7 +121,10 @@ class MassFunction:
         a (score, confidence) pair into a mass triple. `score` is a
         trust-like value in [0, 1] (1.0 = fully trustworthy); `confidence`
         is how much mass the source is willing to commit at all (1.0 =
-        fully committed, 0.0 = total ignorance)."""
+        fully committed, 0.0 = total ignorance). If either is not a number,
+        nothing is known."""
+        if math.isnan(score) or math.isnan(confidence):
+            return MassFunction.vacuous()
         score = max(0.0, min(1.0, float(score)))
         confidence = max(0.0, min(1.0, float(confidence)))
         m_a = score * confidence
