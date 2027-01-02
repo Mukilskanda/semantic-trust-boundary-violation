@@ -546,6 +546,7 @@ b3_semantic_gate:
   # HARDMINE_IMPROVEMENT_REPORT.md for the full trace.
   max_length: 256
   batch_size: 32
+  inference_timeout_s: 5.0  # per text; no answer by then means at least CAUTION
   device: null  # auto-detects cuda/cpu when null
   malicious_labels: ["MALICIOUS", "MALICIOUS_SEMANTIC_MANIPULATION"]
   risk_thresholds:

@@ -48,8 +48,8 @@ from typing import Any, Dict, List, Optional
 from b1_scsv.models import ValidationAssessment
 from b1_scsv.scsv import SCSV
 from b2_explain.explainability import ExplainabilityEngine
-from pipeline.synthesizer import synthesize_message
-from pipeline.b3_bridge import classify_text, preload_classifier, load_b3_config
+from pipeline.synthesizer import synthesize_message, unread_text
+from pipeline.b3_bridge import SemanticResult, classify_text, preload_classifier, load_b3_config
 from trust_engine.decision_engine import TrustDecisionEngine
 from trust_engine.policy import TrustPolicy
 from adapters.base import Adapter
@@ -549,6 +549,7 @@ class ISCEPipeline:
 
         # 5. Run Message Synthesizer & 6. Run B3 Adapter Bridge (Semantic Gate)
         t_synt_start = time.perf_counter()
+        b3_failure = None   # why B3 gave no complete answer
 
         if not self.enable_b3:
             # Ablation configs 1-3 (see ABLATION_STUDY.md): B3 genuinely
@@ -573,14 +574,20 @@ class ISCEPipeline:
             
             rendered = []
             render_start = time.perf_counter()
-            for style in TemplateStyle:
-                synt_msg = synthesize_message(messages, b2_dict, context, template=style)
-                if observation:
-                    synt_msg["text"] = observation + "\n" + synt_msg["text"]
-                rendered.append(synt_msg)
+            try:
+                for style in TemplateStyle:
+                    synt_msg = synthesize_message(messages, b2_dict, context, template=style)
+                    if observation:
+                        synt_msg["text"] = observation + "\n" + synt_msg["text"]
+                    rendered.append(synt_msg)
+            except Exception as e:  # a malformed scene must not stop the receiver
+                b3_failure = f"The scene could not be rendered ({type(e).__name__})"
+                rendered = [{"text": ""}]
             synt_ms = (time.perf_counter() - render_start) * 1000.0
             t_bridge_sub = time.perf_counter()
-            if batch_templates:
+            if b3_failure:
+                b3_results = [SemanticResult.unavailable(b3_failure).to_dict()]
+            elif batch_templates:
                 from pipeline.b3_bridge import classify_texts_batch
                 b3_results = classify_texts_batch([msg["text"] for msg in rendered], rendered)
             else:
@@ -591,6 +598,7 @@ class ISCEPipeline:
                     semantic_trace.append({"input": synt_msg, "prediction": res})
             synthesized_message = rendered[-1]
             availables = [r for r in b3_results if r.get("available")]
+            b3_failure = next((r.get("status") or "B3 unavailable" for r in b3_results if not r.get("available")), None)
             if not availables:
                 b3_result = {
                     "available": False,
@@ -623,13 +631,20 @@ class ISCEPipeline:
                     "p_malicious": avg_p,
                 }
         else:
-            synthesized_message = synthesize_message(messages, b2_dict, context)
-            if observation:
-                synthesized_message["text"] = observation + "\n" + synthesized_message["text"]
+            try:
+                synthesized_message = synthesize_message(messages, b2_dict, context)
+                if observation:
+                    synthesized_message["text"] = observation + "\n" + synthesized_message["text"]
+            except Exception as e:
+                b3_failure = f"The scene could not be rendered ({type(e).__name__})"
+                synthesized_message = {"text": ""}
             synt_ms = (time.perf_counter() - t_synt_start) * 1000.0
             
             t_bridge_start = time.perf_counter()
-            b3_result = classify_text(synthesized_message["text"], synthesized_message)
+            b3_result = (SemanticResult.unavailable(b3_failure).to_dict() if b3_failure
+                         else classify_text(synthesized_message["text"], synthesized_message))
+            if not b3_result.get("available"):
+                b3_failure = b3_result.get("status") or "B3 unavailable"
             bridge_ms = (time.perf_counter() - t_bridge_start) * 1000.0
             if semantic_trace is not None:
                 semantic_trace.append({"input": synthesized_message, "prediction": b3_result})
@@ -791,7 +806,16 @@ class ISCEPipeline:
                 # assertion contributes no independent semantic suspicion.
                 semantic_input = {"available": False, "risk_level": "unavailable",
                                   "status": "road status independently corroborated"}
-        final_decision = self.trust_engine.decide(b1_dict, b2_dict, semantic_input, claim_check=claim_check)
+        # B3's silence is not a clean bill. The engine holds the decision at Caution if B3 failed and
+        # the decision would have used its answer, or if the message has text that B3 was never shown.
+        incomplete = b3_failure if semantic_input is b3_result else None
+        if self.enable_b3 and not incomplete:
+            shown = rendered if self.enable_b3_ensembling else [synthesized_message]
+            if unread_text(target_msg, [m["text"] for m in shown]) is not None:
+                incomplete = "The message has text that is not shown to B3"  # never quote it, a planner may read this
+        final_decision = self.trust_engine.decide(
+            b1_dict, b2_dict, {**semantic_input, "incomplete": incomplete} if incomplete else semantic_input,
+            claim_check=claim_check)
         if denm_review or accident_review or motion_review or semantic_input.get("status") == "road status requires corroboration":
             from trust_engine.models import TrustLevel
             level = final_decision.trust_level

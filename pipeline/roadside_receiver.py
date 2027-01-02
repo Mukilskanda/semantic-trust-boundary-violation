@@ -30,6 +30,8 @@ class RoadsideReceiver:
             return None
         if not details.get("road_status_deferred") or not standalone_road_status(message):
             return None
+        if "b3_incomplete" in details:  # other text in the report is still unread
+            return None
         if not b1.get("valid") or not b2.get("validation_valid"):
             return None
         sender = message.get("header", {}).get("station_id", message.get("sender"))

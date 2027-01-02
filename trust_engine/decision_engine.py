@@ -242,12 +242,17 @@ class TrustDecisionEngine:
         elif semantic_risk in (SemanticRisk.MEDIUM, SemanticRisk.LOW):
             if _RANK[trust_level] < _RANK[TrustLevel.CAUTION]:
                 trust_level = TrustLevel.CAUTION
-        claim_note = ""
+        # An incomplete semantic reading is no evidence of an attack, so it adds no mass. But nobody
+        # has vouched for the unread part either, so the message cannot be accepted.
+        incomplete = semantic_result.get("incomplete")
+        if incomplete:
+            trust_level = max(trust_level, TrustLevel.CAUTION, key=_RANK.get)
+        claim_note = f" B3 reading incomplete: {incomplete}." if incomplete else ""
         if claim_check is not None:
             verdict, evidence = claim_check
             if verdict == "CONTRADICTED":
                 trust_level = max(trust_level, TrustLevel.CAUTION, key=_RANK.get)
-            claim_note = f" Claim check: {verdict} ({evidence['reason']})."
+            claim_note += f" Claim check: {verdict} ({evidence['reason']})."
         attack_detected = trust_level == TrustLevel.REJECT
 
         crypto_note = (
@@ -290,6 +295,7 @@ class TrustDecisionEngine:
                 "upstream_level": crypto_level_alone.value,
                 "fused_level": fused_level.value,
                 **({"claim_check": claim_check} if claim_check is not None else {}),
+                **({"b3_incomplete": incomplete} if incomplete else {}),
                 "ds_conflict_K": conflict_mass,
                 "trust_ceiling": {TrustLevel.REJECT: self.policy.cryptographic_reject_below,
                                   TrustLevel.CAUTION: self.policy.cryptographic_caution_below}.get(trust_level, 1.0),

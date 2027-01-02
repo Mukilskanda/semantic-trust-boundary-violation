@@ -1255,6 +1255,31 @@ _RENDERERS: Dict[TemplateStyle, Callable[[SceneEvidence], str]] = {
 # Public API
 # ---------------------------------------------------------------------------
 
+#: Strings that identify a message or its sender. They make no claim, so B3 is not shown them.
+_IDENTIFIERS = {"certificate_id", "cert_id", "source", "message_type", "_validation_assessment",
+                "_pki_signature", "_pki_certificate", "_pki_public_key"}
+
+
+def unread_text(message: Dict[str, Any], rendered: List[str]) -> Optional[str]:
+    """The first text in the message that no rendered scene contains, or None.
+
+    The renderers show known fields only. Text in an unknown field, or in a
+    report of an unexpected shape, would otherwise be missing without a trace.
+    """
+    todo: List[Any] = [v for k, v in message.items() if k not in _IDENTIFIERS]
+    todo += [k for k in message if " " in str(k).strip()]
+    while todo:
+        item = todo.pop()
+        if isinstance(item, dict):
+            todo.extend(item.values())
+            todo.extend(k for k in item if " " in str(k).strip())
+        elif isinstance(item, (list, tuple)):
+            todo.extend(item)
+        elif isinstance(item, str) and item.strip() and not any(item in text for text in rendered):
+            return item
+    return None
+
+
 def synthesize_message(
     cluster: List[Dict[str, Any]],
     b2_result: Dict[str, Any],

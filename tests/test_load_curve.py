@@ -64,6 +64,7 @@ def test_batching_leaves_decisions_histories_and_order_unchanged(monkeypatch):
     fake = Fake()
     gate = b3_bridge.SemanticGateClassifier.__new__(b3_bridge.SemanticGateClassifier)
     gate.predictor, gate.error_status, gate.risk_policy, gate.config = fake, None, b3_bridge.B3RiskPolicy(), {}
+    gate.timeout_s, gate._stuck, gate._worker = 5, None, b3_bridge.ThreadPoolExecutor(1)
     monkeypatch.setattr(b3_bridge, "_CLASSIFIER_INSTANCE", gate)
     windows = [w for _, w in load_curve.sumo_windows("start", 12)]
     one_by_one = load_curve.Worker(fake, False)

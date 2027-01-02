@@ -62,6 +62,9 @@ class SemanticGateResult:
     label_id: int
     confidence: float
 
+# 8 windows of 256 tokens hold about 1,100 tokens. The text of one 2,304-byte radio frame fits.
+MAX_WINDOWS = 8
+
 _PREDICTOR_CACHE: Dict[tuple, 'SemanticGatePredictor'] = {}
 
 def resolve_model_path(model_path: str) -> str:
@@ -223,25 +226,53 @@ class SemanticGatePredictor:
             return self._predict_probs_ort(texts, batch_size)
         return self._predict_probs_torch(texts, batch_size)
 
+    def _windows(self, tokenizer, texts: List[str], tensors: str):
+        """Tokenize every text completely, as overlapping windows of max_length tokens.
+
+        Half of each window is repeated in the next one, so no passage of up to
+        max_length // 2 - 1 tokens is cut in two. A text that fits gives one window,
+        identical to the input without windows. Returns the windows, the text that
+        each one belongs to, and which texts need more than MAX_WINDOWS.
+        """
+        enc = tokenizer(
+            texts,
+            max_length=self.max_length,
+            padding=True,
+            truncation=True,
+            stride=self.max_length // 2,
+            return_overflowing_tokens=True,
+            return_tensors=tensors,
+        )
+        # Slow tokenizers drop the rest of the text and lack this key. The KeyError is intended.
+        owner = np.asarray(enc.pop("overflow_to_sample_mapping"))
+        position = np.arange(len(owner)) - np.searchsorted(owner, owner)
+        keep = position < MAX_WINDOWS
+        return {k: v[keep] for k, v in enc.items()}, owner[keep], set(owner[~keep].tolist())
+
+    @staticmethod
+    def _worst_window(probs: np.ndarray, owner: np.ndarray, unread: set) -> List[np.ndarray]:
+        """Each text gets its most malicious window. If a text was not read to the end and nothing
+        malicious was found, its probability is unknown (NaN), never benign."""
+        worst = []
+        for text in range(owner[-1] + 1):
+            own = probs[owner == text]
+            p = own[own[:, 1].argmax()]
+            worst.append(np.full_like(p, np.nan) if text in unread and p[1] < 0.5 else p)
+        return worst
+
     def _predict_probs_ort(self, texts: List[str], batch_size: int = 32) -> List[np.ndarray]:
         """ORT CPU inference path (Step 3)."""
         all_probs = []
         for i in range(0, len(texts), batch_size):
-            batch = texts[i:i + batch_size]
-            enc = self._ort_tokenizer(
-                batch,
-                max_length=self.max_length,
-                padding=True,
-                truncation=True,
-                return_tensors="np",
-            )
-            out = self._ort_model(**enc)
-            logits = out.logits  # numpy array (batch, num_labels)
+            enc, owner, unread = self._windows(self._ort_tokenizer, texts[i:i + batch_size], "np")
+            logits = np.concatenate([  # numpy array (windows, num_labels)
+                self._ort_model(**{k: v[j:j + batch_size] for k, v in enc.items()}).logits
+                for j in range(0, len(owner), batch_size)])
             # Temperature-scaled softmax in numpy
             scaled = logits / self.temperature
             exp_s = np.exp(scaled - scaled.max(axis=1, keepdims=True))
             probs = exp_s / exp_s.sum(axis=1, keepdims=True)
-            all_probs.extend(probs)
+            all_probs.extend(self._worst_window(probs, owner, unread))
         return all_probs
 
     def _predict_probs_torch(self, texts: List[str], batch_size: int = 32) -> List[np.ndarray]:
@@ -249,18 +280,12 @@ class SemanticGatePredictor:
         all_probs = []
         with torch.no_grad():
             for i in range(0, len(texts), batch_size):
-                batch = texts[i:i+batch_size]
-                enc = self.tokenizer(
-                    batch,
-                    max_length=self.max_length,
-                    padding=True,
-                    truncation=True,
-                    return_tensors="pt"
-                ).to(self.device)
-
-                out = self.model(**enc)
-                probs = torch.softmax(out.logits / self.temperature, dim=1).cpu().numpy()
-                all_probs.extend(probs)
+                enc, owner, unread = self._windows(self.tokenizer, texts[i:i + batch_size], "pt")
+                probs = []
+                for j in range(0, len(owner), batch_size):
+                    out = self.model(**{k: v[j:j + batch_size].to(self.device) for k, v in enc.items()})
+                    probs.append(torch.softmax(out.logits / self.temperature, dim=1).cpu().numpy())
+                all_probs.extend(self._worst_window(np.concatenate(probs), owner, unread))
         return all_probs
 
     def predict(self, texts: List[str], batch_size: int = 32) -> List[SemanticGateResult]:

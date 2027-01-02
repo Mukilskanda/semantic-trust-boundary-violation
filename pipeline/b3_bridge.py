@@ -13,12 +13,17 @@ or care what label strings B3's underlying model uses.
 """
 
 from __future__ import annotations
+import math
 import os
 import pathlib
 import sys
+from concurrent.futures import ThreadPoolExecutor, TimeoutError
 from dataclasses import dataclass, field
 from typing import Any, Dict, FrozenSet, List, Optional
 import yaml
+
+# Twice the characters that eight windows of English can hold (see MAX_WINDOWS in inference.py).
+MAX_CHARACTERS = 16_384
 
 _DEFAULT_CONFIG_PATH = pathlib.Path(__file__).resolve().parent.parent / "isce_config.yaml"
 
@@ -224,6 +229,12 @@ class SemanticGateClassifier:
         self.device = self.config.get("device", None)
         self.risk_policy = B3RiskPolicy.from_config(self.config)
         self.predictor = None
+        # Guards against a hanging model. It is not a real-time deadline.
+        self.timeout_s = float(self.config.get("inference_timeout_s", 5.0))
+        # shortcut: Python cannot stop a hanging call, so B3 stays unavailable until it returns. Move B3
+        # into its own process if it has to restart by itself.
+        self._worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix="b3")
+        self._stuck = None
         self.error_status = None
         self.load_time_ms: float = 0.0
         
@@ -261,33 +272,78 @@ class SemanticGateClassifier:
             self.load_time_ms = (_time.perf_counter() - _load_start) * 1000.0
 
     def classify(self, message: str, metadata: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        return self.classify_batch([message])[0]
+
+    def classify_batch(
+        self,
+        messages: List[str],
+        metadata: Optional[List[Optional[Dict[str, Any]]]] = None,
+    ) -> List[Dict[str, Any]]:
+        """Classify all messages in one predictor.predict() call.
+
+        A message that B3 did not read to the end, or for which it gave no valid
+        answer in time, is "unavailable" with the reason as its status. It is
+        never reported as benign.
+        """
         if self.error_status or self.predictor is None:
-            return SemanticResult.unavailable(
-                self.error_status or "B3 predictor uninitialized"
-            ).to_dict()
+            status = self.error_status or "B3 predictor uninitialized"
+            return [SemanticResult.unavailable(status).to_dict() for _ in messages]
+        # Cutting keeps an endless text from occupying the tokenizer. What was cut off is unread, so
+        # only an attack found in the first part counts.
+        texts = [m[:MAX_CHARACTERS] for m in messages if isinstance(m, str)]
+        answers = iter(self._predict(texts) if texts else ())
+        output = []
+        for message in messages:
+            if not isinstance(message, str):
+                result = SemanticResult.unavailable("Input is not text")
+            else:
+                result = next(answers)
+                if len(message) > MAX_CHARACTERS and result.available and result.p_malicious < 0.5:
+                    result = SemanticResult.unavailable("Input is too long to read in full")
+            output.append(result.to_dict())
+        return output
+
+    def _predict(self, texts: List[str]) -> List[SemanticResult]:
+        if self._stuck is not None and not self._stuck.done():
+            return [SemanticResult.unavailable("B3 did not answer: an earlier call is still running")] * len(texts)
+        self._stuck = None
+        call = self._worker.submit(self.predictor.predict, texts)
         try:
-            results = self.predictor.predict([message])
-            if not results:
-                return SemanticResult.unavailable("Inference returned empty results").to_dict()
-            res = results[0]
-            # Standardize label mapping (map MALICIOUS_SEMANTIC_MANIPULATION to MALICIOUS)
-            label_name = "MALICIOUS" if res.label == "MALICIOUS_SEMANTIC_MANIPULATION" else res.label
-            risk_level = self.risk_policy.classify(label_name, res.confidence)
-            # p(MALICIOUS) recovered from the argmax + max-prob pair the
-            # predictor returns. Exact for a 2-class softmax: if the argmax
-            # IS malicious, p = confidence; otherwise p = 1 - confidence.
-            p_malicious = (float(res.confidence) if label_name in self.risk_policy.malicious_labels
-                           else 1.0 - float(res.confidence))
-            return SemanticResult(
-                available=True,
-                label=label_name,
-                confidence=res.confidence,
-                risk_level=risk_level,
-                status="ok",
-                p_malicious=p_malicious,
-            ).to_dict()
+            results = call.result(timeout=self.timeout_s * len(texts))
+            if len(results) != len(texts):
+                raise ValueError(f"{len(results)} results for {len(texts)} texts")
+        except TimeoutError:
+            if not call.cancel():
+                self._stuck = call
+            return [SemanticResult.unavailable("B3 did not answer in time")] * len(texts)
         except Exception as e:
-            return SemanticResult.unavailable(f"Inference execution error: {str(e)}").to_dict()
+            return [SemanticResult.unavailable(f"Inference execution error: {e}")] * len(texts)
+        return [self._checked(res) for res in results]
+
+    def _checked(self, res: Any) -> SemanticResult:
+        """Turn one predictor answer into a SemanticResult, if it is a valid answer."""
+        # Standardize label mapping (map MALICIOUS_SEMANTIC_MANIPULATION to MALICIOUS)
+        label = getattr(res, "label", None)
+        label = "MALICIOUS" if label == "MALICIOUS_SEMANTIC_MANIPULATION" else label
+        malicious = label in self.risk_policy.malicious_labels
+        try:
+            confidence = float(res.confidence)
+        except (AttributeError, TypeError, ValueError):
+            return SemanticResult.unavailable("B3 returned a malformed answer")
+        if math.isnan(confidence):
+            return SemanticResult.unavailable("Input is too long to read in full, or its score is not a number")
+        if not (malicious or label == "BENIGN") or not 0.0 <= confidence <= 1.0:
+            return SemanticResult.unavailable("B3 returned a malformed answer")
+        return SemanticResult(
+            available=True,
+            label=label,
+            confidence=confidence,
+            risk_level=self.risk_policy.classify(label, confidence),
+            status="ok",
+            # p(MALICIOUS) recovered from the argmax + max-prob pair the
+            # predictor returns. Exact for a 2-class softmax.
+            p_malicious=confidence if malicious else 1.0 - confidence,
+        )
 
 _CLASSIFIER_INSTANCE: Optional[SemanticGateClassifier] = None
 
@@ -369,57 +425,3 @@ def classify_texts_batch(
     if _CLASSIFIER_INSTANCE is None:
         _CLASSIFIER_INSTANCE = SemanticGateClassifier()
     return _CLASSIFIER_INSTANCE.classify_batch(messages, metadata)
-
-
-# Patch classify_batch onto SemanticGateClassifier at module level so the
-# method is available on the singleton without modifying the class definition
-# above (keeping the change minimal and easily auditable).
-def _sgc_classify_batch(
-    self,
-    messages: List[str],
-    metadata: Optional[List[Optional[Dict[str, Any]]]] = None,
-) -> List[Dict[str, Any]]:
-    """Batch inference: classify all messages in one predictor.predict() call.
-
-    Semantics are identical to calling SemanticGateClassifier.classify() N
-    times, but at a fraction of the cost when N > 1.
-    """
-    if self.error_status or self.predictor is None:
-        unavailable = SemanticResult.unavailable(
-            self.error_status or "B3 predictor uninitialized"
-        ).to_dict()
-        return [unavailable] * len(messages)
-
-    if not messages:
-        return []
-
-    try:
-        results = self.predictor.predict(messages)
-        output = []
-        for res in results:
-            label_name = (
-                "MALICIOUS" if res.label == "MALICIOUS_SEMANTIC_MANIPULATION"
-                else res.label
-            )
-            risk_level = self.risk_policy.classify(label_name, res.confidence)
-            p_malicious = (
-                float(res.confidence)
-                if label_name in self.risk_policy.malicious_labels
-                else 1.0 - float(res.confidence)
-            )
-            output.append(SemanticResult(
-                available=True,
-                label=label_name,
-                confidence=res.confidence,
-                risk_level=risk_level,
-                status="ok",
-                p_malicious=p_malicious,
-            ).to_dict())
-        return output
-    except Exception as e:
-        err = SemanticResult.unavailable(f"Batch inference error: {str(e)}").to_dict()
-        return [err] * len(messages)
-
-
-# Bind the method onto the class.
-SemanticGateClassifier.classify_batch = _sgc_classify_batch
