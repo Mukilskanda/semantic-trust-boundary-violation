@@ -2,7 +2,7 @@
 
     python papers/revision/claim_reader_check.py papers/revision/results/claim_reader_check.json
 
-recorded   every claim of the saved SUMO and CARLA experiments. The reading has to stay the same, or their results change
+recorded   every short event, claim or text in the saved SUMO, CARLA, field and collusion results. The reading has to stay the same, or their results change
 pilot      the simulated claims of b3_pilot_data.py, with their coded meaning. Their wordings were known when the reader
            was written, so this is no independent test
 sentences  claim_sentences.csv, and the sentences of claim_reading.py. One AI assistant wrote both, and the reader was improved
@@ -40,7 +40,7 @@ def events(value):
     """Every reported event in a saved result, at any depth."""
     if isinstance(value, dict):
         for key, item in value.items():
-            if key in ("event", "text", "claim") and isinstance(item, str):
+            if key in ("event", "text", "claim", "reported_event") and isinstance(item, str) and len(item) < 120:
                 yield item
             else:
                 yield from events(item)
@@ -50,10 +50,14 @@ def events(value):
 
 
 def recorded():
-    paths = [*(ROOT / "deployment_eval/results/claim_validation").glob("*.jsonl"),
-             ROOT / "papers/revision/results/sumo_claims.jsonl"]
-    return Counter(text for path in paths for line in path.open(encoding="utf-8") if line.strip()
-                   for text in events(json.loads(line)))
+    found = Counter()
+    for path in sorted(path for folder in ("deployment_eval/results", "cp_full_eval", "papers/revision/results")
+                       for path in (ROOT / folder).rglob("*.json*") if not path.name.startswith("claim_read")):
+        text = path.read_text(encoding="utf-8-sig")
+        for part in text.splitlines() if path.suffix == ".jsonl" else [text]:
+            if part.strip():
+                found.update(events(json.loads(part)))
+    return found
 
 
 def collections():

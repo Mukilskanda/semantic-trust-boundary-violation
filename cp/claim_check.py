@@ -103,7 +103,8 @@ _PLACE = (rf"(?:(?:on|at|in|near|past|outside|after|before) (?:(?:the|this|a|"
           rf"an) )?(?:(?:{_NAME} ){{0,3}}{_SPOT}|{_NAME})|"
           rf"(?:on )?(?:edge|road) [\w.:-]+ at [\d.]+ ?m|here|ahead|heading [\d.]+|(?:(?:on|in) )?{_LANE}|"
           r"(?:in|on) (?:both|all) (?:lanes|directions))")
-_SUBJECT = rf"(?:(?:(?:the|this|whole|entire|all|of) ){{0,4}}(?:(?:{_NAME} ){{0,3}}{_ROAD}(?: [a-z]{{0,2}}\d+)?|[a-z]{{1,2}}-?\d+|{_LANE})|(?:all|both)(?: the)? lanes)"
+_SUBJECT = (rf"(?:(?:(?:the|this|whole|entire|all|of) ){{0,4}}"
+            rf"(?:(?:{_NAME} ){{0,3}}{_ROAD}(?: [a-z]{{0,2}}\d+)?|[a-z]{{1,2}}-?\d+|{_LANE})|(?:all|both)(?: the)? lanes)")
 _ADVERB = r"(?:(?:still|now|currently|completely|fully|totally|again|temporarily|already) ){0,2}"
 _VERB = rf"(?:(?:is|are|has|have|has been|have been|remains?|stays?) )?{_ADVERB}"
 _TAIL = (rf"(?: (?:{_PLACE}|again|now|right now|currently|at the moment|at present|this morning|"
@@ -140,7 +141,7 @@ _CLEAR = (
 )
 _STATEMENTS = [(status, re.compile(rf"(?:(?:please )?note that |i can confirm that )?(?:{form}){_TAIL}"))
                for status, forms in (("BLOCKED", _BLOCKED), ("CLEAR", _CLEAR)) for form in forms]
-_EVENT = re.compile(rf"(?:accident|crash)(?: {_LANE})?")
+_EVENT = re.compile(rf"(?:accident|crash)(?: e\d+)?(?: {_LANE})?")  # e0, e1: numbered events of the collusion scenes
 # Time other than now, doubt, condition, or a report about a claim. Nothing in such a message is read.
 _UNSURE = re.compile(
     r"\?|\b(?:if|unless|when|whenever|whether|might|may|maybe|perhaps|possibly|probably|likely|seems?|appears?|"

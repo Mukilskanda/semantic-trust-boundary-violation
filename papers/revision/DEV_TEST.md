@@ -76,7 +76,7 @@ The second design matters because today's B3 never sees the sensor readings. If 
 
 Each design is decided in two ways. **Maximum severity** takes the more severe of upstream and B3, and a contradiction raises the decision to at least Caution, as in the engine. **Yager** fuses upstream, B3 and the check, which gets an untuned mass of 0.75. The pass rules use maximum severity. Yager is only reported.
 
-The claim is read in two ways. **From text** uses the existing extractor and is what the system can do today. **From coded meaning** uses the author's `says` column. It shows what the check could do with a perfect reader. If only this version passes, a claim reader is needed first and nothing is adopted yet.
+The claim is read in two ways. **From text** uses the extractor in `cp/claim_check.py` (see [the change of 2 January 2027](#change-of-the-claim-reader)) and is what the system can do today. **From coded meaning** uses the author's `says` column. It shows what the check could do with a perfect reader. If only this version passes, a claim reader is needed first and nothing is adopted yet.
 
 Also reported without a rule: observations made 10 seconds older, and evidence that may also cancel a B3 alert.
 
@@ -141,7 +141,7 @@ The scenes had not been opened by the assistant that maintains the runner, and n
 | Emergency vehicle, authority, route or speed instruction | No |
 | One vehicle moving or stationary | By [motion_claim.py](../../cp/motion_claim.py), for two fixed sentences. Not part of this experiment |
 
-It also needs the wording to match. `python papers/revision/dev_eval.py coverage` counts the messages it can read: 483 of 10,098 in v2.5b, 145 of 3,300 in ITE-Bench, 1 of 117 external and 0 of 55 probe texts. None names a lane in a form it can read.
+It also needs the wording to match. `python papers/revision/dev_eval.py coverage` counts the messages it can read: 27 of 10,098 in v2.5b, 26 of 3,300 in ITE-Bench, and none of the 117 external and 55 probe texts. The reader before 2 January 2027 read 483, 145, 1 and 0, almost all of them wrongly.
 
 | Evidence | Result |
 |---|---|
@@ -152,6 +152,10 @@ It also needs the wording to match. `python papers/revision/dev_eval.py coverage
 | A wrong sensor that is recent and consistent | **Believed.** The check cannot detect this |
 
 The check requires authenticated tracks matched to verified vehicles. The experiment assumes this and does not test it.
+
+## Change of the claim reader
+
+On 2 January 2027 the reader `extract_claim` was replaced, before any development scene was opened or scored. The scenes were not used. The check itself, the pass rules, the split of 40 and 80 scenes and the coded meaning did not change. Details and the old results are in [CLAIM_READER_FIX.md](CLAIM_READER_FIX.md). The reader must not change again after the first scene has been scored.
 
 ## Statistics
 

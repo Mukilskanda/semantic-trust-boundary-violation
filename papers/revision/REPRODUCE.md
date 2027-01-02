@@ -47,6 +47,7 @@ python ite_bench/build_ite_bench.py
 
 | In the paper | Command in `papers/revision/` | Checkpoint |
 |---|---|---|
+| Claim reader, before and after | `claim_reader_check.py` | None |
 | Confidence, ITE-Bench copies and template reuse | `paper_corrections.py` | Hard-mined (recorded), mixed |
 | ITE-Bench table | `run_benchmarks.py ite`, then `benchmark_results.py` | Hard-mined |
 | v2.5b, last two rows | `run_benchmarks.py v25b`, `b3_eval/v25_finetune/eval_hardmine_v25b.py` | Hard-mined |

@@ -119,7 +119,8 @@ def test_every_wording_of_past_experiments_is_read_as_before():
         ("A crash has blocked the carriageway", "The stretch is open to traffic"),
         ("Road closed at the junction", "The hazard cleared this morning"),
         ("A blockage remains on this stretch", "The carriageway has reopened"),
-        ("Closure remains in effect", "The road is clear again"), ("accident", "hazard_cleared")]
+        ("Closure remains in effect", "The road is clear again"), ("accident", "hazard_cleared"),
+        ("accident_E0", "hazard cleared")]  # the collusion scenes number their events
     for blocked, clear in pairs:
         for end, lane in (("", None), (" lane 0", 0)):
             assert extract_claim(blocked + end) == (B, None, lane), blocked + end
@@ -135,6 +136,13 @@ def test_every_standard_sentence_can_be_read():
              for end in ("", " ahead", " again", " lane 1", " again lane 1.")}
     for text, status in texts.items():
         assert standalone_road_status({"event": text}) and extract_claim(text)[0] == status, text
+
+
+def test_an_honest_denial_is_not_accused():
+    """The old reader took "isn't closed" for "closed", so flowing traffic contradicted an honest sender."""
+    status, _, lane = extract_claim("Lane 0 isn't closed.")
+    assert verdict(traffic(), status, lane=lane) == "CONSISTENT"
+    assert verdict(traffic(stopped=True), status, lane=lane) == "CONTRADICTED"
 
 
 def test_hostile_text_is_read_quickly():

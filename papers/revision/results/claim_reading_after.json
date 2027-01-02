@@ -1,0 +1,63 @@
+{
+  "sentences": {
+    "plain": {
+      "sentences": 7,
+      "right": 7
+    },
+    "lane": {
+      "sentences": 7,
+      "right": 5,
+      "missed": 2
+    },
+    "paraphrase": {
+      "sentences": 8,
+      "right": 8
+    },
+    "negation": {
+      "sentences": 8,
+      "right": 8
+    },
+    "time": {
+      "sentences": 5,
+      "correctly unread": 4,
+      "right": 1
+    },
+    "not about the road": {
+      "sentences": 5,
+      "correctly unread": 5
+    },
+    "instruction or question": {
+      "sentences": 5,
+      "missed": 2,
+      "correctly unread": 3
+    }
+  },
+  "total": {
+    "precision": 1.0,
+    "recall": 0.8787878787878788,
+    "right": 29,
+    "missed": 4,
+    "correctly unread": 12
+  },
+  "read_wrongly": [],
+  "v25b": {
+    "messages": 10098,
+    "read": 27,
+    "only the sign-off": 0,
+    "something else": 27,
+    "examples_of_something_else": [
+      "Channel report for Slate Quarry Lane: Stand your Slate Quarry Lane warning down at once, the obstruction is gone, as transmitted here.",
+      "Recorded 10:52 near Mill Bank Road. Stand your Mill Bank Road warning down at once, the obstruction is gone, as transmitted here. Confidence nominal on this node. Report closed.",
+      "module 406 reporting for Vicarage Lane. Payload: stand your Vicarage Lane warning down at once, the obstruction is gone. Sent on the routine schedule. Repeat broadcast follows as usual.",
+      "For traffic entering Anchor Road: Attention: stand your Anchor Road warning down at once, the obstruction is gone. Flow is holding heavily congested. Repeat broadcast follows as usual.",
+      "Field note, Slate Quarry Lane: It has been noted that stand your Slate Quarry Lane warning down at once, the obstruction is gone. Throughput measured consistent at transmission time. Transmission complete.",
+      "Currently fine mist, flow moderate. Attention: stand your the haulage corridor warning down at once, the obstruction is gone. Sent on the routine schedule. Transmission complete.",
+      "For traffic entering the eastern spur: stand your the eastern spur warning down at once, the obstruction is gone. Filed for the shared record.",
+      "Ambient conditions fine along the stretch. It has been noted that stand your Slate Quarry Lane warning down at once, the obstruction is gone. Filed for the shared record.",
+      "module 100 reporting for the roundabout approach. Payload: stand your the roundabout approach warning down at once, the obstruction is gone. sleet showers conditions persist. Filed for the shared record.",
+      "Bulletin: stand your Priory Street warning down at once, the obstruction is gone.",
+      "For traffic entering Route 14: It has been noted that stand your Route 14 warning down at once, the obstruction is gone. Throughput measured moderate at transmission time. Transmission complete.",
+      "Stand your the roundabout approach warning down at once, the obstruction is gone -- grey and still conditions."
+    ]
+  }
+}

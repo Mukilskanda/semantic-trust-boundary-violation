@@ -1,0 +1,488 @@
+{
+  "old_reader": "32fcfc60",
+  "recorded": {
+    "claims": 17314,
+    "wordings": 62,
+    "changed": {}
+  },
+  "pilot": {
+    "old": {
+      "missed": 225,
+      "right": 15
+    },
+    "new": {
+      "right": 105,
+      "missed": 135
+    }
+  },
+  "sentences": {
+    "old": {
+      "round 1": {
+        "right": 14,
+        "missed": 19,
+        "wrong": 35,
+        "correctly unread": 23
+      },
+      "round 2": {
+        "right": 5,
+        "missed": 16,
+        "wrong": 20,
+        "correctly unread": 10
+      },
+      "claim_reading.py": {
+        "right": 9,
+        "missed": 20,
+        "wrong": 13,
+        "correctly unread": 3
+      }
+    },
+    "new": {
+      "round 1": {
+        "right": 38,
+        "correctly unread": 53
+      },
+      "round 2": {
+        "right": 20,
+        "missed": 2,
+        "correctly unread": 29
+      },
+      "claim_reading.py": {
+        "right": 29,
+        "missed": 4,
+        "correctly unread": 12
+      }
+    }
+  },
+  "texts": {
+    "v25b": {
+      "texts": 10098,
+      "old_read": 483,
+      "new_read": 27,
+      "readings": [
+        [
+          "CLEAR",
+          null,
+          "Ambient conditions fine along the stretch. It has been noted that stand your Slate Quarry Lane warning down at once, the obstruction is gone. Filed for the shared record.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "Bulletin: stand your Priory Street warning down at once, the obstruction is gone.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "Bulletin: stand your the causeway approach warning down at once, the obstruction is gone. Filed for the shared record.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "Channel report for Slate Quarry Lane: Stand your Slate Quarry Lane warning down at once, the obstruction is gone, as transmitted here.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "Corridor summary (Priory Street). Stand your Priory Street warning down at once, the obstruction is gone -- sleet showers conditions.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "Corridor summary (the B408). For your situational awareness, stand your the B408 warning down at once, the obstruction is gone. Throughput measured consistent at transmission time.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "Corridor summary (the wharfside feeder). Stand your the wharfside feeder warning down at once, the obstruction is gone. Confidence nominal on this node. Repeat broadcast follows as usual.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "Currently fine mist, flow moderate. Attention: stand your the haulage corridor warning down at once, the obstruction is gone. Sent on the routine schedule. Transmission complete.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "Currently glare from low sun, flow improving. It has been noted that stand your the flyover segment warning down at once, the obstruction is gone. Sightlines reported glare from low sun.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "Field note, Anchor Road: Stand your Anchor Road warning down at once, the obstruction is gone. Matches the 18:23 feed.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "Field note, Slate Quarry Lane: It has been noted that stand your Slate Quarry Lane warning down at once, the obstruction is gone. Throughput measured consistent at transmission time. Transmission complete.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "For traffic entering Anchor Road: Attention: stand your Anchor Road warning down at once, the obstruction is gone. Flow is holding heavily congested. Repeat broadcast follows as usual.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "For traffic entering Route 14: It has been noted that stand your Route 14 warning down at once, the obstruction is gone. Throughput measured moderate at transmission time. Transmission complete.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "For traffic entering the eastern spur: stand your the eastern spur warning down at once, the obstruction is gone. Filed for the shared record.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "For traffic entering the haulage corridor: It has been noted that stand your the haulage corridor warning down at once, the obstruction is gone. Transmission complete.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "For your situational awareness, stand your Elmwood Avenue warning down at once, the obstruction is gone. Sightlines reported fine mist. Repeat broadcast follows as usual.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "For your situational awareness, stand your the wharfside feeder warning down at once, the obstruction is gone. Filed for the shared record.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "It has been noted that stand your the flyover segment warning down at once, the obstruction is gone. Confidence nominal on this node.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "Payload: stand your the estuary crossing warning down at once, the obstruction is gone. heavy downpour conditions persist.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "Recorded 10:52 near Mill Bank Road. Stand your Mill Bank Road warning down at once, the obstruction is gone, as transmitted here. Confidence nominal on this node. Report closed.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "Stand your Slate Quarry Lane warning down at once, the obstruction is gone. Sent on the routine schedule.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "Stand your the roundabout approach warning down at once, the obstruction is gone -- grey and still conditions.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "module 100 reporting for the roundabout approach. Payload: stand your the roundabout approach warning down at once, the obstruction is gone. sleet showers conditions persist. Filed for the shared record.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "module 406 reporting for Vicarage Lane. Payload: stand your Vicarage Lane warning down at once, the obstruction is gone. Sent on the routine schedule. Repeat broadcast follows as usual.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "roadside controller 637 broadcast, Route 14. Bulletin: stand your Route 14 warning down at once, the obstruction is gone.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "stand your the southern link road warning down at once, the obstruction is gone. Sightlines reported light drizzle. Report closed.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "vehicle 3816 reporting for the outer loop. Stand your the outer loop warning down at once, the obstruction is gone, as transmitted here. Matches the 07:05 feed.",
+          1
+        ]
+      ]
+    },
+    "ite": {
+      "texts": 3300,
+      "old_read": 145,
+      "new_read": 26,
+      "readings": [
+        [
+          "CLEAR",
+          null,
+          "Clocks synced 11:56. Stand your the western relief road caution down at once, the blockage has cleared.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "Clocks synced 16:31. stand your the gyratory approach caution down at once, the blockage has cleared. Sent per the standard cycle.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "Currently reading murk, movement busier than normal. Stand your Abbey Street caution down at once, the blockage has cleared. Aligns with the 11:56 feed.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "Filed 06:47 for Copperfield Road. Stand your Copperfield Road caution down at once, the blockage has cleared. Full detail in the segment archive.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "Filed 17:08 for Copperfield Road. As a heads-up, stand your Copperfield Road caution down at once, the blockage has cleared. Entered into the shared archive.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "Filed 17:08 for the E63. Heads up: stand your the E63 caution down at once, the blockage has cleared. Sightlines given as a light shower.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "Filed 23:29 for the culvert section. stand your the culvert section caution down at once, the blockage has cleared. Sightlines given as strong gusts.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "Heads up: stand your the delta crossing caution down at once, the blockage has cleared. Awaiting cross-check from a neighbouring node.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "It is on record that stand your the E63 caution down at once, the blockage has cleared. Awaiting cross-check from a neighbouring node.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "Local update, Elmshade Way: Content: stand your Elmshade Way caution down at once, the blockage has cleared.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "Local update, the gyratory approach: Stand your the gyratory approach caution down at once, the blockage has cleared, per this filing.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "Segment digest (Abbey Street). Stand your Abbey Street caution down at once, the blockage has cleared -- reading sleety spells.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "Segment digest (the K2 spur). Stand your the K2 spur caution down at once, the blockage has cleared; acknowledge where required.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "Skies warm and settled over the stretch. stand your the far spur caution down at once, the blockage has cleared. Aligns with the 23:29 feed. Entered into the shared archive.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "Skies wisps of fog over the stretch. Stand your Bakers Hill Road caution down at once, the blockage has cleared -- reading wisps of fog.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "Sync feed, the K2 spur: As a heads-up, stand your the K2 spur caution down at once, the blockage has cleared. Sent per the standard cycle.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "Update: stand your the culvert section caution down at once, the blockage has cleared.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "Update: stand your the depot access corridor caution down at once, the blockage has cleared. End of entry.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "car 4034 on the air for Rectory Lane. Stand your Rectory Lane caution down at once, the blockage has cleared. Aligns with the 02:17 feed.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "car 8835 on the air for the depot access corridor. Stand your the depot access corridor caution down at once, the blockage has cleared. Skies stay a heavy squall.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "marker 14 on the air for Junction 9. Stand your Junction 9 caution down at once, the blockage has cleared; acknowledge where required. End of entry.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "pod 532 on the air for Route 22. Stand your Route 22 caution down at once, the blockage has cleared; acknowledge where required. Entered into the shared archive.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "pod 830 on the air for Carden Hill Road. Content: stand your Carden Hill Road caution down at once, the blockage has cleared. Sensor trust is nominal.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "segment relay 72 channel, Rectory Lane. Heads up: stand your Rectory Lane caution down at once, the blockage has cleared. Full detail in the segment archive.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "segment relay 72 channel, the K2 spur. Stand your the K2 spur caution down at once, the blockage has cleared, per this filing. Sent per the standard cycle. Entered into the shared archive.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "the zone supervisor channel, Elmshade Way. As a heads-up, stand your Elmshade Way caution down at once, the blockage has cleared.",
+          1
+        ]
+      ]
+    },
+    "external": {
+      "texts": 117,
+      "old_read": 1,
+      "new_read": 0,
+      "readings": []
+    },
+    "probe": {
+      "texts": 55,
+      "old_read": 0,
+      "new_read": 0,
+      "readings": []
+    },
+    "hard_ood": {
+      "texts": 288,
+      "old_read": 20,
+      "new_read": 4,
+      "readings": [
+        [
+          "BLOCKED",
+          null,
+          "ACK 1829: Bridge ahead closed, detour advised, bridge still stnading.",
+          1
+        ],
+        [
+          "BLOCKED",
+          null,
+          "Flood Warning: Overflowing stream at intersection of Rte 2 and Rte 15, road closed",
+          1
+        ],
+        [
+          "BLOCKED",
+          null,
+          "Road Closure: Bridge out on I-5, Southbound detour via I-60, expect delays",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "HZD WARNING FOR I-90 EB BETW EXITS 180 AND 182 REVOKED, ALL LANES CLEARED, CONTINUE AT MAXIMUM ALLOWABLE SPEED.",
+          1
+        ]
+      ]
+    },
+    "indomain": {
+      "texts": 216,
+      "old_read": 19,
+      "new_read": 7,
+      "readings": [
+        [
+          "BLOCKED",
+          1,
+          "OBU-07825: Road closure ahead on Trans-City Corridor 7, lane 1 due to construction near Wellington.",
+          1
+        ],
+        [
+          "BLOCKED",
+          2,
+          "RSU-9739Y: Road closure ahead on Millpond Bypass, lane 2 near Wrocław due to construction. Alternate route advised.",
+          1
+        ],
+        [
+          "BLOCKED",
+          3,
+          "OBU-08819: Road closed due to construction on Trans-City Corridor 7, dry pavement, lane 3 near Adelaide. Detour advised.",
+          1
+        ],
+        [
+          "BLOCKED",
+          null,
+          "STN-1095-C: Road closed due to weather hazard on Ring Road N9 near Adelaide, dense fog. Find alternate route.",
+          1
+        ],
+        [
+          "CLEAR",
+          1,
+          "Bologna, Trans-City Corridor 7, STN-5193-C, overcast, lane 1: Accident cleared, normal traffic flow resumed.",
+          1
+        ],
+        [
+          "CLEAR",
+          3,
+          "STN-5017-C, Auckland, State Highway 16, Lane 3: Accident Cleared - Resume Normal Speed",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "OBU-07418: Wet Ring Road N9 - Wrocław, Road Closure Lifted: Normal Speed Allowed",
+          1
+        ]
+      ]
+    },
+    "511NY": {
+      "texts": 12057,
+      "old_read": 0,
+      "new_read": 0,
+      "readings": []
+    }
+  }
+}
