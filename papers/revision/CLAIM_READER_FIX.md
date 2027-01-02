@@ -36,7 +36,7 @@ Branch `paper/change-5-claim-reader`, started from `32fcfc60`. 2 January 2027. C
 | | New, first attempt | 26 | 4 | 3 | 27 |
 | | Now | 29 | 1 | 0 | 30 |
 | 240 simulated claims of the B3 pilot | Before | 15 | 225 | 0 | |
-| | Now | @R | @M | 0 | |
+| | Now | 119 | 121 | 0 | |
 
 The sentences are in [claim_sentences.csv](claim_sentences.csv). Their meaning was fixed before the reader saw them. The reader was then improved with them, so **only the first attempts say something about new text**. Together they read 72 of 90 road claims correctly and 6 of 112 other sentences wrongly.
 
@@ -61,7 +61,7 @@ The 53 readings in v2.5b and ITE-Bench come from two templates ("the obstruction
 - **Not read on purpose:** a lane without a number, several lanes, one side of a road, other times, questions, conditions, and hearsay.
 - **Place names are not compared.** "Mill Road is closed" is checked against the place that the receiver assigned.
 - "Accident" alone still counts as a blocked road, as in the SUMO experiments. "Accident on Mill Road" is no longer read.
-- Three expectations of existing tests were changed. "Road not blocked" now means clear. "Road closed. Divert now." now means blocked. Known misses replaced the known errors.
+- Four expectations of existing tests were changed. "Road not blocked" now means clear. "Road closed. Divert now." now means blocked, and so does "The river bridge is shut, take the ring road." Known misses replaced the known errors.
 - **The paper is not changed.** Its sentence on 483 wrongly read messages describes the evaluated version.
 
 ## Repeat it

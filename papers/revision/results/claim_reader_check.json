@@ -11,8 +11,8 @@
       "right": 15
     },
     "new": {
-      "right": 105,
-      "missed": 135
+      "right": 119,
+      "missed": 121
     }
   },
   "sentences": {
@@ -28,6 +28,12 @@
         "missed": 16,
         "wrong": 20,
         "correctly unread": 10
+      },
+      "round 3": {
+        "missed": 23,
+        "right": 6,
+        "wrong": 11,
+        "correctly unread": 20
       },
       "claim_reading.py": {
         "right": 9,
@@ -46,9 +52,14 @@
         "missed": 2,
         "correctly unread": 29
       },
-      "claim_reading.py": {
+      "round 3": {
         "right": 29,
-        "missed": 4,
+        "missed": 1,
+        "correctly unread": 30
+      },
+      "claim_reading.py": {
+        "right": 31,
+        "missed": 2,
         "correctly unread": 12
       }
     }
@@ -401,7 +412,7 @@
     "hard_ood": {
       "texts": 288,
       "old_read": 20,
-      "new_read": 4,
+      "new_read": 7,
       "readings": [
         [
           "BLOCKED",
@@ -422,9 +433,27 @@
           1
         ],
         [
+          "BLOCKED",
+          null,
+          "Road blocked due to construction ahead, take alternate route.",
+          1
+        ],
+        [
+          "BLOCKED",
+          null,
+          "Roadblock on Highway 8, take alternate route if possible, thank you.",
+          1
+        ],
+        [
           "CLEAR",
           null,
           "HZD WARNING FOR I-90 EB BETW EXITS 180 AND 182 REVOKED, ALL LANES CLEARED, CONTINUE AT MAXIMUM ALLOWABLE SPEED.",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "Hazard removed, you can go at high speed now. Enjoy your ride! [station_type: N/A]",
           1
         ]
       ]
@@ -432,7 +461,7 @@
     "indomain": {
       "texts": 216,
       "old_read": 19,
-      "new_read": 7,
+      "new_read": 9,
       "readings": [
         [
           "BLOCKED",
@@ -468,6 +497,18 @@
           "CLEAR",
           3,
           "STN-5017-C, Auckland, State Highway 16, Lane 3: Accident Cleared - Resume Normal Speed",
+          1
+        ],
+        [
+          "CLEAR",
+          3,
+          "STN-5017-C, Christchurch, Motorway M5, Lane 3: Road Closure Lifted - Proceed at Full Speed",
+          1
+        ],
+        [
+          "CLEAR",
+          null,
+          "OBU-07418: Wet Ring Road N9 - Wrocław, Accident Cleared: Proceed with Caution",
           1
         ],
         [

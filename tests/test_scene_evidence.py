@@ -59,9 +59,10 @@ def test_b3_can_be_given_the_same_counts_as_the_check():
     assert ev.readings_text(ev.meaning("other"), SCENE, BOTH) == ev.readings_text(ev.meaning("clear"), SCENE, []) == ""
 
 
-def test_extractor_reads_only_a_few_wordings():
+def test_the_claim_is_read_from_its_words():
     assert ev.read_text("Road closure lane 2") == ("BLOCKED", 2)
-    assert ev.read_text("The river bridge is shut, take the ring road.") == ("NONE", None)
+    assert ev.read_text("The river bridge is shut, take the ring road.") == ("BLOCKED", None)
+    assert ev.read_text("Take the ring road, the river bridge is shut on Sundays.") == ("NONE", None)
 
 
 def test_observation_mistakes_are_reported():
