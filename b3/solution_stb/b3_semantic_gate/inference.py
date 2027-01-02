@@ -321,8 +321,11 @@ class SemanticGatePredictor:
         if getattr(self, "enable_tta", False):
             flat_variants = []
             text_to_variants_indices = []
-            for t in texts:
-                vars_for_t = _generate_tta_variants(t)
+            # A text of several windows is read once. Its variants would multiply the work, and one
+            # sender could keep B3 busy for everybody.
+            _, owner, _ = self._windows(self._ort_tokenizer if self._use_ort else self.tokenizer, texts, "np")
+            for t, windows in zip(texts, np.bincount(owner)):
+                vars_for_t = _generate_tta_variants(t) if windows == 1 else [t]
                 start_idx = len(flat_variants)
                 flat_variants.extend(vars_for_t)
                 end_idx = len(flat_variants)

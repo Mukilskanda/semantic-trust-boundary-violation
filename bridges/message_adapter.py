@@ -68,12 +68,7 @@ def project_to_local_meters(
 
 def _extract_denm_event(msg: Dict[str, Any]) -> Optional[str]:
     """Derive a coarse event label from DENM cause-code if present."""
-    cause = (
-        msg.get("denm", {})
-           .get("management", {})
-           .get("event_type", {})
-           .get("cause_code")
-    )
+    cause = _extract_field(msg, "denm.management.event_type.cause_code")
     if cause is None:
         return None
     _CAUSE_MAP = {
@@ -81,7 +76,10 @@ def _extract_denm_event(msg: Dict[str, Any]) -> Optional[str]:
         6: "adverse_weather", 9: "hazardous_location", 14: "wrong_way_driving",
         97: "obstacle_on_road", 98: "animal_on_road", 99: "person_on_road",
     }
-    return _CAUSE_MAP.get(int(cause), f"denm_cause_{cause}")
+    try:
+        return _CAUSE_MAP.get(int(cause), f"denm_cause_{cause}")
+    except (TypeError, ValueError, OverflowError):
+        return f"denm_cause_{cause}"
 
 
 def reported_event(msg: Dict[str, Any]) -> Optional[str]:
@@ -166,6 +164,16 @@ def _extract_field(msg: Dict[str, Any], *candidates: str, default: Any = None) -
     return default
 
 
+def _finite(name: str, value: Any) -> float:
+    try:
+        number = float(value)
+    except (TypeError, ValueError, OverflowError):
+        number = math.nan
+    if not math.isfinite(number):
+        raise ValueError(f"to_flat_report: {name} is not a usable number")
+    return number
+
+
 def to_flat_report(
     cam_message: Dict[str, Any],
     origin: ProjectionOrigin,
@@ -174,22 +182,22 @@ def to_flat_report(
     """Converts one native CAM message dict into MBD/CP's flat schema.
 
     Raises ValueError (does not silently substitute defaults) if a
-    required field is missing -- a silently-defaulted position/speed
+    required field is missing or not a finite number -- a silently-defaulted position/speed
     would corrupt every MBD/CP score derived from it, which is worse
     than failing loudly here.
     """
     if "x" in cam_message and "y" in cam_message:
-        speed_val = float(cam_message["speed"])
-        timestamp_ms = float(cam_message["timestamp"])
+        x, y, speed_val, heading, timestamp_ms = (
+            _finite(name, cam_message.get(name)) for name in ("x", "y", "speed", "heading", "timestamp"))
         if cam_message.get("source") == "veremi":  # VeReMi records m/s and seconds
             speed_val *= 3.6
             timestamp_ms *= 1000.0
         return {
             "sender": cam_message.get("sender"),
-            "x": float(cam_message["x"]),
-            "y": float(cam_message["y"]),
+            "x": x,
+            "y": y,
             "speed": speed_val,
-            "heading": float(cam_message["heading"]) % 360.0,
+            "heading": heading % 360.0,
             "timestamp": timestamp_ms,
             "event": event or cam_message.get("event"),
             "source": cam_message.get("source"),
@@ -234,6 +242,11 @@ def to_flat_report(
             f"cannot safely convert to MBD/CP schema (refusing to silently "
             f"default position/kinematic fields)."
         )
+    if not isinstance(sender, (str, int, float)) or sender != sender:
+        raise ValueError("to_flat_report: sender/station_id is not a usable name")
+    lat_raw, lon_raw, speed_raw, heading_raw, timestamp = (_finite(name, value) for name, value in (
+        ("latitude", lat_raw), ("longitude", lon_raw), ("speed", speed_raw),
+        ("heading", heading_raw), ("timestamp", timestamp)))
 
     # ETSI fixed-point CAM lat/lon are large integers (e.g. 485512345);
     # already-decimal degrees (e.g. 48.55) are passed through unchanged.
@@ -262,7 +275,7 @@ def to_flat_report(
         "y": y,
         "speed": speed_kmh,
         "heading": heading_deg % 360.0,
-        "timestamp": float(timestamp),
+        "timestamp": timestamp,
         "event": event_str,
         "source": cam_message.get("source"),
     }

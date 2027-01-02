@@ -317,7 +317,7 @@ def _safe_float(value: Any, field_name: str, warnings: List[str]) -> Optional[fl
         return None
     try:
         f = float(value)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         warnings.append(f"{field_name}: cannot convert {type(value).__name__!r} to float")
         return None
     if not math.isfinite(f):
@@ -348,14 +348,14 @@ def _safe_int(value: Any, field_name: str, warnings: List[str]) -> Optional[int]
     # Accept numeric-only strings (e.g. some decoders emit "5" for passengerCar)
     try:
         return int(value)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         pass
     # Float-like values (e.g. 5.0) are accepted if they have no fractional part
     try:
         f = float(value)
         if math.isfinite(f) and f == int(f):
             return int(f)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         pass
     warnings.append(f"{field_name}: cannot convert {type(value).__name__!r} to int")
     return None

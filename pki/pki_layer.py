@@ -48,6 +48,7 @@ class CertificateAuthority:
 
     def __init__(self) -> None:
         self._certs: Dict[str, dict] = {}
+        self._issued: Dict[str, tuple] = {}  # cert_id -> (certificate, public key)
         self._compromised: set = set()
 
     def issue_certificate(self, sender_id: str, validity_days: int = 365):
@@ -64,6 +65,7 @@ class CertificateAuthority:
             "revoked": False,
         }
         self._certs[sender_id] = cert
+        self._issued[cert["cert_id"]] = (cert, public_key)
         return private_key, public_key, cert
 
     def revoke(self, sender_id: str) -> None:
@@ -78,11 +80,16 @@ class CertificateAuthority:
     def is_compromised(self, sender_id: str) -> bool:
         return sender_id in self._compromised
 
-    def is_valid(self, cert: dict) -> bool:
-        if cert.get("revoked"):
+    def issued(self, cert: dict, public_key):
+        """The authority's own record of this certificate, or None if it never certified this key.
+        It stands in for the CA signature on a real certificate. The sender's copy proves nothing."""
+        record, key = self._issued.get(cert.get("cert_id"), (None, None))
+        return record if record and record["sender_id"] == cert["sender_id"] and key == public_key else None
+
+    def is_valid(self, record: Optional[dict]) -> bool:
+        if record is None or record["revoked"]:
             return False
-        expiry = datetime.datetime.fromisoformat(cert["expires_at"])
-        return datetime.datetime.utcnow() <= expiry
+        return datetime.datetime.utcnow() <= datetime.datetime.fromisoformat(record["expires_at"])
 
 
 # --------------------------------------------------
@@ -127,7 +134,8 @@ def pki_layer(
     That hand-off (verdict only, no key material) is exactly the
     trust-boundary behavior the STBV paper depends on.
     """
-    cert_valid = ca.is_valid(certificate)
+    record = ca.issued(certificate, public_key)
+    cert_valid = ca.is_valid(record)
     sig_valid = verify_signature(msg, signature, public_key)
     sender_id = certificate["sender_id"]
 
@@ -138,7 +146,7 @@ def pki_layer(
         "cert_valid": cert_valid,
         "sig_valid": sig_valid,
         "pki_pass": cert_valid and sig_valid,
-        "revoked": bool(certificate.get("revoked", False)),
+        "revoked": bool((record or certificate).get("revoked", False)),
         "compromised": ca.is_compromised(sender_id),
     }
     return result

@@ -42,6 +42,7 @@ MIGRATION_REPORT.md.
 
 from __future__ import annotations
 from dataclasses import replace
+import math
 import time
 from typing import Any, Dict, List, Optional
 
@@ -184,6 +185,7 @@ class ISCEPipeline:
         comparable across the pipeline's entire lifetime."""
         from bridges.message_adapter import ProjectionOrigin
         if self._projection_origin is None:
+            lat_raw, lon_raw = float(lat_raw or 0.0), float(lon_raw or 0.0)
             self._projection_origin = ProjectionOrigin.from_degrees(
                 lat_raw * 1e-7 if lat_raw and abs(lat_raw) > 1000 else (lat_raw or 0.0),
                 lon_raw * 1e-7 if lon_raw and abs(lon_raw) > 1000 else (lon_raw or 0.0),
@@ -209,8 +211,13 @@ class ISCEPipeline:
         # verifying itself inclusive of its own signature field is
         # incoherent regardless of serializability). Strip them here so
         # every caller (not just a test harness) gets a working PKI path.
-        canonical_msg = {k: v for k, v in target_msg.items() if not k.startswith("_pki_")}
-        return pki_layer(canonical_msg, sig, cert, pub, self.pki_ca)
+        canonical_msg = {k: v for k, v in target_msg.items()
+                         if not k.startswith("_pki_") and not isinstance(v, ValidationAssessment)}
+        try:
+            return pki_layer(canonical_msg, sig, cert, pub, self.pki_ca)
+        except (AttributeError, KeyError, TypeError, ValueError):  # not a certificate at all
+            return {"boundary": "PKI", "sender": None, "cert_id": None, "cert_valid": False, "sig_valid": False,
+                    "pki_pass": False, "revoked": False, "compromised": False}
 
     def _run_mbd(self, target_msg: Dict[str, Any], peer_messages=None) -> Dict[str, Any]:
         from mbd import mbd_layer
@@ -362,6 +369,10 @@ class ISCEPipeline:
             raise ValueError("ISCEPipeline.run: empty messages window supplied.")
 
         t_total_start = time.perf_counter()
+        # A neighbour's message of the wrong shape is dropped. As the target it is an empty message, which B1 rejects.
+        def shaped(m):
+            return isinstance(m, dict) and isinstance(m.get("cam", {}), dict)
+        messages = [m for m in messages[:-1] if shaped(m)] + [messages[-1] if shaped(messages[-1]) else {}]
         target_msg = messages[-1]
 
         # 0. Run PKI (opt-in, see _run_pki)
@@ -383,8 +394,8 @@ class ISCEPipeline:
                 ts = raw_ts if raw_ts is not None else m.get("cam", {}).get("generation_delta_time")
                 if ts is not None:
                     try:
-                        max_ts = max(max_ts, int(ts))
-                    except (ValueError, TypeError):
+                        max_ts = max(max_ts, int(ts) if math.isfinite(float(ts)) else 0)
+                    except (ValueError, TypeError, OverflowError):
                         pass
             b1_res = self.scsv.check_stateful(target_msg, scenario_time_ms=max_ts)
         b1_ms = (time.perf_counter() - t_b1_start) * 1000.0
@@ -407,6 +418,14 @@ class ISCEPipeline:
                     b1_dict["reasons"].append("PKI certificate revoked")
                 if not pki_result["cert_valid"]:
                     b1_dict["reasons"].append("PKI certificate expired or invalid")
+
+        # MBD and CP need the sender's position and motion. Without them the message is malformed.
+        if not b1_dict.get("fatal") and (self.enable_mbd or self.enable_cp):
+            from bridges.message_adapter import ProjectionOrigin, to_flat_report
+            try:
+                to_flat_report(target_msg, ProjectionOrigin(0.0, 0.0))
+            except ValueError as error:
+                b1_dict.update(valid=False, fatal=True, score=0.0, reasons=[*b1_dict["reasons"], str(error)])
 
         # Check if B1 has already failed validation fatally (malformed or unrecoverable error).
         # B1 is the trust boundary. Downstream layers assume structurally valid messages.
@@ -738,7 +757,7 @@ class ISCEPipeline:
                 # Corroboration deficit -> uncertainty: lowers confidence (raising Theta mass downstream).
                 # Low corroboration lowers the combined confidence. Below 0.5 that would move
                 # the score up towards the neutral midpoint, so distrust keeps its confidence.
-                if cp_dict.get("num_reports", 0) > 1 and b2_dict["validation_score"] >= 0.5:
+                if cp_dict.get("num_reports", 0) > 1 and combined_score >= 0.5:
                     combined_confidence = min(b2_dict["confidence_calibration"], cp_corroboration)
                 else:
                     combined_confidence = b2_dict["confidence_calibration"]

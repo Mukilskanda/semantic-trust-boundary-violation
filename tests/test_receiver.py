@@ -176,3 +176,31 @@ def test_signal_survey_needs_complete_stop_line_and_exit_coverage():
     gap = (approach[0], approach[1], ("3", 75, 5))
     assert check(replace(survey, lanes=(replace(views[0], approach=gap), views[1])),
                  observations=[*tracks[:2], replace(tracks[2], position_m=75)]) is None
+
+
+def test_roadside_answer_may_arrive_while_the_request_is_sent():
+    from cp.claim_check import Location, PeerState, RoadsideObservation
+    from deployment_eval.carla_bridge import VehicleSnapshot, build_cam_message
+    from pipeline.orchestrator import ISCEPipeline
+    from pipeline.roadside_receiver import RoadsideReceiver
+
+    site = Location("east", 100, 90, 1, False)
+    message = build_cam_message(VehicleSnapshot(99, 99, 5, 0, 0, 0, 0, 0, 5), 1,
+                                event_override="road blocked lane 0")
+    peers = [PeerState(str(i), 6000, "east", 0, 90, 90, 0, 50, True, True, True) for i in range(3)]
+    tracks = [RoadsideObservation(p.vehicle_id, 6000, "east", 0, 90, 90, 0, 50) for p in peers]
+    result = ISCEPipeline(enable_b3=False).run([message.copy()], claim_peers=[],
+                                                claim_location=site, claim_roadside=[])
+    answers = []
+    receiver = RoadsideReceiver(lambda request: answers.append(
+        receiver.respond(request.request_id, site, peers, tracks, now_ms=6000)))
+    receiver.receive(message, result, site, now_ms=5000)
+    assert answers[0]["decision"] == "FORWARD_TO_LLM"
+    assert not receiver._reports
+
+    def broken(request):
+        raise ConnectionError
+    receiver = RoadsideReceiver(broken)
+    with pytest.raises(ConnectionError):
+        receiver.receive(message, result, site, now_ms=5000)
+    assert not receiver._reports

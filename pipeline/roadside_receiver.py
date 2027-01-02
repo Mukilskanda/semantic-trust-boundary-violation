@@ -16,12 +16,19 @@ class RoadsideReceiver:
 
     def receive(self, message, result, location, *, now_ms):
         site = (location.edge, location.position_m, location.heading_deg, location.lane_count)
-        response = self.receiver.receive(result["final_trust_decision"], {"event": message.get("event")},
-                                         site=site, now_ms=now_ms)
-        if "request_id" in response:
-            self._reports[response["request_id"]] = deepcopy((message, result["b1"], result["b2"],
-                                                               result["fusion"]["details"]))
-        return response
+        key = None
+
+        def register(request_id):  # before sending, because the answer can arrive at once
+            nonlocal key
+            key = request_id
+            self._reports[key] = deepcopy((message, result["b1"], result["b2"], result["fusion"]["details"]))
+
+        try:
+            return self.receiver.receive(result["final_trust_decision"], {"event": message.get("event")},
+                                         site=site, now_ms=now_ms, on_registered=register)
+        except Exception:
+            self._reports.pop(key, None)
+            raise
 
     def _verify(self, request, sample, now_ms):
         location, peers, tracks, survey = sample

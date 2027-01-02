@@ -65,7 +65,10 @@ def speed_consistency(reports, weights=None) -> float:
 
 
 def heading_consistency(reports, weights=None) -> float:
-    headings = [r["heading"] for r in reports]
+    headings = np.array([r["heading"] for r in reports], dtype=float)
+    turns = np.exp(1j * np.radians(headings))
+    middle = np.degrees(np.angle(np.average(turns, weights=weights if weights is not None and np.sum(weights) else None)))
+    headings = (headings - middle + 180) % 360 - 180  # 359 and 1 degree are two degrees apart
     if weights is not None:
         spread = weighted_std(headings, weights)
     else:
@@ -155,7 +158,7 @@ def cp_layer(
         "boundary": "CP",
         "event_label": event_label,
         "num_reports": len(reports),
-        "senders": sorted({r["sender"] for r in reports}),
+        "senders": sorted({r["sender"] for r in reports}, key=lambda s: (isinstance(s, str), s)),
         "spatial_score": float(spatial_score),
         "speed_score": float(speed_score),
         "heading_score": float(heading_score),

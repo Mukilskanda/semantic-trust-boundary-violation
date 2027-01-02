@@ -53,3 +53,32 @@ def test_veremi_stream_accepts_honest_and_flags_frozen_car():
     assert not any(pred for pred, _, _ in run_mbd_stream([veremi(t) for t in range(8)], 0.5))
     frozen = run_mbd_stream([veremi(t, attacker=True, frozen=True) for t in range(8)], 0.5)
     assert len(frozen) == 8 and all(pred for pred, _, _ in frozen[1:])
+
+
+@pytest.mark.parametrize("speed_kmh", [20, 30, 40])
+def test_slow_car_with_a_frozen_position_fails(speed_kmh):
+    assert not drive(speed_kmh, None, frozen=True)["mbd"]["passed"]
+
+
+def flat(tick, x, speed_kmh):
+    return {"sender": 7, "x": x, "y": 0.0, "speed": speed_kmh, "heading": 90.0, "timestamp": 100_000 + 100 * tick}
+
+
+def test_frozen_position_with_changing_speed_fails():
+    from mbd import VehicleHistoryStore, mbd_layer
+    store = VehicleHistoryStore()
+    results = [mbd_layer(flat(t, 0.0, 30 + t / 10), store) for t in range(12)]
+    assert results[2].passed and not results[-1].passed
+
+
+def test_old_position_sent_again_by_its_own_sender_fails():
+    from mbd import VehicleHistoryStore, mbd_layer
+    store = VehicleHistoryStore()
+    assert all(mbd_layer(flat(t, 0.9 * t, 32), store).passed for t in range(4))
+    assert mbd_layer(flat(4, 0.9 * 2, 32), store).replay_score >= 0.9
+
+
+def test_standing_car_may_repeat_itself():
+    from mbd import VehicleHistoryStore, mbd_layer
+    store = VehicleHistoryStore()
+    assert all(mbd_layer(flat(t, 0.0, 0), store).passed for t in range(30))

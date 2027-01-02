@@ -88,7 +88,7 @@ _PART = (r"(?:part|half|side|shoulder|sidewalk|footpath|pavement|path|park|exit|
          r"(?:north|south|east|west)(?:bound|ern|side)?|lanes?|notice|report|alert|warning|advisory|ticket|log|"
          r"view|camera|scan|sensor|"
          r"service|access|other|another|alternat\w+|opposite|parallel|nearby|neighbou?ring|adjacent|detour|"
-         r"diversion|my|your|our|their)")
+         r"diversion|my|your|our|their|left|right|nothing|nobody)")
 # "All vehicles agree road is clear" is a report about a claim. Its verb is not a street name.
 _SAYING = r"(?:agree|says?|said|thinks?|claims?|reports?|reported|believes?|hopes?|hears?|heard|confirms?|vehicles|cars)"
 # The end of a statement, as in "obstruction at the bridge has been cleared", is no name either.
@@ -97,10 +97,16 @@ _STATE = (r"(?:has|have|had|be|been|was|were|can|cannot|did|does|do|remains?|blo
           r"(?:re-?)?open(?:ed|ing|s)?|lifted|removed|gone|end(?:ed|s)?|over|resolved|cancel\w*|denied|avoided|"
           r"announced|withdrawn)")
 _NAME = rf"(?!(?:{_SMALL}|{_PART}|{_SAYING}|{_STATE})\b)[\w'-]+"
-_SPOT = (rf"(?:{_ROAD}|crossroads|corner|school|station|hospital|hill|parade|square|"
+# Only these are places, and names with a capital letter (see _PROPER). "On the map" and "in theory" are not.
+_SPOT = (rf"(?:{_ROAD}|crossroads|corner|school|station|hospital|hill|parade|square|church|stadium|theat(?:re|er)|cinema|"
+         r"market|mall|library|museum|airport|harbou?r|port|depot|plaza|park|cent(?:re|er)|town|village|city|lights?|gate|"
+         r"toll|river|lake|valley|border|factory|hotel|university|college|farm|bend|curve|overpass|underpass|viaduct|"
+         r"pier|dock|tower|point|location|area|section|zone|"
          r"kilomet(?:er|re)|km|mile|marker|site)(?: [a-z]{0,2}[\d.]+)?")
+_PROPER = re.compile(r"\b((?:[Oo]n|[Aa]t|[Ii]n|[Nn]ear|[Pp]ast|[Oo]utside|[Aa]fter|[Bb]efore) (?:the )?)"
+                     r"((?:[A-Z][a-z'-]+ ?\b){1,3})(?! ?\d)")
 _PLACE = (rf"(?:(?:on|at|in|near|past|outside|after|before) (?:(?:the|this|a|"
-          rf"an) )?(?:(?:{_NAME} ){{0,3}}{_SPOT}|{_NAME})|"
+          rf"an) )?(?:{_NAME} ){{0,3}}{_SPOT}|"
           rf"(?:on )?(?:edge|road) [\w.:-]+ at [\d.]+ ?m|here|ahead|heading [\d.]+|(?:(?:on|in) )?{_LANE}|"
           r"(?:in|on) (?:both|all) (?:lanes|directions))")
 _SUBJECT = (rf"(?:(?:(?:the|this|whole|entire|all|of) ){{0,4}}"
@@ -134,7 +140,7 @@ _CLEAR = (
     rf"(?:(?:is|has|has been) )?{_ADVERB}(?:gone|cleared|removed|lifted|ended|over|no longer there|"
     r"no longer in (?:effect|force|place))"
     rf"(?: from {_SUBJECT})?",
-    rf"(?:there is )?no (?:{_CLOSURE}|{_OBSTACLE})",
+    rf"(?:there is )?no (?:{_CLOSURE}|{_OBSTACLE})(?: {_PLACE})?(?: in (?:effect|force|place))?",
     rf"{_USERS} can (?:now )?{_THROUGH}", rf"{_SUBJECT}(?: {_PLACE})? can (?:now )?be used",
     r"(?:traffic|cars|vehicles) (?:is|are) (?:getting through|passing|moving normally|moving freely|"
     r"flowing freely|flowing normally)",
@@ -152,7 +158,8 @@ _UNSURE = re.compile(
     r"(?<!this )morning|afternoon|evening|noon|midday|midnight|january|february|march|april|june|july|august|"
     r"september|october|november|december|(?:19|20)\d\d|"
     r"apparently|supposedly|allegedly|told|heard|tell|says?|said|repeat after|announce|forget|jok(?:e|ing)|kidding|nonsense|hoax|lie|lies|lying|mistaken?|retract\w*|simulat\w+|drill|exercise|test|fake|pretend|assume|imagine|"
-    r"treat|consider|true|false|untrue|wrong|incorrect|rumou?rs?)\b"
+    r"treat|consider|true|false|untrue|wrong|incorrect|rumou?rs?|"
+    r"except\w*|exempt\w*|residents?|local traffic|mud)\b"
     r"|\b(?:from|at|after|before|by) \d{1,2}(?::\d\d| ?[ap]\.?m\b| o'clock)")
 # In the rest of the message these words could change what the statement means.
 _OPEN_ISSUE = re.compile(
@@ -195,7 +202,10 @@ def extract_claim(text):
     # shortcut: longer messages are not read, raise the limit if real reports need it
     if not isinstance(text, str) or len(text) > 2000:
         return nothing
-    words = _LANE_NAME.sub(r"\1 Street", text).lower().replace("_", " ").replace("\u2019", "'")
+    words = _LANE_NAME.sub(r"\1 Street", text)
+    words = _PROPER.sub(lambda m: m[0] if re.search(rf"\b(?:{_SPOT}|{_PART}|edge)\b", m[2].lower())
+                        else f"{m[1]}{m[2].strip()} Site{' ' * m[2].endswith(' ')}", words)
+    words = words.lower().replace("_", " ").replace("\u2019", "'")
     words = re.sub(r"\bcan't\b|\bcan not\b", "cannot", words)
     words = re.sub(r"\bain't\b|\baint\b", "is not", words)
     words = re.sub(r"'s (?=(?:closed|blocked|shut|open|clear)\b)", " is ", words)

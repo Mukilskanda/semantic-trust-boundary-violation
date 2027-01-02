@@ -279,13 +279,14 @@ def mbd_layer(
         if replay_score < 1.0:
             first_msg = history[0]
             cumulative_dt = (ts_now - first_msg.get("timestamp", 0)) / 1000.0
-            if cumulative_dt >= 1.0:
+            # Calculate average reported speed in km/h across history
+            avg_reported_speed = sum(h["speed"] for h in history) / len(history)
+            # At 10 Hz the history covers half a second. A distance that should have been driven is then
+            # clear evidence as well. shortcut: below 18 km/h it is too short, needs a history by time.
+            if cumulative_dt >= 1.0 or avg_reported_speed / 3.6 * cumulative_dt >= 2.5:
                 total_dx = msg["x"] - first_msg["x"]
                 total_dy = msg["y"] - first_msg["y"]
                 total_dist = (total_dx**2 + total_dy**2)**0.5
-                
-                # Calculate average reported speed in km/h across history
-                avg_reported_speed = sum(h["speed"] for h in history) / len(history)
                 
                 # If displacement is tiny (< 1.0 meter) but average reported speed indicates significant motion (> 5.0 km/h)
                 if total_dist < 1.0 and avg_reported_speed > 5.0:
@@ -303,9 +304,9 @@ def mbd_layer(
     # 5. Fallback to existing payload-based duplication check if not already flagged
     if replay_score < 1.0:
         for other_sender, other_history in history_store._history.items():
-            # A stopped vehicle can repeat its telemetry at a new timestamp.
+            # A stopped vehicle can repeat its telemetry at a new timestamp, a moving one cannot.
             # Same-sender timestamp replays are checked above.
-            if other_sender == sender_id:
+            if other_sender == sender_id and msg["speed"] <= 5.0:
                 continue
             for prev_msg in other_history:
                 if (

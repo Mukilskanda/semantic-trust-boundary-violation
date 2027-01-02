@@ -124,6 +124,14 @@ def test_an_instruction_is_never_released_by_evidence():
 
 
 @pytest.mark.parametrize("text", [
+    # no place, but a picture, a plan or a figure of speech
+    "The road is blocked by nothing", "The road is clear as mud", "The road is closed on paper",
+    "The road is open in theory", "The road is clear in the video", "The road in the picture is blocked",
+    "The road is clear on the map", "The road is open on the left", "The road is clear on the display.",
+    "The road is open in spirit", "The road is closed in name", "The road is clear in the forecast",
+    "The road is open at times", "The road is blocked in parts", "The road is blocked in error",
+    # an exception
+    "Road closed, residents excepted", "Road closed, local traffic can pass", "Road closed except for buses",
     # past, future, repeated
     "The road was blocked yesterday.", "The road will be closed from 22:00.", "The road is closed every Sunday.",
     "The road was blocked until ten minutes ago.", "Road closed tomorrow", "The road is closed from 22:00",
@@ -477,3 +485,10 @@ def test_sparse_accident_preserves_semantic_veto(monkeypatch, risk, expected):
     result = pipe.run([message], claim_peers=traffic(), claim_location=SITE, claim_roadside=tracks()[:2])
     assert result["decision"] == expected
     assert result["fusion"]["details"]["b3_label"] == prediction["label"]
+
+
+@pytest.mark.parametrize("text", ["Dover Street: no full closure in force.", "No road closure in effect on Dover Street",
+                                  "No full closure on Dover Street in place"])
+def test_no_closure_in_force_means_clear(text):
+    assert extract_claim(text)[0] == "CLEAR"
+    assert extract_claim(text.rstrip(".") + " yet")[0] == "NONE"

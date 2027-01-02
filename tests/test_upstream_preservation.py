@@ -113,3 +113,11 @@ def test_exported_mass_agrees_with_the_decision(score, label, limit):
     mass = DSMassAdapter().adapt(decision)
     assert mass.m_A / (mass.m_A + mass.m_not_A) <= limit
     assert mass.m_A + mass.m_not_A + mass.m_Theta == pytest.approx(1.0)
+
+
+@pytest.mark.parametrize("agreement,diversity", [(0.0, 0.65), (0.3, 0.75)])
+def test_little_diversity_does_not_soften_a_contradiction(agreement, diversity):
+    # Few different witnesses already lower the score less. They must not also weaken the distrust in it.
+    result = run_with_cp(1.0, [], cp_report(diversity, agreement, reports=5))
+    assert result["b2"]["validation_score"] < 0.40
+    assert result["decision"] == "REJECT"

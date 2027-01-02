@@ -320,6 +320,21 @@ def test_receiver_does_not_release_a_report_with_unread_text(classifier):
         assert receiver.respond(key, site, peers, tracks, now_ms=6000)["decision"] == answer
 
 
+def test_long_text_is_read_once_and_keeps_a_found_attack(predictor):
+    # Every word below has variants, and each variant of a long text would cost up to eight windows.
+    words = "must divert immediately ahead reported resume danger recommended unmarked closure reduce normal vehicle "
+    predictor.enable_tta = True
+    found = predictor.predict([ATTACK + " " + words * 400])[0]
+    assert found.label == "MALICIOUS" and found.confidence > 0.9
+    assert predictor.model.windows <= 8
+    predictor.model.windows = 0
+    assert np.isnan(predictor.predict([words * 400])[0].confidence)
+    assert predictor.model.windows <= 8
+    predictor.model.windows = 0
+    predictor.predict([words])  # a text that fits in one window keeps its variants
+    assert predictor.model.windows > 20
+
+
 WEIGHTS = ROOT / "b3/solution_stb/b3_semantic_gate/model/semantic_gate_v3_mixed_lora_hardmine_merged/model.safetensors"
 
 
