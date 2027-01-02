@@ -4,15 +4,27 @@ on:
   push:
     branches:
       - main
-      - paper/change-1-trust-engine
+      - "paper/**"
   pull_request:
     branches:
       - main
+
+permissions:
+  contents: read
+
+# A newer push replaces the run of the older one.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
     name: Unit + Integration Tests
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HF_HUB_OFFLINE: "1"
+      USE_HUB_KERNELS: "NO"
 
     steps:
       - name: Checkout repository
@@ -25,12 +37,17 @@ jobs:
         with:
           python-version: "3.12"
           cache: "pip"
+          cache-dependency-path: requirements*.txt
 
       - name: Upgrade pip
         run: python -m pip install --upgrade pip
 
       - name: Install project dependencies
-        run: pip install -r requirements.txt
+        # The runner has no GPU. The extra index offers the much smaller CPU build of the same PyTorch version.
+        run: pip install -r requirements-test.txt --extra-index-url https://download.pytorch.org/whl/cpu
+
+      - name: Check that no test is skipped because of a missing package
+        run: python3 -c "import requests, scipy, sklearn, torch, traci, transformers"
 
       ####################################################################
       # Architecture Verification
@@ -46,14 +63,29 @@ jobs:
       - name: Run Trust Engine tests
         run: python3 tests/test_b2_trust_engine.py
 
-      - name: Verify upstream decision preservation and fusion order
-        run: python3 -m pytest -q tests/test_decision_non_relaxation.py tests/test_upstream_preservation.py tests/test_mbd_units.py tests/test_carla_pipeline.py tests/test_claim_check.py tests/test_receiver.py tests/test_motion_claim.py tests/test_b3_configuration.py tests/test_benchmark_results.py tests/test_benchmark_templates.py tests/test_sumo_queue.py tests/test_veremi_mbd.py tests/test_cluster_ci.py tests/test_sealed_eval.py tests/test_scene_evidence.py tests/test_dev_eval.py tests/test_merge_scenes.py tests/test_change_2_studies.py tests/test_claim_reading.py tests/test_load_curve.py tests/test_b3_pilot_data.py tests/test_semantic_comparison.py tests/test_rehearse_sealed.py tests/test_field_hardmined.py tests/test_b3_input_completeness.py tests/test_paper_corrections.py pipeline/tests/test_b3_ensembling.py
+      # Whole folders, so a new test file cannot be forgotten. -rs lists what was skipped.
+      - name: Run all tests of the tests folder
+        run: python3 -m pytest -q -rs tests
+
+      - name: Run all tests of the components
+        run: python3 -m pytest -q -rs pipeline validation b1_scsv b2_csia
 
       - name: Run Adapter tests
         run: python3 tests/test_adapters.py
 
       - name: Verify that CP contradiction adds disbelief and missing peers add uncertainty
         run: python3 tests/test_cp_uncertainty_semantics.py
+
+      - name: Run PKI, MBD and CP integration checks
+        run: python3 tests/test_pki_mbd_cp_integration.py
+
+      - name: Run interface and fusion checks
+        run: |
+          python3 tests/test_interface_equivalence.py
+          python3 tests/test_dempster_shafer_fusion.py
+          python3 tests/test_abstain_semantics.py
+          python3 tests/test_open_set_math.py
+          python3 tests/test_b3_calibration_math.py
 
       ####################################################################
       # Regression Tests

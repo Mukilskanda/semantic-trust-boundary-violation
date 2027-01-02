@@ -1,29 +1,42 @@
 name: B3 Semantic Model Verification
 
+# Started by hand, because it downloads 570 MB of model weights.
 on:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   b3-model-check:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MODEL: b3/solution_stb/b3_semantic_gate/model/semantic_gate_v3_mixed_lora_hardmine_merged/model.safetensors
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          lfs: true
+          lfs: false
+
+      - name: Download the active checkpoint only
+        run: |
+          git lfs pull --include="$MODEL" --exclude=""
+          echo "d126cc3cb998a4717fa833859c6affcd1320f4d60f38c3c98f9cf175720b3759  $MODEL" | sha256sum --check
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: "pip"
-
-      - name: Upgrade pip
-        run: python -m pip install --upgrade pip
+          cache-dependency-path: requirements*.txt
 
       - name: Install project dependencies
-        run: pip install -r requirements.txt
+        run: pip install -r requirements-test.txt --extra-index-url https://download.pytorch.org/whl/cpu
 
       - name: Verify B3 model loads
         run: python3 tests/verify_b3_model.py
+
+      - name: Verify that the checkpoint reads long messages to the end
+        run: python3 -m pytest -q -rs tests/test_b3_input_completeness.py
