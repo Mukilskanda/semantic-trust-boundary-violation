@@ -5,7 +5,7 @@ Branch `paper/change-4-paper-corrections`, started from `1c5a2613`. 2 January 20
 ## Before submission: the authors must do this
 
 1. **Reword the new sentences below in your own words, and check them.** An AI tool drafted them. The [conference policy](https://events.vtsociety.org/vtc2027-spring/call-for-workshops-2/) allows AI tools to modify text that the authors wrote, and does not allow them to generate content in place of an author.
-2. **Disclose the use of AI tools in the acknowledgment.** The same policy requires it. The paper has no such sentence yet, because only the authors know which tools they used and for what. About eight lines are free on page 7.
+2. **Disclose the use of AI tools in the acknowledgment.** The same policy requires it. The paper has no such sentence yet, because only the authors know which tools they used and for what. About five lines are free on page 7, and two or three at the end of page 6.
 3. **Read SafeCoop and Guarded-V2X.** Guarded-V2X was read in full as a web page, SafeCoop only up to the start of its appendix. Its arXiv page and its text give Guarded-V2X different titles ("Control" and "Guardrail"). The reference uses the arXiv page. Nobody has read the full paper of Naveed and Li.
 4. **Compile with your own LaTeX installation** and check that it stays at 7 pages.
 
