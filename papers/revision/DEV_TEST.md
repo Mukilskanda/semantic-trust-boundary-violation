@@ -155,7 +155,7 @@ The check requires authenticated tracks matched to verified vehicles. The experi
 
 ## Change of the claim reader
 
-On 2 January 2027 the reader `extract_claim` was replaced, before any development scene was opened or scored. The scenes were not used. The check itself, the pass rules, the split of 40 and 80 scenes and the coded meaning did not change. Details and the old results are in [CLAIM_READER_FIX.md](CLAIM_READER_FIX.md). The reader must not change again after the first scene has been scored.
+On 2 January 2027 the reader `extract_claim` was replaced, before any development scene was opened or scored. The scenes were not used. The check itself, the pass rules, the split of 40 and 80 scenes and the coded meaning did not change. Details and the old results are in [CLAIM_READER_FIX.md](CLAIM_READER_FIX.md). It was made stricter once more on the same day, also before any scene was scored. The reader must not change again after the first scene has been scored.
 
 ## Statistics
 

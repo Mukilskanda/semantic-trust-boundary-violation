@@ -937,3 +937,13 @@ Branch `paper/change-6-combine-main` joins `origin/main` (`c38b3ca3`) with `pape
 - **Paper:** this branch's version was kept, because `main` contains numbers from before the reruns. One point was taken over: v2.5b also guided the choice of the final checkpoint.
 - **Taken from `main` unchanged:** the contamination audit, the wording in the benchmark scripts and `external_semantic_eval/independent_v1`.
 - **Two B3 results in that folder** (F1 0.396 on a public prompt-injection set, 0.157 on 80 draft V2X messages) come from the original checkpoint `semantic_gate_v3`. They do not describe the final one.
+
+# Review of the code
+
+2 January 2027, same branch. Details are in [CODE_REVIEW.md](CODE_REVIEW.md).
+
+- **Fixed:** 13 errors in the layers, the receiver and the evaluation programs, each with a test.
+- **Saved messages:** no decision changed on 29,160 messages. MBD finds more VeReMi attacks without new alarms.
+- **Not changed:** the paper, its numbers and all older result files.
+- **Tests:** 1,360 passed, 3 skipped, and 11 check scripts passed. `tests/test_carla_pipeline.py` was left to GitHub.
+- **Open:** a review by a person, and the CARLA decisions with the new code.

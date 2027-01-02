@@ -54,6 +54,8 @@ The 53 readings in v2.5b and ITE-Bench come from two templates ("the obstruction
 
 **Past experiments.** All 17,314 short events and claims in the saved SUMO, CARLA, field and collusion results, with 62 wordings, are read as before. Repeating the collusion study gives the saved result.
 
+**Found in the review of 2 January 2027.** On 69 new tricky sentences the reader was wrong on 10, and after blocking those words one by one it was still wrong on 16 of 37 others. The cause was that any word after "in", "on" or "at" counted as a place. Now only kinds of places and capitalised names do. It is wrong on 0 of the 69 and 2 of the 37 ("blocked by law", "closed by default"). These sentences also come from the AI assistant and guided the change. All readings in the saved result files are the same.
+
 ## Limits
 
 - **One AI assistant wrote the reader, the test sentences and the judgments.** People have not checked them. A few dozen sentences from drivers would be the better test.

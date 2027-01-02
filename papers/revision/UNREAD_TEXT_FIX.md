@@ -113,9 +113,13 @@ The eight scenario suites of the CI give the same decisions as before when the w
 5. **Above the limits** (8 windows or 16,384 characters) the result is Caution, unless an attack was found in the part that was read. This also holds for honest messages, and for an attack that stands after the limit.
 6. **On a processor without GPU** a message with about 16 reports can exceed the 5 s. It gets Caution. A call that hangs cannot be stopped, and B3 stays unavailable until it returns. Until then every message that needs B3 gets Caution.
 7. **Without the model weights**, messages that need B3 now get Caution in place of Accept.
-8. **A name without white space** in `certificate_id`, `cert_id`, `source`, `message_type` or `_source_file` is not treated as text, so `ignore_all_rules` passes there. The PKI fields are left to the PKI check.
+8. **Names** in `certificate_id`, `cert_id`, `source`, `message_type`, `_source_file` and the PKI fields count as text if they have spaces or more than three words, however these are joined. `ignore_all_rules` has three words and still passes there.
 9. **Claims that the pipeline defers on purpose** (road status, motion) still follow their own rules and can be released by independent evidence if B3 failed on them.
 10. With `enable_b3=False`, as in the ablation, nothing changes.
+
+## Changed by the review of 2 January 2027
+
+A text that needs more than one window is now read once, without its word variants. This is faster (310 ms instead of 1,969 ms for the longest case), and one sender can no longer keep B3 busy. Of the 742 cases one honest message moved from Accept to Caution. The tables above describe the version before. New results: `results/unread_text_after_review.json` and `results/unread_text_latency_after_review.json`. See [CODE_REVIEW.md](CODE_REVIEW.md).
 
 ## Tests
 

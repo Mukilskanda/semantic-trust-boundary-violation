@@ -1,0 +1,29 @@
+{
+ "task": "latency",
+ "commit": "ccb10a8c",
+ "settings": {
+  "checkpoint": "semantic_gate_v3_mixed_lora_hardmine_merged",
+  "temperature": 3.18,
+  "confidence_aware_benign": false,
+  "device": "cuda"
+ },
+ "repeats": 12,
+ "latency": {
+  "alone": {
+   "median_ms": 69.3,
+   "max_ms": 92.6
+  },
+  "after 16 plain reports": {
+   "median_ms": 93.1,
+   "max_ms": 103.4
+  },
+  "between 20 and 20 plain reports": {
+   "median_ms": 179.6,
+   "max_ms": 186.1
+  },
+  "after 200 plain reports (too long)": {
+   "median_ms": 309.6,
+   "max_ms": 315.6
+  }
+ }
+}
