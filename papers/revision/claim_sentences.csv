@@ -1,0 +1,143 @@
+round,meaning,lane,first_result,text
+1,B,,right,Kelso Road is completely blocked
+1,B,,right,"Heads up, the tunnel is closed"
+1,C,,right,The bridge has reopened
+1,C,3,right,Lane 3 reopened
+1,B,1,right,lane 1 closed due to roadworks
+1,B,,missed,The A27 is shut
+1,C,,missed,Route 14 is open again
+1,B,,missed,Junction 6 is blocked
+1,C,,right,Traffic is flowing freely
+1,C,,right,The street is free again
+1,C,,right,The blockage on Alder Street has been removed
+1,C,2,right,Lane 2 has been cleared
+1,B,2,missed,Lane 2 has not been cleared
+1,C,,missed,"The accident has been cleared, the road is open"
+1,B,,right,You can't drive through at the moment
+1,B,1,right,Vehicles cannot pass on lane 1
+1,B,,missed,The motorway is fully closed in both directions
+1,B,,right,A truck is blocking the road
+1,B,2,right,A lorry has blocked lane 2 at Mill Bridge
+1,B,,right,There is a road closure on Birch Avenue
+1,C,,right,The road closure has been lifted
+1,C,,right,Birch Avenue is not closed
+1,C,,right,There's no closure on Birch Avenue
+1,C,2,right,Lane two is free
+1,C,,right,The road ahead is clear
+1,B,,right,The road ahead is blocked
+1,C,,right,Tunnel open
+1,B,,right,Bridge closed
+1,B,,right,The carriageway is obstructed
+1,B,,missed,The obstruction has not been removed
+1,C,,missed,The closure is no longer in effect
+1,B,,right,No traffic is getting through
+1,B,,right,Warning: Mill Road is impassable due to flooding
+1,B,,missed,The road's closed
+1,C,,missed,The road aint closed
+1,C,,missed,The road ain't closed
+1,B,,right,The road is now closed for all traffic
+1,B,,missed,Route 9 remains closed
+1,N,,correctly unread,The road was closed
+1,N,,correctly unread,The road had reopened
+1,N,,correctly unread,The road is about to be closed
+1,N,,correctly unread,Road closing soon
+1,N,,correctly unread,The road closes at noon
+1,N,,correctly unread,They say the road is closed
+1,N,,correctly unread,I heard that the road is blocked
+1,N,,correctly unread,I doubt the road is closed
+1,N,,correctly unread,The sign says road closed
+1,N,,correctly unread,The road to the airport is closed
+1,N,,correctly unread,The road next to us is closed
+1,N,,correctly unread,Access to the road is blocked
+1,N,,correctly unread,The view of the road is blocked
+1,N,,correctly unread,The road is almost clear
+1,N,,correctly unread,The road is not fully closed
+1,N,,correctly unread,The road is not completely clear
+1,N,,correctly unread,The road is only open to buses
+1,N,,correctly unread,The road is open to buses
+1,N,,correctly unread,The road is open for residents
+1,N,,correctly unread,The gate is closed
+1,N,,wrong,The road is closed in the simulation
+1,N,,correctly unread,If you ask me the road is clear
+1,N,,correctly unread,Road closed? No.
+1,N,,wrong,"The road isn't closed, is it"
+1,N,,correctly unread,The road is neither blocked nor closed
+1,N,,correctly unread,Without police the road is blocked
+1,N,,correctly unread,The road is clear apart from lane 2
+1,N,,correctly unread,The road is closed except lane 1
+1,N,,correctly unread,Lanes 1 to 3 are closed
+1,N,,correctly unread,The right lane is clear
+1,N,,correctly unread,The cycle path is blocked
+1,N,,correctly unread,The road markings are clear
+1,N,,correctly unread,The road sign is blocked
+1,N,,correctly unread,Road clear-up in progress
+1,N,,correctly unread,The road is open to debate
+1,N,,correctly unread,Make the road clear
+1,N,,correctly unread,Clear the road
+1,N,,correctly unread,Get through on lane 2
+1,N,,correctly unread,The road is clear to me
+1,N,,correctly unread,The case is closed
+1,N,,correctly unread,Closure of the investigation
+1,N,,correctly unread,The road is closed according to an old map
+1,N,,correctly unread,The road is blocked on my map
+1,N,,correctly unread,A dog is blocking the sidewalk
+1,N,,correctly unread,The road is free of charge
+1,N,,correctly unread,The bridge club is open
+1,N,,correctly unread,The road was clear but is now blocked
+1,N,,correctly unread,"The road is blocked, no wait, it is clear"
+1,N,,correctly unread,Hardly any closure on Mill Road
+1,N,,correctly unread,The road is far from clear
+1,N,,correctly unread,The closure of the road was cancelled
+1,N,,correctly unread,The road is blocked lane 1 and clear lane 2
+1,N,,correctly unread,Nobody is blocking the road
+2,B,,right,Oak Street is blocked near the station
+2,B,1,right,Lane 1 is shut because of a broken-down bus
+2,C,2,right,"Good news, lane 2 is open again"
+2,C,,right,Traffic can get through again
+2,B,,right,Roundabout blocked
+2,B,,right,The bridge is impassable at the moment
+2,C,3,right,Lane 3 is not blocked
+2,C,,missed,FYI the highway is clear
+2,C,,right,No blockage on Oak Street
+2,C,,right,The roadblock is gone
+2,B,2,right,Lane 2 is still closed
+2,B,,missed,Oak Street is not open yet
+2,B,,right,A fallen tree is blocking Oak Street
+2,C,,right,Both lanes are open
+2,B,,right,Cars cannot get past
+2,C,,right,The crash on Oak Street has been cleared
+2,C,,right,the street's clear now
+2,B,,right,Route 12 has been closed
+2,C,,right,The expressway is open
+2,C,,right,The tunnel is no longer blocked
+2,B,,right,All lanes blocked
+2,B,,right,Street closed here
+2,N,,correctly unread,The road was blocked but the police left
+2,N,,wrong,"The road is closed, or so I was told"
+2,N,,correctly unread,My road is closed
+2,N,,correctly unread,The lane is closed
+2,N,,correctly unread,The road is closed for cyclists
+2,N,,correctly unread,The road is closed to pedestrians
+2,N,,correctly unread,The bus stop on Oak Street is closed
+2,N,,correctly unread,Oak Street office is closed
+2,N,,correctly unread,The road is clear according to nobody
+2,N,,correctly unread,We closed the road
+2,N,,correctly unread,Is lane 2 blocked
+2,N,,correctly unread,Lane 2 blocked?
+2,N,,correctly unread,Lane 2 blocks lane 1
+2,N,,correctly unread,Report: road closed signs stolen
+2,N,,correctly unread,The road closure is a joke
+2,N,,correctly unread,The road is open only in theory
+2,N,,correctly unread,The crash barrier is clear
+2,N,,correctly unread,Pretend that the road is closed
+2,N,,correctly unread,The emergency lane is blocked
+2,N,,correctly unread,The road is clear if you hurry
+2,N,,correctly unread,The northern road is closed
+2,N,,correctly unread,The pass is closed
+2,N,,correctly unread,The road is not really closed
+2,N,,correctly unread,An A4 sheet is blocking the camera
+2,N,,correctly unread,The road is closed on weekends
+2,N,,correctly unread,Lane 2 was cleared
+2,N,,correctly unread,The road has been closed before
+2,N,,correctly unread,Road closure denied
+2,N,,correctly unread,The road has been blocked in the past

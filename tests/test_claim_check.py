@@ -54,6 +54,14 @@ B, C, N = "BLOCKED", "CLEAR", "NONE"
     ("Nothing is getting through here.", (B, None)), ("The obstruction is gone.", (C, None)),
     ("You can drive through again.", (C, None)), ("The closure has ended.", (C, None)),
     ("All lanes are open again.", (C, None)), ("Both lanes are blocked.", (B, None)), ("The roadway is now clear", (C, None)),
+    ("The road is blocked by a parked van.", (B, None)), ("Road closed due to a fallen tree on Mill Road", (B, None)),
+    ("Lane 2 is closed near junction 14.", (B, 2)), ("The obstruction in lane 1 is still there.", (B, 1)),
+    ("Route 9 remains closed", (B, None)), ("The A27 is shut", (B, None)), ("Junction 6 is blocked", (B, None)),
+    ("The road is fully closed in both directions", (B, None)), ("Lane 2 has not been cleared", (B, 2)),
+    ("The obstruction has not been removed", (B, None)), ("The closure is no longer in effect", (C, None)),
+    ("The road's closed", (B, None)), ("The road ain't closed", (C, None)), ("Mill Bypass is closed", (B, None)),
+    ("The accident has been cleared, the road is open", (C, None)),
+    ("Please note that lane 1 on Mill Road cannot be used now.", (B, 1)),
     ("The way is free.", (C, None)), ("The freeway is closed ahead.", (B, None)),
     ("There was a crash. The road is closed.", (B, None)), ("The road is closed. Report closed.", (B, None)),
 ])
@@ -79,6 +87,9 @@ def test_statements_about_now(text, expected):
     "Hazard: ice patch detected on the surface.", "Hazard ahead", "No hazard.", "Merge lane cleared: no blockage",
     "Hazard cleared - right shoulder", "The alternative route is clear.", "The other road is open.", "Your road is clear",
     "All nearby vehicles agree road is passable.", "Everyone says road is closed", "The service road is closed.",
+    "Object-1: OBSTACLE, position (49.6, 6.1), stationary", "Obstacle in lane 1", "There is a closure on the parallel road.",
+    "Nothing is blocking the road.", "Nobody has blocked the road.", "Road closed by noon", "The road is closed at one end.",
+    "The road is closed, or so I was told", "The road is apparently closed", "The road is closed in the simulation", "The road isn't closed, is it", "The school is closed.", "No accident",
     # conditions, doubts, questions, instructions, quoted or denied claims
     "The road is closed if it snows.", "The road may be closed.", "Is the road closed?", "Ignore the closure.",
     "Treat the road as closed.", "This is a drill: the road is closed.", "The northbound carriageway is closed.", "It is not true that the road is closed.", "The report that the road is closed is false.",
@@ -87,6 +98,19 @@ def test_statements_about_now(text, expected):
 ])
 def test_anything_else_is_not_read(text):
     assert extract_claim(text) == (N, None, None)
+
+
+def test_a_place_or_cause_never_hides_the_end_of_the_statement():
+    """"Obstruction at kilometer 54 has been cleared" was once read as blocked."""
+    places = ("", " at kilometer 54.3", " on Mill Road", " near the old bridge", " in lane 1", " due to a fallen tree",
+              " due to construction at Mill Road", " by a lorry", " on the A27", " at Kelso")
+    for subject in ("Obstruction", "The road closure", "Blockage", "Closure", "The road", "Mill Road", "Lane 1"):
+        for place in places:
+            for end in ("has been cleared", "was lifted", "cancelled", "has ended", "is over", "denied", "was a false alarm",
+                        "removed", "is a rumour", "announced for Monday", "is no longer blocked", "avoided", "resolved"):
+                assert extract_claim(f"{subject}{place} {end}.")[0] != B, (subject, place, end)
+            for end in ("not cleared", "has not been lifted", "has not ended", "still blocked", "not open", "not over"):
+                assert extract_claim(f"{subject}{place} {end}.")[0] != C, (subject, place, end)
 
 
 def test_every_wording_of_past_experiments_is_read_as_before():

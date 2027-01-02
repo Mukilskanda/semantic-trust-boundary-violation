@@ -5,9 +5,12 @@
 recorded   every claim of the saved SUMO and CARLA experiments. The reading has to stay the same, or their results change
 pilot      the simulated claims of b3_pilot_data.py, with their coded meaning. Their wordings were known when the reader
            was written, so this is no independent test
+sentences  claim_sentences.csv, and the sentences of claim_reading.py. One AI assistant wrote both, and the reader was improved
+           with them. first_result is what the reader of that time did when it saw the sentence for the first time
 texts      how many messages of each collection are read as a road claim. Every text that the new reader reads is listed,
            because a person has to judge whether the reading is right
 """
+import csv
 import json
 import subprocess
 import sys
@@ -20,6 +23,7 @@ sys.path[:0] = [str(ROOT), str(Path(__file__).resolve().parent)]
 
 from cp.claim_check import extract_claim
 from check_overlap import find
+from claim_reading import SENTENCES, STATUS
 
 OLD = "32fcfc60"  # the last commit with the old reader
 
@@ -77,11 +81,29 @@ def pilot(reader):
     return dict(grades)
 
 
+def sentences(reader):
+    with open(ROOT / "papers/revision/claim_sentences.csv", encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    groups = {f"round {n}": [(r["text"], r["meaning"], int(r["lane"]) if r["lane"] else None) for r in rows if r["round"] == n]
+              for n in ("1", "2")}
+    groups["claim_reading.py"] = [item for group in SENTENCES.values() for item in group]
+    result = {}
+    for name, group in groups.items():
+        grades = Counter()
+        for text, meaning, lane in group:
+            status, _, found = reader(text)
+            unread = "correctly unread" if meaning == "N" else "missed"
+            grades[unread if status == "NONE" else "right" if (status, found) == (STATUS[meaning], lane) else "wrong"] += 1
+        result[name] = dict(grades)
+    return result
+
+
 def main(output):
     old, claims = old_reader(), recorded()
     changed = {text: [old(text)[::2], extract_claim(text)[::2]] for text in claims if old(text) != extract_claim(text)}
     report = {"old_reader": OLD, "recorded": {"claims": sum(claims.values()), "wordings": len(claims), "changed": changed},
-              "pilot": {"old": pilot(old), "new": pilot(extract_claim)}, "texts": {}}
+              "pilot": {"old": pilot(old), "new": pilot(extract_claim)},
+              "sentences": {"old": sentences(old), "new": sentences(extract_claim)}, "texts": {}}
     for name, texts in collections().items():
         read = Counter((extract_claim(t)[::2], t) for t in texts if extract_claim(t)[0] != "NONE")
         report["texts"][name] = {"texts": len(texts), "old_read": sum(old(t)[0] != "NONE" for t in texts),
@@ -91,7 +113,7 @@ def main(output):
         stream.write(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
     for name, part in report["texts"].items():
         print(name, {k: v for k, v in part.items() if k != "readings"})
-    print(json.dumps({k: report[k] for k in ("recorded", "pilot")}, indent=1))
+    print(json.dumps({k: report[k] for k in ("recorded", "pilot", "sentences")}, indent=1))
 
 
 if __name__ == "__main__":

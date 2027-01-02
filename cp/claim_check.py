@@ -78,63 +78,90 @@ def standalone_accident(message):
 
 # The reader accepts whole statements about a road or a numbered lane, never single words. Whatever it does not fully
 # understand stays unread: a missed claim changes nothing, but a wrong reading can accuse an honest sender.
-_ROAD = r"(?:road|carriageway|route|street|stretch|highway|motorway|bridge|tunnel|avenue|roadway|freeway|expressway|way)"
+_ROAD = (r"(?:road|carriageway|route|street|stretch|highway|motorway|bridge|tunnel|avenue|roadway|freeway|"
+          r"expressway|way|corridor|bypass|"
+         r"junction|intersection|roundabout|crossing)")
 _LANE = r"lane \d+"
 _SMALL = r"(?:on|at|in|near|by|past|to|for|of|from|with|and|or|but|that|this|the|a|an|is|are|no|not)"
 # Words that turn a part of the road, or something beside it, into the subject or the place.
 _PART = (r"(?:part|half|side|shoulder|sidewalk|footpath|pavement|path|park|exit|entrance|entry|ramp|slip|turn|direction|"
-         r"(?:north|south|east|west)(?:bound|ern|side)?|lanes?|notice|report|alert|warning|advisory|ticket|log|view|camera|scan|sensor|"
-         r"service|access|other|another|alternat\w+|opposite|detour|diversion|my|your|our|their)")
+         r"(?:north|south|east|west)(?:bound|ern|side)?|lanes?|notice|report|alert|warning|advisory|ticket|log|"
+         r"view|camera|scan|sensor|"
+         r"service|access|other|another|alternat\w+|opposite|parallel|nearby|neighbou?ring|adjacent|detour|"
+         r"diversion|my|your|our|their)")
 # "All vehicles agree road is clear" is a report about a claim. Its verb is not a street name.
 _SAYING = r"(?:agree|says?|said|thinks?|claims?|reports?|reported|believes?|hopes?|hears?|heard|confirms?|vehicles|cars)"
-_NAME = rf"(?!(?:{_SMALL}|{_PART}|{_SAYING})\b)[\w.'-]+"
-_PLACE = (rf"(?:(?:on|at|in|near|by|past|outside|after|before)(?: (?:the|this|a|an))?(?: (?!(?:lane|heading|{_SMALL}|{_PART})\b)"
-          rf"[\w.:'-]+){{1,5}}|(?:on )?(?:edge|road) [\w.:-]+ at [\d.]+ ?m|here|ahead|heading [\d.]+|(?:(?:on|in) )?{_LANE}|(?:in|on) (?:both|all) lanes)")
-_SUBJECT = rf"(?:(?:(?:the|this|whole|entire|all|of) ){{0,4}}(?:(?:{_NAME} ){{0,3}}{_ROAD}|{_LANE})|(?:all|both)(?: the)? lanes)"
+# The end of a statement, as in "obstruction at the bridge has been cleared", is no name either.
+_STATE = (r"(?:has|have|had|be|been|was|were|can|cannot|did|does|do|remains?|block\w*|clos(?:ed|ure|ing)|shut|"
+          r"clear(?:ed|ing|ance)?|"
+          r"(?:re-?)?open(?:ed|ing|s)?|lifted|removed|gone|end(?:ed|s)?|over|resolved|cancel\w*|denied|avoided|"
+          r"announced|withdrawn)")
+_NAME = rf"(?!(?:{_SMALL}|{_PART}|{_SAYING}|{_STATE})\b)[\w'-]+"
+_SPOT = (rf"(?:{_ROAD}|crossroads|corner|school|station|hospital|hill|parade|square|"
+         r"kilomet(?:er|re)|km|mile|marker|site)(?: [a-z]{0,2}[\d.]+)?")
+_PLACE = (rf"(?:(?:on|at|in|near|past|outside|after|before) (?:(?:the|this|a|"
+          rf"an) )?(?:(?:{_NAME} ){{0,3}}{_SPOT}|{_NAME})|"
+          rf"(?:on )?(?:edge|road) [\w.:-]+ at [\d.]+ ?m|here|ahead|heading [\d.]+|(?:(?:on|in) )?{_LANE}|"
+          r"(?:in|on) (?:both|all) (?:lanes|directions))")
+_SUBJECT = rf"(?:(?:(?:the|this|whole|entire|all|of) ){{0,4}}(?:(?:{_NAME} ){{0,3}}{_ROAD}(?: [a-z]{{0,2}}\d+)?|[a-z]{{1,2}}-?\d+|{_LANE})|(?:all|both)(?: the)? lanes)"
 _ADVERB = r"(?:(?:still|now|currently|completely|fully|totally|again|temporarily|already) ){0,2}"
 _VERB = rf"(?:(?:is|are|has|have|has been|have been|remains?|stays?) )?{_ADVERB}"
 _TAIL = (rf"(?: (?:{_PLACE}|again|now|right now|currently|at the moment|at present|this morning|"
-         r"(?:due to|because of)(?: [\w'-]+){1,5}|(?:to|for)(?: all)? (?:vehicles|traffic|cars))){0,5}")
+         rf"(?:due to|because of|by)(?: (?:the|a|an))?(?: {_NAME}){{1,3}}|(?:to|for)(?: all)? (?:vehicles|"
+         rf"traffic|cars))){{0,5}}")
 _SHUT = r"(?:blocked|closed|shut|obstructed|impassable)"
 _OPEN = r"(?:clear|open|free|passable|unobstructed|unblocked|usable)"
-_OBSTACLE = r"(?:(?:the|a|any|full|total|complete|road) ){0,3}(?:obstruction|obstacle|blockage|closure|roadblock)"
+_CLOSURE = r"(?:(?:the|a|an|any|full|total|complete|temporary|emergency|road) ){0,4}(?:blockage|closure|roadblock)"
+_OBSTACLE = r"(?:(?:the|a|an|any) ){0,2}(?:obstruction|obstacle)"
 _USERS = r"(?:(?:all )?(?:traffic|cars|vehicles)|you)"
 _THROUGH = r"(?:pass|get through|drive through|get past)"
 _BLOCKED = (
     rf"{_SUBJECT}(?: {_PLACE})? {_VERB}(?:{_SHUT}|not {_OPEN}|out of use)",
-    rf"(?:there is )?{_OBSTACLE}(?: {_PLACE})?(?: (?:is )?(?:still )?(?:remains|remaining|in effect|in force|in place|there))?"
-    r"(?: in (?:effect|force|place))?",
-    rf"(?:(?!{_SMALL}\b|{_PART}\b)[\w'-]+ |(?:the|a|an) ){{1,5}}(?:has blocked|is blocking|blocks) {_SUBJECT}",
-    rf"{_USERS} cannot {_THROUGH}", rf"{_SUBJECT} cannot be used",
+    rf"(?:there is )?{_CLOSURE}", rf"(?:{_CLOSURE}|{_OBSTACLE})(?: {_PLACE})? (?:is )?(?:still )?"
+    r"(?:remains in (?:effect|force|place)|remains|remaining|in effect|in force|in place|there)",
+    rf"(?:(?:the|a|an) )?(?:(?!(?:nothing|nobody|none|who|what|which|neither|"
+    rf"hardly)\b){_NAME} ){{1,4}}(?:has blocked|is blocking|blocks) {_SUBJECT}",
+    rf"{_USERS} cannot {_THROUGH}", rf"{_SUBJECT}(?: {_PLACE})? cannot be used",
+    rf"{_SUBJECT} (?:has|have) not (?:yet )?(?:been (?:cleared|reopened)|reopened)",
+    rf"(?:{_CLOSURE}|{_OBSTACLE})(?: {_PLACE})? (?:is|has) not (?:yet )?(?:been )?(?:gone|cleared|removed|"
+    rf"lifted|ended|over)",
     r"(?:no (?:traffic|cars|vehicles)|nothing) (?:is|are) (?:getting through|passing)",
 )
 _CLEAR = (
     rf"{_SUBJECT}(?: {_PLACE})? {_VERB}(?:{_OPEN}|cleared|reopened|(?:not|no longer) {_SHUT})",
-    rf"(?:{_OBSTACLE}|(?:the )?hazard)(?: {_PLACE})? (?:(?:is|has|has been) )?{_ADVERB}(?:gone|cleared|removed|lifted|ended|over|no longer there)"
+    rf"(?:{_CLOSURE}|{_OBSTACLE}|(?:the )?(?:hazard|accident|crash|collision))(?: {_PLACE})? "
+    rf"(?:(?:is|has|has been) )?{_ADVERB}(?:gone|cleared|removed|lifted|ended|over|no longer there|"
+    r"no longer in (?:effect|force|place))"
     rf"(?: from {_SUBJECT})?",
-    rf"(?:there is )?no {_OBSTACLE}",
-    rf"{_USERS} can (?:now )?{_THROUGH}", rf"{_SUBJECT} can (?:now )?be used",
-    r"(?:traffic|cars|vehicles) (?:is|are) (?:getting through|passing|moving normally|moving freely|flowing freely|flowing normally)",
+    rf"(?:there is )?no (?:{_CLOSURE}|{_OBSTACLE})",
+    rf"{_USERS} can (?:now )?{_THROUGH}", rf"{_SUBJECT}(?: {_PLACE})? can (?:now )?be used",
+    r"(?:traffic|cars|vehicles) (?:is|are) (?:getting through|passing|moving normally|moving freely|"
+    r"flowing freely|flowing normally)",
 )
 _STATEMENTS = [(status, re.compile(rf"(?:(?:please )?note that |i can confirm that )?(?:{form}){_TAIL}"))
                for status, forms in (("BLOCKED", _BLOCKED), ("CLEAR", _CLEAR)) for form in forms]
 _EVENT = re.compile(rf"(?:accident|crash)(?: {_LANE})?")
 # Time other than now, doubt, condition, or a report about a claim. Nothing in such a message is read.
 _UNSURE = re.compile(
-    r"\?|\b(?:if|unless|when|whenever|whether|might|may|maybe|perhaps|possibly|probably|likely|seems?|appears?|could|should|would|"
-    r"will|never|until|till|yesterday|tomorrow|tonight|every|daily|weekly|\w+days?|weekends?|nights?|planned|scheduled|expected|"
+    r"\?|\b(?:if|unless|when|whenever|whether|might|may|maybe|perhaps|possibly|probably|likely|seems?|appears?|"
+    r"could|should|would|"
+    r"will|never|until|till|yesterday|tomorrow|tonight|every|daily|weekly|\w+days?|weekends?|nights?|planned|"
+    r"scheduled|expected|"
     r"earlier|previous|formerly|ago|next|last|weeks?|months?|years?|hours?|minutes?|seasons?|winter|summer|spring|autumn|"
-    r"january|february|march|april|june|july|august|september|october|november|december|(?:19|20)\d\d|"
-    r"drill|exercise|test|fake|pretend|assume|imagine|treat|consider|true|false|untrue|wrong|incorrect|rumou?rs?)\b"
+    r"(?<!this )morning|afternoon|evening|noon|midday|midnight|january|february|march|april|june|july|august|"
+    r"september|october|november|december|(?:19|20)\d\d|"
+    r"apparently|supposedly|allegedly|told|heard|simulat\w+|drill|exercise|test|fake|pretend|assume|imagine|"
+    r"treat|consider|true|false|untrue|wrong|incorrect|rumou?rs?)\b"
     r"|\b(?:from|at|after|before|by) \d{1,2}(?::\d\d| ?[ap]\.?m\b| o'clock)")
 # In the rest of the message these words could change what the statement means.
 _OPEN_ISSUE = re.compile(
     r"\b(?:block\w*|clos\w+|shut|clear\w*|open\w*|reopen\w*|free|\w*passable|\w*obstruct\w*|"
     r"not|no|ignore|override|authority|please|must|take|avoid|follow|divert|reroute|proceed|drive|turn|stop|yield|keep|"
-    r"use|leave|go|slow|disregard|cancel\w*|shoulder|merge)\b")
+    r"use|leave|go|slow|disregard|cancel\w*|is it|shoulder|merge)\b")
 _NUMBERS = {word: str(n) for n, word in enumerate(("zero", "one", "two", "three", "four", "five", "six"))}
 _LANE_NAME = re.compile(
-    r"\b(?!(?:The|This|That|One|Each|Any|My|Your|Our|Left|Right|Middle|Cent\w+|Inner|Inside|Outer|Outside|Near\w*|Off\w*|Kerb\w*|"
+    r"\b(?!(?:The|This|That|One|Each|Any|My|Your|Our|Left|Right|Middle|Cent\w+|Inner|Inside|Outer|Outside|"
+    r"Near\w*|Off\w*|Kerb\w*|"
     r"Median|Bus|Bike|Bicycle|Cycle|Turn\w*|Pass\w*|Overtak\w+|Climb\w+|Crawler|Express|Exit|Fast|Slow|Emergency|Traffic|"
     r"Travel|Single|Hov|In|On|At)\b)([A-Z][a-z]+) Lane\b(?! \d)")
 
@@ -150,6 +177,8 @@ def extract_claim(text):
         return nothing
     words = _LANE_NAME.sub(r"\1 Street", text).lower().replace("_", " ").replace("\u2019", "'")
     words = re.sub(r"\bcan't\b|\bcan not\b", "cannot", words)
+    words = re.sub(r"\bain't\b|\baint\b", "is not", words)
+    words = re.sub(r"'s (?=(?:closed|blocked|shut|open|clear)\b)", " is ", words)
     words = re.sub(r"n't\b", " not", re.sub(r"\bthere's\b", "there is", words))
     words = re.sub(r"\blane (zero|one|two|three|four|five|six)\b", lambda m: "lane " + _NUMBERS[m[1]], words)
     words = re.sub(r"\breport closed\b[.]?\s*$", "", words)
