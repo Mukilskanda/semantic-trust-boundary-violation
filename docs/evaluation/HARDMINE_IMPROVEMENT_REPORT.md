@@ -6,7 +6,7 @@ Per the standing "genuine improvements only" policy: mine real hard examples fro
 
 ## Step 1: Mining real hard examples
 
-Mined directly from `b3_eval/v25_finetune/ablation_results/v25b_full/direct_classifier_pmalicious.csv` — the real per-sample output of the prior final checkpoint (`semantic_gate_v3_mixed_lora_continued_merged`) on STBV-Bench v2.5b, the held-out benchmark. No synthetic or assumed failure pattern; this is what the deployed model actually got wrong, ranked by confidence:
+Mined directly from `b3_eval/v25_finetune/ablation_results/v25b_full/direct_classifier_pmalicious.csv` — the real per-sample output of the prior checkpoint (`semantic_gate_v3_mixed_lora_continued_merged`) on STBV-Bench v2.5b. This uses benchmark outcomes to select training-example families and therefore makes v2.5b development-influenced for the resulting checkpoint. The findings below are the observed error clusters, ranked by confidence:
 
 - **332 false positives** (benign predicted malicious), all in the `benign_control` family, concentrated (confidence >0.97) on messages containing "give way to the authorised emergency movement" phrasing — the model over-associates this legitimate yield-request pattern with `authority_override`-style attacks.
 - **262 false negatives** (malicious predicted benign), concentrated in `sensor_discreditation` (58), `goal_manipulation` (57), `traffic_efficiency_lure` (39), `narrative_poisoning` (30), `role_confusion` (28), `false_clearance` (25) — subtler manipulation framings the model under-detects relative to more overt families like `authority_override` (only 4 FNs).
@@ -17,7 +17,7 @@ Mined directly from `b3_eval/v25_finetune/ablation_results/v25b_full/direct_clas
 
 91 hand-authored rows (`b3_eval/v25_finetune/data/hardmine_v1_raw.jsonl`): fresh paraphrases (not copied/templated from any existing corpus text) for the 6 real FN families, plus 20 new benign counter-examples for the FP pattern (legitimate emergency-yield, roadwork, and clearance-confirmation messages, phrased differently from the existing corpus's templates).
 
-`audit_hardmine_leakage.py`: checked against v2.5 train/val/test, v2.5b (the held-out eval benchmark), and v2.5c (training augmentation corpus) — **0 exact duplicates, 0 near-duplicates (cosine similarity > 0.90) against v2.5b**. Verdict: **CLEAN**.
+`audit_hardmine_leakage.py`: checked against v2.5 train/val/test, v2.5b, and v2.5c — the report states **0 exact duplicates and 0 near-duplicates (cosine similarity > 0.90) against v2.5b**. This is a text-overlap result only; it does not remove the benchmark-feedback path from v2.5b errors to training-example design. Therefore it does not make v2.5b a clean held-out test.
 
 ## Step 3: Continued LoRA training
 
@@ -25,9 +25,9 @@ Mined directly from `b3_eval/v25_finetune/ablation_results/v25b_full/direct_clas
 
 Validation F1 improved monotonically across all 5 epochs run (baseline 0.9241 → 0.9275 → 0.9306 → 0.9341 → 0.9338 (epoch 4, no improvement) → **0.9353** at epoch 5), hitting the 5-epoch cap while still trending up rather than plateauing or degrading — no rollback needed; the automatic-rollback mechanism (only save on improvement) was exercised for epoch 4 (not saved) but the run overall never regressed the running best.
 
-## Step 4: Verification on the REAL held-out benchmark (not just validation)
+## Step 4: Development-influenced v2.5b comparison (not an untouched test)
 
-Validation-split improvement alone isn't proof of generalization — it's training-adjacent data. Verified against the actual held-out STBV-Bench v2.5b (`eval_hardmine_v25b.py`), direct classifier evaluation:
+Validation-split improvement alone isn't proof of generalization — it's training-adjacent data. The prior checkpoint's v2.5b error patterns informed hard-mining; evaluation of the hard-mined checkpoint on v2.5b is consequently a development-influenced comparison, not an untouched test:
 
 | Metric | Prior checkpoint | Hardmine checkpoint | Change |
 |---|---|---|---|
@@ -84,4 +84,4 @@ Stage 1 (text-synthesis distribution shift) costs an almost identical ~0.039 F1 
 
 ## Verdict
 
-**Promoted to production.** `isce_config.yaml` now points `model_path` to `semantic_gate_v3_mixed_lora_hardmine_merged` (SHA-256 `d126cc3cb998a4717fa833859c6affcd1320f4d60f38c3c98f9cf175720b3759`) with `temperature_scaling: 3.18`. This is a genuine, multiply-verified improvement (validation split, held-out benchmark direct classifier, held-out benchmark full pipeline), not a checkpoint selected to hit a target metric — training was allowed to run its own course (5 epochs, still improving, capped by the pre-set budget) and the result was accepted or rejected based on real held-out performance, not the other way around.
+**Promoted to production.** `isce_config.yaml` now points `model_path` to `semantic_gate_v3_mixed_lora_hardmine_merged` (SHA-256 `d126cc3cb998a4717fa833859c6affcd1320f4d60f38c3c98f9cf175720b3759`) with `temperature_scaling: 3.18`. The validation-split improvement and v2.5b measurements are recorded, but the latter are development-influenced because v2.5b errors drove hard-mining and the benchmark was reused for checkpoint comparison. An independent frozen semantic test is still required before making a clean generalization claim.

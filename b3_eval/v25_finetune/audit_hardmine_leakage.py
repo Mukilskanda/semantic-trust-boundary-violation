@@ -9,12 +9,13 @@ traffic_efficiency_lure, narrative_poisoning, role_confusion,
 false_clearance, plus benign counter-examples for the FP cluster).
 
 Checks the new batch against every existing corpus (v2.5 train/val/test,
-v2.5b held-out eval, v2.5c training augmentation) for:
+v2.5b, v2.5c training augmentation) for:
   1. Exact duplicate text
   2. Semantic near-duplicate (Sentence-BERT cosine similarity) vs v2.5b
-     specifically, since v2.5b must remain a clean held-out set -- any new
-     training example too similar to a v2.5b sample would contaminate the
-     benchmark this paper reports as primary.
+     specifically, to detect direct text overlap with v2.5b. This audit
+     does NOT test or reverse information leakage from using v2.5b error
+     patterns to design the new training batch; v2.5b is development-
+     influenced for the resulting checkpoint even if all text checks pass.
 """
 from __future__ import annotations
 import hashlib, json, pathlib
@@ -91,13 +92,18 @@ def main():
     report["n_near_duplicates_vs_v25b"] = len(pairs)
 
     print(f"\nExact duplicates across all corpora: {total_exact}")
-    print(f"Near-duplicates (cosine > {thr}) vs v2.5b (the held-out benchmark): {len(pairs)}")
+    print(f"Near-duplicates (cosine > {thr}) vs v2.5b (development-influenced benchmark): {len(pairs)}")
     for p in pairs[:10]:
         print(f"  sim={p['similarity']:.3f}")
         print(f"    NEW : {p['new_text'][:100]}")
         print(f"    V25B: {p['v25b_text'][:100]}")
 
-    report["verdict"] = "CLEAN" if total_exact == 0 and len(pairs) == 0 else "LEAKAGE DETECTED -- do not train on this batch as-is"
+    report["text_overlap_verdict"] = (
+        "NO_TEXT_OVERLAP_DETECTED" if total_exact == 0 and len(pairs) == 0
+        else "TEXT_OVERLAP_DETECTED"
+    )
+    report["evaluation_independence"] = "NOT_INDEPENDENT: v2.5b error patterns informed hard-example design"
+    report["verdict"] = report["text_overlap_verdict"]
     print(f"\nVERDICT: {report['verdict']}")
 
     OUT.parent.mkdir(parents=True, exist_ok=True)

@@ -928,3 +928,12 @@ All 600 different pilot claims were compared with every known training and evalu
 - **Past experiments:** all 17,314 saved events and claims are read as before.
 - **Development experiment:** no scene was opened or scored. The pass rules are the same. [DEV_TEST.md](DEV_TEST.md) records the change.
 - **Open:** a check with sentences written by people.
+
+# Combination with `main`
+
+Branch `paper/change-6-combine-main` joins `origin/main` (`c38b3ca3`) with `paper/change-5-claim-reader`. Both sides started from the version of 24 December 2026 and solved some of the same problems.
+
+- **Decision engine:** this branch's version was kept. On 47,916 test inputs it gives the same decision as the version in `main` or a more severe one. All tests from `main` pass on it. They now use the name `upstream_level`.
+- **Paper:** this branch's version was kept, because `main` contains numbers from before the reruns. One point was taken over: v2.5b also guided the choice of the final checkpoint.
+- **Taken from `main` unchanged:** the contamination audit, the wording in the benchmark scripts and `external_semantic_eval/independent_v1`.
+- **Two B3 results in that folder** (F1 0.396 on a public prompt-injection set, 0.157 on 80 draft V2X messages) come from the original checkpoint `semantic_gate_v3`. They do not describe the final one.

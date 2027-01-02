@@ -5,7 +5,7 @@ SCRATCH / read-only analysis script. Does NOT modify any production file.
 
 Purpose: sweep the Trust Decision Engine's tau_L threshold
 (TrustPolicy.cryptographic_reject_below, default 0.40) across the SAME
-full STBV-Bench v2.5b held-out set (n=10,098) used to produce
+full STBV-Bench v2.5b development-influenced set (n=10,098) used to produce
 b3_eval/v25_finetune/ablation_results/v25b_full_hardmine/config_5.csv
 (the paper's headline Full-STBV numbers), using the SAME checkpoint
 (semantic_gate_v3_mixed_lora_hardmine_merged, T=3.18) and the SAME

@@ -13,9 +13,11 @@ false_clearance), plus benign counter-examples for the highest-confidence
 false-positive pattern (benign "give way to authorised emergency
 movement" messages over-triggering as authority-override-like).
 
-Leakage-audited clean against v2.5, v2.5b, v2.5c
-(audit_hardmine_leakage.py, 0 exact duplicates, 0 near-duplicates >0.90
-cosine vs the held-out v2.5b benchmark).
+Text-overlap-audited against v2.5, v2.5b, and v2.5c (audit_hardmine_leakage.py;
+the report records 0 exact duplicates and 0 near-duplicates >0.90 cosine
+against v2.5b). The v2.5b error patterns informed this batch's design, so
+v2.5b is development-influenced for the resulting checkpoint despite the
+reported lack of text near-duplicates.
 
 Same true-continuation pattern as train_lora_continue.py: loads the
 existing adapter's weights via PeftModel.from_pretrained(..., is_trainable=True),

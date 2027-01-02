@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - paper/change-1-trust-engine
+      - paper/change-6-combine-main
   pull_request:
     branches:
       - main
