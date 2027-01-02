@@ -923,7 +923,8 @@ All 600 different pilot claims were compared with every known training and evalu
 2 January 2027, branch `paper/change-5-claim-reader`. Details are in [CLAIM_READER_FIX.md](CLAIM_READER_FIX.md).
 
 - **Changed:** `extract_claim` reads whole statements about the present and no longer single words. Unclear messages stay unread.
-- **First attempts on 142 new sentences:** 46 of 60 road claims read correctly, 3 of 82 others read wrongly. The errors were then fixed, so later scores on these sentences are no test.
+- **Instructions:** the claim in "Lane 2 is closed, use lane 1" is read too. The instruction is set aside. The team decided this on 2 January 2027.
+- **First attempts on 202 new sentences:** 72 of 90 road claims read correctly, 6 of 112 others read wrongly. The errors were then fixed, so later scores on these sentences are no test.
 - **Past experiments:** all 17,314 saved events and claims are read as before.
 - **Development experiment:** no scene was opened or scored. The pass rules are the same. [DEV_TEST.md](DEV_TEST.md) records the change.
-- **Open:** a check with sentences written by people, and whether claims with an instruction should be read.
+- **Open:** a check with sentences written by people.

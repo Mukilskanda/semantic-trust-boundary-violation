@@ -19,7 +19,7 @@ Branch `paper/change-2-assignment` starts at `8e4c3461`. It changes no productio
 
 1. Receiver sampling every 0.5 s or 0.1 s in place of 1 s. Fewer honest timeouts, no false forward in the tests.
 2. Repair of the word swaps that damage words (`_generate_tta_variants`). It changes every recorded probability.
-3. The claim reader is repaired, see [CLAIM_READER_FIX.md](CLAIM_READER_FIX.md). Open: should it also read a claim that comes with an instruction ("closed, take the ring road")? Decide before the 120 development scenes are scored.
+3. The claim reader is repaired, see [CLAIM_READER_FIX.md](CLAIM_READER_FIX.md). It must not change after the first of the 120 development scenes has been scored. Sentences written by people should test it before that.
 4. Yager fusion or the simpler maximum rule. Both raise the same alerts.
 5. Whether the sealed test scores the sensor readings. The path is ready and switched off.
 6. Whether to collect human-written situations for a B3 that reads evidence.

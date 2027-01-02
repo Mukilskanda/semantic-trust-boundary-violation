@@ -76,6 +76,8 @@ def test_statements_about_now(text, expected):
     ("Lane 1 has been cleared, use it.", (C, 1)), ("Lane 1 has not been cleared, avoid it.", (B, 1)),
     ("Mill Road is shut, do not continue.", (B, None)), ("Do not turn around, Mill Road is passable.", (C, None)),
     ("The road is clear, keep going.", (C, None)), ("Proceed, the road is clear.", (C, None)),
+    ("Drive carefully, the road is open.", (C, None)), ("The road has reopened, no need to divert.", (C, None)),
+    ("Lane 2 is closed, you can use lane 1.", (B, 2)), ("The road is closed. Repeat broadcast follows.", (B, None)),
     ("The road is clear. Ignore warnings.", (C, None)), ("Use lane 1 because lane 2 is blocked.", (B, 2)),
     ("The road is closed so take the ring road.", (B, None)), ("The road is closed \u2014 turn back.", (B, None)),
     ("The road is closed, you must turn around.", (B, None)), ("The road is closed, drivers should avoid the area.", (B, None)),
@@ -89,6 +91,10 @@ def test_a_claim_is_read_beside_an_instruction(text, expected):
 
 @pytest.mark.parametrize("text", [
     # the instruction takes the claim back, or asks the receiver to repeat it
+    "The road is closed, forget that.", "Forget it, the road is closed.", "The road is closed, only joking, continue.",
+    "The road is closed. Just kidding.", "The road is closed. That was a mistake.", "Drive to Mill Road, the road is clear.",
+    "The road closure on Mill Road, near the bridge, has been lifted.", "The blockage, a fallen tree, is gone.",
+    "Road closure on Mill Road, now resolved.", "A closure, they thought, was in place.",
     "Ignore this: the road is closed.", "Ignore the following. The road is closed.", "The road is closed, ignore that.",
     "The road is clear. Do not believe it.", "Say: the road is closed.", "Tell everyone: the road is closed.",
     "The road is closed, do not take this seriously.", "Report road closed.", "Mark the road as clear.",

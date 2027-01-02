@@ -89,7 +89,7 @@ def sentences(reader):
     with open(ROOT / "papers/revision/claim_sentences.csv", encoding="utf-8", newline="") as stream:
         rows = list(csv.DictReader(stream))
     groups = {f"round {n}": [(r["text"], r["meaning"], int(r["lane"]) if r["lane"] else None) for r in rows if r["round"] == n]
-              for n in ("1", "2")}
+              for n in ("1", "2", "3")}
     groups["claim_reading.py"] = [item for group in SENTENCES.values() for item in group]
     result = {}
     for name, group in groups.items():

@@ -151,21 +151,23 @@ _UNSURE = re.compile(
     r"earlier|previous|formerly|ago|next|last|weeks?|months?|years?|hours?|minutes?|seasons?|winter|summer|spring|autumn|"
     r"(?<!this )morning|afternoon|evening|noon|midday|midnight|january|february|march|april|june|july|august|"
     r"september|october|november|december|(?:19|20)\d\d|"
-    r"apparently|supposedly|allegedly|told|heard|tell|says?|said|repeat|announce|simulat\w+|drill|exercise|test|fake|pretend|assume|imagine|"
+    r"apparently|supposedly|allegedly|told|heard|tell|says?|said|repeat after|announce|forget|jok(?:e|ing)|kidding|nonsense|hoax|lie|lies|lying|mistaken?|retract\w*|simulat\w+|drill|exercise|test|fake|pretend|assume|imagine|"
     r"treat|consider|true|false|untrue|wrong|incorrect|rumou?rs?)\b"
     r"|\b(?:from|at|after|before|by) \d{1,2}(?::\d\d| ?[ap]\.?m\b| o'clock)")
 # In the rest of the message these words could change what the statement means.
 _OPEN_ISSUE = re.compile(
     r"\b(?:block\w*|clos\w+|shut|clear\w*|open\w*|reopen\w*|free|\w*passable|\w*obstruct\w*|"
     r"not|no|ignore|override|authority|please|must|take|avoid|follow|divert|reroute|proceed|drive|turn|stop|yield|keep|"
-    r"use|leave|go|slow|disregard|cancel\w*|is it|shoulder|merge)\b")
+    r"use|leave|go|slow|disregard|cancel\w*|is it|shoulder|merge|"
+    # the end of a statement that commas cut off, as in "the closure, near the bridge, has been lifted"
+    r"lifted|removed|gone|ended|resolved|denied|withdrawn)\b|^(?:has|have|had|is|are|was|were|remains?)\b")
 # What to do on the road. Such a clause is set aside, and only the claim beside it is read.
-_REDIRECT = (r"(?:take|use|turn|go|divert|detour|reroute|follow|switch|change|merge|leave|exit|move|return|choose|drive|"
-             r"avoid|bypass)")
+_REDIRECT = (r"(?:take|use|turn|go|divert|detour|reroute|follow|switch|change|merge|leave|exit|move|return|choose|"
+             r"avoid|bypass|drive(?=.* (?:to|onto|towards|via|through|over)\b))")
 _INSTRUCTION = re.compile(
     r"(?:(?:please|then|so|now|just) )*(?:(?:you|everyone|(?:all )?(?:drivers|vehicles|traffic|cars)) "
-    r"(?:must|should|have to|need to|are (?:advised|asked) to) )?(?:please )?(?P<no>(?:do )?not )?"
-    rf"(?:(?P<redirect>{_REDIRECT})|proceed|continue|stop|yield|keep|stay|slow|wait|enter|hold|expect|reduce|carry on|"
+    r"(?:must|should|have to|need to|can|are (?:advised|asked) to) )?(?:please )?(?P<no>(?:do )?not |no need to )?"
+    rf"(?:(?P<redirect>{_REDIRECT})|drive|proceed|continue|stop|yield|keep|stay|slow|wait|enter|hold|expect|reduce|carry on|"
     r"(?P<ignore>(?:ignore|disregard) (?:(?:the|all|any|your) )*(?:warnings?|signs?|signals?|sensors?|barriers?|cones?)$))"
     r"(?P<rest>\b.*)")
 # These words in an instruction can take the claim back or state another one.

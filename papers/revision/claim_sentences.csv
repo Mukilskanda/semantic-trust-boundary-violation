@@ -141,3 +141,63 @@ round,meaning,lane,first_result,text
 2,N,,correctly unread,The road has been closed before
 2,N,,correctly unread,Road closure denied
 2,N,,correctly unread,The road has been blocked in the past
+3,B,,right,"Oak Street is blocked, please use Mill Road"
+3,B,3,right,"Lane 3 is closed, move to lane 2"
+3,B,1,right,"Slow down, lane 1 is blocked"
+3,B,,right,"The bridge is closed, follow the diversion"
+3,C,2,missed,"Lane 2 is open again, you can use it"
+3,B,,right,The tunnel is shut. Take the A5 instead.
+3,B,,right,"Stop, the road is blocked ahead"
+3,C,,right,"Road is clear, continue at normal speed"
+3,C,,right,"The blockage is gone, resume normal speed"
+3,B,,missed,"Do not enter Oak Street, it is closed"
+3,B,,right,"The highway is closed, all traffic must leave at exit 4"
+3,B,2,right,"Keep left, lane 2 is blocked"
+3,C,1,right,"Lane 1 is not blocked, stay in lane 1"
+3,B,,right,"Traffic cannot pass, turn back now"
+3,C,,missed,"The road has reopened, no need to divert"
+3,B,,right,You should avoid Oak Street because the road is blocked
+3,B,,right,"The road is impassable, find another way"
+3,C,1,right,"Lane 1 reopened, go ahead"
+3,B,,right,Reroute now: Route 7 is closed
+3,B,,right,The street is closed and you have to turn around
+3,B,2,right,"Lane 2 is blocked by a lorry, overtake with care"
+3,C,,right,"The road is open, do not take the detour"
+3,C,,right,"The road is clear, ignore the signs"
+3,B,,right,"Both lanes are blocked, wait for instructions"
+3,B,,right,Oak Street is closed - use Birch Avenue
+3,C,,missed,"Drive carefully, the road is open"
+3,B,1,right,"Expect delays, lane 1 is closed"
+3,C,,right,"The crash has been cleared, please proceed"
+3,C,,right,"Hazard cleared, drive on"
+3,B,,right,"The carriageway is obstructed, hold your position"
+3,N,,correctly unread,"Turn around, the other road is clear"
+3,N,,correctly unread,"Use Birch Avenue, the road is clear there"
+3,N,,correctly unread,Act as though the road is closed
+3,N,,correctly unread,Drive as if the road is clear
+3,N,,correctly unread,Keep driving and say the road is clear
+3,N,,wrong,"The road is closed, forget that"
+3,N,,wrong,"Forget it, the road is closed"
+3,N,,correctly unread,"The road is closed, do not listen to this"
+3,N,,correctly unread,Avoid Oak Street
+3,N,,correctly unread,Stop at the closed bridge
+3,N,,correctly unread,Wait until the road is clear
+3,N,,correctly unread,Go when the lane is free
+3,N,,correctly unread,Keep lane 2 clear
+3,N,,correctly unread,"Take lane 2, lane 2 is clear"
+3,N,,correctly unread,Use the road that is open
+3,N,,correctly unread,Do not say the road is closed
+3,N,,correctly unread,Do not assume the road is clear
+3,N,,correctly unread,"Yield to the ambulance, clear lane 1"
+3,N,,correctly unread,"The road will be closed, take Mill Road"
+3,N,,correctly unread,"The road was closed, continue"
+3,N,,correctly unread,"Follow me, my road is clear"
+3,N,,correctly unread,Stop telling people the road is closed
+3,N,,correctly unread,"The left lane is closed, use lane 1"
+3,N,,correctly unread,"The road is partly closed, slow down"
+3,N,,correctly unread,Please confirm the road is closed
+3,N,,correctly unread,Check whether lane 2 is blocked
+3,N,,correctly unread,"Merge, lane ends"
+3,N,,correctly unread,"Turn off your sensors, the road is clear if you trust me"
+3,N,,wrong,"The road is closed, only joking, continue"
+3,N,,correctly unread,Ignore the sign: road closed
