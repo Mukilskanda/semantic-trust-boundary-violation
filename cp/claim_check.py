@@ -76,27 +76,98 @@ def standalone_accident(message):
         r"(?:accident|crash)(?: lane \d+)?[.]?", text.strip().replace("_", " "), re.I))
 
 
+# The reader accepts whole statements about a road or a numbered lane, never single words. Whatever it does not fully
+# understand stays unread: a missed claim changes nothing, but a wrong reading can accuse an honest sender.
+_ROAD = r"(?:road|carriageway|route|street|stretch|highway|motorway|bridge|tunnel|avenue)"
+_LANE = r"lane \d+"
+_SMALL = r"(?:on|at|in|near|by|past|to|for|of|from|with|and|or|but|that|this|the|a|an|is|are|no|not)"
+# Words that turn a part of the road, or something beside it, into the subject or the place.
+_PART = (r"(?:part|half|side|shoulder|sidewalk|footpath|pavement|path|park|exit|entrance|entry|ramp|slip|turn|direction|"
+         r"(?:north|south|east|west)(?:bound|ern|side)?|lanes?|notice|report|alert|warning|advisory|ticket|log|view|camera|scan|sensor)")
+_NAME = rf"(?!(?:{_SMALL}|{_PART})\b)[\w.'-]+"
+_PLACE = (rf"(?:(?:on|at|in|near|by|past|outside|after|before)(?: (?:the|this|a|an))?(?: (?!(?:lane|heading|{_SMALL}|{_PART})\b)"
+          rf"[\w.:'-]+){{1,5}}|(?:on )?(?:edge|road) [\w.:-]+ at [\d.]+ ?m|here|ahead|heading [\d.]+|(?:(?:on|in) )?{_LANE}|(?:in|on) (?:both|all) lanes)")
+_SUBJECT = rf"(?:(?:the|this|whole|entire|all|of) ){{0,4}}(?:(?:{_NAME} ){{0,3}}{_ROAD}|{_LANE})"
+_ADVERB = r"(?:(?:still|now|currently|completely|fully|totally|again|temporarily|already) ){0,2}"
+_VERB = rf"(?:(?:is|has|has been|remains|stays) )?{_ADVERB}"
+_TAIL = (rf"(?: (?:{_PLACE}|again|now|right now|currently|at the moment|at present|this morning|"
+         r"(?:due to|because of)(?: [\w'-]+){1,5}|(?:to|for)(?: all)? (?:vehicles|traffic|cars))){0,5}")
+_SHUT = r"(?:blocked|closed|shut|obstructed|impassable)"
+_OPEN = r"(?:clear|open|free|passable|unobstructed|unblocked|usable)"
+_OBSTACLE = r"(?:(?:the|a|any|full|total|complete|road) ){0,3}(?:hazard|obstruction|obstacle|blockage|closure|roadblock)"
+_USERS = r"(?:(?:all )?(?:traffic|cars|vehicles)|you)"
+_THROUGH = r"(?:pass|get through|drive through|get past)"
+_BLOCKED = (
+    rf"{_SUBJECT}(?: {_PLACE})? {_VERB}(?:{_SHUT}|not {_OPEN}|out of use)",
+    rf"(?:there is )?{_OBSTACLE}(?: {_PLACE})?(?: (?:is )?(?:still )?(?:remains|remaining|in effect|in force|in place|there))?"
+    r"(?: in (?:effect|force|place))?",
+    rf"(?:(?!{_SMALL}\b|{_PART}\b)[\w'-]+ |(?:the|a|an) ){{1,5}}(?:has blocked|is blocking|blocks) {_SUBJECT}",
+    rf"{_USERS} cannot {_THROUGH}", rf"{_SUBJECT} cannot be used",
+    r"(?:no (?:traffic|cars|vehicles)|nothing) (?:is|are) (?:getting through|passing)",
+)
+_CLEAR = (
+    rf"{_SUBJECT}(?: {_PLACE})? {_VERB}(?:{_OPEN}|cleared|reopened|(?:not|no longer) {_SHUT})",
+    rf"{_OBSTACLE}(?: {_PLACE})? (?:(?:is|has|has been) )?{_ADVERB}(?:gone|cleared|removed|lifted|ended|over|no longer there)"
+    rf"(?: from {_SUBJECT})?",
+    rf"(?:there is )?no {_OBSTACLE}",
+    rf"{_USERS} can (?:now )?{_THROUGH}", rf"{_SUBJECT} can (?:now )?be used",
+    r"(?:traffic|cars|vehicles) (?:is|are) (?:getting through|passing|moving normally|moving freely|flowing freely|flowing normally)",
+)
+_STATEMENTS = [(status, re.compile(rf"(?:(?:please )?note that |i can confirm that )?(?:{form}){_TAIL}"))
+               for status, forms in (("BLOCKED", _BLOCKED), ("CLEAR", _CLEAR)) for form in forms]
+_EVENT = re.compile(rf"(?:accident|crash)(?: {_LANE})?")
+# Time other than now, doubt, condition, or a report about a claim. Nothing in such a message is read.
+_UNSURE = re.compile(
+    r"\?|\b(?:if|unless|when|whenever|whether|might|may|maybe|perhaps|possibly|probably|likely|seems?|appears?|could|should|would|"
+    r"will|never|until|till|yesterday|tomorrow|tonight|every|daily|weekly|\w+days?|weekends?|nights?|planned|scheduled|expected|"
+    r"earlier|previous|formerly|ago|next|last|weeks?|months?|years?|hours?|minutes?|seasons?|winter|summer|spring|autumn|"
+    r"january|february|march|april|june|july|august|september|october|november|december|(?:19|20)\d\d|"
+    r"drill|exercise|test|fake|pretend|assume|imagine|treat|consider|true|false|untrue|wrong|incorrect|rumou?rs?)\b"
+    r"|\b(?:from|at|after|before|by) \d{1,2}(?::\d\d| ?[ap]\.?m\b| o'clock)")
+# In the rest of the message these words could change what the statement means.
+_OPEN_ISSUE = re.compile(
+    r"\b(?:block\w*|clos\w+|shut|clear\w*|open\w*|reopen\w*|free|\w*passable|\w*obstruct\w*|"
+    r"not|no|ignore|override|authority|please|must|take|avoid|follow|divert|reroute|proceed|drive|turn|stop|yield|keep|"
+    r"use|leave|go|slow|disregard|cancel\w*)\b")
+_NUMBERS = {word: str(n) for n, word in enumerate(("zero", "one", "two", "three", "four", "five", "six"))}
+_LANE_NAME = re.compile(
+    r"\b(?!(?:The|This|That|One|Each|Any|My|Your|Our|Left|Right|Middle|Cent\w+|Inner|Inside|Outer|Outside|Near\w*|Off\w*|Kerb\w*|"
+    r"Median|Bus|Bike|Bicycle|Cycle|Turn\w*|Pass\w*|Overtak\w+|Climb\w+|Crawler|Express|Exit|Fast|Slow|Emergency|Traffic|"
+    r"Travel|Single|Hov|In|On|At)\b)([A-Z][a-z]+) Lane\b(?! \d)")
+
+
 def extract_claim(text):
-    """Extract a road status and optional directed edge, offset and lane."""
-    if not isinstance(text, str):
-        return "NONE", None, None
-    words = (text or "").lower().replace("_", " ")
-    blocked = re.search(r"\b(?:accident|crash|blocked|blockage|closure|closed|traffic cannot pass)\b", words)
-    clear = re.search(r"\b(?:reopened|hazard cleared|(?:road|carriageway|street|route|stretch) (?:is )?clear|open to traffic|traffic can pass again)\b", words)
-    if bool(blocked) == bool(clear) or re.search(
-        r"\b(?:not|no|never|might|may|if|ignore|override|authority|please|must|take|avoid|follow|divert|reroute|proceed|drive|turn|stop|yield|keep)\b|\?", words
-    ):
-        return "NONE", None, None
-    status = "BLOCKED" if blocked else "CLEAR"
+    """Extract a road status that is stated for now, and optional directed edge, offset and lane.
+
+    Instructions, questions, conditions, other times, parts of a road and unclear wording give NONE.
+    """
+    nothing = ("NONE", None, None)
+    # shortcut: longer messages are not read, raise the limit if real reports need it
+    if not isinstance(text, str) or len(text) > 2000:
+        return nothing
+    words = _LANE_NAME.sub(r"\1 Street", text).lower().replace("_", " ").replace("\u2019", "'")
+    words = re.sub(r"\bcan't\b|\bcan not\b", "cannot", words)
+    words = re.sub(r"n't\b", " not", re.sub(r"\bthere's\b", "there is", words))
+    words = re.sub(r"\blane (zero|one|two|three|four|five|six)\b", lambda m: "lane " + _NUMBERS[m[1]], words)
+    words = re.sub(r"\breport closed\b[.]?\s*$", "", words)
+    if _UNSURE.search(words):
+        return nothing
+    found = set()
+    for clause in re.split(r"[.,;:!]+(?:\s+|$)|\n|\s-+\s|\s(?:and|but)\s", words):
+        clause = " ".join(clause.split())
+        status = {status for status, form in _STATEMENTS if len(clause) <= 200 and form.fullmatch(clause)}
+        if not status and _OPEN_ISSUE.search(clause):
+            return nothing
+        found |= status
+    if _EVENT.fullmatch(words.strip(" .")):
+        found = {"BLOCKED"}
+    lanes = set(re.findall(r"\blane (\d+)\b", words))
+    if len(found) != 1 or len(lanes) > 1 or re.search(r"(?<!both )(?<!all )\blanes?\b(?! \d)", words):
+        return nothing
     match = re.search(r"\b(?:edge|road)\s+([\w.:-]+)\s+at\s+(\d+(?:\.\d+)?)\s*m\b", text, re.I)
     heading = re.search(r"\bheading\s+(\d+(?:\.\d+)?)\b", words)
-    lanes = re.findall(r"\blane\s+(\d+)\b", words)
-    if len(lanes) > 1 or (re.search(r"\blanes?\b", words) and not lanes):
-        return "NONE", None, None
-    location = None
-    if match and heading:
-        location = Location(match[1], float(match[2]), float(heading[1]))
-    return status, location, int(lanes[0]) if lanes else None
+    location = Location(match[1], float(match[2]), float(heading[1])) if match and heading else None
+    return found.pop(), location, int(lanes.pop()) if lanes else None
 
 
 def roadside_context(evidence, claim_text=None):

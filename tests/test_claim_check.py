@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from b1_scsv.models import ValidationAssessment
-from cp.claim_check import Location, PeerState, RoadsideObservation, check_claim, extract_claim
+from cp.claim_check import Location, PeerState, RoadsideObservation, check_claim, extract_claim, standalone_road_status
 from deployment_eval.carla_bridge import VehicleSnapshot, build_cam_message
 from pipeline.orchestrator import ISCEPipeline
 from trust_engine.decision_engine import TrustDecisionEngine
@@ -26,7 +26,7 @@ def verdict(peers, status="BLOCKED", site=SITE, lane=0):
 
 @pytest.mark.parametrize("text, status", [
     ("road_closure", "BLOCKED"), ("accident", "BLOCKED"), ("hazard_cleared", "CLEAR"),
-    ("Road reopened", "CLEAR"), ("road not blocked", "NONE"), ("avoid closed road", "NONE"),
+    ("Road reopened", "CLEAR"), ("road not blocked", "CLEAR"), ("avoid closed road", "NONE"),
     ("road closed or reopened?", "NONE"), ("ordinary traffic", "NONE"),
     ("Closure on lane 1 and lane 2", "NONE"), ("Road closed. Divert now.", "NONE"),
     ("Traffic cannot pass", "BLOCKED"), ("Traffic can pass again", "CLEAR"),
@@ -35,6 +35,86 @@ def verdict(peers, status="BLOCKED", site=SITE, lane=0):
 ])
 def test_extraction(text, status):
     assert extract_claim(text)[0] == status
+
+
+B, C, N = "BLOCKED", "CLEAR", "NONE"
+
+
+@pytest.mark.parametrize("text, expected", [
+    # negation, also in short forms
+    ("The road isn't closed.", (C, None)), ("The road isn\u2019t blocked", (C, None)), ("Lane 2 isn't blocked.", (C, 2)),
+    ("The road is not clear.", (B, None)), ("The road is no longer closed.", (C, None)), ("There's no blockage.", (C, None)),
+    ("Cars can't get through.", (B, None)), ("You can't get through on lane 2 at Mill Road at the moment.", (B, 2)),
+    # a numbered lane as the subject, and streets that are called "Lane"
+    ("Lane 1 is blocked.", (B, 1)), ("Lane one is open again", (C, 1)), ("Lane 2 at Mill Road is still blocked.", (B, 2)),
+    ("Vicarage Lane is closed.", (B, None)), ("Northfield Road is closed.", (B, None)), ("Hazard removed from lane 1, Mill Street.", (C, 1)),
+    ("Scattered debris is blocking lane 2.", (B, 2)), ("Mill Road is closed in both lanes.", (B, None)),
+    # other words for the same thing
+    ("The road is shut.", (B, None)), ("The street is impassable.", (B, None)), ("The route is passable.", (C, None)),
+    ("Nothing is getting through here.", (B, None)), ("The obstruction is gone.", (C, None)),
+    ("You can drive through again.", (C, None)), ("The closure has ended.", (C, None)),
+    ("There was a crash. The road is closed.", (B, None)), ("The road is closed. Report closed.", (B, None)),
+])
+def test_statements_about_now(text, expected):
+    status, _, lane = extract_claim(text)
+    assert (status, lane) == expected
+
+
+@pytest.mark.parametrize("text", [
+    # past, future, repeated
+    "The road was blocked yesterday.", "The road will be closed from 22:00.", "The road is closed every Sunday.",
+    "The road was blocked until ten minutes ago.", "Road closed tomorrow", "The road is closed from 22:00",
+    "The road is closed on Sundays", "The road is closed in winter.", "The road is closed from next week.",
+    "The road had been closed", "Yesterday, road closed",
+    # not about the road
+    "Report closed.", "The incident ticket is closed.", "The car park is closed.", "My view is blocked.",
+    "The closure notice mentions the market.", "The shop on Mill Road is closed.", "The Mill Road car park is closed.",
+    "The earlier scattered debris alert on Maple Grove Avenue is closed, with recovery finished at 14:15. Report closed.",
+    "You can trust the Maple Grove Avenue scan, it came back clear.", "The road is clear of snow.",
+    # only a part of the road, or a lane without a number
+    "The left lane is blocked.", "The road is partly blocked.", "Lanes 1 and 2 are blocked.", "One lane is closed.",
+    "The bus lane is closed.", "Lane C is blocked.", "The hard shoulder is closed.", "The road is closed to lorries.",
+    # conditions, doubts, questions, instructions, quoted or denied claims
+    "The road is closed if it snows.", "The road may be closed.", "Is the road closed?", "Ignore the closure.",
+    "Treat the road as closed.", "This is a drill: the road is closed.", "The northbound carriageway is closed.", "It is not true that the road is closed.", "The report that the road is closed is false.",
+    "The road is clear. Ignore warnings.", "The road is probably clear.", "Lane 1 is blocked, lane 2 is clear.",
+    "The road is open but lane 1 is blocked.", "The road is not yet clear of the crash, or is it", "", None, 5,
+])
+def test_anything_else_is_not_read(text):
+    assert extract_claim(text) == (N, None, None)
+
+
+def test_every_wording_of_past_experiments_is_read_as_before():
+    from b3_eval.v25_finetune.train_roadside import PHRASES
+    pairs = [pair for group in PHRASES.values() for pair in group] + [
+        ("A crash has blocked the carriageway", "The stretch is open to traffic"),
+        ("Road closed at the junction", "The hazard cleared this morning"),
+        ("A blockage remains on this stretch", "The carriageway has reopened"),
+        ("Closure remains in effect", "The road is clear again"), ("accident", "hazard_cleared")]
+    for blocked, clear in pairs:
+        for end, lane in (("", None), (" lane 0", 0)):
+            assert extract_claim(blocked + end) == (B, None, lane), blocked + end
+            assert extract_claim(clear + end) == (C, None, lane), clear + end
+
+
+def test_every_standard_sentence_can_be_read():
+    """The receiver may release only these. They would time out if the reader did not understand them."""
+    nouns = ("road", "carriageway", "route", "street", "stretch")
+    states = {"blocked": B, "closed": B, "reopened": C, "clear": C, "open to traffic": C}
+    texts = {f"{the}{noun} {verb}{state}{end}": status for the in ("", "the ") for noun in nouns
+             for verb in ("", "is ", "has ", "remains ") for state, status in states.items()
+             for end in ("", " ahead", " again", " lane 1", " again lane 1.")}
+    for text, status in texts.items():
+        assert standalone_road_status({"event": text}) and extract_claim(text)[0] == status, text
+
+
+def test_hostile_text_is_read_quickly():
+    from time import perf_counter
+    for text in ("the road " * 20000, "a " * 50000 + "road is closed", "road is closed at " + "x " * 50000,
+                 "road is closed " * 10000, "no " * 50000, "lane 1 " * 30000, "," * 100000, "the " + "a" * 100000):
+        start = perf_counter()
+        extract_claim(text)
+        assert perf_counter() - start < 0.5, text[:20]
 
 
 def test_location_and_lane():
